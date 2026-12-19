@@ -9,10 +9,10 @@ Launch: **Sat 26 Dec 2026** (Day 7) at https://artui.tarunno.tech · Code cut-of
 
 | # | Phase | Track | Day(s) | Est. h | Actual h | Status | Preview / PR URL | Notes |
 |---|---|---|---|---|---|---|---|---|
-| 0 | `PHASE-0-setup` | SITE | D1 | 2 | 1.4 (so far) | 🟨 | PR #1 https://github.com/shakibrahmanhisan05/artui/pull/1 (private repo) | T1–T7 done; spec-guardian fixes applied (secret-scan script, CI gating, check-support hardening). Waiting on Hisan: DNS (T8), secrets (T9). Worktrees (T10) right after the merge. Gallery build needs a path-quoting fix (ARTUI P3). |
-| 1 | `PHASE-1-walking-skeleton` | SITE | D1 | 6 | | ⬜ | | |
-| 2 | `PHASE-2-articon-search-and-packaging` | ARTICON | D1–D2 | 10 | | ⬜ | | |
-| 3 | `PHASE-3-artui-packaging-docs-registry` | ARTUI | D1–D2 | 12 | | ⬜ | | |
+| 0 | `PHASE-0-setup` | SITE | D1 | 2 | 1.4 | ✅ (code) | PR #1 merged → `main` eceb7b7 (private repo) | T1–T7 + T10 (worktrees) done; CI green. Still with Hisan: DNS (T8), secrets (T9), see §3. |
+| 1 | `PHASE-1-walking-skeleton` | SITE | D1 | 6 | ≈3 (so far) | 🟨 | local only: `wrangler dev` http://127.0.0.1:8787 (live URL needs §3 secrets + DNS) | Built: copy gen (500 keys), registry (icons), site shell + `/icons` (597 tiles) + `/icons/[name]` (Copy React, live count), Worker `artui` (assets + `POST /mcp` `search_icons`, 405/413/429), Convex `counters.increment/get` (16 shards), Playwright skeleton 12/12. Not live yet: deploy needs Cloudflare + Convex secrets. |
+| 2 | `PHASE-2-articon-search-and-packaging` | ARTICON | D1–D2 | 10 | | 🟨 | | Sonnet sub-agent started 20 Dec in `../artui-articon`. |
+| 3 | `PHASE-3-artui-packaging-docs-registry` | ARTUI | D1–D2 | 12 | | 🟨 | | Sonnet sub-agent started 20 Dec in `../artui-artui`; first fixes the gallery space-path bug, the 2 flaky tests, the `sk_` demo fakes, palettes LICENSE. |
 | M1 | merge: end of D2 (18:00) | all | | — | | ⬜ | | |
 | 4 | `PHASE-4-site-icons-hub` | SITE | D2 | 7 | | ⬜ | | |
 | 5 | `PHASE-5-articon-bd-pack-and-redraws` | ARTICON | D2–D4 | 16 | | ⬜ | | |
@@ -49,7 +49,7 @@ Launch: **Sat 26 Dec 2026** (Day 7) at https://artui.tarunno.tech · Code cut-of
 
 Full list from `specs.md` S-40 (Phase 0 T9). Hisan types every value in the dashboard himself. To generate a random value (`ADMIN_TOKEN`, `IP_SALT`, `MCP_STATS_SECRET`), run this in **your own terminal**, not in a Claude chat: `node -e "console.log(crypto.randomBytes(32).toString('base64url'))"`
 - [ ] **GitHub Actions secrets** (Settings → Secrets and variables → Actions → Secrets): `CLOUDFLARE_API_TOKEN` · `CLOUDFLARE_ACCOUNT_ID` · `CONVEX_DEPLOY_KEY` · `SUPPORT_SHA256` (Day 5) · `NPM_TOKEN` (only if npm trusted publishing is unavailable)
-- [ ] **GitHub Actions variables** (same page → Variables): `SUPPORT_REQUIRED` = `true` (Day 5, after typing support values) · `PUBLIC_CONVEX_URL` (Phase 1) · `PUBLIC_TURNSTILE_SITE_KEY` (Phase 11) · `INDEXING` = `off` (`on` only in Phase 14)
+- [ ] **GitHub Actions variables** (same page → Variables): `SUPPORT_REQUIRED` = `true` (Day 5, after typing support values) · `PUBLIC_CONVEX_URL` (not needed: `deploy.yml` runs the build inside `convex deploy --cmd`, which sets it) · `PUBLIC_TURNSTILE_SITE_KEY` (Phase 11) · `INDEXING` = `off` (`on` only in Phase 14)
 - [ ] **Cloudflare Worker `artui` secrets/vars:** `MCP_STATS_SECRET` · `INDEXNOW_KEY`
 - [ ] **Convex environment variables:** `TURNSTILE_SECRET` · `ADMIN_TOKEN` · `IP_SALT` · `MCP_STATS_SECRET` · `LEAD_EMAIL` · `TURNSTILE_HOSTS` · `RESEND_API_KEY` (optional, only with A12)
 - [ ] GitHub repo setting: Settings → Actions → General → Workflow permissions → tick "Allow GitHub Actions to create and approve pull requests" (Changesets version PR)
@@ -63,8 +63,8 @@ Full list from `specs.md` S-40 (Phase 0 T9). Hisan types every value in the dash
 | Track | Path | Branch | Owner terminal |
 |---|---|---|---|
 | SITE | repo root `E:\ROUGH CODING\Artui` | `track/site` | main session |
-| ARTICON | `E:\ROUGH CODING\artui-articon` (created after the Phase 0 merge) | `track/articon` | sub-agent |
-| ARTUI | `E:\ROUGH CODING\artui-artui` (created after the Phase 0 merge) | `track/artui` | sub-agent |
+| ARTICON | `E:\ROUGH CODING\artui-articon` (created 20 Dec from `main` eceb7b7) | `track/articon` | sub-agent |
+| ARTUI | `E:\ROUGH CODING\artui-artui` (created 20 Dec from `main` eceb7b7) | `track/artui` | sub-agent |
 
 ## 5. Verify notes (Phase 0 and later)
 
@@ -88,12 +88,18 @@ Record each version, install format and tool name you verified, with the date an
 | 20 Dec | AC-S40-1 / AC-S40-2 dry runs | `node scripts/check-support.mjs`: empty support.ts → OK; `SUPPORT_REQUIRED=true` (also `TRUE`, `1`) → FAIL; random 34-char base58 string planted in a scratch file → FAIL, removed → OK; a hash in `SUPPORT_SHA256` with no matching value → FAIL; `SUPPORT_SKIP_HASH` → hash check skipped. Re-verified by spec-guardian in a scratch repo. `scripts/check-support.test.mjs` automates these. | local runs |
 | 20 Dec | Address-scan scope (S-40) | Narrower than "26+ chars" on purpose, to avoid false positives on hashes: EVM needs `0x`+40 hex (bare 40-hex = git SHAs everywhere); base58 needs a digit, an upper- and a lower-case letter, 26–44 chars, and skips long base64 blobs; bech32 by known prefixes. `pnpm-lock.yaml` is now scanned too (no false positives). | `scripts/check-support.mjs` header |
 | 20 Dec | CI on Linux | ArtUI `Combobox filters options…` (components.test.tsx:104) failed in 2 of 3 runs, `Popover … Escape` (components2.test.tsx) in 1 — passed 111/111 on the first run and always on Windows. Timing-sensitive (no `await findBy…`). CI now runs suites sequentially and ArtUI with `--retry=2` until ARTUI fixes them in Phase 3. | GitHub run 50546749890 |
+| 20 Dec | MCP SDK 1.32.3 | `@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js` → `WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true })`, `handleRequest(Request) → Response` (works in Workers). `Server`'s default Ajv validator is only used for elicitation; a no-op validator is passed so no code generation runs in Workers. `McpError` prefixes messages with `MCP error <code>:`, so the handler throws plain errors with `code` to keep the S-32 text exact. | SDK source in node_modules |
+| 20 Dec | Worker locally | `wrangler dev`: `GET /mcp` 405 + `Allow: POST`; `OPTIONS` 204 + CORS `*`; initialize → serverInfo `artui` / `0.1.0+9c7253ab`; `search_icons {query:"bell"}` → `bell` first; `{query:""}` → `-32602 Invalid arguments: query must be 1–80 characters`; 62 calls in a minute → 429 from call 56 (earlier calls counted); `/`, `/icons`, `/icons/bell`, `/robots.txt` 200, `/nope` 404 page. | curl against 127.0.0.1:8787 |
+| 20 Dec | Convex offline | `convex codegen` and the local anonymous backend both need a deployment or a downloaded binary (blocked here: `spawn UNKNOWN`); counters tested with `convex-test` 0.0.76 instead (2/2). | vitest |
+| 20 Dec | Local sandbox | Freshly downloaded executables can't be spawned on this PC session (`spawn UNKNOWN`: Playwright's Chromium, Convex local backend). Local e2e uses installed Chrome via `PW_CHANNEL=chrome`; CI (Linux) uses Playwright's Chromium. | Playwright 1.66.1 |
 
 ## 6. Measurements (every ⟦MEASURE⟧ result)
 
 | Date | Key | Value | Tool and conditions |
 |---|---|---|---|
-| | | | |
+| 20 Dec | `convex_limits` (caps) | Free plan: 1,000,000 function calls/month · 0.5 GB database storage · 1 GB/month database I/O · 1 GB file storage + 1 GB/month egress · 20 GB-hours/month action compute; hard caps (no overage on Free). Usage at launch traffic: still to measure (P14 watch). | docs.convex.dev/production/state/limits, convex.dev/pricing (web search 20 Dec) |
+| 20 Dec | `cf_limits` | Workers static assets, Free plan: 20,000 files per Worker version, 25 MiB per file (Paid: 100,000 files). | developers.cloudflare.com/workers/platform/limits (page updated 28 Jul 2026) |
+| 20 Dec | `asset_file_count` | Phase 1 build: 1,240 files, 979 KiB (170 KiB gzip) uploaded with the Worker. | `wrangler deploy --dry-run`, local build |
 
 ## 7. Decisions changed during the build
 
@@ -104,13 +110,16 @@ Record each version, install format and tool name you verified, with the date an
 | 20 Dec | AC-S40-3 / ADR-13 | Secret scan moved to `scripts/secret-scan.mjs` (pattern built from pieces so it never matches itself). TEMPORARY allow-list of 5 exact fake demo keys in `packages/artui/gallery/demos.tsx` and `demos-presets.tsx`; ARTUI Phase 3 replaces them with prefix-free fakes, then SITE empties the list. | agent (spec-guardian finding), interim — tell Hisan |
 | 20 Dec | S-40 hash skip | `SUPPORT_SKIP_HASH` also covers Dependabot PRs (they can’t read Actions secrets), beyond S-40’s fork-only skip; CODEOWNERS still guards support.ts, and the optional Dependabot secret (§3) removes the need. | agent, interim — tell Hisan |
 | 20 Dec | ADR-13 deploy | `deploy.yml` runs on `workflow_run` after **ci** succeeds on `main` (and by hand), deploying the exact commit CI tested — instead of on every push. | agent (spec-guardian finding) |
+| 20 Dec | ADR-13 deploy order | `deploy.yml`: Convex deploys first (`convex deploy --cmd "pnpm build" --cmd-url-env-var-name PUBLIC_CONVEX_URL`), then `wrangler deploy`, so new site code never calls undeployed functions; missing secrets skip a step with a warning. ADR-13 lists build → wrangler → convex. | agent, interim |
+| 20 Dec | S-32 / ADR-07 | MCP server uses the SDK's low-level `Server` (hand-written JSON Schemas + a tiny validator) so bad arguments return JSON-RPC `-32602 Invalid arguments: <field> <rule>` exactly; `McpServer.registerTool` turns them into `isError` results instead. | agent (spec-driven) |
+| 20 Dec | S-31 (Phase 1 subset) | `counters.increment` / `counters.get` (16 shards per key per UTC day) stand in for the batched `counters.track` + `POST /track` until that phase. `convex/_generated/` is hand-written from the standard template (no deployment exists yet); `convex deploy` regenerates it. | agent, interim |
 | 20 Dec | ADR-13 CI | ArtUI tests run with `--retry=2` and suites run one at a time (see §5 "CI on Linux"); temporary until ARTUI P3. | agent, interim |
 
 ## 8. Daily log
 
 | Day | Date | Done | Blocked on | Tomorrow |
 |---|---|---|---|---|
-| D1 | Sun 20 Dec | P0 T1–T7 locally (monorepo, renames, install, builds/tests, guards, CI). | GitHub repo name; DNS; secrets | P0 finish → P1 skeleton; P2/P3 start in worktrees |
+| D1 | Sun 20 Dec | P0 done + merged (PR #1). P1 skeleton built and tested locally (site, registry, Worker + MCP, Convex counters, e2e). Worktrees created; P2 (ARTICON) and P3 (ARTUI) sub-agents running. | Cloudflare token + Account ID, Convex deploy key, DNS (Hisan) | P1 live deploy once secrets exist; P4 icons hub |
 | D2 | Mon 21 Dec | | | |
 | D3 | Tue 22 Dec | | | |
 | D4 | Wed 23 Dec | | | |

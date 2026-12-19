@@ -1,5 +1,6 @@
-# ADR-13 ci.yml. Phase 0 skeleton: install → build packages → lint → typecheck → test → secret scan → support check.
-# Later phases add: package QA, registry build, web build, Playwright, axe, Lighthouse CI.
+# ADR-13 ci.yml: install → build (packages → registry → web) → copy check → lint → typecheck → tests
+# (packages, Convex, scripts) → secret scan → support check → Playwright e2e against the Worker (wrangler dev).
+# Later phases add: package QA, axe, Lighthouse CI.
 name: ci
 
 on:
@@ -35,6 +36,9 @@ jobs:
       - name: Build packages
         run: pnpm build
 
+      - name: Copy check (en/bn tables = specs.md)
+        run: pnpm copy:check
+
       - name: Lint
         run: pnpm lint
 
@@ -50,6 +54,9 @@ jobs:
         # Linux runners. ARTUI Phase 3 fixes them (await the listbox / focus), then the retry is removed.
         run: pnpm --filter @tarunno/artui run test --retry=2
 
+      - name: Convex function tests
+        run: pnpm test:convex
+
       - name: Script tests
         run: node --test "scripts/*.test.mjs"
 
@@ -63,3 +70,20 @@ jobs:
           # Forks and Dependabot PRs cannot read the secret; CODEOWNERS still guards support.ts.
           SUPPORT_SKIP_HASH: ${{ github.event_name == 'pull_request' && (github.event.pull_request.head.repo.fork || github.actor == 'dependabot[bot]') }}
         run: node scripts/check-support.mjs
+
+      - name: Install Playwright Chromium
+        run: pnpm --filter web exec playwright install --with-deps chromium
+
+      - name: E2E (Playwright, 390 + 1440)
+        # Starts the Worker locally (wrangler dev: static site + /mcp); no Cloudflare account needed.
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+        run: pnpm --filter web exec playwright test
+
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: qa/out/playwright-report
+          retention-days: 7

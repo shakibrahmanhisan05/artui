@@ -10,13 +10,21 @@
   },
   "scripts": {
     "build": "pnpm -r --filter \"./packages/*\" --filter \"./apps/*\" run build",
-    "test": "pnpm -r --if-present run test",
+    "test": "pnpm -r --if-present run test && vitest run",
     "lint": "pnpm -r --if-present run lint",
-    "typecheck": "pnpm -r --if-present run typecheck",
-    "registry:build": "pnpm --filter \"./packages/registry\" --if-present run build",
-    "check:support": "node scripts/check-support.mjs"
+    "typecheck": "pnpm -r --if-present run typecheck && tsc -p convex/tsconfig.json",
+    "registry:build": "pnpm --filter registry run build",
+    "check:support": "node scripts/check-support.mjs",
+    "copy:gen": "node scripts/gen-copy.mjs",
+    "copy:check": "node scripts/gen-copy.mjs --check",
+    "test:convex": "vitest run"
   },
   "devDependencies": {
-    "@changesets/cli": "3.2.0"
+    "@changesets/cli": "3.2.0",
+    "@playwright/test": "1.66.1",
+    "convex": "1.52.0",
+    "convex-test": "0.0.76",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
   }
 }

@@ -6,11 +6,19 @@
 // any other match on the same line still fails.
 import { execFileSync } from 'node:child_process';
 
-const P = ['s' + 'k_', 'g' + 'hp_', 'x' + 'ox', 'A' + 'KIA'];
+// Real token shapes, not bare prefixes (a bare "x"+"ox" also matches base64 integrity hashes in the lockfile):
+// Stripe secret keys, GitHub tokens (classic + fine-grained), Slack tokens, AWS access key IDs.
+const P = [
+  's' + 'k_(live|test)_[A-Za-z0-9]{8,}',
+  'g' + 'h[pousr]_[A-Za-z0-9]{30,}',
+  'git' + 'hub_pat_[A-Za-z0-9_]{30,}',
+  'x' + 'ox[abposr]-[A-Za-z0-9-]{10,}',
+  'A' + 'KIA[0-9A-Z]{16}',
+];
 const re = new RegExp(`(${P.join('|')})`);
 const ALLOW = {
-  'packages/artui/gallery/demos.tsx': [`'${P[0]}live_' + Math.random()`, `"${P[0]}live_51Hc9x2Lr8Qm4Vt7Kp0Zs"`, `"${P[0]}live_…"`],
-  'packages/artui/gallery/demos-presets.tsx': [`'${P[0]}live_7Hc2…'`, `'${P[0]}test_Q9x1…'`],
+  'packages/artui/gallery/demos.tsx': [`"${'s' + 'k_'}live_51Hc9x2Lr8Qm4Vt7Kp0Zs"`],
+  'packages/artui/gallery/demos-presets.tsx': [],
 };
 
 let out = '';
