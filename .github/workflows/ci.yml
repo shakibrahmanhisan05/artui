@@ -45,9 +45,12 @@ jobs:
         run: pnpm test
 
       - name: Secret pattern scan (AC-S40-3)
-        # Spec .md files are excluded: they quote the pattern itself.
+        # Excluded: spec .md files and this workflow (they quote the pattern itself).
+        # TEMPORARY: two ArtUI gallery files hold fake demo keys ("sk_live_…" placeholders). ARTUI Phase 3
+        # replaces them with obviously fake values without the prefix; SITE then removes these two excludes.
         run: |
-          if git grep -I -n -E "(sk_|ghp_|xox|AKIA)" -- . ':(exclude)*.md'; then
+          if git grep -I -n -E "(sk_|ghp_|xox|AKIA)" -- . ':(exclude)*.md' ':(exclude).github/workflows/ci.yml' \
+               ':(exclude)packages/artui/gallery/demos.tsx' ':(exclude)packages/artui/gallery/demos-presets.tsx'; then
             echo "::error::Possible secret in a tracked file (see lines above)."
             exit 1
           fi
