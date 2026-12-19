@@ -1,6 +1,6 @@
 // Second batch of keyboard / ARIA behaviour tests: pickers, overlays, media, commerce, social and AI components.
 import { describe, expect, it, vi } from 'vitest';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import * as A from '../src';
@@ -86,8 +86,19 @@ describe('Overlays', () => {
     wrap(<A.Popover label="Filters" trigger={<button>Filters</button>}><button>Apply</button></A.Popover>);
     const t = screen.getByRole('button', { name: 'Filters' });
     await user.click(t); expect(t).toHaveAttribute('aria-expanded', 'true');
-    await tick(); await user.keyboard('{Escape}');
+    // Focus moves into the panel on the next frame; wait for that instead of sleeping a fixed time.
+    await waitFor(() => expect(screen.getByRole('dialog')).toContainElement(document.activeElement as HTMLElement));
+    await user.keyboard('{Escape}');
     expect(t).toHaveAttribute('aria-expanded', 'false'); expect(document.activeElement).toBe(t);
+  });
+  it('Popover: Escape before the first frame still leaves focus on the trigger', async () => {
+    const user = u();
+    wrap(<A.Popover label="Filters" trigger={<button>Filters</button>}><button>Apply</button></A.Popover>);
+    const t = screen.getByRole('button', { name: 'Filters' });
+    await user.click(t); await user.keyboard('{Escape}');
+    expect(t).toHaveAttribute('aria-expanded', 'false');
+    await tick(80); // let any pending focus frame run: it must have been cancelled
+    expect(document.activeElement).toBe(t);
   });
   it('ContextMenu: opens from the keyboard (Shift+F10) on its target', async () => {
     const onSelect = vi.fn(); const user = u();
