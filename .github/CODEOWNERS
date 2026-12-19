@@ -2,3 +2,5 @@
 /apps/web/src/config/support.ts @shakibrahmanhisan05
 /scripts/check-support.mjs @shakibrahmanhisan05
 /.github/CODEOWNERS @shakibrahmanhisan05
+/scripts/secret-scan.mjs @shakibrahmanhisan05
+/.github/workflows/ @shakibrahmanhisan05

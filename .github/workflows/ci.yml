@@ -42,18 +42,19 @@ jobs:
         run: pnpm typecheck
 
       - name: Unit tests
-        run: pnpm test
+        # Sequential: the two vitest suites compete for the 2-core runner otherwise.
+        run: pnpm -r --workspace-concurrency=1 --if-present --filter "!@tarunno/artui" run test
+
+      - name: ArtUI unit tests
+        # TEMPORARY --retry=2: two timing-sensitive ArtUI tests (Combobox count, Popover Escape) flake on
+        # Linux runners. ARTUI Phase 3 fixes them (await the listbox / focus), then the retry is removed.
+        run: pnpm --filter @tarunno/artui run test --retry=2
+
+      - name: Script tests
+        run: node --test "scripts/*.test.mjs"
 
       - name: Secret pattern scan (AC-S40-3)
-        # Excluded: spec .md files and this workflow (they quote the pattern itself).
-        # TEMPORARY: two ArtUI gallery files hold fake demo keys ("sk_live_…" placeholders). ARTUI Phase 3
-        # replaces them with obviously fake values without the prefix; SITE then removes these two excludes.
-        run: |
-          if git grep -I -n -E "(sk_|ghp_|xox|AKIA)" -- . ':(exclude)*.md' ':(exclude).github/workflows/ci.yml' \
-               ':(exclude)packages/artui/gallery/demos.tsx' ':(exclude)packages/artui/gallery/demos-presets.tsx'; then
-            echo "::error::Possible secret in a tracked file (see lines above)."
-            exit 1
-          fi
+        run: node scripts/secret-scan.mjs
 
       - name: Support values check (S-40)
         env:

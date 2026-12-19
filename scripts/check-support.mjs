@@ -24,7 +24,12 @@ import path from 'node:path';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SUPPORT_REL = 'apps/web/src/config/support.ts';
 const FAIL_MSG = 'support.ts changed without a matching hash. Ask Hisan.';
-const env = (k) => (process.env[k] ?? '').trim();
+// Snapshot the inputs, then remove the hash list from the environment before support.ts is imported,
+// so code in support.ts can't read it.
+const ENV = Object.fromEntries(['SUPPORT_SHA256', 'SUPPORT_REQUIRED', 'SUPPORT_SKIP_HASH'].map((k) => [k, (process.env[k] ?? '').trim()]));
+delete process.env.SUPPORT_SHA256;
+const env = (k) => ENV[k] ?? '';
+const flag = (k) => ['true', '1', 'yes', 'on'].includes(env(k).toLowerCase());
 const sha256 = (s) => createHash('sha256').update(s, 'utf8').digest('hex');
 const problems = [];
 
@@ -47,7 +52,7 @@ async function checkValues() {
   if (crypto === null) { problems.push('support.crypto must be an array'); return; }
 
   // Required switch (PX-064)
-  if (env('SUPPORT_REQUIRED') === 'true') {
+  if (flag('SUPPORT_REQUIRED')) {
     if (!payId) problems.push('SUPPORT_REQUIRED=true but binance.payId is empty (crypto is mandatory).');
     if (crypto.length === 0) problems.push('SUPPORT_REQUIRED=true but the crypto list is empty (crypto is mandatory).');
     crypto.forEach((c, i) => {
@@ -58,7 +63,7 @@ async function checkValues() {
   }
 
   // Hash check
-  if (env('SUPPORT_SKIP_HASH') === 'true') {
+  if (flag('SUPPORT_SKIP_HASH')) {
     console.log('check-support: hash check skipped (fork or Dependabot PR; CODEOWNERS still applies).');
     return;
   }
@@ -81,7 +86,7 @@ const PATTERNS = [
   { kind: 'evm-hex', re: /(?<![0-9A-Za-z])0x[0-9a-fA-F]{40}(?![0-9A-Za-z])/g },
   { kind: 'bech32', re: /(?<![0-9a-z])(?:bc1|tb1|ltc1|bnb1|cosmos1|addr1|tltc1)[02-9ac-hj-np-z]{20,}(?![0-9a-z])/g },
 ];
-const SKIP_FILES = new Set([SUPPORT_REL, 'pnpm-lock.yaml']);
+const SKIP_FILES = new Set([SUPPORT_REL]);
 const SKIP_EXT = /\.(png|jpe?g|gif|webp|avif|ico|woff2?|ttf|otf|eot|zip|tgz|gz|mp3|wav|ogg|mp4|webm|pdf)$/i;
 
 function listFiles() {

@@ -9,7 +9,7 @@ Launch: **Sat 26 Dec 2026** (Day 7) at https://artui.tarunno.tech · Code cut-of
 
 | # | Phase | Track | Day(s) | Est. h | Actual h | Status | Preview / PR URL | Notes |
 |---|---|---|---|---|---|---|---|---|
-| 0 | `PHASE-0-setup` | SITE | D1 | 2 | 0.6 (so far) | 🟨 | (repo not created yet) | T1–T7 done locally on `track/site`; waiting on Hisan: GitHub repo (T10), DNS (T8), secrets (T9). Gallery build needs a path-quoting fix (ARTUI, P3). |
+| 0 | `PHASE-0-setup` | SITE | D1 | 2 | 1.4 (so far) | 🟨 | PR #1 https://github.com/shakibrahmanhisan05/artui/pull/1 (private repo) | T1–T7 done; spec-guardian fixes applied (secret-scan script, CI gating, check-support hardening). Waiting on Hisan: DNS (T8), secrets (T9). Worktrees (T10) right after the merge. Gallery build needs a path-quoting fix (ARTUI P3). |
 | 1 | `PHASE-1-walking-skeleton` | SITE | D1 | 6 | | ⬜ | | |
 | 2 | `PHASE-2-articon-search-and-packaging` | ARTICON | D1–D2 | 10 | | ⬜ | | |
 | 3 | `PHASE-3-artui-packaging-docs-registry` | ARTUI | D1–D2 | 12 | | ⬜ | | |
@@ -32,7 +32,7 @@ Launch: **Sat 26 Dec 2026** (Day 7) at https://artui.tarunno.tech · Code cut-of
 
 | # | Account | Done | Notes |
 |---|---|---|---|
-| A1 | GitHub (org/repo) | ◐ | Signed in as `shakibrahmanhisan05` (gh CLI). No `tarunno` org exists; repo not created yet ⟦ASK: github_repo⟧. |
+| A1 | GitHub (org/repo) | ◐ | Private repo `shakibrahmanhisan05/artui` created 20 Dec (interim). The name `tarunno` on GitHub is an existing **user** account (created 2019, owner unknown), so no `tarunno` org can use it ⟦ASK: github_repo⟧. Secret scanning/push protection on a private repo may need a paid plan — check in Settings → Code security. |
 | A2 | Cloudflare (account, token, Account ID) | ☐ | |
 | A3 | Convex | ☐ | |
 | A4 | Turnstile | ☐ | |
@@ -85,6 +85,9 @@ Record each version, install format and tool name you verified, with the date an
 | 20 Dec | S-41 Cursor deeplink | ⚠ PARTIAL: config must be `encodeURIComponent(base64(JSON.stringify({url})))` (base64 has +/=). Cursor docs had no remote-`url` deeplink example and cursor.com/docs redirected to a mirror → click-test in real Cursor before showing. `mcp.json` `mcpServers.artui.url` ✅. | docs mirror + forum.cursor.com |
 | 20 Dec | S-41 VS Code | ⚠ PARTIAL: deeplink is `vscode:mcp/install?` + `encodeURIComponent(JSON.stringify({name,type:"http",url}))`; web wrapper `https://vscode.dev/redirect?url=<encoded>`; `insiders.vscode.dev/redirect/mcp/install` unverified → don't use. `mcp.json` `servers.artui {type:"http",url}` ✅. Keep hidden until click-tested (S-17). | code.visualstudio.com |
 | 20 Dec | S-41 Claude Desktop | Not specified in S-41. Remote: Settings / claude.ai → Connectors → "Add custom connector", URL, "No sign-in". Local: `claude_desktop_config.json` `mcpServers` stdio shape ✅. Bundles are `.mcpb` (formerly `.dxt`). | support.claude.com, modelcontextprotocol.io |
+| 20 Dec | AC-S40-1 / AC-S40-2 dry runs | `node scripts/check-support.mjs`: empty support.ts → OK; `SUPPORT_REQUIRED=true` (also `TRUE`, `1`) → FAIL; random 34-char base58 string planted in a scratch file → FAIL, removed → OK; a hash in `SUPPORT_SHA256` with no matching value → FAIL; `SUPPORT_SKIP_HASH` → hash check skipped. Re-verified by spec-guardian in a scratch repo. `scripts/check-support.test.mjs` automates these. | local runs |
+| 20 Dec | Address-scan scope (S-40) | Narrower than "26+ chars" on purpose, to avoid false positives on hashes: EVM needs `0x`+40 hex (bare 40-hex = git SHAs everywhere); base58 needs a digit, an upper- and a lower-case letter, 26–44 chars, and skips long base64 blobs; bech32 by known prefixes. `pnpm-lock.yaml` is now scanned too (no false positives). | `scripts/check-support.mjs` header |
+| 20 Dec | CI on Linux | ArtUI `Combobox filters options…` (components.test.tsx:104) failed in 2 of 3 runs, `Popover … Escape` (components2.test.tsx) in 1 — passed 111/111 on the first run and always on Windows. Timing-sensitive (no `await findBy…`). CI now runs suites sequentially and ArtUI with `--retry=2` until ARTUI fixes them in Phase 3. | GitHub run 50546749890 |
 
 ## 6. Measurements (every ⟦MEASURE⟧ result)
 
@@ -98,6 +101,10 @@ Record each version, install format and tool name you verified, with the date an
 |---|---|---|---|
 | 20 Dec | roadmap §3 dates | Build starts Sun 20 Dec; all days +4; launch Sat 26 Dec (see top note). | Hisan, chat 20 Dec ("the 7 days will start from now") |
 | 20 Dec | roadmap §3 / CLAUDE.md §9 | Three tracks run as sub-agents from one session (cheaper Sonnet sub-agents for simple tasks) instead of three terminals; worktrees and folder ownership unchanged. | Hisan, chat 20 Dec ("allocate sonnet as subagents") |
+| 20 Dec | AC-S40-3 / ADR-13 | Secret scan moved to `scripts/secret-scan.mjs` (pattern built from pieces so it never matches itself). TEMPORARY allow-list of 5 exact fake demo keys in `packages/artui/gallery/demos.tsx` and `demos-presets.tsx`; ARTUI Phase 3 replaces them with prefix-free fakes, then SITE empties the list. | agent (spec-guardian finding), interim — tell Hisan |
+| 20 Dec | S-40 hash skip | `SUPPORT_SKIP_HASH` also covers Dependabot PRs (they can’t read Actions secrets), beyond S-40’s fork-only skip; CODEOWNERS still guards support.ts, and the optional Dependabot secret (§3) removes the need. | agent, interim — tell Hisan |
+| 20 Dec | ADR-13 deploy | `deploy.yml` runs on `workflow_run` after **ci** succeeds on `main` (and by hand), deploying the exact commit CI tested — instead of on every push. | agent (spec-guardian finding) |
+| 20 Dec | ADR-13 CI | ArtUI tests run with `--retry=2` and suites run one at a time (see §5 "CI on Linux"); temporary until ARTUI P3. | agent, interim |
 
 ## 8. Daily log
 
