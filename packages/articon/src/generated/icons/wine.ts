@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"wine","parts":[{"id":"glass","o":[12,20.6],"els":[{"r":"s","d":"M7.4 2.8h9.2l.4 4.4a5 5 0 0 1-10 0z"},{"r":"l","d":"M12 12.2v8.4"},{"r":"l","d":"M8.4 20.6h7.2"}],"kids":[{"id":"wine","o":[12,6.6],"els":[{"r":"d","d":"M7.2 6.6h9.6"}]}]}],"motion":{"trigger":"hover","concept":"Glass swirls on its base and the wine sloshes inside.","tracks":[{"p":"glass","at":0,"seq":[{"ms":140,"to":{"r":-6},"e":"out"},{"k":286,"c":12}]},{"p":"wine","at":40,"seq":[{"ms":140,"to":{"r":10},"e":"out"},{"k":356,"c":12}]}],"dur":847},"sound":[{"v":"glass","at":0,"f":3200,"d":260,"g":0.22}]};
+export default def;

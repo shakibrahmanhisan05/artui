@@ -1,0 +1,65 @@
+# ADR-13 ci.yml. Phase 0 skeleton: install → build packages → lint → typecheck → test → secret scan → support check.
+# Later phases add: package QA, registry build, web build, Playwright, axe, Lighthouse CI.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: build, lint, typecheck, test, support check
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6 # version comes from "packageManager" in package.json
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build packages
+        run: pnpm build
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Unit tests
+        # Sequential: the two vitest suites compete for the 2-core runner otherwise.
+        run: pnpm -r --workspace-concurrency=1 --if-present --filter "!@tarunno/artui" run test
+
+      - name: ArtUI unit tests
+        # TEMPORARY --retry=2: two timing-sensitive ArtUI tests (Combobox count, Popover Escape) flake on
+        # Linux runners. ARTUI Phase 3 fixes them (await the listbox / focus), then the retry is removed.
+        run: pnpm --filter @tarunno/artui run test --retry=2
+
+      - name: Script tests
+        run: node --test "scripts/*.test.mjs"
+
+      - name: Secret pattern scan (AC-S40-3)
+        run: node scripts/secret-scan.mjs
+
+      - name: Support values check (S-40)
+        env:
+          SUPPORT_SHA256: ${{ secrets.SUPPORT_SHA256 }}
+          SUPPORT_REQUIRED: ${{ vars.SUPPORT_REQUIRED }}
+          # Forks and Dependabot PRs cannot read the secret; CODEOWNERS still guards support.ts.
+          SUPPORT_SKIP_HASH: ${{ github.event_name == 'pull_request' && (github.event.pull_request.head.repo.fork || github.actor == 'dependabot[bot]') }}
+        run: node scripts/check-support.mjs

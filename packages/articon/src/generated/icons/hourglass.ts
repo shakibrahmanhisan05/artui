@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"hourglass","parts":[{"id":"hg","o":[12,12],"els":[{"r":"s","d":"M7.6 2.8v2.4c0 2.4 4.4 4.4 4.4 6.8s-4.4 4.4-4.4 6.8v2.4h8.8v-2.4c0-2.4-4.4-4.4-4.4-6.8s4.4-4.4 4.4-6.8V2.8z"},{"r":"l","d":"M5.8 2.8h12.4"},{"r":"l","d":"M5.8 21.2h12.4"}]}],"motion":{"trigger":"hover","concept":"Hourglass flips end over end (180°, symmetric) with a weighty mechanical turn and lands.","tracks":[{"p":"hg","at":0,"seq":[{"ms":560,"to":{"r":180},"e":"mech"}],"sym":180}],"dur":560},"sound":[{"v":"wood","at":550,"f":420,"d":55,"g":0.38},{"v":"paper","at":580,"d":200,"g":0.14,"f":5200}]};
+export default def;

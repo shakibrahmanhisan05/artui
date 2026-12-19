@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"tag","parts":[{"id":"tag","o":[7.8,7.8],"els":[{"r":"s","d":"M3.4 4.6v6.2a1.6 1.6 0 0 0 .5 1.1l8.4 8.4a1.6 1.6 0 0 0 2.2 0l5.8-5.8a1.6 1.6 0 0 0 0-2.2L11.9 3.9a1.6 1.6 0 0 0-1.1-.5H4.6a1.2 1.2 0 0 0-1.2 1.2z"},{"r":"d","d":"M6.6 7.8a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0Z"}]}],"motion":{"trigger":"hover","concept":"Price tag swings from its hole and settles.","tracks":[{"p":"tag","at":0,"seq":[{"ms":150,"to":{"r":12},"e":"out"},{"k":356,"c":12}]}],"dur":810},"sound":[{"v":"paper","at":0,"d":70,"g":0.24,"f":3400}]};
+export default def;

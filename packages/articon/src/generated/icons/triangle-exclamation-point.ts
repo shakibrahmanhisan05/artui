@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"triangle-exclamation-point","parts":[{"id":"tri","o":[12,20.3],"els":[{"r":"s","d":"M10.2 4.4a2.1 2.1 0 0 1 3.6 0l7.4 12.8a2.1 2.1 0 0 1-1.8 3.1H4.6a2.1 2.1 0 0 1-1.8-3.1z"}],"kids":[{"id":"g","o":[12,13.7],"els":[{"r":"d","d":"M12 10.46V14.42"},{"r":"d","d":"M12 16.94H12.036"}]}]}],"motion":{"trigger":"hover","concept":"Exclamation lifts and drops back with a short firm landing. Warning sign braces from its base.","tracks":[{"p":"tri","at":0,"seq":[{"ms":90,"to":{"sy":0.93},"e":"in"},{"k":420,"c":13}]},{"p":"g","at":90,"seq":[{"ms":110,"to":{"y":-2},"e":"out"},{"k":460,"c":15}]}],"dur":775},"sound":[{"v":"wood","at":260,"f":560,"d":55,"g":0.45}]};
+export default def;

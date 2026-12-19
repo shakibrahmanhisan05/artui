@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"key-round","parts":[{"id":"k","o":[8,16],"els":[{"r":"s","d":"M3.4 16a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0Z"},{"r":"d","d":"M6.9 16a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0Z"},{"r":"l","d":"M11.3 12.7l8.5-8.5"},{"r":"l","d":"M17.6 6.4l2.6 2.6"}]}],"motion":{"trigger":"hover","concept":"Round-bow key slides in and turns, then returns.","tracks":[{"p":"k","at":0,"seq":[{"ms":110,"to":{"x":0.9,"y":-0.9},"e":"out"},{"ms":140,"to":{"x":0.9,"y":-0.9,"r":-14},"e":"out"},{"k":300,"c":14}]}],"dur":800},"sound":[{"v":"tick","at":110,"f":2300,"d":40,"g":0.3},{"v":"click","at":250,"f":1900,"g":0.35}]};
+export default def;

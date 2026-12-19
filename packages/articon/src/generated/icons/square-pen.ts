@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"square-pen","parts":[{"id":"sq","o":[12,12],"els":[{"r":"l","d":"M12 3.8H6.2a2.4 2.4 0 0 0-2.4 2.4v11.6a2.4 2.4 0 0 0 2.4 2.4h11.6a2.4 2.4 0 0 0 2.4-2.4V12"}]},{"id":"pen","o":[10,14],"els":[{"r":"s","d":"M18 3.6a1.9 1.9 0 0 1 2.7 2.7l-8.2 8.2-3.6.9.9-3.6z"}]}],"motion":{"trigger":"hover","concept":"Pen makes a short signature stroke over the page and lifts.","tracks":[{"p":"pen","at":0,"seq":[{"ms":80,"to":{"x":-0.8,"y":0.7},"e":"out"},{"ms":80,"to":{"x":0.5,"y":0},"e":"out"},{"ms":80,"to":{"x":-0.6,"y":0.6},"e":"out"},{"k":320,"c":17}]}],"dur":752},"sound":[{"v":"scratch","at":40,"d":230,"g":0.3}]};
+export default def;

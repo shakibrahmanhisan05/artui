@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"medal","parts":[{"id":"rib","o":[12,3],"els":[{"r":"l","d":"M7.4 2.8l3.4 6.4"},{"r":"l","d":"M16.6 2.8l-3.4 6.4"}]},{"id":"med","o":[12,3],"els":[{"r":"s","d":"M6.4 15a5.6 5.6 0 1 0 11.2 0a5.6 5.6 0 1 0 -11.2 0Z"},{"r":"d","d":"M12 12.6L12.676 14.27L14.473 14.397L13.094 15.555L13.528 17.303L12 16.35L10.472 17.303L10.906 15.555L9.527 14.397L11.324 14.27Z"}]}],"motion":{"trigger":"hover","concept":"Medal swings on its ribbon like a pendulum and settles.","tracks":[{"p":"med","at":0,"seq":[{"ms":140,"to":{"r":12},"e":"out"},{"k":384,"c":12}]}],"dur":857},"sound":[{"v":"metal","at":0,"f":1800,"d":160,"g":0.2}]};
+export default def;

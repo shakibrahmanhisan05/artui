@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"hotel","parts":[{"id":"bld","o":[12,21.2],"els":[{"r":"s","d":"M6 2.8h12a1.6 1.6 0 0 1 1.6 1.6v15.2a1.6 1.6 0 0 1 -1.6 1.6h-12a1.6 1.6 0 0 1 -1.6 -1.6v-15.2a1.6 1.6 0 0 1 1.6 -1.6Z"},{"r":"d","d":"M10 21.2v-3.4h4v3.4"}],"kids":[{"id":"sign","o":[12,10.4],"els":[{"r":"d","d":"M9.4 7.6v5.6"},{"r":"d","d":"M14.6 7.6v5.6"},{"r":"d","d":"M9.4 10.4h5.2"}]}]}],"motion":{"trigger":"hover","concept":"The H sign glows with a pulse as the front-desk bell rings.","tracks":[{"p":"sign","at":0,"seq":[{"ms":100,"to":{"s":1.15},"e":"out"},{"k":340,"c":13}]}],"dur":758},"sound":[{"v":"metal","at":0,"f":2900,"d":300,"g":0.18}]};
+export default def;

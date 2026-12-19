@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"camera","parts":[{"id":"body","o":[12,13.4],"els":[{"r":"s","d":"M3 8.6a2 2 0 0 1 2-2h2l1.6-2.4h6.8l1.6 2.4h2a2 2 0 0 1 2 2v9.8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"}],"kids":[{"id":"lens","o":[12,13.2],"els":[{"r":"d","d":"M8.4 13.2a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0Z"}]}]}],"motion":{"trigger":"hover","concept":"Shutter fires: the aperture snaps closed and reopens; the body stays stable.","tracks":[{"p":"lens","at":0,"seq":[{"ms":60,"to":{"s":0.45},"e":"in"},{"ms":40,"to":{"s":0.45},"e":"lin"},{"k":460,"c":15}]}],"dur":675},"sound":[{"v":"click","at":0,"f":2600,"g":0.4},{"v":"click","at":100,"f":2000,"g":0.32}]};
+export default def;

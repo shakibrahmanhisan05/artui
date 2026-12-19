@@ -1,0 +1,84 @@
+{
+  "name": "@tarunno/articon",
+  "version": "0.1.0",
+  "description": "Original handcrafted animated icon system: 597 icons, 5 variants, part-based spring motion, opt-in synthesized sound.",
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsx scripts/build.ts && tsc -p tsconfig.json && node scripts/fix-esm.mjs",
+    "qa": "tsx scripts/qa.ts",
+    "test": "vitest run",
+    "sheets": "tsx scripts/sheets.ts && python3 scripts/shoot-sheets.py",
+    "gallery": "tsx scripts/gallery.ts",
+    "docs": "tsx scripts/docs.ts",
+    "all": "npm run build && npm run qa && npm test && npm run docs && npm run sheets && npm run gallery"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@fontsource/schibsted-grotesk": "^5.3.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.1.0",
+    "lucide-static": "^1.89.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js"
+    },
+    "./react/*": {
+      "types": "./dist/generated/react/*.d.ts",
+      "import": "./dist/generated/react/*.js"
+    },
+    "./icons": {
+      "types": "./dist/generated/icons/index.d.ts",
+      "import": "./dist/generated/icons/index.js"
+    },
+    "./icons/*": {
+      "types": "./dist/generated/icons/*.d.ts",
+      "import": "./dist/generated/icons/*.js"
+    },
+    "./dom": {
+      "types": "./dist/dom/index.d.ts",
+      "import": "./dist/dom/index.js"
+    },
+    "./registry": {
+      "types": "./dist/generated/registry.d.ts",
+      "import": "./dist/generated/registry.js"
+    },
+    "./svg/*": "./svg/*",
+    "./manifest.json": "./dist-data/manifest.json",
+    "./registry.json": "./dist-data/registry.json",
+    "./aliases.json": "./dist-data/aliases.json"
+  },
+  "files": [
+    "dist",
+    "dist-data",
+    "svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  }
+}

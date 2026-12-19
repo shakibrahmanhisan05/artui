@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"monitor","parts":[{"id":"scr","o":[12,20.4],"els":[{"r":"s","d":"M5 3.6h14a2.2 2.2 0 0 1 2.2 2.2v8.4a2.2 2.2 0 0 1 -2.2 2.2h-14a2.2 2.2 0 0 1 -2.2 -2.2v-8.4a2.2 2.2 0 0 1 2.2 -2.2Z"},{"r":"l","d":"M12 16.4v3.8"},{"r":"l","d":"M8.2 20.4h7.6"}]}],"motion":{"trigger":"hover","concept":"Display tilts back on its stand and rights itself.","tracks":[{"p":"scr","at":0,"seq":[{"ms":140,"to":{"sy":0.95,"y":-0.3},"e":"out"},{"k":300,"c":13}]}],"dur":791},"sound":[{"v":"click","at":0,"f":2000,"g":0.25},{"v":"digital","at":60,"f":660,"n":[0,7],"d":60,"g":0.2}]};
+export default def;

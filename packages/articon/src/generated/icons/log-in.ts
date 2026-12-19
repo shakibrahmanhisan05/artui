@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"log-in","parts":[{"id":"door","o":[18,12],"els":[{"r":"l","d":"M14.6 4H18a2.6 2.6 0 0 1 2.6 2.6v10.8A2.6 2.6 0 0 1 18 20h-3.4"}]},{"id":"ar","o":[10,12],"els":[{"r":"l","d":"M3.6 12h11"},{"r":"l","d":"M10.6 8l4 4-4 4"}]}],"motion":{"trigger":"hover","concept":"Arrow steps in through the doorway, the frame gives a small latch nudge, and the arrow eases back.","tracks":[{"p":"ar","at":0,"seq":[{"ms":160,"to":{"x":2},"e":"out"},{"k":300,"c":14}]},{"p":"door","at":140,"seq":[{"ms":60,"to":{"x":0.5},"e":"in"},{"k":480,"c":18}]}],"dur":710},"sound":[{"v":"click","at":200,"f":1800,"g":0.35,"pan":0.1}]};
+export default def;

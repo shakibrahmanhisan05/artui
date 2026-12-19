@@ -15,3 +15,5 @@ apps/web/dist/
 
 # Local only: pristine copy of the spec package Hisan unpacked here
 artui-spec-package/
+packages/registry/out/
+packages/articon/out/

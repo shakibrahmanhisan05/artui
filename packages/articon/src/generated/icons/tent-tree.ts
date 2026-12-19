@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"tent-tree","parts":[{"id":"tent","o":[8.6,20.6],"els":[{"r":"s","d":"M2.6 20.6l6-10.4 6 10.4z"},{"r":"d","d":"M6.8 20.6l1.8-3.4 1.8 3.4"}]},{"id":"tree","o":[18,20.6],"els":[{"r":"s","d":"M18 3.6l3.4 5.6h-2l2.4 4.4h-7.6l2.4-4.4h-2z"},{"r":"l","d":"M18 13.6v7"}]},{"id":"ground","o":[12,20.6],"els":[{"r":"l","d":"M2 20.6h20"}]}],"motion":{"trigger":"hover","concept":"The pine sways beside the tent, whose door flap flutters.","tracks":[{"p":"tree","at":0,"seq":[{"ms":170,"to":{"r":5},"e":"inOut"},{"k":299,"c":12}]},{"p":"tent","at":60,"seq":[{"ms":100,"to":{"sy":0.96},"e":"out"},{"k":340,"c":12}]}],"dur":871},"sound":[{"v":"air","at":0,"f":500,"f2":900,"d":260,"g":0.14}]};
+export default def;

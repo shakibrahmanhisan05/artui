@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"chess-queen","parts":[{"id":"pc","o":[12,20.6],"els":[{"r":"s","d":"M6.6 7.6l2 5.4h6.8l2-5.4-3.2 2.4L12 4.8l-2.2 5.2z"},{"r":"s","d":"M8.6 13l-.8 4.6h8.4l-.8-4.6z"},{"r":"s","d":"M7.4 17.6h9.2a1.2 1.2 0 0 1 1.2 1.2v0.6a1.2 1.2 0 0 1 -1.2 1.2h-9.2a1.2 1.2 0 0 1 -1.2 -1.2v-0.6a1.2 1.2 0 0 1 1.2 -1.2Z"},{"r":"d","d":"M8.6 13h6.8"}]}],"motion":{"trigger":"hover","concept":"Queen rises with a regal tilt and sets down with authority.","tracks":[{"p":"pc","at":0,"seq":[{"ms":140,"to":{"y":-1.4,"r":-5},"e":"out"},{"ms":110,"to":{},"e":"in"},{"k":520,"c":19}]}],"dur":674},"sound":[{"v":"wood","at":250,"f":360,"d":60,"g":0.32}]};
+export default def;

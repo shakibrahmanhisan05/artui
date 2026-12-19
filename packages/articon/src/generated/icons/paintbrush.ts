@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"paintbrush","parts":[{"id":"br","o":[20,4],"els":[{"r":"s","d":"M20.4 3.6a1.5 1.5 0 0 1 0 2.1l-7.4 7.4-2.1-2.1 7.4-7.4a1.5 1.5 0 0 1 2.1 0z"},{"r":"l","d":"M10.6 11.6c-2.2 0-3.6 1.4-3.6 3.6 0 1.7-1.2 2.6-2.8 2.8 1 2 2.7 3 4.9 3 2.7 0 4.5-1.8 4.5-4.5"}]}],"motion":{"trigger":"hover","concept":"Brush makes a sweeping stroke from its handle and returns.","tracks":[{"p":"br","at":0,"seq":[{"ms":120,"to":{"r":-9},"e":"out"},{"ms":130,"to":{"r":6},"e":"out"},{"k":260,"c":14}]}],"dur":830},"sound":[{"v":"scratch","at":0,"d":240,"g":0.24,"f":2600}]};
+export default def;

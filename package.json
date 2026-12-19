@@ -1,0 +1,22 @@
+{
+  "name": "artui-monorepo",
+  "private": true,
+  "description": "ArtUI: Articon icons, ArtUI components, palettes, CLI and MCP server (https://artui.tarunno.tech).",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "pnpm -r --filter \"./packages/*\" --filter \"./apps/*\" run build",
+    "test": "pnpm -r --if-present run test",
+    "lint": "pnpm -r --if-present run lint",
+    "typecheck": "pnpm -r --if-present run typecheck",
+    "registry:build": "pnpm --filter \"./packages/registry\" --if-present run build",
+    "check:support": "node scripts/check-support.mjs"
+  },
+  "devDependencies": {
+    "@changesets/cli": "3.2.0"
+  }
+}

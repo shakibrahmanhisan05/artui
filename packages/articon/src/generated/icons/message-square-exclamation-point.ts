@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"message-square-exclamation-point","parts":[{"id":"mb","o":[4.4,20.4],"els":[{"r":"s","d":"M3.6 6.1a2 2 0 0 1 2-2h12.8a2 2 0 0 1 2 2v9.2a2 2 0 0 1-2 2H9.1l-4 3.3a.9.9 0 0 1-1.5-.7z"}],"kids":[{"id":"g","o":[12,10.6],"els":[{"r":"d","d":"M12 7.54V11.28"},{"r":"d","d":"M12 13.66H12.034"}]}]}],"motion":{"trigger":"hover","concept":"Exclamation lifts and drops back with a short firm landing. Message card swells slightly.","tracks":[{"p":"mb","at":0,"seq":[{"ms":100,"to":{"s":1.04},"e":"out"},{"k":340,"c":13}]},{"p":"g","at":90,"seq":[{"ms":110,"to":{"y":-2},"e":"out"},{"k":460,"c":15}]}],"dur":775},"sound":[{"v":"wood","at":260,"f":560,"d":55,"g":0.45}]};
+export default def;

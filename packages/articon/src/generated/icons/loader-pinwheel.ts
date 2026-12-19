@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"loader-pinwheel","parts":[{"id":"pw","o":[12,12],"els":[{"r":"s","d":"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z"},{"r":"d","d":"M12 12Q13.111 5.697 20.457 8.922"},{"r":"d","d":"M12 12Q16.903 16.114 10.437 20.863"},{"r":"d","d":"M12 12Q5.986 14.189 5.106 6.215"}]}],"motion":{"trigger":"hover","concept":"Pinwheel catches the air and turns a third of a revolution, locking on its symmetry.","tracks":[{"p":"pw","at":0,"seq":[{"ms":620,"to":{"r":120},"e":"inOut"}],"sym":120}],"dur":620},"sound":[{"v":"air","at":0,"f":900,"f2":1800,"d":380,"g":0.18}]};
+export default def;

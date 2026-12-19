@@ -1,0 +1,12 @@
+{
+  "name": "@tarunno/artui-palettes",
+  "version": "0.1.0",
+  "private": false,
+  "description": "68 colour palettes for ArtUI (JSON + CSS custom properties).",
+  "license": "MIT",
+  "files": [
+    "palettes.json",
+    "palettes.css",
+    "COLOR-PALETTES-AI-INSTRUCTIONS.md"
+  ]
+}

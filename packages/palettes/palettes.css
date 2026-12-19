@@ -1,0 +1,1427 @@
+/* 01 Cloud Dancer Persimmon — Top 2026 / light */
+[data-palette="cloud-dancer-persimmon"] {
+  --color-bg: #F0F0EB;
+  --color-surface: #FFFDF8;
+  --color-surface-raised: #F8F6F1;
+  --color-text: #1D1B16;
+  --color-muted: #5F5A4E;
+  --color-border: #DDD8CC;
+  --color-border-strong: #87837A;
+  --color-primary: #C23B1E;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #FF5C34;
+  --color-accent2: #315C4D;
+  --color-focus: #C23B1E;
+  --color-selection: #F5BCAB;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 02 Transformative Teal — Top 2026 / light */
+[data-palette="transformative-teal"] {
+  --color-bg: #F2F7F5;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #F8F8F8;
+  --color-text: #10201E;
+  --color-muted: #47605B;
+  --color-border: #CFE0DA;
+  --color-border-strong: #798A85;
+  --color-primary: #006D77;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #E9F056;
+  --color-accent2: #C2410C;
+  --color-focus: #006D77;
+  --color-selection: #EFF5BD;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 03 Plum Noir Wasabi — Top 2026 / dark */
+[data-palette="plum-noir-wasabi"] {
+  --color-bg: #21141B;
+  --color-surface: #2E1B25;
+  --color-surface-raised: #3A2831;
+  --color-text: #F7EDEA;
+  --color-muted: #D3BCC2;
+  --color-border: #4A303C;
+  --color-border-strong: #98858A;
+  --color-primary: #E9F056;
+  --color-on-primary: #111111;
+  --color-accent: #FF5C34;
+  --color-accent2: #D7EFFF;
+  --color-focus: #E9F056;
+  --color-selection: #6F2D24;
+  --color-success: #4ADE80;
+  --color-warning: #FBBF24;
+  --color-danger: #F87171;
+  --color-info: #38BDF8;
+}
+
+/* 04 Cool Blue Jade — Top 2026 / light */
+[data-palette="cool-blue-jade"] {
+  --color-bg: #EEF6FB;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #F8F8F9;
+  --color-text: #14242E;
+  --color-muted: #45606F;
+  --color-border: #CFE1EC;
+  --color-border-strong: #7B8C96;
+  --color-primary: #0369A1;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #5B7553;
+  --color-accent2: #C2410C;
+  --color-focus: #0369A1;
+  --color-selection: #BBC9C0;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 05 Mocha Mousse Cream — Top 2026 / light */
+[data-palette="mocha-mousse-cream"] {
+  --color-bg: #F7F1EA;
+  --color-surface: #FFFDF9;
+  --color-surface-raised: #F9F6F2;
+  --color-text: #2B1D16;
+  --color-muted: #6B5548;
+  --color-border: #E2D3C5;
+  --color-border-strong: #908176;
+  --color-primary: #7C4A2D;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #A47864;
+  --color-accent2: #33566B;
+  --color-focus: #7C4A2D;
+  --color-selection: #DAC7BB;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 06 Universal Khaki Ink — Top 2026 / light */
+[data-palette="universal-khaki-ink"] {
+  --color-bg: #F2EFE6;
+  --color-surface: #FFFDF6;
+  --color-surface-raised: #F8F6EF;
+  --color-text: #20201A;
+  --color-muted: #5A584A;
+  --color-border: #DCD6C4;
+  --color-border-strong: #878478;
+  --color-primary: #4F6128;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #B7791F;
+  --color-accent2: #9A3412;
+  --color-focus: #4F6128;
+  --color-selection: #DDC6A0;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 07 Clubroom Noir Gold — Top 2026 / dark */
+[data-palette="clubroom-noir-gold"] {
+  --color-bg: #11100E;
+  --color-surface: #1C1A16;
+  --color-surface-raised: #292722;
+  --color-text: #F5EFE3;
+  --color-muted: #CFC2AB;
+  --color-border: #3A3428;
+  --color-border-strong: #8E887C;
+  --color-primary: #C9A227;
+  --color-on-primary: #111111;
+  --color-accent: #F5EFE3;
+  --color-accent2: #9A4A2F;
+  --color-focus: #C9A227;
+  --color-selection: #615E59;
+  --color-success: #4ADE80;
+  --color-warning: #FBBF24;
+  --color-danger: #F87171;
+  --color-info: #38BDF8;
+}
+
+/* 08 Banana Editorial — Top 2026 / light */
+[data-palette="banana-editorial"] {
+  --color-bg: #FFF8DB;
+  --color-surface: #FFFFF4;
+  --color-surface-raised: #F8F8ED;
+  --color-text: #211D0E;
+  --color-muted: #5F5734;
+  --color-border: #EDE3B3;
+  --color-border-strong: #918A69;
+  --color-primary: #7A4A08;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #F2C811;
+  --color-accent2: #0F766E;
+  --color-focus: #7A4A08;
+  --color-selection: #FAE794;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 09 Mermaid Lagoon — Top 2026 / dark */
+[data-palette="mermaid-lagoon"] {
+  --color-bg: #0C1F22;
+  --color-surface: #14333A;
+  --color-surface-raised: #213F45;
+  --color-text: #EAF7F5;
+  --color-muted: #B9D4CF;
+  --color-border: #28505A;
+  --color-border-strong: #7F9BA0;
+  --color-primary: #5EEAD4;
+  --color-on-primary: #111111;
+  --color-accent: #F2B8C6;
+  --color-accent2: #FDBA74;
+  --color-focus: #5EEAD4;
+  --color-selection: #5C555B;
+  --color-success: #4ADE80;
+  --color-warning: #FBBF24;
+  --color-danger: #F87171;
+  --color-info: #38BDF8;
+}
+
+/* 10 Warm Grounded Neutrals — Top 2026 / light */
+[data-palette="warm-grounded-neutrals"] {
+  --color-bg: #F5F0E8;
+  --color-surface: #FFFFFB;
+  --color-surface-raised: #F8F8F4;
+  --color-text: #26221C;
+  --color-muted: #5F584C;
+  --color-border: #DDD3C3;
+  --color-border-strong: #8B8378;
+  --color-primary: #9A3412;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #61764B;
+  --color-accent2: #A87C1F;
+  --color-focus: #9A3412;
+  --color-selection: #C1C5B1;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 11 Persimmon Wasabi Pop — Top 2026 / light */
+[data-palette="persimmon-wasabi-pop"] {
+  --color-bg: #FFF7ED;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #F8F8F8;
+  --color-text: #241611;
+  --color-muted: #654638;
+  --color-border: #F0D9C8;
+  --color-border-strong: #948176;
+  --color-primary: #C2410C;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #DCE94A;
+  --color-accent2: #164E63;
+  --color-focus: #C2410C;
+  --color-selection: #F3F2B4;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 12 Jade Plum Editorial — Top 2026 / light */
+[data-palette="jade-plum-editorial"] {
+  --color-bg: #F3F4EE;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #F9F8F8;
+  --color-text: #2A1B22;
+  --color-muted: #5C4D55;
+  --color-border: #D9DCCB;
+  --color-border-strong: #8A857F;
+  --color-primary: #6D213C;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #AEB8A0;
+  --color-accent2: #B45309;
+  --color-focus: #6D213C;
+  --color-selection: #DBDFD3;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 13 Ivory Bordeaux — Elegant / light */
+[data-palette="ivory-bordeaux"] {
+  --color-bg: #FAF6EF;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #F8F8F8;
+  --color-text: #241619;
+  --color-muted: #655257;
+  --color-border: #E7DAD2;
+  --color-border-strong: #8F827F;
+  --color-primary: #7F1D2D;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #B08D3E;
+  --color-accent2: #315C4D;
+  --color-focus: #7F1D2D;
+  --color-selection: #E0D1B1;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 14 Champagne Charcoal — Elegant / light */
+[data-palette="champagne-charcoal"] {
+  --color-bg: #F8F3E8;
+  --color-surface: #FFFDF7;
+  --color-surface-raised: #F8F6F0;
+  --color-text: #22201C;
+  --color-muted: #625C4F;
+  --color-border: #E4DAC6;
+  --color-border-strong: #8D867A;
+  --color-primary: #3F3B33;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #A8842C;
+  --color-accent2: #8A5A44;
+  --color-focus: #3F3B33;
+  --color-selection: #DCCCA6;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 15 Porcelain Cobalt — Elegant / light */
+[data-palette="porcelain-cobalt"] {
+  --color-bg: #F7F8FA;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #F8F8F8;
+  --color-text: #141A26;
+  --color-muted: #4D5A6E;
+  --color-border: #D8DEE8;
+  --color-border-strong: #808691;
+  --color-primary: #1E40AF;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #C05621;
+  --color-accent2: #0F766E;
+  --color-focus: #1E40AF;
+  --color-selection: #E4BFAE;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 16 Blush Espresso — Elegant / light */
+[data-palette="blush-espresso"] {
+  --color-bg: #FBF1EC;
+  --color-surface: #FFF9F6;
+  --color-surface-raised: #F9F2EF;
+  --color-text: #2A1B16;
+  --color-muted: #6E554C;
+  --color-border: #EDD8CF;
+  --color-border-strong: #95837C;
+  --color-primary: #5B3428;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #C4744E;
+  --color-accent2: #7A7A52;
+  --color-focus: #5B3428;
+  --color-selection: #E8C5B5;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 17 Sage Silk — Elegant / light */
+[data-palette="sage-silk"] {
+  --color-bg: #F1F4EC;
+  --color-surface: #FCFDF8;
+  --color-surface-raised: #F5F7F2;
+  --color-text: #1E2A20;
+  --color-muted: #52604F;
+  --color-border: #D8E0CC;
+  --color-border-strong: #848E7F;
+  --color-primary: #3F6212;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #8FA382;
+  --color-accent2: #B45309;
+  --color-focus: #3F6212;
+  --color-selection: #CFD8C7;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 18 Pearl Aubergine — Elegant / light */
+[data-palette="pearl-aubergine"] {
+  --color-bg: #F6F3F7;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #F8F8F8;
+  --color-text: #241826;
+  --color-muted: #5E5066;
+  --color-border: #E0D6E4;
+  --color-border-strong: #8B808E;
+  --color-primary: #5B21B6;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #B7791F;
+  --color-accent2: #0F766E;
+  --color-focus: #5B21B6;
+  --color-selection: #E0C8AB;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 19 Sandstone Olive — Elegant / light */
+[data-palette="sandstone-olive"] {
+  --color-bg: #F6EFE3;
+  --color-surface: #FFFDF8;
+  --color-surface-raised: #F9F6F1;
+  --color-text: #29241A;
+  --color-muted: #635A46;
+  --color-border: #E3D5BC;
+  --color-border-strong: #8F8573;
+  --color-primary: #556B2F;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #B45309;
+  --color-accent2: #7C4A2D;
+  --color-focus: #556B2F;
+  --color-selection: #DFB897;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 20 Rosewood Cream — Elegant / light */
+[data-palette="rosewood-cream"] {
+  --color-bg: #FBF4EC;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #F9F8F8;
+  --color-text: #2B1A1A;
+  --color-muted: #6B4F4F;
+  --color-border: #ECD9D2;
+  --color-border-strong: #95837F;
+  --color-primary: #8A3324;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #C98A7D;
+  --color-accent2: #5B7553;
+  --color-focus: #8A3324;
+  --color-selection: #EACFC5;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 21 Buttercream Navy — Elegant / light */
+[data-palette="buttercream-navy"] {
+  --color-bg: #FFF9E8;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #F8F8F9;
+  --color-text: #17233B;
+  --color-muted: #51607A;
+  --color-border: #EADFC0;
+  --color-border-strong: #8B8A84;
+  --color-primary: #1E3A5F;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #D97706;
+  --color-accent2: #0F766E;
+  --color-focus: #1E3A5F;
+  --color-selection: #F2CC99;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 22 Terracotta Linen — Elegant / light */
+[data-palette="terracotta-linen"] {
+  --color-bg: #F8F1E7;
+  --color-surface: #FFFDF9;
+  --color-surface-raised: #F9F6F2;
+  --color-text: #2B2118;
+  --color-muted: #665545;
+  --color-border: #E6D6C2;
+  --color-border-strong: #928576;
+  --color-primary: #A64B2A;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #61764B;
+  --color-accent2: #C19A3D;
+  --color-focus: #A64B2A;
+  --color-selection: #C3C6B0;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 23 Paper Ink Red — Minimal White / light */
+[data-palette="paper-ink-red"] {
+  --color-bg: #FFFFFF;
+  --color-surface: #FAFAF8;
+  --color-surface-raised: #F3F3F1;
+  --color-text: #111111;
+  --color-muted: #555555;
+  --color-border: #E5E2DA;
+  --color-border-strong: #868480;
+  --color-primary: #B91C1C;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #111111;
+  --color-accent2: #B7791F;
+  --color-focus: #B91C1C;
+  --color-selection: #ACACAC;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 24 Soft Slate Teal — Minimal White / light */
+[data-palette="soft-slate-teal"] {
+  --color-bg: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #F8F8F9;
+  --color-text: #0F172A;
+  --color-muted: #475569;
+  --color-border: #E2E8F0;
+  --color-border-strong: #838A97;
+  --color-primary: #0F766E;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #0369A1;
+  --color-accent2: #B45309;
+  --color-focus: #0F766E;
+  --color-selection: #A2C7DC;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 25 Nordic Mist — Minimal White / light */
+[data-palette="nordic-mist"] {
+  --color-bg: #F4F7F7;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #F8F9F9;
+  --color-text: #1C2B2B;
+  --color-muted: #506464;
+  --color-border: #D9E4E2;
+  --color-border-strong: #849190;
+  --color-primary: #2F5D5A;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #8FB3AD;
+  --color-accent2: #C05621;
+  --color-focus: #2F5D5A;
+  --color-selection: #D1DFDD;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 26 Gallery Mono Yellow — Minimal White / light */
+[data-palette="gallery-mono-yellow"] {
+  --color-bg: #FFFFFF;
+  --color-surface: #F7F7F2;
+  --color-surface-raised: #F0F0EB;
+  --color-text: #141414;
+  --color-muted: #57534E;
+  --color-border: #E7E5E0;
+  --color-border-strong: #888784;
+  --color-primary: #141414;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #EAB308;
+  --color-accent2: #B91C1C;
+  --color-focus: #141414;
+  --color-selection: #F8E4A9;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 27 Swiss Grid — Minimal White / light */
+[data-palette="swiss-grid"] {
+  --color-bg: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #F8F8F8;
+  --color-text: #0A0A0A;
+  --color-muted: #525252;
+  --color-border: #E5E5E5;
+  --color-border-strong: #828282;
+  --color-primary: #D92323;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #0A0A0A;
+  --color-accent2: #1D4ED8;
+  --color-focus: #D92323;
+  --color-selection: #A9A9A9;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 28 Quiet Stone Green — Minimal White / light */
+[data-palette="quiet-stone-green"] {
+  --color-bg: #F5F5F4;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #F8F8F8;
+  --color-text: #1C1917;
+  --color-muted: #57534E;
+  --color-border: #E7E5E4;
+  --color-border-strong: #8C8988;
+  --color-primary: #3F6212;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #A8A29E;
+  --color-accent2: #9A3412;
+  --color-focus: #3F6212;
+  --color-selection: #DAD8D6;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 29 White Cobalt Coral — Minimal White / light */
+[data-palette="white-cobalt-coral"] {
+  --color-bg: #FFFFFF;
+  --color-surface: #F8FAFC;
+  --color-surface-raised: #F1F3F6;
+  --color-text: #172033;
+  --color-muted: #52607A;
+  --color-border: #DFE6F0;
+  --color-border-strong: #858D9B;
+  --color-primary: #1D4ED8;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #E4572E;
+  --color-accent2: #0F766E;
+  --color-focus: #1D4ED8;
+  --color-selection: #F6C4B6;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 30 Stone Minimal — Minimal White / light */
+[data-palette="stone-minimal"] {
+  --color-bg: #F4F1EC;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #F8F8F8;
+  --color-text: #211D19;
+  --color-muted: #605850;
+  --color-border: #E0D8CC;
+  --color-border-strong: #8A847B;
+  --color-primary: #44403C;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #A8842C;
+  --color-accent2: #7C4A2D;
+  --color-focus: #44403C;
+  --color-selection: #D9CBA9;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 31 Coral Reef Pop — Vibrant / light */
+[data-palette="coral-reef-pop"] {
+  --color-bg: #FFF7F0;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #F8F8F8;
+  --color-text: #26160F;
+  --color-muted: #6B4A3A;
+  --color-border: #F3DCCB;
+  --color-border-strong: #978376;
+  --color-primary: #BE3E0C;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #0E7490;
+  --color-accent2: #E9C46A;
+  --color-focus: #BE3E0C;
+  --color-selection: #ABC9CE;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 32 Electric Lime Ink — Vibrant / dark */
+[data-palette="electric-lime-ink"] {
+  --color-bg: #101410;
+  --color-surface: #1A201A;
+  --color-surface-raised: #272D27;
+  --color-text: #F4F7EE;
+  --color-muted: #B9C4AE;
+  --color-border: #2E3A2E;
+  --color-border-strong: #878F84;
+  --color-primary: #B7E332;
+  --color-on-primary: #111111;
+  --color-accent: #FF5C34;
+  --color-accent2: #7DD3FC;
+  --color-focus: #B7E332;
+  --color-selection: #642D1D;
+  --color-success: #4ADE80;
+  --color-warning: #FBBF24;
+  --color-danger: #F87171;
+  --color-info: #38BDF8;
+}
+
+/* 33 Tangerine Teal — Vibrant / light */
+[data-palette="tangerine-teal"] {
+  --color-bg: #FFF8F0;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #F8F9F9;
+  --color-text: #1E2A2A;
+  --color-muted: #526664;
+  --color-border: #F0DFCE;
+  --color-border-strong: #928E84;
+  --color-primary: #C2410C;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #0F766E;
+  --color-accent2: #EAB308;
+  --color-focus: #C2410C;
+  --color-selection: #ABCAC2;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 34 Magenta Marigold Night — Vibrant / dark */
+[data-palette="magenta-marigold-night"] {
+  --color-bg: #1D0F1E;
+  --color-surface: #2A1830;
+  --color-surface-raised: #37253B;
+  --color-text: #FFF4E5;
+  --color-muted: #D8BFD4;
+  --color-border: #47264E;
+  --color-border-strong: #9A8392;
+  --color-primary: #F471B5;
+  --color-on-primary: #111111;
+  --color-accent: #FBBF24;
+  --color-accent2: #67E8F9;
+  --color-focus: #F471B5;
+  --color-selection: #6B4D20;
+  --color-success: #4ADE80;
+  --color-warning: #FBBF24;
+  --color-danger: #F87171;
+  --color-info: #38BDF8;
+}
+
+/* 35 Cobalt Citrus — Vibrant / light */
+[data-palette="cobalt-citrus"] {
+  --color-bg: #F7FAFF;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #F8F8F9;
+  --color-text: #14213D;
+  --color-muted: #4A5A78;
+  --color-border: #D7E3F5;
+  --color-border-strong: #7F8CA2;
+  --color-primary: #1D4ED8;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #EAB308;
+  --color-accent2: #E4572E;
+  --color-focus: #1D4ED8;
+  --color-selection: #F2E1A9;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 36 Cherry Sky Cream — Vibrant / light */
+[data-palette="cherry-sky-cream"] {
+  --color-bg: #FFF8EC;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #F9F8F8;
+  --color-text: #2A1717;
+  --color-muted: #6E4F4F;
+  --color-border: #F0DCC8;
+  --color-border-strong: #978378;
+  --color-primary: #B91C1C;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #0284C7;
+  --color-accent2: #E9C46A;
+  --color-focus: #B91C1C;
+  --color-selection: #A6CFDF;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 37 Ultraviolet Apricot — Vibrant / dark */
+[data-palette="ultraviolet-apricot"] {
+  --color-bg: #1B1230;
+  --color-surface: #281B45;
+  --color-surface-raised: #342850;
+  --color-text: #F6F0FF;
+  --color-muted: #C9BCE8;
+  --color-border: #3D2C63;
+  --color-border-strong: #9084A9;
+  --color-primary: #FDBA74;
+  --color-on-primary: #111111;
+  --color-accent: #A78BFA;
+  --color-accent2: #5EEAD4;
+  --color-focus: #FDBA74;
+  --color-selection: #4C3C77;
+  --color-success: #4ADE80;
+  --color-warning: #FBBF24;
+  --color-danger: #F87171;
+  --color-info: #38BDF8;
+}
+
+/* 38 Emerald Coral Sand — Vibrant / light */
+[data-palette="emerald-coral-sand"] {
+  --color-bg: #F7F3EA;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #F8F8F8;
+  --color-text: #14261F;
+  --color-muted: #4E635A;
+  --color-border: #E0D8C4;
+  --color-border-strong: #84887A;
+  --color-primary: #047857;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #E4572E;
+  --color-accent2: #B7791F;
+  --color-focus: #047857;
+  --color-selection: #F0BCA8;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 39 Indigo Raspberry — Vibrant / light */
+[data-palette="indigo-raspberry"] {
+  --color-bg: #F8F7FC;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #F8F8F9;
+  --color-text: #1E1B3A;
+  --color-muted: #57517A;
+  --color-border: #DEDAEE;
+  --color-border-strong: #88849D;
+  --color-primary: #4338CA;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #BE185D;
+  --color-accent2: #0F766E;
+  --color-focus: #4338CA;
+  --color-selection: #E4A9C4;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 40 Festival Poster — Vibrant / light */
+[data-palette="festival-poster"] {
+  --color-bg: #FBF3DF;
+  --color-surface: #FFFDF4;
+  --color-surface-raised: #F8F6ED;
+  --color-text: #26200F;
+  --color-muted: #655A3A;
+  --color-border: #EAD9AE;
+  --color-border-strong: #928666;
+  --color-primary: #B3341F;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #14635D;
+  --color-accent2: #D9A404;
+  --color-focus: #B3341F;
+  --color-selection: #AAC1B2;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 41 Midnight Ink Sky — Dark Premium / dark */
+[data-palette="midnight-ink-sky"] {
+  --color-bg: #0D1117;
+  --color-surface: #161B22;
+  --color-surface-raised: #22282F;
+  --color-text: #E6EDF3;
+  --color-muted: #9FB0BE;
+  --color-border: #2A3440;
+  --color-border-strong: #7F8791;
+  --color-primary: #58A6FF;
+  --color-on-primary: #111111;
+  --color-accent: #3FB950;
+  --color-accent2: #D29922;
+  --color-focus: #58A6FF;
+  --color-selection: #1E4C2B;
+  --color-success: #4ADE80;
+  --color-warning: #FBBF24;
+  --color-danger: #F87171;
+  --color-info: #38BDF8;
+}
+
+/* 42 Charcoal Ember — Dark Premium / dark */
+[data-palette="charcoal-ember"] {
+  --color-bg: #161311;
+  --color-surface: #221D1A;
+  --color-surface-raised: #2F2A26;
+  --color-text: #F7EFE8;
+  --color-muted: #CBB8A8;
+  --color-border: #3B322C;
+  --color-border-strong: #908781;
+  --color-primary: #F97316;
+  --color-on-primary: #111111;
+  --color-accent: #FACC15;
+  --color-accent2: #E4572E;
+  --color-focus: #F97316;
+  --color-selection: #665412;
+  --color-success: #4ADE80;
+  --color-warning: #FBBF24;
+  --color-danger: #F87171;
+  --color-info: #38BDF8;
+}
+
+/* 43 Deep Forest Brass — Dark Premium / dark */
+[data-palette="deep-forest-brass"] {
+  --color-bg: #0E1A14;
+  --color-surface: #16261D;
+  --color-surface-raised: #233229;
+  --color-text: #F0EDE2;
+  --color-muted: #B7C2B2;
+  --color-border: #2A3D31;
+  --color-border-strong: #838C81;
+  --color-primary: #C9A227;
+  --color-on-primary: #111111;
+  --color-accent: #7FB069;
+  --color-accent2: #E4572E;
+  --color-focus: #C9A227;
+  --color-selection: #364E32;
+  --color-success: #4ADE80;
+  --color-warning: #FBBF24;
+  --color-danger: #F87171;
+  --color-info: #38BDF8;
+}
+
+/* 44 Aubergine Night — Dark Premium / dark */
+[data-palette="aubergine-night"] {
+  --color-bg: #1C1224;
+  --color-surface: #291A36;
+  --color-surface-raised: #352742;
+  --color-text: #F4EEFA;
+  --color-muted: #C8B8DC;
+  --color-border: #3E2A52;
+  --color-border-strong: #90829E;
+  --color-primary: #C4B5FD;
+  --color-on-primary: #111111;
+  --color-accent: #E9C46A;
+  --color-accent2: #F2B8C6;
+  --color-focus: #C4B5FD;
+  --color-selection: #64503C;
+  --color-success: #4ADE80;
+  --color-warning: #FBBF24;
+  --color-danger: #F87171;
+  --color-info: #38BDF8;
+}
+
+/* 45 Velvet Nocturne — Dark Premium / dark */
+[data-palette="velvet-nocturne"] {
+  --color-bg: #282A36;
+  --color-surface: #343746;
+  --color-surface-raised: #404350;
+  --color-text: #F8F8F2;
+  --color-muted: #C3C7D9;
+  --color-border: #44475A;
+  --color-border-strong: #95979E;
+  --color-primary: #FF79C6;
+  --color-on-primary: #111111;
+  --color-accent: #50FA7B;
+  --color-accent2: #8BE9FD;
+  --color-focus: #FF79C6;
+  --color-selection: #36734E;
+  --color-success: #4ADE80;
+  --color-warning: #FBBF24;
+  --color-danger: #F87171;
+  --color-info: #38BDF8;
+}
+
+/* 46 Arctic Slate — Dark Premium / dark */
+[data-palette="arctic-slate"] {
+  --color-bg: #2E3440;
+  --color-surface: #3B4252;
+  --color-surface-raised: #464C5C;
+  --color-text: #ECEFF4;
+  --color-muted: #C4CEDD;
+  --color-border: #4C566A;
+  --color-border-strong: #949BA8;
+  --color-primary: #88C0D0;
+  --color-on-primary: #111111;
+  --color-accent: #A3BE8C;
+  --color-accent2: #EBCB8B;
+  --color-focus: #88C0D0;
+  --color-selection: #57645B;
+  --color-success: #4ADE80;
+  --color-warning: #FBBF24;
+  --color-danger: #F87171;
+  --color-info: #38BDF8;
+}
+
+/* 47 Pastel Mocha Night — Dark Premium / dark */
+[data-palette="pastel-mocha-night"] {
+  --color-bg: #1E1E2E;
+  --color-surface: #313244;
+  --color-surface-raised: #3A3C4F;
+  --color-text: #CDD6F4;
+  --color-muted: #A6ADC8;
+  --color-border: #45475A;
+  --color-border-strong: #82879F;
+  --color-primary: #F5C2E7;
+  --color-on-primary: #111111;
+  --color-accent: #FAB387;
+  --color-accent2: #89DCEB;
+  --color-focus: #F5C2E7;
+  --color-selection: #6B524D;
+  --color-success: #4ADE80;
+  --color-warning: #FBBF24;
+  --color-danger: #F87171;
+  --color-info: #38BDF8;
+}
+
+/* 48 Retro Terminal Warm — Dark Premium / dark */
+[data-palette="retro-terminal-warm"] {
+  --color-bg: #282828;
+  --color-surface: #3C3836;
+  --color-surface-raised: #46423D;
+  --color-text: #EBDBB2;
+  --color-muted: #C9B99A;
+  --color-border: #504945;
+  --color-border-strong: #968B76;
+  --color-primary: #FE8019;
+  --color-on-primary: #111111;
+  --color-accent: #8EC07C;
+  --color-accent2: #FABD2F;
+  --color-focus: #FE8019;
+  --color-selection: #4C5D45;
+  --color-success: #4ADE80;
+  --color-warning: #FBBF24;
+  --color-danger: #F87171;
+  --color-info: #38BDF8;
+}
+
+/* 49 Deep Teal Paper — Dark Premium / dark */
+[data-palette="deep-teal-paper"] {
+  --color-bg: #002B36;
+  --color-surface: #073642;
+  --color-surface-raised: #15414B;
+  --color-text: #EEE8D5;
+  --color-muted: #B9C6C2;
+  --color-border: #14505E;
+  --color-border-strong: #769494;
+  --color-primary: #2AA198;
+  --color-on-primary: #111111;
+  --color-accent: #B58900;
+  --color-accent2: #CB4B16;
+  --color-focus: #2AA198;
+  --color-selection: #3F4C23;
+  --color-success: #4ADE80;
+  --color-warning: #FBBF24;
+  --color-danger: #F87171;
+  --color-info: #38BDF8;
+}
+
+/* 50 Obsidian Mint — Dark Premium / dark */
+[data-palette="obsidian-mint"] {
+  --color-bg: #0A0F0D;
+  --color-surface: #141B18;
+  --color-surface-raised: #212825;
+  --color-text: #F2F7F4;
+  --color-muted: #AEC2B8;
+  --color-border: #26332D;
+  --color-border-strong: #828B87;
+  --color-primary: #34D399;
+  --color-on-primary: #111111;
+  --color-accent: #E9F056;
+  --color-accent2: #7DD3FC;
+  --color-focus: #34D399;
+  --color-selection: #585E27;
+  --color-success: #4ADE80;
+  --color-warning: #FBBF24;
+  --color-danger: #F87171;
+  --color-info: #38BDF8;
+}
+
+/* 51 Espresso Noir Caramel — Dark Premium / dark */
+[data-palette="espresso-noir-caramel"] {
+  --color-bg: #17100C;
+  --color-surface: #241812;
+  --color-surface-raised: #31251E;
+  --color-text: #F7EBDD;
+  --color-muted: #D2BBA6;
+  --color-border: #3E2C20;
+  --color-border-strong: #918275;
+  --color-primary: #D9A05B;
+  --color-on-primary: #111111;
+  --color-accent: #E4572E;
+  --color-accent2: #8FA382;
+  --color-focus: #D9A05B;
+  --color-selection: #5F2918;
+  --color-success: #4ADE80;
+  --color-warning: #FBBF24;
+  --color-danger: #F87171;
+  --color-info: #38BDF8;
+}
+
+/* 52 Ocean Trench Coral — Dark Premium / dark */
+[data-palette="ocean-trench-coral"] {
+  --color-bg: #081C2C;
+  --color-surface: #0E2C42;
+  --color-surface-raised: #1B384D;
+  --color-text: #EAF4F8;
+  --color-muted: #AFC9D6;
+  --color-border: #1D4258;
+  --color-border-strong: #7992A0;
+  --color-primary: #FF7A59;
+  --color-on-primary: #111111;
+  --color-accent: #5EEAD4;
+  --color-accent2: #F2C811;
+  --color-focus: #FF7A59;
+  --color-selection: #266467;
+  --color-success: #4ADE80;
+  --color-warning: #FBBF24;
+  --color-danger: #F87171;
+  --color-info: #38BDF8;
+}
+
+/* 53 Fintech Emerald Trust — Industry / light */
+[data-palette="fintech-emerald-trust"] {
+  --color-bg: #F7FAF8;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #F8F8F8;
+  --color-text: #10201A;
+  --color-muted: #4C6258;
+  --color-border: #D8E6DE;
+  --color-border-strong: #7E8D86;
+  --color-primary: #047857;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #0E7490;
+  --color-accent2: #B7791F;
+  --color-focus: #047857;
+  --color-selection: #A5CBD4;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 54 Health Calm Teal Cream — Industry / light */
+[data-palette="health-calm-teal-cream"] {
+  --color-bg: #FBF7EF;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #F8F9F9;
+  --color-text: #1C2B28;
+  --color-muted: #52665F;
+  --color-border: #E4DCCB;
+  --color-border-strong: #8A8C82;
+  --color-primary: #0F766E;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #E88CA0;
+  --color-accent2: #7FB069;
+  --color-focus: #0F766E;
+  --color-selection: #F4D2D3;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 55 Education Cobalt Sunshine — Industry / light */
+[data-palette="education-cobalt-sunshine"] {
+  --color-bg: #F7FAFF;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #F8F8F9;
+  --color-text: #16233F;
+  --color-muted: #4E5F7E;
+  --color-border: #D9E4F5;
+  --color-border-strong: #818DA3;
+  --color-primary: #1D4ED8;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #F2C811;
+  --color-accent2: #E4572E;
+  --color-focus: #1D4ED8;
+  --color-selection: #F5E8AC;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 56 Food Market Tomato Basil — Industry / light */
+[data-palette="food-market-tomato-basil"] {
+  --color-bg: #FFF9EE;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #F9F8F8;
+  --color-text: #2A1E12;
+  --color-muted: #66543E;
+  --color-border: #EFE0C2;
+  --color-border-strong: #968973;
+  --color-primary: #C0392B;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #3F7A2E;
+  --color-accent2: #D9A404;
+  --color-focus: #C0392B;
+  --color-selection: #BCCDAB;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 57 Travel Atlas Sand Sea — Industry / light */
+[data-palette="travel-atlas-sand-sea"] {
+  --color-bg: #F8F3E6;
+  --color-surface: #FFFDF6;
+  --color-surface-raised: #F8F7F0;
+  --color-text: #1E2E33;
+  --color-muted: #55666B;
+  --color-border: #E4D9BE;
+  --color-border-strong: #8B8C7F;
+  --color-primary: #14635D;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #C05621;
+  --color-accent2: #D9A404;
+  --color-focus: #14635D;
+  --color-selection: #E4BCA1;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 58 Music Club Neon Noir — Industry / dark */
+[data-palette="music-club-neon-noir"] {
+  --color-bg: #0B0B12;
+  --color-surface: #171724;
+  --color-surface-raised: #242431;
+  --color-text: #F4F4FA;
+  --color-muted: #B9B9D0;
+  --color-border: #2C2C40;
+  --color-border-strong: #868694;
+  --color-primary: #22D3EE;
+  --color-on-primary: #111111;
+  --color-accent: #F471B5;
+  --color-accent2: #E9F056;
+  --color-focus: #22D3EE;
+  --color-selection: #5D2F4B;
+  --color-success: #4ADE80;
+  --color-warning: #FBBF24;
+  --color-danger: #F87171;
+  --color-info: #38BDF8;
+}
+
+/* 59 Beauty Pearl Rose — Industry / light */
+[data-palette="beauty-pearl-rose"] {
+  --color-bg: #FDF6F2;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #F9F8F8;
+  --color-text: #2E1E1E;
+  --color-muted: #6E5454;
+  --color-border: #F0DCD2;
+  --color-border-strong: #998681;
+  --color-primary: #9D4E5A;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #C98A7D;
+  --color-accent2: #8FA382;
+  --color-focus: #9D4E5A;
+  --color-selection: #EBD0C9;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 60 Playful Primary Soft — Industry / light */
+[data-palette="playful-primary-soft"] {
+  --color-bg: #FFFBF2;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #F8F8F8;
+  --color-text: #232323;
+  --color-muted: #5C5C55;
+  --color-border: #EDE4D2;
+  --color-border-strong: #928D83;
+  --color-primary: #2563EB;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #E4572E;
+  --color-accent2: #EAB308;
+  --color-focus: #2563EB;
+  --color-selection: #F6C2AD;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 61 Dhaka Rickshaw Art — Bangladesh / light */
+[data-palette="dhaka-rickshaw-art"] {
+  --color-bg: #FFF6E5;
+  --color-surface: #FFFDF6;
+  --color-surface-raised: #F9F6EF;
+  --color-text: #2B1608;
+  --color-muted: #6B4A2E;
+  --color-border: #F0DDB8;
+  --color-border-strong: #978369;
+  --color-primary: #C1272D;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #0E7C6B;
+  --color-accent2: #F2A900;
+  --color-focus: #C1272D;
+  --color-selection: #ABCBBA;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 62 Monsoon Teal Marigold — Bangladesh / dark */
+[data-palette="monsoon-teal-marigold"] {
+  --color-bg: #0C2422;
+  --color-surface: #14332F;
+  --color-surface-raised: #223E3A;
+  --color-text: #F5EFE0;
+  --color-muted: #BFD2C8;
+  --color-border: #27504A;
+  --color-border-strong: #84988E;
+  --color-primary: #F2A900;
+  --color-on-primary: #111111;
+  --color-accent: #4ECDC4;
+  --color-accent2: #FF5C34;
+  --color-focus: #F2A900;
+  --color-selection: #235F5B;
+  --color-success: #4ADE80;
+  --color-warning: #FBBF24;
+  --color-danger: #F87171;
+  --color-info: #38BDF8;
+}
+
+/* 63 Jamdani Ivory Indigo — Bangladesh / light */
+[data-palette="jamdani-ivory-indigo"] {
+  --color-bg: #FAF5E9;
+  --color-surface: #FFFDF6;
+  --color-surface-raised: #F8F6F1;
+  --color-text: #1B2340;
+  --color-muted: #545E7E;
+  --color-border: #E4D9BE;
+  --color-border-strong: #8A8785;
+  --color-primary: #27356B;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #B08D3E;
+  --color-accent2: #9D4E5A;
+  --color-focus: #27356B;
+  --color-selection: #E0D1AD;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 64 Sundarbans Mangrove — Bangladesh / light */
+[data-palette="sundarbans-mangrove"] {
+  --color-bg: #F2F5EC;
+  --color-surface: #FCFDF7;
+  --color-surface-raised: #F5F7F0;
+  --color-text: #1C2A1E;
+  --color-muted: #50604E;
+  --color-border: #DCE4CC;
+  --color-border-strong: #86907E;
+  --color-primary: #2E5E3A;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #C98A1B;
+  --color-accent2: #14635D;
+  --color-focus: #2E5E3A;
+  --color-selection: #E4D0A3;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-danger: #B91C1C;
+  --color-info: #0369A1;
+}
+
+/* 65 Dhaka Rickshaw Night — Bangladesh / dark */
+[data-palette="dhaka-rickshaw-night"] {
+  --color-bg: #17110B;
+  --color-surface: #241A10;
+  --color-surface-raised: #31271C;
+  --color-text: #FFF3DF;
+  --color-muted: #D8C3A5;
+  --color-border: #43301E;
+  --color-border-strong: #988875;
+  --color-primary: #F2A900;
+  --color-on-primary: #111111;
+  --color-accent: #E4572E;
+  --color-accent2: #2EC4B6;
+  --color-focus: #F2A900;
+  --color-selection: #5F2A17;
+  --color-success: #4ADE80;
+  --color-warning: #FBBF24;
+  --color-danger: #F87171;
+  --color-info: #38BDF8;
+}
+
+/* 66 Jamdani Neelambari Night — Bangladesh / dark */
+[data-palette="jamdani-neelambari-night"] {
+  --color-bg: #10182E;
+  --color-surface: #1A2440;
+  --color-surface-raised: #273049;
+  --color-text: #F2ECDC;
+  --color-muted: #BFC7DA;
+  --color-border: #33436B;
+  --color-border-strong: #898F9E;
+  --color-primary: #D9B45B;
+  --color-on-primary: #111111;
+  --color-accent: #C8CFE0;
+  --color-accent2: #E07A8A;
+  --color-focus: #D9B45B;
+  --color-selection: #50586C;
+  --color-success: #4ADE80;
+  --color-warning: #FBBF24;
+  --color-danger: #F87171;
+  --color-info: #38BDF8;
+}
+
+/* 67 Alpana on Earth — Bangladesh / dark */
+[data-palette="alpana-on-earth"] {
+  --color-bg: #2A1712;
+  --color-surface: #3A2018;
+  --color-surface-raised: #462D25;
+  --color-text: #FFF6EA;
+  --color-muted: #E0C4AC;
+  --color-border: #5A3828;
+  --color-border-strong: #A48E7F;
+  --color-primary: #F2E3C9;
+  --color-on-primary: #111111;
+  --color-accent: #E4572E;
+  --color-accent2: #E8A812;
+  --color-focus: #F2E3C9;
+  --color-selection: #6B2D1C;
+  --color-success: #4ADE80;
+  --color-warning: #FBBF24;
+  --color-danger: #F87171;
+  --color-info: #38BDF8;
+}
+
+/* 68 Eid Emerald Gold — Bangladesh / dark */
+[data-palette="eid-emerald-gold"] {
+  --color-bg: #0B211A;
+  --color-surface: #123128;
+  --color-surface-raised: #203C33;
+  --color-text: #F4EFE2;
+  --color-muted: #BFD2C4;
+  --color-border: #2A4A3C;
+  --color-border-strong: #859487;
+  --color-primary: #C9A227;
+  --color-on-primary: #111111;
+  --color-accent: #5FBF97;
+  --color-accent2: #E8DCC0;
+  --color-focus: #C9A227;
+  --color-selection: #285846;
+  --color-success: #4ADE80;
+  --color-warning: #FBBF24;
+  --color-danger: #F87171;
+  --color-info: #38BDF8;
+}

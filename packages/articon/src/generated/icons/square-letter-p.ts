@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"square-letter-p","parts":[{"id":"sq","o":[12,12],"els":[{"r":"s","d":"M6.7 3.5h10.6a3.2 3.2 0 0 1 3.2 3.2v10.6a3.2 3.2 0 0 1 -3.2 3.2h-10.6a3.2 3.2 0 0 1 -3.2 -3.2v-10.6a3.2 3.2 0 0 1 3.2 -3.2Z"}],"kids":[{"id":"P","o":[12,12],"els":[{"r":"d","d":"M9.6 16.8V7.2h3.4a2.9 2.9 0 0 1 0 5.8H9.6"}],"dr":1}]}],"motion":{"trigger":"hover","concept":"The P redraws on the parking sign.","tracks":[{"p":"P","at":0,"seq":[{"ms":50,"to":{"draw":0},"e":"in"},{"ms":380,"to":{},"e":"inOut"}]}],"dur":430},"sound":[{"v":"digital","at":390,"f":880,"n":[0,7],"d":50,"g":0.16}]};
+export default def;

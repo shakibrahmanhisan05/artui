@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"salad","parts":[{"id":"bowl","o":[12,20],"els":[{"r":"s","d":"M3 11.6h18a9 9 0 0 1-18 0z"}]},{"id":"leaves","o":[12,11.6],"els":[{"r":"l","d":"M7.6 11.6a3.4 3.4 0 0 1 5-3.6"},{"r":"l","d":"M12.6 11.6a3.6 3.6 0 0 1 6.4-2.8"},{"r":"l","d":"M10.4 8c0-2.4 1.4-4 3.4-4.4"}]}],"motion":{"trigger":"hover","concept":"Leaves are tossed up out of the bowl and fall back in.","tracks":[{"p":"leaves","at":0,"seq":[{"ms":120,"to":{"y":-1.6,"r":-5},"e":"out"},{"ms":120,"to":{},"e":"in"},{"k":420,"c":15}]}],"dur":829},"sound":[{"v":"paper","at":0,"d":140,"g":0.22,"f":2600}]};
+export default def;

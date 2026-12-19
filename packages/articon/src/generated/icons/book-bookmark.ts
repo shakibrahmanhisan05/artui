@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"book-bookmark","parts":[{"id":"bk","o":[4.8,21.6],"els":[{"r":"s","d":"M4.8 19.4V5.2A2.2 2.2 0 0 1 7 3h12.2v14.2H7a2.2 2.2 0 0 0-2.2 2.2z"},{"r":"l","d":"M4.8 19.4a2.2 2.2 0 0 0 2.2 2.2h12.2v-4.4"}],"kids":[{"id":"rib","o":[12,3],"els":[{"r":"d","d":"M10.4 3v7l2.2-1.6 2.2 1.6V3"}]}]}],"motion":{"trigger":"hover","concept":"Ribbon marker tugs down out of the book and springs back.","tracks":[{"p":"rib","at":0,"seq":[{"ms":110,"to":{"sy":1.25},"e":"out"},{"k":357,"c":12}]},{"p":"bk","at":0,"seq":[{"ms":100,"to":{"r":-3},"e":"out"},{"k":320,"c":14}]}],"dur":769},"sound":[{"v":"paper","at":0,"d":80,"g":0.24,"f":3200}]};
+export default def;

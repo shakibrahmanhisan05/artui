@@ -1,0 +1,13 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+  - "integrations/*"
+
+# pnpm 10 blocks dependency install scripts by default; allow only the ones the build needs.
+onlyBuiltDependencies:
+  - esbuild
+
+# Reproduce the versions the zips were tested with (their package-lock.json).
+# jsdom 31.3.0 breaks Vitest 5.1.2 Blob reading in ArtUI's media demos; 31.2.0 is the zip's tested version.
+overrides:
+  jsdom: 31.2.0

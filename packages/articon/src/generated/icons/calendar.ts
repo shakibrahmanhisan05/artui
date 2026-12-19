@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"calendar","parts":[{"id":"cal","o":[12,20.8],"els":[{"r":"s","d":"M5.9 4.6h12.2a2.4 2.4 0 0 1 2.4 2.4v11.4a2.4 2.4 0 0 1 -2.4 2.4h-12.2a2.4 2.4 0 0 1 -2.4 -2.4v-11.4a2.4 2.4 0 0 1 2.4 -2.4Z"},{"r":"d","d":"M3.5 9.6h17"}],"kids":[{"id":"rings","o":[12,4.6],"els":[{"r":"l","d":"M8 2.8v3.6"},{"r":"l","d":"M16 2.8v3.6"}]}]}],"motion":{"trigger":"hover","concept":"Binding rings lift as a page turns, then the calendar settles.","tracks":[{"p":"rings","at":0,"seq":[{"ms":110,"to":{"y":-1.2},"e":"out"},{"k":380,"c":14}]},{"p":"cal","at":60,"seq":[{"ms":100,"to":{"sy":0.97},"e":"in"},{"k":400,"c":15}]}],"dur":751},"sound":[{"v":"paper","at":110,"d":120,"g":0.32,"f":3000}]};
+export default def;

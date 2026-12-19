@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"refresh-cw","parts":[{"id":"rf","o":[12,12],"els":[{"r":"l","d":"M4.482 9.264A8 8 0 0 1 19.518 9.264"},{"r":"l","d":"M16.4 7.464L19.518 9.264L20.749 5.881"},{"r":"l","d":"M19.518 14.736A8 8 0 0 1 4.482 14.736"},{"r":"l","d":"M7.6 16.536L4.482 14.736L3.251 18.119"}]}],"motion":{"trigger":"hover","concept":"Both arrows travel half a turn clockwise with mechanical easing and lock on their symmetry.","tracks":[{"p":"rf","at":0,"seq":[{"ms":620,"to":{"r":180},"e":"inOut"}],"sym":180}],"dur":620},"sound":[{"v":"air","at":0,"f":700,"f2":1500,"d":420,"g":0.18},{"v":"tick","at":600,"f":2400,"d":35,"g":0.22}]};
+export default def;

@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"cloud-check","parts":[{"id":"cl","o":[12,14],"els":[{"r":"s","d":"M17.2 19.2H7.4a4.6 4.6 0 0 1-.9-9.1 6 6 0 0 1 11.6 1.3 3.9 3.9 0 0 1-.9 7.8z"}],"kids":[{"id":"g","o":[12.3,14.4],"els":[{"r":"d","d":"M9.7 14.452L11.442 16.168L14.9 12.684"}],"dr":1}]}],"motion":{"trigger":"hover","concept":"Check stroke retracts and draws in with a crisp completion. Cloud bobs gently.","tracks":[{"p":"cl","at":0,"seq":[{"ms":160,"to":{"y":-0.8},"e":"inOut"},{"k":200,"c":12}]},{"p":"g","at":90,"seq":[{"ms":80,"to":{"draw":0},"e":"in"},{"ms":300,"to":{},"e":"out"}]}],"dur":817},"sound":[{"v":"glass","at":430,"f":2900,"d":120,"g":0.4}]};
+export default def;

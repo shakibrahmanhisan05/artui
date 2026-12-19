@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"bell","parts":[{"id":"body","o":[12,3.4],"els":[{"r":"s","d":"M6.2 11.2a5.8 5.8 0 0 1 11.6 0v4.4c0 .9.4 1.7 1.1 2.2l.5.4H4.6l.5-.4c.7-.5 1.1-1.3 1.1-2.2z"},{"r":"l","d":"M12 5.4V3.4"}],"kids":[{"id":"clapper","o":[12,8],"els":[{"r":"l","d":"M10 20.6a2 2 0 0 0 4 0"}]}]}],"motion":{"trigger":"hover","concept":"Bell body swings from its hanger; the clapper follows with a smaller, delayed arc.","tracks":[{"p":"body","at":0,"seq":[{"ms":110,"to":{"r":14},"e":"out"},{"k":250,"c":12}]},{"p":"clapper","at":70,"seq":[{"ms":140,"to":{"r":-11},"e":"out"},{"k":346,"c":12}]}],"dur":878},"sound":[{"v":"metal","at":90,"f":1250,"d":420,"g":0.42,"pan":[-0.12,0.12]}]};
+export default def;

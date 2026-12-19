@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"banknote","parts":[{"id":"note","o":[12,12],"els":[{"r":"s","d":"M4.4 6h15.2a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-15.2a2 2 0 0 1 -2 -2v-8a2 2 0 0 1 2 -2Z"},{"r":"d","d":"M9.6 12a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0Z"},{"r":"d","d":"M6 12h.01"},{"r":"d","d":"M18 12h.01"}]}],"motion":{"trigger":"hover","concept":"Banknote flutters as it is counted out, then lies flat.","tracks":[{"p":"note","at":0,"seq":[{"ms":80,"to":{"sy":0.86,"r":-2},"e":"out"},{"ms":80,"to":{"sy":1.04,"r":1.5},"e":"out"},{"k":380,"c":14}]}],"dur":781},"sound":[{"v":"paper","at":0,"d":160,"g":0.3,"f":3000}]};
+export default def;

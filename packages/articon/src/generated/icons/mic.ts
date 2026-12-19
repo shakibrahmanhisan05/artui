@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"mic","parts":[{"id":"stand","o":[12,21],"els":[{"r":"l","d":"M5.8 11.2a6.2 6.2 0 0 0 12.4 0"},{"r":"l","d":"M12 17.4v3.8"}],"kids":[{"id":"cap","o":[12,14],"els":[{"r":"s","d":"M12 2.8h0a3 3 0 0 1 3 3v5.6a3 3 0 0 1 -3 3h0a3 3 0 0 1 -3 -3v-5.6a3 3 0 0 1 3 -3Z"}]}]}],"motion":{"trigger":"hover","concept":"Capsule bobs as it picks up a voice; the stand stays put.","tracks":[{"p":"cap","at":0,"seq":[{"ms":80,"to":{"y":-0.9},"e":"out"},{"ms":80,"to":{"y":0.4},"e":"out"},{"k":400,"c":14}]}],"dur":773},"sound":[{"v":"pop","at":0,"f":300,"f2":420,"d":60,"g":0.26}]};
+export default def;

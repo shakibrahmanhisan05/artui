@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"cookie","parts":[{"id":"ck","o":[12,12],"els":[{"r":"s","d":"M20.8 12.2A8.8 8.8 0 1 1 11.8 3.2a3 3 0 0 0 4 3.6 3 3 0 0 0 3.6 4 3 3 0 0 0 1.4 1.4z"},{"r":"d","d":"M8.4 9.4h.01"},{"r":"d","d":"M12.6 12.2h.01"},{"r":"d","d":"M9.2 15.4h.01"},{"r":"d","d":"M15.6 15.8h.01"}]}],"motion":{"trigger":"hover","concept":"Cookie gives a crunchy bounce as a bite is taken.","tracks":[{"p":"ck","at":0,"seq":[{"ms":70,"to":{"s":0.94,"r":-4},"e":"out"},{"k":420,"c":13}]}],"dur":681},"sound":[{"v":"crackle","at":0,"d":120,"g":0.24,"f":2000}]};
+export default def;

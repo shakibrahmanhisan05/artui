@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Articon icon gallery</title>
+<meta name="claude:search" content="An interactive gallery for Articon, an animated icon library of 597 original icons. Search and filter by category, switch between five visual variants and sizes, hover to see each icon animate, and open an inspector that shows the icon on its 24-unit drawing grid with its moving parts, a motion timeline and its sound spec. Light, airy drafting-grid look with live navbar, dashboard and mobile tab bar examples. Similar to an icon set documentation site or design-system icon browser.">
+<meta name="description" content="597 original icons with part-based spring motion, five variants and opt-in synthesized sound.">
+<style>/*CSS*/</style>
+</head>
+<body>
+<a class="sr" href="#grid">Skip to icons</a>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#top"><span data-svg="orbit" data-size="22"></span>Articon</a>
+    <label class="search"><span data-svg="search" data-size="18"></span><span class="sr">Search icons</span><input id="q" type="search" placeholder="Search 597 icons, legacy names or tags  ( / )" autocomplete="off"></label>
+    <div class="tools">
+      <div class="seg" id="variant" role="group" aria-label="Variant">
+        <button data-v="outline" aria-pressed="true">Outline</button><button data-v="solid" aria-pressed="false">Solid</button><button data-v="duotone" aria-pressed="false">Duotone</button><button data-v="tonal" aria-pressed="false">Tonal</button><button data-v="glass" aria-pressed="false">Glass</button>
+      </div>
+      <div class="seg" id="size" role="group" aria-label="Size in pixels">
+        <button data-v="16" aria-pressed="false">16</button><button data-v="20" aria-pressed="false">20</button><button data-v="24" aria-pressed="true">24</button><button data-v="32" aria-pressed="false">32</button><button data-v="48" aria-pressed="false">48</button>
+      </div>
+      <div class="seg" id="trigger" role="group" aria-label="Animation trigger">
+        <button data-v="hover" aria-pressed="true">Hover &amp; focus</button><button data-v="click" aria-pressed="false">Click</button><button data-v="none" aria-pressed="false">Still</button>
+      </div>
+      <button class="tgl" id="sound" aria-pressed="false"></button>
+      <span class="vol"><label for="vol">Volume</label><input id="vol" type="range" min="0" max="1" step="0.05" value="0.6"><label><input id="hoverSound" type="checkbox"> on hover</label></span>
+      <button class="tgl" id="rm" aria-pressed="false">Reduced motion</button>
+      <button class="tgl" id="accent" aria-pressed="false">Cobalt accent</button>
+      <button class="tgl" id="theme" aria-label="Switch theme"></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="stage-wrap">
+    <div id="heroStage"></div>
+    <div class="stage-cap"><span>The bell on its 24-unit drawing grid</span><span><button class="lnk" id="heroRing" type="button">Ring it</button> &nbsp; <button class="lnk" id="heroPivots" type="button">Hide pivots</button></span></div>
+  </div>
+  <div>
+    <h1>Icons that move like the things they draw.</h1>
+    <p>Each icon is built from separate parts with real pivots, so a bell swings from its hanger, a lid opens on its hinge and a pin drops onto the map. Motion settles on springs, plays once and stops. Sound is synthesized and stays off until you turn it on.</p>
+    <ul class="facts">
+      <li><b>597</b> original icons</li>
+      <li><b>5</b> variants from one drawing</li>
+      <li><b>620</b> catalogue names covered</li>
+      <li><b>0</b> audio files</li>
+    </ul>
+    <div class="install"><code>npm i articon</code><button class="btn ghost" id="copyInstall" type="button">Copy</button></div>
+    <p class="note" id="rmNote" role="status"></p>
+  </div>
+</section>
+
+<main class="browse">
+  <nav class="cats" id="cats" aria-label="Categories"></nav>
+  <div>
+    <div class="result"><h2 id="heading">All icons</h2><p id="count" role="status" aria-live="polite"></p></div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden></p>
+  </div>
+</main>
+
+<aside class="inspector" id="inspector" role="dialog" aria-modal="false" hidden></aside>
+
+<section class="examples" id="examples">
+  <div class="ex-in">
+    <h2>In a real interface</h2>
+    <p>Icons hover and focus with their parent control, which keeps the hit target and the accessible name. Icon-only buttons carry an <code>aria-label</code>; icons next to text are hidden from assistive tech.</p>
+    <div class="ex-grid">
+      <div class="ex">
+        <h3>Website navigation and a dashboard</h3>
+        <div class="body">
+          <nav class="nav-demo" aria-label="Example site">
+            <span class="logo"><span data-icon="sparkles" data-size="20"></span>Fieldnote</span>
+            <a href="#examples" data-icon="book-open" data-size="18">Docs</a>
+            <a href="#examples" data-icon="tag" data-size="18">Pricing</a>
+            <button class="ibtn" aria-label="Search" data-icon="search"></button>
+            <button class="ibtn" aria-label="Notifications, 3 unread" data-icon="bell-dot"></button>
+            <button class="ibtn" aria-label="Cart, 2 items" data-icon="shopping-cart"><span class="badge" aria-hidden="true">2</span></button>
+            <button class="ibtn" aria-label="Your account" data-icon="user-round"></button>
+          </nav>
+          <div class="dash">
+            <nav aria-label="Example dashboard">
+              <a href="#examples" aria-current="page" data-icon="layout-dashboard">Overview</a>
+              <a href="#examples" data-icon="chart-line">Analytics</a>
+              <a href="#examples" data-icon="users">Customers</a>
+              <a href="#examples" data-icon="settings">Settings</a>
+            </nav>
+            <div class="main">
+              <div class="kpis">
+                <div class="kpi"><div class="k">Revenue</div><div class="v">$48,210</div><div class="d"><span data-icon="trending-up" data-size="16" data-animate="none"></span>12% vs last month</div></div>
+                <div class="kpi"><div class="k">Churn</div><div class="v">2.4%</div><div class="d"><span data-icon="trending-down" data-size="16" data-animate="none"></span>0.6 points lower</div></div>
+                <div class="kpi"><div class="k">Active now</div><div class="v">318</div><div class="d"><span data-icon="activity" data-size="16" data-animate="none"></span>Live</div></div>
+              </div>
+              <div class="act">
+                <button class="btn" id="exportBtn" data-icon="download" data-size="18" data-animate="none">Export report</button>
+                <button class="btn ghost" id="sendBtn" data-icon="send" data-size="18" data-animate="click">Send invoice</button>
+                <button class="btn ghost" id="refreshBtn" data-icon="refresh-cw" data-size="18" data-animate="click">Refresh</button>
+              </div>
+              <p class="status" id="dashStatus" role="status"></p>
+              <ul class="feed" aria-label="Recent activity">
+                <li><span data-icon="package-check" data-size="18" data-animate="none"></span><span>Order #4821 delivered to Lisbon</span><time>2 min ago</time></li>
+                <li><span data-icon="credit-card-check" data-size="18" data-animate="none"></span><span>Invoice INV-207 paid</span><time>18 min ago</time></li>
+                <li><span data-icon="user-round-plus" data-size="18" data-animate="none"></span><span>Priya Nair joined the team</span><time>1 h ago</time></li>
+                <li><span data-icon="message-square-text" data-size="18" data-animate="none"></span><span>New review on “Field jacket”</span><time>3 h ago</time></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ex">
+        <h3>Mobile bottom navigation</h3>
+        <div class="body">
+          <div class="phone">
+            <div class="screen">
+              <div class="content"><h4 id="screenTitle">Good morning</h4><p id="screenText">Three orders are on their way.</p></div>
+              <div class="tabbar" id="tabbar" role="tablist" aria-label="App sections">
+                <button role="tab" aria-selected="true" data-tab="Home" data-icon="house" data-size="22" data-animate="click">Home</button>
+                <button role="tab" aria-selected="false" data-tab="Search" data-icon="search" data-size="22" data-animate="click">Search</button>
+                <button role="tab" aria-selected="false" data-tab="New" class="fab" aria-label="New listing"><span class="ring" data-icon="plus" data-size="22" data-animate="click"></span></button>
+                <button role="tab" aria-selected="false" data-tab="Saved" data-icon="heart" data-size="22" data-animate="click">Saved</button>
+                <button role="tab" aria-selected="false" data-tab="Profile" data-icon="user-round" data-size="22" data-animate="click">Profile</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="usage">
+  <h2>Using Articon</h2>
+  <div>
+    <h3>React and Next.js</h3>
+    <p>Import icons one by one so bundles only carry what you use. The static SVG renders on the server; motion and sound attach in the browser.</p>
+    <div class="snip"><pre><code>import { Bell, Trash } from 'articon/react';
+
+&lt;button aria-label="Notifications"&gt;
+  &lt;Bell animate="hover" /&gt;
+&lt;/button&gt;
+
+// Feedback after an action finishes
+const ref = useRef&lt;IconHandle&gt;(null);
+&lt;Trash ref={ref} animate={false} /&gt;
+await deleteItem(); ref.current?.play();</code></pre></div>
+  </div>
+  <div>
+    <h3>Sound is opt-in</h3>
+    <p>Nothing plays until a person turns sound on, and never before they have interacted with the page. Repeated triggers are throttled.</p>
+    <div class="snip"><pre><code>import { setSoundEnabled, setVolume, unlockAudio } from 'articon';
+
+// inside the click handler of your “Sound” switch
+setSoundEnabled(true);
+unlockAudio();
+setVolume(0.5);</code></pre></div>
+    <h3>Reduced motion</h3>
+    <p>Icons follow <code>prefers-reduced-motion</code> and render exactly as drawn. Products can offer their own override.</p>
+    <div class="snip"><pre><code>import { setMotionPreference } from 'articon';
+setMotionPreference('system'); // or 'reduce' | 'full'</code></pre></div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot">
+    <span><b>597</b> icons</span><span><b>620</b> catalogue names</span><span><b>62</b> legacy aliases</span><span><b>2,985</b> static SVGs</span><span><b>26</b> tests passing</span><span><b>0</b> QA errors</span>
+    <span>Original artwork, motion and synthesis. Icon names follow Lucide 1.89 so teams can switch without renaming.</span>
+  </div>
+</footer>
+<script>/*RUNTIME*/</script>
+<script>window.ARTICON_DATA = /*DATA*/;</script>
+<script>/*APP*/</script>
+</body>
+</html>

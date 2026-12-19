@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"circle-question-mark","parts":[{"id":"c","o":[12,12],"els":[{"r":"s","d":"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z"}],"kids":[{"id":"g","o":[12,12],"els":[{"r":"d","d":"M9.408 10.488A2.7 2.7 0 0 1 14.592 11.28C14.592 13.152 12 13.152 12 13.152"},{"r":"d","d":"M12 15.24H12.036"}]}]}],"motion":{"trigger":"hover","concept":"Question mark tilts curiously around its dot and rights itself.","tracks":[{"p":"g","at":0,"seq":[{"ms":150,"to":{"r":-16},"e":"out"},{"k":391,"c":12}]}],"dur":862},"sound":[{"v":"digital","at":150,"f":740,"n":[0,5],"d":70,"g":0.32}]};
+export default def;

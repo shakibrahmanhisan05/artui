@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"git-commit-horizontal","parts":[{"id":"ln","o":[12,12],"els":[{"r":"l","d":"M2.4 12h6.2"},{"r":"l","d":"M15.4 12h6.2"}]},{"id":"n","o":[12,12],"els":[{"r":"s","d":"M8.6 12a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0Z"}]}],"motion":{"trigger":"hover","concept":"Commit node pops onto the line, which extends out from it both ways.","tracks":[{"p":"n","at":0,"seq":[{"ms":80,"to":{"s":0.6},"e":"in"},{"k":420,"c":12}]},{"p":"ln","at":60,"seq":[{"ms":110,"to":{"sx":0.6},"e":"out"},{"k":380,"c":14}]}],"dur":813},"sound":[{"v":"pop","at":80,"f":520,"f2":800,"d":50,"g":0.26}]};
+export default def;

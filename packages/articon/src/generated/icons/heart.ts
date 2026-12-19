@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"heart","parts":[{"id":"h","o":[12,13],"els":[{"r":"s","d":"M12 20.2C9 17.6 3 13.8 3 9.6C3 6.4 5.4 4.2 7.6 4.2C9.4 4.2 11 5.2 12 7C13 5.2 14.6 4.2 16.4 4.2C18.6 4.2 21 6.4 21 9.6C21 13.8 15 17.6 12 20.2Z"}]}],"motion":{"trigger":"hover","concept":"Two restrained heartbeats — lub, dub — returning exactly to 1×.","tracks":[{"p":"h","at":0,"seq":[{"ms":100,"to":{"s":1.14},"e":"out"},{"ms":90,"to":{"s":0.98},"e":"out"},{"ms":90,"to":{"s":1.09},"e":"out"},{"k":320,"c":14}]}],"dur":903},"sound":[{"v":"rubber","at":70,"f":140,"d":80,"g":0.45},{"v":"rubber","at":250,"f":120,"d":90,"g":0.35}]};
+export default def;

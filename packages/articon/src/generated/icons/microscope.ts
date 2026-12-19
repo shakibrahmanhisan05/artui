@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"microscope","parts":[{"id":"stand","o":[12,20.6],"els":[{"r":"l","d":"M3.4 20.6h16.4"},{"r":"l","d":"M14.6 20.6a5.8 5.8 0 0 0-2.4-10.6"},{"r":"l","d":"M6.4 17.4h6.4"}]},{"id":"tube","o":[10,6],"els":[{"r":"s","d":"M7.2 4.6l3.4-1.9 3.8 6.6-3.4 1.9z"},{"r":"l","d":"M9.2 12.2l1.4-.8"}]}],"motion":{"trigger":"hover","concept":"Tube racks down a little to focus, then settles.","tracks":[{"p":"tube","at":0,"seq":[{"ms":160,"to":{"x":-0.5,"y":1},"e":"out"},{"k":320,"c":15}]}],"dur":692},"sound":[{"v":"tick","at":0,"f":2200,"d":25,"g":0.18},{"v":"tick","at":80,"f":2400,"d":25,"g":0.16}]};
+export default def;

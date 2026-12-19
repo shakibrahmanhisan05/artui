@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"contrast","parts":[{"id":"ring","o":[12,12],"els":[{"r":"l","d":"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z"}],"kids":[{"id":"half","o":[12,12],"els":[{"r":"f","d":"M12 5.4a6.6 6.6 0 0 1 0 13.2z"}]}]}],"motion":{"trigger":"hover","concept":"Contrast dial turns one full revolution with mechanical easing — light and dark trade places and return.","tracks":[{"p":"half","at":0,"seq":[{"ms":700,"to":{"r":360},"e":"mech"}],"sym":360}],"dur":700},"sound":[{"v":"tick","at":60,"f":2000,"d":35,"g":0.2},{"v":"tick","at":680,"f":2300,"d":40,"g":0.24}]};
+export default def;

@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"hash","parts":[{"id":"v","o":[12,12],"els":[{"r":"l","d":"M9.8 3.6L8 20.4"},{"r":"l","d":"M16 3.6l-1.8 16.8"}],"dr":1},{"id":"h","o":[12,12],"els":[{"r":"l","d":"M4.4 8.8h15.6"},{"r":"l","d":"M4 15.2h15.6"}],"dr":1}],"motion":{"trigger":"hover","concept":"Hash redraws: the two uprights strike first, then the crossbars.","tracks":[{"p":"v","at":0,"seq":[{"ms":60,"to":{"draw":0},"e":"in"},{"ms":220,"to":{},"e":"out"}]},{"p":"h","at":150,"seq":[{"ms":60,"to":{"draw":0},"e":"in"},{"ms":220,"to":{},"e":"out"}]}],"dur":430},"sound":[{"v":"tick","at":220,"f":2400,"d":30,"g":0.22},{"v":"tick","at":370,"f":2800,"d":30,"g":0.22}]};
+export default def;

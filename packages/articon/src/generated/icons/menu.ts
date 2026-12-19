@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"menu","parts":[{"id":"a","o":[12,6.5],"els":[{"r":"l","d":"M4 6.5h16"}]},{"id":"b","o":[12,12],"els":[{"r":"l","d":"M4 12h16"}]},{"id":"c","o":[12,17.5],"els":[{"r":"l","d":"M4 17.5h16"}]}],"motion":{"trigger":"hover","concept":"The three lines slide right in a staggered cascade, like a list sliding open, and settle.","tracks":[{"p":"a","at":0,"seq":[{"ms":110,"to":{"x":1.8},"e":"out"},{"k":360,"c":15}]},{"p":"b","at":50,"seq":[{"ms":110,"to":{"x":1.8},"e":"out"},{"k":360,"c":15}]},{"p":"c","at":100,"seq":[{"ms":110,"to":{"x":1.8},"e":"out"},{"k":360,"c":15}]}],"dur":796},"sound":[{"v":"paper","at":0,"d":120,"g":0.2,"f":3800}]};
+export default def;

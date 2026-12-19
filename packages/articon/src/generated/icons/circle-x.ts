@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"circle-x","parts":[{"id":"c","o":[12,12],"els":[{"r":"s","d":"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z"}],"kids":[{"id":"g","o":[12,12],"els":[{"r":"d","d":"M9.408 9.408L14.592 14.592"},{"r":"d","d":"M14.592 9.408L9.408 14.592"}],"dr":1}]}],"motion":{"trigger":"hover","concept":"Two strokes redraw in sequence and cross — firm, no shake.","tracks":[{"p":"g","at":0,"seq":[{"ms":80,"to":{"draw":0},"e":"in"},{"ms":300,"to":{},"e":"out"}]}],"dur":380},"sound":[{"v":"wood","at":230,"f":380,"d":45,"g":0.35},{"v":"wood","at":360,"f":330,"d":55,"g":0.38}]};
+export default def;

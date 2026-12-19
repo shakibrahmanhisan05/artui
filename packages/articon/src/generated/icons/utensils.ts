@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"utensils","parts":[{"id":"fork","o":[7.6,21],"els":[{"r":"l","d":"M5 3v5.4a2.6 2.6 0 0 0 5.2 0V3"},{"r":"l","d":"M7.6 3v18"}]},{"id":"knife","o":[18.8,21],"els":[{"r":"l","d":"M18.8 15V3a4.6 4.6 0 0 0-3.4 4.4v5.4a2.2 2.2 0 0 0 2.2 2.2z"},{"r":"l","d":"M18.8 15v6"}]}],"motion":{"trigger":"hover","concept":"Fork and knife tilt toward each other — a small, opposing, controlled clink — and settle.","tracks":[{"p":"fork","at":0,"seq":[{"ms":120,"to":{"r":7},"e":"out"},{"k":320,"c":13}]},{"p":"knife","at":0,"seq":[{"ms":120,"to":{"r":-7},"e":"out"},{"k":320,"c":13}]}],"dur":784},"sound":[{"v":"metal","at":120,"f":3200,"d":140,"g":0.16}]};
+export default def;

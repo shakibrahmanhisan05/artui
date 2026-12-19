@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"list-plus","parts":[{"id":"lines","o":[3.6,12],"els":[{"r":"l","d":"M3.6 6h13"},{"r":"l","d":"M3.6 12h13"},{"r":"l","d":"M3.6 18h7.6"}]},{"id":"pl","o":[18,18],"els":[{"r":"l","d":"M18 14.6v6.8M14.6 18h6.8"}],"dr":1}],"motion":{"trigger":"hover","concept":"Plus redraws and a new row grows into the list.","tracks":[{"p":"pl","at":0,"seq":[{"ms":70,"to":{"draw":0},"e":"in"},{"ms":280,"to":{},"e":"out"}]},{"p":"lines","at":60,"seq":[{"ms":100,"to":{"sx":0.92},"e":"out"},{"k":360,"c":14}]}],"dur":785},"sound":[{"v":"pop","at":290,"f":560,"f2":980,"d":60,"g":0.3}]};
+export default def;

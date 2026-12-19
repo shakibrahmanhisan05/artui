@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"locate","parts":[{"id":"ring","o":[12,12],"els":[{"r":"l","d":"M5 12a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"}]},{"id":"ticks","o":[12,12],"els":[{"r":"l","d":"M12 2.4V5"},{"r":"l","d":"M12 19v2.6"},{"r":"l","d":"M2.4 12H5"},{"r":"l","d":"M19 12h2.6"}]}],"motion":{"trigger":"hover","concept":"Ring contracts to lock the position while the crosshair ticks press inward.","tracks":[{"p":"ring","at":0,"seq":[{"ms":120,"to":{"s":0.86},"e":"out"},{"k":360,"c":13}]},{"p":"ticks","at":30,"seq":[{"ms":110,"to":{"s":0.9},"e":"out"},{"k":380,"c":13}]}],"dur":775},"sound":[{"v":"digital","at":120,"f":1320,"d":60,"g":0.2}]};
+export default def;

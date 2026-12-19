@@ -2,13 +2,14 @@
 
 Agents update this file at the end of every phase (and Hisan glances at it each evening). Status: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked (say on what). Keep actual hours honest: Day 3 re-planning uses them.
 
-Launch: **Tue 22 Dec 2026** at https://artui.tarunno.tech · Code cut-off **Day 6 (Mon 21 Dec) 12:00** Asia/Dhaka.
+Launch: **Sat 26 Dec 2026** (Day 7) at https://artui.tarunno.tech · Code cut-off **Day 6 (Fri 25 Dec) 12:00** Asia/Dhaka.
+> **Schedule shift (20 Dec 2026):** Hisan started the build on Sun 20 Dec ("the 7 days start from now"), so every spec date moves +4 days: D1 Sun 20 · D2 Mon 21 · D3 Tue 22 · D4 Wed 23 · D5 Thu 24 · D6 Fri 25 · D7 Sat 26 Dec. Merges M1 D2 Mon 21, M2 D4 Wed 23, M3 D5 Thu 24 (18:00). Specs keep their original dates; this table is the live one. Tracks run as sub-agents of one Claude Code session (SITE drives; ARTICON/ARTUI in their worktrees) instead of three terminals.
 
 ## 1. Phases
 
 | # | Phase | Track | Day(s) | Est. h | Actual h | Status | Preview / PR URL | Notes |
 |---|---|---|---|---|---|---|---|---|
-| 0 | `PHASE-0-setup` | SITE | D1 | 2 | | ⬜ | | |
+| 0 | `PHASE-0-setup` | SITE | D1 | 2 | 1.4 (so far) | 🟨 | PR #1 https://github.com/shakibrahmanhisan05/artui/pull/1 (private repo) | T1–T7 done; spec-guardian fixes applied (secret-scan script, CI gating, check-support hardening). Waiting on Hisan: DNS (T8), secrets (T9). Worktrees (T10) right after the merge. Gallery build needs a path-quoting fix (ARTUI P3). |
 | 1 | `PHASE-1-walking-skeleton` | SITE | D1 | 6 | | ⬜ | | |
 | 2 | `PHASE-2-articon-search-and-packaging` | ARTICON | D1–D2 | 10 | | ⬜ | | |
 | 3 | `PHASE-3-artui-packaging-docs-registry` | ARTUI | D1–D2 | 12 | | ⬜ | | |
@@ -31,7 +32,7 @@ Launch: **Tue 22 Dec 2026** at https://artui.tarunno.tech · Code cut-off **Day 
 
 | # | Account | Done | Notes |
 |---|---|---|---|
-| A1 | GitHub (org/repo) | ☐ | |
+| A1 | GitHub (org/repo) | ◐ | Private repo `shakibrahmanhisan05/artui` created 20 Dec (interim). The name `tarunno` on GitHub is an existing **user** account (created 2019, owner unknown), so no `tarunno` org can use it ⟦ASK: github_repo⟧. Secret scanning/push protection on a private repo may need a paid plan — check in Settings → Code security. |
 | A2 | Cloudflare (account, token, Account ID) | ☐ | |
 | A3 | Convex | ☐ | |
 | A4 | Turnstile | ☐ | |
@@ -46,10 +47,13 @@ Launch: **Tue 22 Dec 2026** at https://artui.tarunno.tech · Code cut-off **Day 
 
 ## 3. Secrets and settings checklist (names only — never values)
 
-- [ ] GitHub secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `CONVEX_DEPLOY_KEY`, `SUPPORT_SHA256` (and `NPM_TOKEN` only if trusted publishing isn't used)
-- [ ] GitHub variable: `SUPPORT_REQUIRED` = `true` (after Hisan types the support values)
-- [ ] Cloudflare Worker secrets: `MCP_STATS_SECRET`, `INDEXNOW_KEY` (full list: `specs.md` S-40)
-- [ ] Convex env: `IP_SALT`, Turnstile secret, admin token (full list: `specs.md` S-40)
+Full list from `specs.md` S-40 (Phase 0 T9). Hisan types every value in the dashboard himself. To generate a random value (`ADMIN_TOKEN`, `IP_SALT`, `MCP_STATS_SECRET`), run this in **your own terminal**, not in a Claude chat: `node -e "console.log(crypto.randomBytes(32).toString('base64url'))"`
+- [ ] **GitHub Actions secrets** (Settings → Secrets and variables → Actions → Secrets): `CLOUDFLARE_API_TOKEN` · `CLOUDFLARE_ACCOUNT_ID` · `CONVEX_DEPLOY_KEY` · `SUPPORT_SHA256` (Day 5) · `NPM_TOKEN` (only if npm trusted publishing is unavailable)
+- [ ] **GitHub Actions variables** (same page → Variables): `SUPPORT_REQUIRED` = `true` (Day 5, after typing support values) · `PUBLIC_CONVEX_URL` (Phase 1) · `PUBLIC_TURNSTILE_SITE_KEY` (Phase 11) · `INDEXING` = `off` (`on` only in Phase 14)
+- [ ] **Cloudflare Worker `artui` secrets/vars:** `MCP_STATS_SECRET` · `INDEXNOW_KEY`
+- [ ] **Convex environment variables:** `TURNSTILE_SECRET` · `ADMIN_TOKEN` · `IP_SALT` · `MCP_STATS_SECRET` · `LEAD_EMAIL` · `TURNSTILE_HOSTS` · `RESEND_API_KEY` (optional, only with A12)
+- [ ] GitHub repo setting: Settings → Actions → General → Workflow permissions → tick "Allow GitHub Actions to create and approve pull requests" (Changesets version PR)
+- [ ] Dependabot secret `SUPPORT_SHA256` (Settings → Secrets → Dependabot) — optional; without it Dependabot PRs skip the hash check (CODEOWNERS still guards support.ts)
 - [ ] Cloudflare Access policy on `/admin`
 - [ ] `apps/web/src/config/support.ts` filled by Hisan; CODEOWNERS set
 - [ ] Secret scanning + push protection on; Dependabot weekly
@@ -58,9 +62,9 @@ Launch: **Tue 22 Dec 2026** at https://artui.tarunno.tech · Code cut-off **Day 
 
 | Track | Path | Branch | Owner terminal |
 |---|---|---|---|
-| SITE | repo root | `track/site` | 1 |
-| ARTICON | `../artui-articon` | `track/articon` | 2 |
-| ARTUI | `../artui-artui` | `track/artui` | 3 |
+| SITE | repo root `E:\ROUGH CODING\Artui` | `track/site` | main session |
+| ARTICON | `E:\ROUGH CODING\artui-articon` (created after the Phase 0 merge) | `track/articon` | sub-agent |
+| ARTUI | `E:\ROUGH CODING\artui-artui` (created after the Phase 0 merge) | `track/artui` | sub-agent |
 
 ## 5. Verify notes (Phase 0 and later)
 
@@ -68,7 +72,22 @@ Record each version, install format and tool name you verified, with the date an
 
 | Date | Item | Result | Source |
 |---|---|---|---|
-| | | | |
+| 20 Dec | Versions (T1) | All exact versions in `CLAUDE.md §3`. Contradictions: **Astro 7.5.2** is latest (spec 6.x → kept 6.4.8, ⟦ASK: astro_major⟧); **pnpm 12.30.1** is latest (spec 10.x → kept 10.34.10); Node 26 is active LTS, 24.24.0 still LTS (kept 24). | `npm view`, nodejs.org/dist/index.json |
+| 20 Dec | Local toolchain | Node **25.6.1** on Hisan's PC (not 24; non-LTS line) — works for install/build/test; CI runs 24. pnpm 10.29.3 local, auto-switches to 10.34.10. git 2.53, gh 2.97. | `node -v`, `pnpm -v` |
+| 20 Dec | Zips (T4) | Top folders as expected: `handcraft-icons/` → packages/articon (6,761 files), `artui/` → packages/artui (347 files, `vendor/` removed), 4 palette files → packages/palettes. Both `package-lock.json` removed. | unzip -l |
+| 20 Dec | Builds/tests (T5) | Articon build ✅, tests 26/26 ✅. ArtUI lib build ✅, tests 111/111 ✅, typecheck ✅. ArtUI **gallery** build fails *only on paths with a space* (`E:\ROUGH CODING`): `packages/artui/scripts/build.mjs:30` runs `node scripts/fonts.mjs ${out}` unquoted → ARTUI fixes in P3 (one line). Passes on CI (Linux path). | local run |
+| 20 Dec | jsdom pin | pnpm resolved jsdom 31.3.0 (zip lock: 31.2.0) → 9 ArtUI media demos failed SSR test ("Vitest cannot read the bytes of a jsdom Blob"). Root `pnpm-workspace.yaml` override `jsdom: 31.2.0` restores the zip's tested version; all pass. Remove the override when Vitest fixes it. | vitest run |
+| 20 Dec | Import rename (T5) | `'articon/react'` → `'@tarunno/articon/react'` in ArtUI `examples/` **and** `gallery/` + `qa/dev/` (spec listed only examples; gallery would not build otherwise). Articon's own examples use a tsconfig path alias — untouched. | grep |
+| 20 Dec | Chrome QA tool names (T2) | All 9 names in `.claude/agents/chrome-qa.md` exist in this Claude Code version — no change. | tool list |
+| 20 Dec | S-41 Codex `codex mcp add artui --url …` and `-- npx -y @tarunno/artui-mcp`; `[mcp_servers.artui]` | ✅ match | learn.chatgpt.com/docs (Codex) |
+| 20 Dec | S-41 Claude Code `claude mcp add --transport http artui <url>`; `/plugin marketplace add` + `/plugin install artui@artui` | ✅ match | code.claude.com/docs/en/mcp, /plugins |
+| 20 Dec | S-41 Claude Code plugin layout | ⚠ PARTIAL: `/plugin marketplace add owner/repo` reads `.claude-plugin/marketplace.json` at the **repo root**; S-41 puts it under `integrations/claude-code/`. Fix: root `.claude-plugin/marketplace.json` whose plugin `source` is `./integrations/claude-code/plugins/artui`. | code.claude.com/docs/en/plugins/marketplace-reference |
+| 20 Dec | S-41 Cursor deeplink | ⚠ PARTIAL: config must be `encodeURIComponent(base64(JSON.stringify({url})))` (base64 has +/=). Cursor docs had no remote-`url` deeplink example and cursor.com/docs redirected to a mirror → click-test in real Cursor before showing. `mcp.json` `mcpServers.artui.url` ✅. | docs mirror + forum.cursor.com |
+| 20 Dec | S-41 VS Code | ⚠ PARTIAL: deeplink is `vscode:mcp/install?` + `encodeURIComponent(JSON.stringify({name,type:"http",url}))`; web wrapper `https://vscode.dev/redirect?url=<encoded>`; `insiders.vscode.dev/redirect/mcp/install` unverified → don't use. `mcp.json` `servers.artui {type:"http",url}` ✅. Keep hidden until click-tested (S-17). | code.visualstudio.com |
+| 20 Dec | S-41 Claude Desktop | Not specified in S-41. Remote: Settings / claude.ai → Connectors → "Add custom connector", URL, "No sign-in". Local: `claude_desktop_config.json` `mcpServers` stdio shape ✅. Bundles are `.mcpb` (formerly `.dxt`). | support.claude.com, modelcontextprotocol.io |
+| 20 Dec | AC-S40-1 / AC-S40-2 dry runs | `node scripts/check-support.mjs`: empty support.ts → OK; `SUPPORT_REQUIRED=true` (also `TRUE`, `1`) → FAIL; random 34-char base58 string planted in a scratch file → FAIL, removed → OK; a hash in `SUPPORT_SHA256` with no matching value → FAIL; `SUPPORT_SKIP_HASH` → hash check skipped. Re-verified by spec-guardian in a scratch repo. `scripts/check-support.test.mjs` automates these. | local runs |
+| 20 Dec | Address-scan scope (S-40) | Narrower than "26+ chars" on purpose, to avoid false positives on hashes: EVM needs `0x`+40 hex (bare 40-hex = git SHAs everywhere); base58 needs a digit, an upper- and a lower-case letter, 26–44 chars, and skips long base64 blobs; bech32 by known prefixes. `pnpm-lock.yaml` is now scanned too (no false positives). | `scripts/check-support.mjs` header |
+| 20 Dec | CI on Linux | ArtUI `Combobox filters options…` (components.test.tsx:104) failed in 2 of 3 runs, `Popover … Escape` (components2.test.tsx) in 1 — passed 111/111 on the first run and always on Windows. Timing-sensitive (no `await findBy…`). CI now runs suites sequentially and ArtUI with `--retry=2` until ARTUI fixes them in Phase 3. | GitHub run 50546749890 |
 
 ## 6. Measurements (every ⟦MEASURE⟧ result)
 
@@ -80,20 +99,25 @@ Record each version, install format and tool name you verified, with the date an
 
 | Date | PX / ADR | Change | Who OK'd |
 |---|---|---|---|
-| | | | |
+| 20 Dec | roadmap §3 dates | Build starts Sun 20 Dec; all days +4; launch Sat 26 Dec (see top note). | Hisan, chat 20 Dec ("the 7 days will start from now") |
+| 20 Dec | roadmap §3 / CLAUDE.md §9 | Three tracks run as sub-agents from one session (cheaper Sonnet sub-agents for simple tasks) instead of three terminals; worktrees and folder ownership unchanged. | Hisan, chat 20 Dec ("allocate sonnet as subagents") |
+| 20 Dec | AC-S40-3 / ADR-13 | Secret scan moved to `scripts/secret-scan.mjs` (pattern built from pieces so it never matches itself). TEMPORARY allow-list of 5 exact fake demo keys in `packages/artui/gallery/demos.tsx` and `demos-presets.tsx`; ARTUI Phase 3 replaces them with prefix-free fakes, then SITE empties the list. | agent (spec-guardian finding), interim — tell Hisan |
+| 20 Dec | S-40 hash skip | `SUPPORT_SKIP_HASH` also covers Dependabot PRs (they can’t read Actions secrets), beyond S-40’s fork-only skip; CODEOWNERS still guards support.ts, and the optional Dependabot secret (§3) removes the need. | agent, interim — tell Hisan |
+| 20 Dec | ADR-13 deploy | `deploy.yml` runs on `workflow_run` after **ci** succeeds on `main` (and by hand), deploying the exact commit CI tested — instead of on every push. | agent (spec-guardian finding) |
+| 20 Dec | ADR-13 CI | ArtUI tests run with `--retry=2` and suites run one at a time (see §5 "CI on Linux"); temporary until ARTUI P3. | agent, interim |
 
 ## 8. Daily log
 
 | Day | Date | Done | Blocked on | Tomorrow |
 |---|---|---|---|---|
-| D1 | Wed 16 Dec | | | |
-| D2 | Thu 17 Dec | | | |
-| D3 | Fri 18 Dec | | | |
-| D4 | Sat 19 Dec | | | |
-| D5 | Sun 20 Dec | | | |
-| D6 | Mon 21 Dec | | | |
-| D7 | Tue 22 Dec | | | |
+| D1 | Sun 20 Dec | P0 T1–T7 locally (monorepo, renames, install, builds/tests, guards, CI). | GitHub repo name; DNS; secrets | P0 finish → P1 skeleton; P2/P3 start in worktrees |
+| D2 | Mon 21 Dec | | | |
+| D3 | Tue 22 Dec | | | |
+| D4 | Wed 23 Dec | | | |
+| D5 | Thu 24 Dec | | | |
+| D6 | Fri 25 Dec | | | |
+| D7 | Sat 26 Dec | | | |
 
 ## 9. Launch day
 
-- [ ] Launched at ____ (Asia/Dhaka) on Tue 22 Dec 2026 — all packages at 1.0.0 on npm, site indexed, `/support` live with crypto, first posts by Hisan.
+- [ ] Launched at ____ (Asia/Dhaka) on Sat 26 Dec 2026 — all packages at 1.0.0 on npm, site indexed, `/support` live with crypto, first posts by Hisan.

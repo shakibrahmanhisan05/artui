@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"laptop","parts":[{"id":"base","o":[12,18],"els":[{"r":"s","d":"M2.4 18.2l1.6-3.4h16l1.6 3.4a1 1 0 0 1-.9 1.4H3.3a1 1 0 0 1-.9-1.4z"}]},{"id":"lid","o":[12,14.8],"els":[{"r":"s","d":"M6.2 4h11.6a1.8 1.8 0 0 1 1.8 1.8v7.2a1.8 1.8 0 0 1 -1.8 1.8h-11.6a1.8 1.8 0 0 1 -1.8 -1.8v-7.2a1.8 1.8 0 0 1 1.8 -1.8Z"}]}],"motion":{"trigger":"hover","concept":"Lid tips forward on its hinge and opens back up.","tracks":[{"p":"lid","at":0,"seq":[{"ms":140,"to":{"sy":0.78},"e":"out"},{"k":300,"c":13}]}],"dur":791},"sound":[{"v":"click","at":140,"f":1800,"g":0.25}]};
+export default def;

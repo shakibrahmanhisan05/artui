@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"mountain-snow","parts":[{"id":"m","o":[12,20.2],"els":[{"r":"s","d":"M2.6 20.2L9.4 6.8l4.4 7.6 2.2-3.2 5.4 9z"}],"kids":[{"id":"snow","o":[9.4,11],"els":[{"r":"d","d":"M6.6 12.4l1.6 1.2 1.4-1.6 1.6 1.4 1.2-1.2"}]}]}],"motion":{"trigger":"hover","concept":"Peaks rise from the horizon and the snowcap glints.","tracks":[{"p":"m","at":0,"seq":[{"ms":180,"to":{"sy":0.8},"e":"in"},{"k":240,"c":13}]},{"p":"snow","at":160,"seq":[{"ms":90,"to":{"s":1.2},"e":"out"},{"k":380,"c":13}]}],"dur":885},"sound":[{"v":"glass","at":160,"f":3600,"d":160,"g":0.16}]};
+export default def;

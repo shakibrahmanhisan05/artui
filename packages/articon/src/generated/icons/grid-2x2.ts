@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"grid-2x2","parts":[{"id":"fr","o":[12,12],"els":[{"r":"s","d":"M6.5 3.5h11a3 3 0 0 1 3 3v11a3 3 0 0 1 -3 3h-11a3 3 0 0 1 -3 -3v-11a3 3 0 0 1 3 -3Z"}],"kids":[{"id":"x","o":[12,12],"els":[{"r":"d","d":"M12 3.5v17"},{"r":"d","d":"M3.5 12h17"}]}]}],"motion":{"trigger":"hover","concept":"Grid dividers turn a quarter (90°, symmetric) and lock — the layout realigns.","tracks":[{"p":"x","at":0,"seq":[{"ms":420,"to":{"r":90},"e":"mech"}],"sym":90}],"dur":420},"sound":[{"v":"tick","at":400,"f":2400,"d":35,"g":0.22}]};
+export default def;

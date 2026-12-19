@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"chevrons-up","parts":[{"id":"a","o":[12,12],"els":[{"r":"l","d":"M7 18.4l5-5 5 5"}]},{"id":"b","o":[12,12],"els":[{"r":"l","d":"M7 11.6l5-5 5 5"}]}],"motion":{"trigger":"hover","concept":"Trailing chevron pushes the leading one up; both spring back in a short relay.","tracks":[{"p":"a","at":0,"seq":[{"ms":110,"to":{"y":-1.4},"e":"out"},{"k":360,"c":14}]},{"p":"b","at":70,"seq":[{"ms":110,"to":{"y":-1.9},"e":"out"},{"k":360,"c":13}]}],"dur":827},"sound":[{"v":"tick","at":110,"f":2200,"d":35,"g":0.2},{"v":"tick","at":180,"f":2800,"d":35,"g":0.22}]};
+export default def;

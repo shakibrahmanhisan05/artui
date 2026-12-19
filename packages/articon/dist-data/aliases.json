@@ -1,0 +1,251 @@
+{
+ "menu-square": {
+  "to": "square-menu",
+  "reason": "Lucide 1.89.0 alias of `square-menu`"
+ },
+ "sidebar": {
+  "to": "panel-left",
+  "reason": "Lucide 1.89.0 alias of `panel-left`"
+ },
+ "sidebar-open": {
+  "to": "panel-left-open",
+  "reason": "Lucide 1.89.0 alias of `panel-left-open`"
+ },
+ "sidebar-close": {
+  "to": "panel-left-close",
+  "reason": "Lucide 1.89.0 alias of `panel-left-close`"
+ },
+ "filter": {
+  "to": "funnel",
+  "reason": "Lucide 1.89.0 alias of `funnel`"
+ },
+ "more-horizontal": {
+  "to": "ellipsis",
+  "reason": "Lucide 1.89.0 alias of `ellipsis`"
+ },
+ "more-vertical": {
+  "to": "ellipsis-vertical",
+  "reason": "Lucide 1.89.0 alias of `ellipsis-vertical`"
+ },
+ "edit": {
+  "to": "square-pen",
+  "reason": "Lucide 1.89.0 alias of `square-pen`"
+ },
+ "trash-2": {
+  "to": "trash",
+  "reason": "Lucide 1.89.0 alias of `trash`"
+ },
+ "check-circle": {
+  "to": "circle-check-big",
+  "reason": "Lucide 1.89.0 alias of `circle-check-big`"
+ },
+ "circle-alert": {
+  "to": "circle-exclamation-point",
+  "reason": "Lucide 1.89.0 alias of `circle-exclamation-point`"
+ },
+ "circle-help": {
+  "to": "circle-question-mark",
+  "reason": "Lucide 1.89.0 alias of `circle-question-mark`"
+ },
+ "circle-info": {
+  "to": "info",
+  "reason": "Not a Lucide name; Lucide `info` is the circled \"i\"."
+ },
+ "alert-circle": {
+  "to": "circle-exclamation-point",
+  "reason": "Lucide 1.89.0 alias of `circle-exclamation-point`"
+ },
+ "alert-triangle": {
+  "to": "triangle-exclamation-point",
+  "reason": "Lucide 1.89.0 alias of `triangle-exclamation-point`"
+ },
+ "triangle-alert": {
+  "to": "triangle-exclamation-point",
+  "reason": "Lucide 1.89.0 alias of `triangle-exclamation-point`"
+ },
+ "octagon-alert": {
+  "to": "octagon-exclamation-point",
+  "reason": "Lucide 1.89.0 alias of `octagon-exclamation-point`"
+ },
+ "badge-alert": {
+  "to": "badge-exclamation-point",
+  "reason": "Lucide 1.89.0 alias of `badge-exclamation-point`"
+ },
+ "badge-help": {
+  "to": "badge-question-mark",
+  "reason": "Lucide 1.89.0 alias of `badge-question-mark`"
+ },
+ "shield-alert": {
+  "to": "shield-exclamation-point",
+  "reason": "Lucide 1.89.0 alias of `shield-exclamation-point`"
+ },
+ "fingerprint": {
+  "to": "fingerprint-pattern",
+  "reason": "Lucide 1.89.0 alias of `fingerprint-pattern`"
+ },
+ "unlock": {
+  "to": "lock-open",
+  "reason": "Lucide 1.89.0 alias of `lock-open`"
+ },
+ "mail-warning": {
+  "to": "mail-exclamation-point",
+  "reason": "Lucide 1.89.0 alias of `mail-exclamation-point`"
+ },
+ "mail-question": {
+  "to": "mail-question-mark",
+  "reason": "Lucide 1.89.0 alias of `mail-question-mark`"
+ },
+ "message-square-warning": {
+  "to": "message-square-exclamation-point",
+  "reason": "Lucide 1.89.0 alias of `message-square-exclamation-point`"
+ },
+ "video-call": {
+  "to": "video",
+  "reason": "Lucide expresses video calls with `video`."
+ },
+ "store-icon": {
+  "to": "store",
+  "reason": "Component-suffix duplicate of `store`."
+ },
+ "star-filled": {
+  "to": "star",
+  "variant": "solid",
+  "reason": "A filled star is `star` in the solid variant (alias carries variant preset)."
+ },
+ "gauge-circle": {
+  "to": "circle-gauge",
+  "reason": "Lucide 1.89.0 alias of `circle-gauge`"
+ },
+ "file-edit": {
+  "to": "file-pen",
+  "reason": "Lucide 1.89.0 alias of `file-pen`"
+ },
+ "file-video": {
+  "to": "file-play",
+  "reason": "Lucide 1.89.0 alias of `file-play`"
+ },
+ "file-audio": {
+  "to": "file-headphone",
+  "reason": "Lucide 1.89.0 alias of `file-headphone`"
+ },
+ "book-marked": {
+  "to": "book-bookmark",
+  "reason": "Lucide 1.89.0 alias of `book-bookmark`"
+ },
+ "text": {
+  "to": "text-align-start",
+  "reason": "Lucide 1.89.0 alias of `text-align-start`"
+ },
+ "heading": {
+  "to": "letter-h",
+  "reason": "Lucide 1.89.0 alias of `letter-h`"
+ },
+ "blockquote": {
+  "to": "text-quote",
+  "reason": "Lucide `text-quote` depicts a block quote."
+ },
+ "navigation-2": {
+  "to": "navigation-vertical",
+  "reason": "Lucide 1.89.0 alias of `navigation-vertical`"
+ },
+ "bike": {
+  "to": "person-cycling",
+  "reason": "Lucide 1.89.0 alias of `person-cycling`"
+ },
+ "train": {
+  "to": "tram-front",
+  "reason": "Lucide 1.89.0 alias of `tram-front`"
+ },
+ "accessibility": {
+  "to": "person-wheelchair-mobility",
+  "reason": "Lucide 1.89.0 alias of `person-wheelchair-mobility`"
+ },
+ "ice-cream": {
+  "to": "ice-cream-cone",
+  "reason": "Lucide 1.89.0 alias of `ice-cream-cone`"
+ },
+ "building-2": {
+  "to": "building-complex",
+  "reason": "Lucide 1.89.0 alias of `building-complex`"
+ },
+ "building-3": {
+  "to": "building",
+  "reason": "Numbered name with no Lucide meaning; mapped to nearest canonical building."
+ },
+ "building-4": {
+  "to": "building-complex",
+  "reason": "Numbered name with no Lucide meaning; mapped to nearest canonical building."
+ },
+ "bathroom": {
+  "to": "shower-head",
+  "reason": "Nearest Lucide bathroom fixture distinct from `bath` (already in the catalogue)."
+ },
+ "parking-square": {
+  "to": "square-letter-p",
+  "reason": "Lucide 1.89.0 alias of `square-letter-p`"
+ },
+ "trees-icon": {
+  "to": "trees",
+  "reason": "Component-suffix duplicate of `trees`."
+ },
+ "palmtree": {
+  "to": "tree-palm",
+  "reason": "Lucide 1.89.0 alias of `tree-palm`"
+ },
+ "hashtag": {
+  "to": "hash",
+  "reason": "Lucide name for the hash/hashtag symbol is `hash`."
+ },
+ "link-2": {
+  "to": "link-horizontal",
+  "reason": "Lucide 1.89.0 alias of `link-horizontal`"
+ },
+ "code-2": {
+  "to": "code-xml",
+  "reason": "Lucide 1.89.0 alias of `code-xml`"
+ },
+ "terminal-square": {
+  "to": "square-terminal",
+  "reason": "Lucide 1.89.0 alias of `square-terminal`"
+ },
+ "git-commit": {
+  "to": "git-commit-horizontal",
+  "reason": "Lucide 1.89.0 alias of `git-commit-horizontal`"
+ },
+ "github": {
+  "to": "folder-git",
+  "reason": "Brand logo not drawn (third-party trademark; Lucide has deprecated brand icons). Mapped to a neutral repository icon."
+ },
+ "gitlab": {
+  "to": "folder-git",
+  "reason": "Brand logo not drawn (third-party trademark; Lucide has deprecated brand icons). Mapped to a neutral repository icon."
+ },
+ "nodes": {
+  "to": "chart-network",
+  "reason": "Lucide `chart-network` is a node graph."
+ },
+ "image-crop": {
+  "to": "crop",
+  "reason": "Lucide expresses cropping with `crop`."
+ },
+ "music": {
+  "to": "eighth-notes",
+  "reason": "Lucide 1.89.0 alias of `eighth-notes`"
+ },
+ "music-2": {
+  "to": "eighth-note",
+  "reason": "Lucide 1.89.0 alias of `eighth-note`"
+ },
+ "vpn": {
+  "to": "globe-lock",
+  "reason": "Lucide `globe-lock` (secure network) is the nearest VPN metaphor."
+ },
+ "home": {
+  "to": "house",
+  "reason": "Lucide 1.89.0 alias of `house`"
+ },
+ "donate": {
+  "to": "hand-coins",
+  "reason": "Lucide `hand-coins` (giving money) is the nearest donate metaphor."
+ }
+}

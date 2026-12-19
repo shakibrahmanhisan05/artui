@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"map-pin","parts":[{"id":"pin","o":[12,21.3],"els":[{"r":"s","d":"M12 21.3c-3.4-3.3-6.6-7-6.6-11a6.6 6.6 0 1 1 13.2 0c0 4-3.2 7.7-6.6 11z"},{"r":"d","d":"M9.6 10.3a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0Z"}]}],"motion":{"trigger":"hover","concept":"Pin lifts, drops a few units onto the map, and settles with a tiny elastic squash.","tracks":[{"p":"pin","at":0,"seq":[{"ms":130,"to":{"y":-2.6},"e":"out"},{"ms":120,"to":{},"e":"in"},{"ms":60,"to":{"sy":0.9,"sx":1.05},"e":"out"},{"k":420,"c":14}]}],"dur":913},"sound":[{"v":"wood","at":250,"f":640,"d":55,"g":0.4}]};
+export default def;

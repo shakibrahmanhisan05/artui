@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"dice-1","parts":[{"id":"die","o":[12,12],"els":[{"r":"s","d":"M6.7 3.5h10.6a3.2 3.2 0 0 1 3.2 3.2v10.6a3.2 3.2 0 0 1 -3.2 3.2h-10.6a3.2 3.2 0 0 1 -3.2 -3.2v-10.6a3.2 3.2 0 0 1 3.2 -3.2Z"},{"r":"d","d":"M12 12h.01"}]}],"motion":{"trigger":"hover","concept":"Die tumbles a quarter turn with a hop and lands showing 1 again.","tracks":[{"p":"die","at":0,"seq":[{"ms":150,"to":{"y":-1.6,"r":40.5},"e":"out"},{"ms":170,"to":{"r":90},"e":"in"},{"k":520,"c":18,"to":{"r":90}}],"sym":90}],"dur":807},"sound":[{"v":"wood","at":320,"f":520,"d":40,"g":0.3},{"v":"wood","at":380,"f":600,"d":30,"g":0.18}]};
+export default def;

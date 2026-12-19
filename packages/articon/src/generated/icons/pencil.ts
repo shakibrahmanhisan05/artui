@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"pencil","parts":[{"id":"pc","o":[6,18],"els":[{"r":"s","d":"M15.4 4.4a2.1 2.1 0 0 1 3 0l1.2 1.2a2.1 2.1 0 0 1 0 3L9.1 19.1l-4.8 1.1 1.1-4.8z"},{"r":"d","d":"M13.6 6.2l4.2 4.2"}]}],"motion":{"trigger":"hover","concept":"Pencil writes three short zig-zag strokes with its tip and lifts.","tracks":[{"p":"pc","at":0,"seq":[{"ms":80,"to":{"x":-0.8,"y":0.7},"e":"out"},{"ms":80,"to":{"x":0.5,"y":0},"e":"out"},{"ms":80,"to":{"x":-0.6,"y":0.6},"e":"out"},{"k":320,"c":17}]}],"dur":752},"sound":[{"v":"scratch","at":40,"d":230,"g":0.32,"f":4200}]};
+export default def;

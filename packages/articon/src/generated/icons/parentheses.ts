@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"parentheses","parts":[{"id":"l","o":[12,12],"els":[{"r":"l","d":"M8.6 3.4a12.4 12.4 0 0 0 0 17.2"}]},{"id":"r","o":[12,12],"els":[{"r":"l","d":"M15.4 3.4a12.4 12.4 0 0 1 0 17.2"}]}],"motion":{"trigger":"hover","concept":"Parentheses part and close like a function being called.","tracks":[{"p":"l","at":0,"seq":[{"ms":90,"to":{"x":-1.2},"e":"out"},{"k":420,"c":14}]},{"p":"r","at":0,"seq":[{"ms":90,"to":{"x":1.2},"e":"out"},{"k":420,"c":14}]}],"dur":693},"sound":[{"v":"click","at":0,"f":2600,"g":0.22,"pan":-0.1},{"v":"click","at":70,"f":2900,"g":0.2,"pan":0.1}]};
+export default def;

@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"wrench","parts":[{"id":"wr","o":[17,8],"els":[{"r":"s","d":"M12.6 11.2A5 5 0 0 1 18.9 4.8L16 7.7L16.5 10L18.8 10.5L21.7 7.6A5 5 0 0 1 15.3 13.9L7.7 21.5A1.8 1.8 0 0 1 5.2 19Z"}]}],"motion":{"trigger":"hover","concept":"Wrench turns a bolt a short way, ratchets back, and settles.","tracks":[{"p":"wr","at":0,"seq":[{"ms":150,"to":{"r":-22},"e":"out"},{"ms":90,"to":{"r":-18},"e":"out"},{"k":320,"c":14}]}],"dur":863},"sound":[{"v":"tick","at":150,"f":1700,"d":40,"g":0.3},{"v":"metal","at":150,"f":900,"d":90,"g":0.12}]};
+export default def;

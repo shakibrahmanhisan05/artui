@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"earth","parts":[{"id":"e","o":[12,12],"els":[{"r":"s","d":"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z"}],"kids":[{"id":"land","o":[12,12],"els":[{"r":"d","d":"M3.6 8.8c2 .2 3 1.4 2.8 3.2-.2 1.6 1.2 2.4 2.6 2.4 1.2 0 1.6 1.4 1.2 2.8-.4 1.4.2 2.8 1.2 3.6"},{"r":"d","d":"M15.2 3.6c-.6 1.4-.2 2.6 1 3 1.6.6 1.8 2.2 1 3.4-.6 1 0 2.2 1.4 2.4h2.4"}]}]}],"motion":{"trigger":"hover","concept":"Earth turns: the continents drift east across the face and ease back.","tracks":[{"p":"land","at":0,"seq":[{"ms":300,"to":{"x":1.4},"e":"inOut"},{"k":187,"c":13}]}],"dur":933},"sound":[{"v":"air","at":0,"f":400,"f2":900,"d":320,"g":0.18,"pan":[-0.1,0.12]}]};
+export default def;
