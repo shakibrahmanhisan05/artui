@@ -1,0 +1,25 @@
+// Worker "artui" (ADR-02): one Worker serves the static site (apps/web/dist) and the remote MCP server.
+// /mcp runs the Worker first; everything else is served straight from static assets.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "artui",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "assets": {
+    "directory": "../web/dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/mcp", "/mcp/*"]
+  },
+  // S-32 / PX-011: 60 MCP calls a minute per IP (Workers Rate Limiting binding).
+  "ratelimits": [
+    { "name": "MCP_RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 60, "period": 60 } }
+  ],
+  "observability": { "enabled": true }
+  // Custom domain (T9): once tarunno.tech is Active on Cloudflare, add
+  //   "routes": [{ "pattern": "artui.tarunno.tech", "custom_domain": true }]
+  // (Hisan approves attaching it).
+}

@@ -1,0 +1,23 @@
+{
+  "name": "edge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cloudflare Worker \"artui\": serves apps/web/dist and the remote MCP endpoint POST /mcp (ADR-02, ADR-07).",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "mcp-core": "workspace:*",
+    "registry": "workspace:*"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261217.1",
+    "typescript": "^7.1.2",
+    "wrangler": "4.176.0"
+  }
+}
