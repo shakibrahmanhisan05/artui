@@ -1,5 +1,5 @@
 // Build: tree-shakeable ESM (one file per module), types, stylesheet, and the gallery bundle.
-import * as esbuild from 'esbuild'; import fs from 'node:fs'; import path from 'node:path'; import { execSync } from 'node:child_process';
+import * as esbuild from 'esbuild'; import fs from 'node:fs'; import path from 'node:path'; import { execSync, execFileSync } from 'node:child_process';
 const root = path.resolve(import.meta.dirname, '..');
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
 export const CSS_ORDER = ['base', 'controls', 'pickers', 'nav', 'surfaces', 'feedback', 'overlays', 'data', 'charts', 'content', 'media', 'domain', 'more'];
@@ -27,7 +27,8 @@ if (!only || only === 'lib') {
 if (!only || only === 'gallery') {
   const out = path.join(root, 'gallery/dist');
   fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
-  execSync(`node scripts/fonts.mjs ${out}`, { cwd: root, stdio: 'inherit' });
+  // Argument array, not a shell string: the repo path may contain spaces.
+  execFileSync(process.execPath, [path.join(root, 'scripts/fonts.mjs'), out], { cwd: root, stdio: 'inherit' });
   const r = await esbuild.build({ entryPoints: [path.join(root, 'gallery/main.tsx')], bundle: true, outfile: path.join(out, 'app.js'), format: 'esm', jsx: 'automatic', minify: true, define: { 'process.env.NODE_ENV': '"production"' }, target: 'es2022', metafile: true, logLevel: 'warning' });
   const css = CSS_ORDER.map((n) => fs.readFileSync(path.join(root, `src/styles/${n}.css`), 'utf8')).join('\n') + fs.readFileSync(path.join(root, 'gallery/gallery.css'), 'utf8');
   fs.writeFileSync(path.join(out, 'artui.css'), (await esbuild.transform(css, { loader: 'css', minify: true })).code);
