@@ -1,0 +1,17 @@
+# S-40 repo hygiene
+incoming/
+.env*
+.dev.vars
+qa/out/
+**/node_modules
+
+# Phase 0 T3 additions
+**/dist/
+apps/web/dist/
+.wrangler/
+**/qa/out/
+**/qa/contact-sheets/
+**/gallery/dist/
+
+# Local only: pristine copy of the spec package Hisan unpacked here
+artui-spec-package/

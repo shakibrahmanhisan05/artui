@@ -1,0 +1,76 @@
+# OPEN-QUESTIONS.md — every ASK-HISAN and MEASURE, once
+
+Agents append new items at the bottom (same format) and continue with the interim default. Hisan answers in one line each; the owning phase applies the answer. **🛑 launch blocker** = the launch can't happen without Hisan's answer.
+
+## 1. ASK-HISAN
+
+| Key | Status | Question | Interim default | Needed by | Phase | Answer |
+|---|---|---|---|---|---|---|
+| `npm_org` | 🛑 launch blocker | Create the npm org `tarunno` and enable trusted publishing (or `NPM_TOKEN`). | None — packages can't publish without it; site can still launch with install lines hidden behind the release. | Day 6 | P14 | |
+| `github_repo` | 🛑 launch blocker | GitHub org/repo name and Hisan's GitHub handle (for CODEOWNERS). | `tarunno/artui`, public. | Day 1 (before P0) | P0 | |
+| `dns_option` | 🛑 launch blocker | DNS Option A (move tarunno.tech DNS to Cloudflare) or Option B (Pages + CNAME). | Option A, with the record table Hisan approves (PX-004). | Day 1 | P0 | |
+| `cloudflare_account` | 🛑 launch blocker | Cloudflare account + API token + Account ID. | None. | Day 1 | P0–P1 | |
+| `convex_account` | 🛑 launch blocker | Convex project + deploy key. | None. | Day 1 | P1 | |
+| `crypto_addresses` | 🛑 launch blocker | Binance Pay ID and the coin/network/address list, typed by Hisan into `support.ts`, plus `SUPPORT_SHA256` and `SUPPORT_REQUIRED=true`. | None — crypto is mandatory; `/support` shows its empty state until then and P14 won't release. | Day 5 | P11, P14 | |
+| `bkash_number` | 🛑 launch blocker | bKash personal number (and optional QR image) for `/support`. | Hide the bKash tab until given (crypto and card stay). | Day 5 | P11 | |
+| `gumroad` | 🛑 launch blocker | Gumroad Supporter Pack product URL; payouts verified. | Card tab links to the product even if payouts are still pending (ADR-14 fallback). | Day 5 | P11 | |
+| `palettes_licence` | before launch (safe default) | Palettes licence: MIT or CC0. | MIT. | Day 2 | P3 | |
+| `supporter_pack` | before launch (safe default) | What the Supporter Pack contains. | "A supporter wallpaper and icon-badge pack, and your name on the supporters wall if you want". | Day 5 | P11 | |
+| `bkash_rules` | before launch (safe default) | Is a personal bKash number allowed for donations under bKash's rules? | Personal Send Money, worded as gifts; Hisan checks the rules. | Day 5 | P11 | |
+| `refund_wording` | before launch (safe default) | Refund wording for crypto/bKash. | "Donations are gifts and are not refundable." | Day 6 | P11 | |
+| `name_clash` | before launch (safe default) | Is the name "ArtUI" clashing seriously with another project? | Site title "ArtUI by Tarunno"; Phase 0 checks GitHub/web. | Day 1 | P0 | |
+| `search_console` | before launch (safe default) | Is there a Domain property for tarunno.tech in Search Console? | Add a URL-prefix property for the subdomain in P14. | Day 7 | P14 | |
+| `bing` | before launch (safe default) | Bing Webmaster: import from Search Console or verify separately. | Import from Search Console. | Day 7 | P14 | |
+| `admin_email` | before launch (safe default) | E-mail for Cloudflare Access on `/admin` and privacy requests. | Hisan's main e-mail (he types it in the dashboard). | Day 5 | P11 | |
+| `lead_email` | before launch (safe default) | Should `/hire` leads be e-mailed (Resend)? | No e-mail; leads in Convex dashboard/admin (C-02). | Day 5 | P11 | |
+| `hire_offer` | before launch (safe default) | `/hire` offer wording and prices. | Interim copy in S-23, no prices. | Day 6 | P11 | |
+| `commission_terms` | before launch (safe default) | Custom icon/component commission terms. | "Quote on request". | Day 6 | P11 | |
+| `bangla_proofread` | before launch (safe default) | Bangla proofread of all `bn` copy. | Agents' Bangla, marked for review; Hisan proofreads Day 6 (~2 h). | Day 6 | P11 | |
+| `draw_testset` | before launch (safe default) | 50 hand-drawn sketches with expected icon names for draw-to-find eval. | 10 self-drawn sketches; draw accuracy stays ⟦MEASURE⟧ and is not shown. | Day 4 | P8 | |
+| `benchmark_run` | before launch (safe default) | Hisan runs the benchmark in his own Claude Code session (it costs API credit). | No benchmark numbers; C-05 hero alternative (PX-053). | Day 5 | P13 | |
+| `device_check` | before launch (safe default) | Real-device check on Hisan's Android + Facebook in-app browser. | Emulated small-Android viewport only, noted as such. | Day 6 | P13 | |
+| `sr_check` | before launch (safe default) | Manual screen-reader pass (30–45 min). | axe only, noted as such. | Day 6 | P13 | |
+| `bd_privacy` | before launch (safe default) | Bangladesh data-protection wording on the privacy page. | Plain statement of the practices (minimisation, deletion on request); no compliance claims. | Day 6 | P11 | |
+| `tarunno_link` | before launch (safe default) | Add a link to ArtUI on tarunno.tech (Vercel site Hisan edits). | Add after launch. | After launch | — | |
+| `mcp_registry_namespace` | before launch (safe default) | Namespace for listing in the MCP registry. | Skip the listing at launch; list in week 2. | After launch | P14 | |
+| `launch_posts` | before launch (safe default) | Final wording of launch posts. | Drafts in `launch/drafts/`; Hisan edits and posts himself. | Day 7 | P14 | |
+| `component_count_wording` | before launch (safe default) | Keep "650+ components" in the hero or word it another way. | "650+ components" / "৬৫০+ কম্পোনেন্ট" (PX-057). | Day 6 | P11 | |
+| `cf_paid` | non-blocking | Move to a paid Cloudflare plan? | Free plan (it stops at limits; doesn't bill). | Only if limits hit | — | |
+| `crypto_permission_ref` | non-blocking | Permission reference and date for the crypto decision record (`LEGAL-CHECKLIST.md §5`). | Blank until Hisan fills it; does not block the build. | Any time | — | |
+| `supportkori` | non-blocking | Add SupportKori? | Not at launch. | Optional | — | |
+| `open_collective` | non-blocking | Apply to Open Source Collective. | Week 2. | Week 2 | — | |
+| `sponsor_terms` | non-blocking | Sponsor slot terms. | [POST]. | After launch | — | |
+
+**34 ASK items** (8 launch blockers).
+
+## 2. MEASURE (shown on the site only once measured; never estimated)
+
+| Key | What | Measured in | Until measured |
+|---|---|---|---|
+| `benchmark` | Benchmark time, cost and rounds (Hisan's run) | P13 (Hisan runs D5) | Hero uses no-number copy |
+| `mcp_install_time` | Time from copy to first tool call in a client | P8 | Not shown |
+| `draw_top5` | Draw-to-find top-5 accuracy on the test set | P8 | Not shown |
+| `draw_latency_p95` | Draw query p95 latency on a mid Android | P8 | Not shown |
+| `draw_main_thread` | Main-thread time during a draw query | P8 | Budget check only |
+| `draw_features_size` | Draw features file size (gzip, target ≤ 250 KB) | P8 | Budget check only |
+| `search_index_size` | `search/all.json` size (gzip, target ≤ 120 KB) | P4 | Budget check only |
+| `search_latency` | Search query latency | P4 | Budget check only |
+| `icons_grid_longtask` | Long tasks on `/icons` grid | P4/P13 | Budget check only |
+| `lighthouse_mobile` | Lighthouse mobile scores on 5 URLs | P13 | Not shown publicly |
+| `cwv` | Core Web Vitals (lab, then field after launch) | P13 | Not shown |
+| `page_js_kb` | JS KB per page type | P13 | Budget check only |
+| `bn_first_load_bytes` | First-load bytes on `/bn` in low-data mode | P13 | Budget check only |
+| `og_build_time` | OG image build time (cached) | P13 | — |
+| `build_time` | Full CI build time (target ≤ 20 min) | P1 onward | — |
+| `asset_file_count` | Static asset file count vs Cloudflare limits | P1/P13 | — |
+| `cf_limits` | Cloudflare free-plan static asset limits (count/size) | P0 | — |
+| `convex_limits` | Convex free-plan usage at launch traffic | P14 watch | — |
+| `tokens_per_item` | Tokens per MCP response item | P8 | Not shown until measured |
+| `sound_loudness` | Loudness/peak/duration of each Articon sound | P10 | Sound stays off by default |
+
+**20 MEASURE items.** Results go to `PROGRESS.md → Measurements` with date, tool and conditions.
+
+## 3. New items from phases
+
+| Date | Phase | Key | Type | Question | Interim default | Answer |
+|---|---|---|---|---|---|---|
