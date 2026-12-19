@@ -1,0 +1,47 @@
+---
+// S-05 Phase 1 minimum (only /icons/bell must be polished): preview, Play, Copy React, live copy count.
+import Base from '../../layouts/Base.astro';
+import IconPreview from '../../components/IconPreview.tsx';
+import { t } from '../../i18n/index.ts';
+import { BRAND_NAME, INSTALL } from '../../config/site.ts';
+import { icons, icon } from '../../lib/registry.ts';
+
+export function getStaticPaths() {
+  return icons().map((i) => ({ params: { name: i.name } }));
+}
+const { name } = Astro.params as { name: string };
+const rec = icon(name);
+const variant = 'outline';
+const size = 32;
+// S-05 copy template (React), exact.
+const reactCode = `import { ${rec.component} } from '@tarunno/articon/react';\n\n<${rec.component} variant="${variant}" size={${size}} animate="hover" />`;
+const strings = {
+  play: t('icon.play'),
+  copy: `${t('icon.copy.button')} ${t('icon.copy.react')}`,
+  copied: t('common.copy.done'),
+  copyFail: t('common.copy.fail'),
+  copies: t('home.live.copies'),
+  unavailable: t('common.live.unavailable'),
+};
+const title = t('seo.title.icon', { displayName: rec.displayName });
+const description = (rec.description || rec.motionSummary).slice(0, 155);
+---
+<Base title={title} description={description} current="icons">
+  <div class="site-container">
+    <nav class="crumbs" aria-label={t("shell.breadcrumb")}>
+      <ol>
+        <li><a href="/">{BRAND_NAME}</a></li>
+        <li><a href="/icons">{t('shell.nav.icons')}</a></li>
+        <li aria-current="page">{rec.displayName}</li>
+      </ol>
+    </nav>
+    <div class="icon-detail">
+      <IconPreview client:idle name={rec.name} svg={rec.svg.outline} reactCode={reactCode} s={strings} />
+      <div>
+        <h1>{rec.displayName}</h1>
+        {rec.description && <p>{rec.description}</p>}
+        <p class="muted"><code>{INSTALL.articon}</code></p>
+      </div>
+    </div>
+  </div>
+</Base>

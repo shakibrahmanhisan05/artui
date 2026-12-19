@@ -1,0 +1,61 @@
+---
+// Site shell (S-01 minimum): skip link, header island, footer, theme tokens, noindex while INDEXING=off.
+import '@fontsource-variable/fraunces/opsz.css';
+import '@fontsource-variable/instrument-sans/wght.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '@tarunno/artui/styles.css';
+import '../styles/site.css';
+import Header from '../components/Header.tsx';
+import Footer from '../components/Footer.astro';
+import { siteThemeCSS } from '../theme/site-theme.ts';
+import { t } from '../i18n/index.ts';
+
+interface Props { title: string; description?: string; current?: 'icons' | 'home' }
+const { title, description, current } = Astro.props;
+const indexing = (import.meta.env.INDEXING ?? process.env.INDEXING ?? 'off') === 'on';
+const theme = siteThemeCSS();
+const items = [
+  { label: t('shell.nav.icons'), href: '/icons', current: current === 'icons' },
+  { label: t('shell.nav.draw'), href: '/draw' },
+  { label: t('shell.nav.components'), href: '/components' },
+  { label: t('shell.nav.palettes'), href: '/palettes' },
+  { label: t('shell.nav.templates'), href: '/templates' },
+  { label: t('shell.nav.themelab'), href: '/theme-lab' },
+  { label: t('shell.nav.agents'), href: '/agents' },
+];
+const strings = {
+  brandBy: t('shell.brand.by'), cta: t('shell.cta.agent'), bangla: t('shell.lang.bn'),
+  theme: t('shell.display.theme'), light: t('shell.display.theme.light'), dark: t('shell.display.theme.dark'), system: t('shell.display.theme.system'),
+};
+---
+<!doctype html>
+<html lang="en" data-mode="system" {...theme.attrs}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {!indexing && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      // Apply saved theme/motion before first paint (S-00 prefs; no flash).
+      try {
+        var p = JSON.parse(localStorage.getItem('artui:prefs') || '{}');
+        if (p.theme && p.theme.mode) document.documentElement.dataset.mode = p.theme.mode;
+        if (p.motion === 'reduce') document.documentElement.dataset.motion = 'reduce';
+        if (p.lowData === true) document.documentElement.dataset.lowdata = 'true';
+      } catch (e) {}
+    </script>
+    <style is:inline set:html={theme.css}></style>
+  </head>
+  <body>
+    <a class="aui-skip" href="#main">{t('common.skip')}</a>
+    <Header client:idle items={items} s={strings} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

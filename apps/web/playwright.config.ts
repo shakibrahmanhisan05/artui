@@ -1,0 +1,30 @@
+// Playwright (ADR-13). Runs against the Worker (static site + /mcp) via `wrangler dev`,
+// or against a deployed URL with BASE_URL=https://… (then no local server is started).
+import { defineConfig, devices } from '@playwright/test';
+
+const BASE_URL = process.env.BASE_URL ?? 'http://127.0.0.1:8787';
+const local = !process.env.BASE_URL;
+// Local Windows runs can use the installed Chrome (PW_CHANNEL=chrome); CI uses Playwright's Chromium.
+const channel = process.env.PW_CHANNEL;
+
+export default defineConfig({
+  testDir: '../../qa/e2e',
+  outputDir: '../../qa/out/playwright',
+  timeout: 30_000,
+  retries: process.env.CI ? 1 : 0,
+  reporter: process.env.CI ? [['list'], ['html', { outputFolder: '../../qa/out/playwright-report', open: 'never' }]] : 'list',
+  use: { baseURL: BASE_URL, trace: 'retain-on-failure' },
+  projects: [
+    { name: 'mobile-390', use: { ...devices['Desktop Chrome'], channel, viewport: { width: 390, height: 844 }, hasTouch: true } },
+    { name: 'desktop-1440', use: { ...devices['Desktop Chrome'], channel, viewport: { width: 1440, height: 900 } } },
+  ],
+  webServer: local
+    ? {
+        command: 'pnpm --filter edge exec wrangler dev --port 8787 --ip 127.0.0.1',
+        url: `${BASE_URL}/icons`,
+        reuseExistingServer: true,
+        timeout: 120_000,
+        env: { WRANGLER_SEND_METRICS: 'false' },
+      }
+    : undefined,
+});
