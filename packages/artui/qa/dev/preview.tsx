@@ -26,7 +26,7 @@ function Demo() {
       <Inline gap={3} wrap>
         <ButtonGroup label="View"><Button variant="outline" tone="neutral">Day</Button><Button variant="outline" tone="neutral">Week</Button><Button variant="outline" tone="neutral">Month</Button></ButtonGroup>
         <ToggleButtonGroup label="Align" items={[{ value: 'l', label: 'Left' }, { value: 'c', label: 'Center' }, { value: 'r', label: 'Right' }]} />
-        <CopyButton value="npm i artui" />
+        <CopyButton value="npm i @tarunno/artui" />
         <ConfirmAction onConfirm={() => {}}>Remove</ConfirmAction>
         <ToggleButton defaultPressed>Bold</ToggleButton>
         <Button size="sm" icon={Download} variant="soft" tone="neutral">Export</Button>

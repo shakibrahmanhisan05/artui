@@ -61,7 +61,7 @@ export const DEMOS_PRESETS: Record<string, Demo> = {
   NewConversationButton: { render: () => <W max={240}><A.NewConversationButton /></W> },
   RegenerateButton: { render: () => <A.RegenerateButton icon={<A.glyphs.Refresh />} /> },
   StopGenerationButton: { render: () => <A.StopGenerationButton /> },
-  CodeCopyButton: { render: () => <I><code className="aui-num">npm install artui</code><A.CodeCopyButton code="npm install artui" /></I> },
+  CodeCopyButton: { render: () => <I><code className="aui-num">npm install @tarunno/artui</code><A.CodeCopyButton code="npm install @tarunno/artui" /></I> },
   SocialLoginButtons: { render: () => <W max={360}><A.SocialLoginButtons providers={[{ id: 'mail', name: 'an email link', icon: Mail }, { id: 'passkey', name: 'a passkey', icon: Lock }, { id: 'sso', name: 'company SSO', icon: Shield }]} onSelect={() => {}} /></W> },
   // form fields
   AutoGrowingTextarea: { render: () => <W max={420}><A.AutoGrowingTextarea label="Message" placeholder="Grows as you type" defaultValue={'First line\nSecond line'} /></W> },

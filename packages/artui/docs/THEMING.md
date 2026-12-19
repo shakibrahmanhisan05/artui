@@ -3,7 +3,7 @@
 A theme is one typed object. Each dimension is independent, so changing the palette never changes shape, and changing the style pack never changes colour.
 
 ```ts
-import type { ThemeConfig } from 'artui';
+import type { ThemeConfig } from '@tarunno/artui';
 
 const theme: ThemeConfig = {
   name: 'Harbour Bank',
@@ -29,7 +29,7 @@ Wrap any subtree in `<ThemeRoot theme={theme}>`. Roots nest, so a dark promo ban
 ArtUI ships the 68 palettes from the palette pack (see [PALETTES.md](PALETTES.md) for the full list). Use one by name:
 
 ```ts
-import { withPalette, PALETTES } from 'artui';
+import { withPalette, PALETTES } from '@tarunno/artui';
 
 const theme = withPalette({ style: 'editorial' }, 'jamdani-ivory-indigo');   // or { paletteId: 'jamdani-ivory-indigo' }
 ```

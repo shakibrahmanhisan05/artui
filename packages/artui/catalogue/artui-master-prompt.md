@@ -53,7 +53,7 @@ Keep responsibilities clear:
 - **Articon**: glyph artwork, glyph variants, icon motion, icon sound, icon registry.
 - **ArtUI**: component structure, layout, states, interaction, component motion, theme adaptation, responsive behavior, and optional interface-level sound cues.
 
-Integrate Articon through its published API after inspecting its current exports and exact package structure. For React, the existing package README documents imports from `articon/react`, including individual icons, `DynamicIcon`, variants, `animate`, `sound`, and accessible labels. Do not reimplement icons inside ArtUI and do not silently depend on private Articon source files.
+Integrate Articon through its published API after inspecting its current exports and exact package structure. For React, the existing package README documents imports from `@tarunno/articon/react`, including individual icons, `DynamicIcon`, variants, `animate`, `sound`, and accessible labels. Do not reimplement icons inside ArtUI and do not silently depend on private Articon source files.
 
 Avoid duplicate sound on the same action. If an icon has its own Articon sound, the parent component should not also play an identical ArtUI click cue. Use a shared sound policy and event bus if the package APIs allow it.
 

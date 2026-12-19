@@ -2,7 +2,7 @@
 
 ## What I inspected in Articon (articon 0.1.0, installed from its own `npm pack` tarball, unmodified)
 
-- Public entry points: `articon` (runtime, config, `resolveName`, `loadIcon`), `articon/react` (597 PascalCase icon components, `createIcon`, `Icon`, `DynamicIcon`, `withVariant`, config functions, `unlockAudio`), `articon/dom`, `articon/icons/*`, `articon/registry`, static `articon/svg/*`.
+- Public entry points: `articon` (runtime, config, `resolveName`, `loadIcon`), `@tarunno/articon/react` (597 PascalCase icon components, `createIcon`, `Icon`, `DynamicIcon`, `withVariant`, config functions, `unlockAudio`), `articon/dom`, `articon/icons/*`, `articon/registry`, static `articon/svg/*`.
 - Icon props: `variant`, `size`, `strokeWidth`, `animate` (`'hover'` = hover + focus + press), `sound` (`true` = press/play()), `label`, `accent`, `color`. Ref: `play()`.
 - Icons attach triggers to the nearest interactive ancestor (`button`, `a[href]`, roles button/link/tab/menuitem/switch/checkbox/option, `label`, `summary`, `[tabindex]`) and keep `pointer-events: none`.
 - Sound: off by default, plays on press/`play()` when globally enabled, throttled per icon. Motion preference: `'system' | 'reduce' | 'full'`.
@@ -44,6 +44,6 @@ No hard-coded colours in component CSS (lint gate). Container queries so preview
 ## As built (where the result differs from this plan)
 
 - The focus, roving-tabindex, anchoring, layer-stack and controllable-state helpers live in `src/react/hooks.ts` instead of `src/core/a11y` and `src/core/utils`. They all depend on React, so a separate core folder added nothing.
-- The generated registry is in `registry/manifest.json` (shipped as `artui/registry`). The catalogue source is still in `catalogue/`.
+- The generated registry is in `registry/manifest.json` (shipped as `@tarunno/artui/registry`). The catalogue source is still in `catalogue/`.
 - The gallery has eight showcases, not seven: SaaS dashboard, storefront, editorial, university, healthcare booking, portfolio, AI workspace and a mobile app.
 - Batch 9 ("release") stopped at a versioned, tested package. Nothing is published to a registry, so no item is marked `released`.

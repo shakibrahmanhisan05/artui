@@ -20,20 +20,20 @@ const css = ['artui.css', 'artui.min.css', ...fs.readdirSync(path.join(root, 'di
 });
 
 const cases = {
-  'Button only': "import { Button } from 'artui'; console.log(Button);",
-  'ThemeRoot + Button': "import { ThemeRoot, Button } from 'artui'; console.log(ThemeRoot, Button);",
-  'Form starter (ThemeRoot, TextField, Select, Checkbox, Button, Dialog)': "import { ThemeRoot, TextField, Select, Checkbox, Button, Dialog } from 'artui'; console.log(ThemeRoot, TextField, Select, Checkbox, Button, Dialog);",
-  'Site chrome (SiteHeader, SiteFooter, Breadcrumbs)': "import { ThemeRoot, SiteHeader, SiteFooter, Breadcrumbs } from 'artui'; console.log(ThemeRoot, SiteHeader, SiteFooter, Breadcrumbs);",
-  'DataTable + LineChart': "import { ThemeRoot, DataTable, LineChart } from 'artui'; console.log(ThemeRoot, DataTable, LineChart);",
-  'Theme engine only (resolveTheme, themeToCSS)': "import { resolveTheme, themeToCSS } from 'artui'; console.log(resolveTheme, themeToCSS);",
-  'Everything': "import * as A from 'artui'; console.log(A);",
+  'Button only': "import { Button } from '@tarunno/artui'; console.log(Button);",
+  'ThemeRoot + Button': "import { ThemeRoot, Button } from '@tarunno/artui'; console.log(ThemeRoot, Button);",
+  'Form starter (ThemeRoot, TextField, Select, Checkbox, Button, Dialog)': "import { ThemeRoot, TextField, Select, Checkbox, Button, Dialog } from '@tarunno/artui'; console.log(ThemeRoot, TextField, Select, Checkbox, Button, Dialog);",
+  'Site chrome (SiteHeader, SiteFooter, Breadcrumbs)': "import { ThemeRoot, SiteHeader, SiteFooter, Breadcrumbs } from '@tarunno/artui'; console.log(ThemeRoot, SiteHeader, SiteFooter, Breadcrumbs);",
+  'DataTable + LineChart': "import { ThemeRoot, DataTable, LineChart } from '@tarunno/artui'; console.log(ThemeRoot, DataTable, LineChart);",
+  'Theme engine only (resolveTheme, themeToCSS)': "import { resolveTheme, themeToCSS } from '@tarunno/artui'; console.log(resolveTheme, themeToCSS);",
+  'Everything': "import * as A from '@tarunno/artui'; console.log(A);",
 };
 const shake = [];
 for (const [name, src] of Object.entries(cases)) {
   const r = await esbuild.build({
     stdin: { contents: src, resolveDir: root, loader: 'js' }, bundle: true, write: false, minify: true, format: 'esm', platform: 'browser', treeShaking: true,
     external: ['react', 'react-dom', 'react/jsx-runtime', 'react-dom/client', '@tarunno/articon', '@tarunno/articon/*'],
-    alias: { artui: path.join(root, 'dist/esm/index.js') }, logLevel: 'silent',
+    alias: { '@tarunno/artui': path.join(root, 'dist/esm/index.js') }, logLevel: 'silent',
   });
   const code = r.outputFiles[0].contents; shake.push({ name, min: code.length, gzip: gz(Buffer.from(code)) });
 }
