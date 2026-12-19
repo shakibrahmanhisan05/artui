@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"credit-card","parts":[{"id":"card","o":[12,12],"els":[{"r":"s","d":"M5 5h14a2.4 2.4 0 0 1 2.4 2.4v9.2a2.4 2.4 0 0 1 -2.4 2.4h-14a2.4 2.4 0 0 1 -2.4 -2.4v-9.2a2.4 2.4 0 0 1 2.4 -2.4Z"},{"r":"d","d":"M2.6 9.4h18.8"},{"r":"d","d":"M6.3 15h3.2"}]}],"motion":{"trigger":"hover","concept":"Card swipes to the right through a reader and slides back.","tracks":[{"p":"card","at":0,"seq":[{"ms":170,"to":{"x":1.8},"e":"out"},{"k":260,"c":15}]}],"dur":735},"sound":[{"v":"air","at":0,"f":1800,"f2":3200,"d":110,"g":0.25,"pan":[-0.1,0.2]}]};
+export default def;

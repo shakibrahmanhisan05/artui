@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"chess-knight","parts":[{"id":"pc","o":[12,20.6],"els":[{"r":"s","d":"M7.6 17.6c0-2.6 1.4-3.8 3.4-5l-3-1.2a1.4 1.4 0 0 1-.7-1.9l2.4-4.6 2-.6.8-2 1.6 2c3.2 1.4 4.8 4.4 4.8 8.2v5.1z"},{"r":"s","d":"M7.4 17.6h9.2a1.2 1.2 0 0 1 1.2 1.2v0.6a1.2 1.2 0 0 1 -1.2 1.2h-9.2a1.2 1.2 0 0 1 -1.2 -1.2v-0.6a1.2 1.2 0 0 1 1.2 -1.2Z"},{"r":"d","d":"M12.2 7.6h.01"}]}],"motion":{"trigger":"hover","concept":"Knight hops in its L — up, then across — and lands.","tracks":[{"p":"pc","at":0,"seq":[{"ms":110,"to":{"y":-1.8},"e":"out"},{"ms":110,"to":{"x":1,"y":-1.8},"e":"out"},{"ms":100,"to":{},"e":"in"},{"k":520,"c":19}]}],"dur":744},"sound":[{"v":"wood","at":220,"f":360,"d":60,"g":0.32}]};
+export default def;

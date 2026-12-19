@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"lock-open","parts":[{"id":"lb","o":[12,21],"els":[{"r":"s","d":"M7 10.4h10a2.4 2.4 0 0 1 2.4 2.4v6a2.4 2.4 0 0 1 -2.4 2.4h-10a2.4 2.4 0 0 1 -2.4 -2.4v-6a2.4 2.4 0 0 1 2.4 -2.4Z"},{"r":"d","d":"M12 14.8v2.4"}],"kids":[{"id":"shk","o":[8,10.4],"els":[{"r":"l","d":"M8 10.4V7.6a4 4 0 0 1 7.8-1.4"}]}]}],"motion":{"trigger":"hover","concept":"Shackle visibly releases — springs up and swings open — then settles.","tracks":[{"p":"shk","at":0,"seq":[{"ms":110,"to":{"y":-1.6,"r":-8},"e":"out"},{"k":346,"c":12}]}],"dur":778},"sound":[{"v":"tick","at":0,"f":1700,"d":50,"g":0.35},{"v":"metal","at":110,"f":900,"d":90,"g":0.14}]};
+export default def;

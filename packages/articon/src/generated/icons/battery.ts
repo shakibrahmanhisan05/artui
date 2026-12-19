@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"battery","parts":[{"id":"bat","o":[11,12],"els":[{"r":"s","d":"M4.8 7h12a2.2 2.2 0 0 1 2.2 2.2v5.6a2.2 2.2 0 0 1 -2.2 2.2h-12a2.2 2.2 0 0 1 -2.2 -2.2v-5.6a2.2 2.2 0 0 1 2.2 -2.2Z"},{"r":"l","d":"M21.4 10.4v3.2"}],"kids":[{"id":"lvl","o":[6,12],"els":[{"r":"d","d":"M6 12h5"}]}]}],"motion":{"trigger":"hover","concept":"Charge level tops up toward full and settles back to its reading.","tracks":[{"p":"lvl","at":0,"seq":[{"ms":200,"to":{"sx":1.8},"e":"inOut"},{"k":260,"c":15}]}],"dur":765},"sound":[{"v":"digital","at":0,"f":784,"n":[0,4,7],"d":50,"g":0.14}]};
+export default def;

@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- Framework-free usage with the DOM helpers and the <articon-icon> element. Serve from a bundler or an import map. -->
+<html lang="en">
+<body>
+  <button type="button" id="save" aria-label="Save"><articon-icon name="save"></articon-icon></button>
+  <button type="button" aria-label="Notifications"><articon-icon name="bell" animate="hover"></articon-icon></button>
+  <span id="slot"></span>
+  <script type="module">
+    import { defineArticonElement, mount, setSoundEnabled, unlockAudio } from 'articon/dom';
+    import { loadIcon } from 'articon';
+    import trash from 'articon/icons/trash';
+
+    defineArticonElement(loadIcon);               // <articon-icon> lazy-loads each icon by name or alias
+    const t = mount(document.getElementById('slot'), trash, { variant: 'solid', label: 'Delete' });
+    document.getElementById('save').addEventListener('click', () => {
+      setSoundEnabled(true); unlockAudio();       // only because the user asked for it
+      t.play();
+    });
+  </script>
+</body>
+</html>

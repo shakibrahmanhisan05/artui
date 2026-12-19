@@ -1,0 +1,6072 @@
+{
+ "lucideVersion": "1.89.0",
+ "categories": [
+  {
+   "n": 1,
+   "title": "Universal icons — needed in almost every website"
+  },
+  {
+   "n": 2,
+   "title": "User accounts, authentication & profiles"
+  },
+  {
+   "n": 3,
+   "title": "Communication & notifications"
+  },
+  {
+   "n": 4,
+   "title": "E-commerce & online shopping"
+  },
+  {
+   "n": 5,
+   "title": "SaaS, admin panels & dashboards"
+  },
+  {
+   "n": 6,
+   "title": "Website content, blogs & CMS"
+  },
+  {
+   "n": 7,
+   "title": "Search, maps & location"
+  },
+  {
+   "n": 8,
+   "title": "Education & e-learning platforms"
+  },
+  {
+   "n": 9,
+   "title": "Medical, healthcare & hospital websites"
+  },
+  {
+   "n": 10,
+   "title": "Food, restaurant & delivery websites"
+  },
+  {
+   "n": 11,
+   "title": "Real estate & property websites"
+  },
+  {
+   "n": 12,
+   "title": "Travel, tourism & hospitality"
+  },
+  {
+   "n": 13,
+   "title": "Social media & community websites"
+  },
+  {
+   "n": 14,
+   "title": "Job portals, recruitment & HR platforms"
+  },
+  {
+   "n": 15,
+   "title": "Finance, banking & accounting"
+  },
+  {
+   "n": 16,
+   "title": "Technology, development & IT websites"
+  },
+  {
+   "n": 17,
+   "title": "AI & automation websites"
+  },
+  {
+   "n": 18,
+   "title": "Photography, video & creative websites"
+  },
+  {
+   "n": 19,
+   "title": "Security & privacy"
+  },
+  {
+   "n": 20,
+   "title": "Events, booking & ticketing"
+  },
+  {
+   "n": 21,
+   "title": "Charity, NGO & donation websites"
+  },
+  {
+   "n": 22,
+   "title": "Gaming & esports websites"
+  },
+  {
+   "n": 23,
+   "title": "Essential mobile-app icons"
+  }
+ ],
+ "totalListed": 1024,
+ "rows": [
+  {
+   "name": "menu",
+   "categories": [
+    1,
+    23
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "menu"
+  },
+  {
+   "name": "menu-square",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "alias",
+   "lucideCanonical": "square-menu"
+  },
+  {
+   "name": "panel-left",
+   "categories": [
+    1,
+    5
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "panel-left"
+  },
+  {
+   "name": "panel-right",
+   "categories": [
+    1,
+    5
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "panel-right"
+  },
+  {
+   "name": "panel-top",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "panel-top"
+  },
+  {
+   "name": "panel-bottom",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "panel-bottom"
+  },
+  {
+   "name": "sidebar",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "alias",
+   "lucideCanonical": "panel-left"
+  },
+  {
+   "name": "sidebar-open",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "alias",
+   "lucideCanonical": "panel-left-open"
+  },
+  {
+   "name": "sidebar-close",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "alias",
+   "lucideCanonical": "panel-left-close"
+  },
+  {
+   "name": "chevron-down",
+   "categories": [
+    1,
+    23
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "chevron-down"
+  },
+  {
+   "name": "chevron-up",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "chevron-up"
+  },
+  {
+   "name": "chevron-left",
+   "categories": [
+    1,
+    23
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "chevron-left"
+  },
+  {
+   "name": "chevron-right",
+   "categories": [
+    1,
+    23
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "chevron-right"
+  },
+  {
+   "name": "chevrons-down",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "chevrons-down"
+  },
+  {
+   "name": "chevrons-up",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "chevrons-up"
+  },
+  {
+   "name": "chevrons-left",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "chevrons-left"
+  },
+  {
+   "name": "chevrons-right",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "chevrons-right"
+  },
+  {
+   "name": "arrow-left",
+   "categories": [
+    1,
+    23
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "arrow-left"
+  },
+  {
+   "name": "arrow-right",
+   "categories": [
+    1,
+    23
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "arrow-right"
+  },
+  {
+   "name": "arrow-up",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "arrow-up"
+  },
+  {
+   "name": "arrow-down",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "arrow-down"
+  },
+  {
+   "name": "arrow-up-right",
+   "categories": [
+    1,
+    15
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "arrow-up-right"
+  },
+  {
+   "name": "arrow-down-left",
+   "categories": [
+    1,
+    15
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "arrow-down-left"
+  },
+  {
+   "name": "move-up-right",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "move-up-right"
+  },
+  {
+   "name": "external-link",
+   "categories": [
+    1,
+    13
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "external-link"
+  },
+  {
+   "name": "undo-2",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "undo-2"
+  },
+  {
+   "name": "redo-2",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "redo-2"
+  },
+  {
+   "name": "plus",
+   "categories": [
+    1,
+    23
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "plus"
+  },
+  {
+   "name": "minus",
+   "categories": [
+    1,
+    23
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "minus"
+  },
+  {
+   "name": "x",
+   "categories": [
+    1,
+    23
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "x"
+  },
+  {
+   "name": "check",
+   "categories": [
+    1,
+    23
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "check"
+  },
+  {
+   "name": "check-check",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "check-check"
+  },
+  {
+   "name": "search",
+   "categories": [
+    1,
+    7,
+    14,
+    23
+   ],
+   "occurrences": 4,
+   "lucide": "canonical",
+   "lucideCanonical": "search"
+  },
+  {
+   "name": "filter",
+   "categories": [
+    1,
+    14
+   ],
+   "occurrences": 2,
+   "lucide": "alias",
+   "lucideCanonical": "funnel"
+  },
+  {
+   "name": "list-filter",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "list-filter"
+  },
+  {
+   "name": "sliders-horizontal",
+   "categories": [
+    1,
+    17,
+    18
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "sliders-horizontal"
+  },
+  {
+   "name": "settings",
+   "categories": [
+    1,
+    23
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "settings"
+  },
+  {
+   "name": "settings-2",
+   "categories": [
+    1,
+    17
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "settings-2"
+  },
+  {
+   "name": "ellipsis",
+   "categories": [
+    1,
+    23
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "ellipsis"
+  },
+  {
+   "name": "ellipsis-vertical",
+   "categories": [
+    1,
+    23
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "ellipsis-vertical"
+  },
+  {
+   "name": "more-horizontal",
+   "categories": [
+    1,
+    23
+   ],
+   "occurrences": 2,
+   "lucide": "alias",
+   "lucideCanonical": "ellipsis"
+  },
+  {
+   "name": "more-vertical",
+   "categories": [
+    1,
+    23
+   ],
+   "occurrences": 2,
+   "lucide": "alias",
+   "lucideCanonical": "ellipsis-vertical"
+  },
+  {
+   "name": "refresh-cw",
+   "categories": [
+    1,
+    23
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "refresh-cw"
+  },
+  {
+   "name": "rotate-ccw",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "rotate-ccw"
+  },
+  {
+   "name": "rotate-cw",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "rotate-cw"
+  },
+  {
+   "name": "maximize",
+   "categories": [
+    1,
+    11,
+    18
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "maximize"
+  },
+  {
+   "name": "minimize",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "minimize"
+  },
+  {
+   "name": "expand",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "expand"
+  },
+  {
+   "name": "shrink",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "shrink"
+  },
+  {
+   "name": "copy",
+   "categories": [
+    1,
+    23
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "copy"
+  },
+  {
+   "name": "clipboard",
+   "categories": [
+    1,
+    5
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "clipboard"
+  },
+  {
+   "name": "clipboard-check",
+   "categories": [
+    1,
+    4,
+    5,
+    8,
+    14
+   ],
+   "occurrences": 5,
+   "lucide": "canonical",
+   "lucideCanonical": "clipboard-check"
+  },
+  {
+   "name": "clipboard-copy",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "clipboard-copy"
+  },
+  {
+   "name": "pencil",
+   "categories": [
+    1,
+    6,
+    8,
+    23
+   ],
+   "occurrences": 4,
+   "lucide": "canonical",
+   "lucideCanonical": "pencil"
+  },
+  {
+   "name": "pencil-line",
+   "categories": [
+    1,
+    6
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "pencil-line"
+  },
+  {
+   "name": "edit",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "alias",
+   "lucideCanonical": "square-pen"
+  },
+  {
+   "name": "trash",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "trash"
+  },
+  {
+   "name": "trash-2",
+   "categories": [
+    1,
+    23
+   ],
+   "occurrences": 2,
+   "lucide": "alias",
+   "lucideCanonical": "trash"
+  },
+  {
+   "name": "save",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "save"
+  },
+  {
+   "name": "download",
+   "categories": [
+    1,
+    23
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "download"
+  },
+  {
+   "name": "upload",
+   "categories": [
+    1,
+    23
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "upload"
+  },
+  {
+   "name": "share",
+   "categories": [
+    1,
+    13
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "share"
+  },
+  {
+   "name": "share-2",
+   "categories": [
+    1,
+    6,
+    13,
+    23
+   ],
+   "occurrences": 4,
+   "lucide": "canonical",
+   "lucideCanonical": "share-2"
+  },
+  {
+   "name": "send",
+   "categories": [
+    1,
+    3,
+    13,
+    14
+   ],
+   "occurrences": 4,
+   "lucide": "canonical",
+   "lucideCanonical": "send"
+  },
+  {
+   "name": "printer",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "printer"
+  },
+  {
+   "name": "scan",
+   "categories": [
+    1,
+    17
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "scan"
+  },
+  {
+   "name": "qr-code",
+   "categories": [
+    1,
+    20
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "qr-code"
+  },
+  {
+   "name": "check-circle",
+   "categories": [
+    1,
+    4
+   ],
+   "occurrences": 2,
+   "lucide": "alias",
+   "lucideCanonical": "circle-check-big"
+  },
+  {
+   "name": "circle-check",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "circle-check"
+  },
+  {
+   "name": "circle-check-big",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "circle-check-big"
+  },
+  {
+   "name": "circle-x",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "circle-x"
+  },
+  {
+   "name": "circle-alert",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "alias",
+   "lucideCanonical": "circle-exclamation-point"
+  },
+  {
+   "name": "circle-help",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "alias",
+   "lucideCanonical": "circle-question-mark"
+  },
+  {
+   "name": "circle-info",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "missing",
+   "lucideCanonical": null
+  },
+  {
+   "name": "circle-question-mark",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "circle-question-mark"
+  },
+  {
+   "name": "alert-circle",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "alias",
+   "lucideCanonical": "circle-exclamation-point"
+  },
+  {
+   "name": "alert-triangle",
+   "categories": [
+    1,
+    19
+   ],
+   "occurrences": 2,
+   "lucide": "alias",
+   "lucideCanonical": "triangle-exclamation-point"
+  },
+  {
+   "name": "triangle-alert",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "alias",
+   "lucideCanonical": "triangle-exclamation-point"
+  },
+  {
+   "name": "octagon-alert",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "alias",
+   "lucideCanonical": "octagon-exclamation-point"
+  },
+  {
+   "name": "info",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "info"
+  },
+  {
+   "name": "badge-check",
+   "categories": [
+    1,
+    2,
+    19,
+    21
+   ],
+   "occurrences": 4,
+   "lucide": "canonical",
+   "lucideCanonical": "badge-check"
+  },
+  {
+   "name": "badge-alert",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "alias",
+   "lucideCanonical": "badge-exclamation-point"
+  },
+  {
+   "name": "badge-info",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "badge-info"
+  },
+  {
+   "name": "badge-help",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "alias",
+   "lucideCanonical": "badge-question-mark"
+  },
+  {
+   "name": "shield-check",
+   "categories": [
+    1,
+    2,
+    15,
+    19,
+    21
+   ],
+   "occurrences": 6,
+   "lucide": "canonical",
+   "lucideCanonical": "shield-check"
+  },
+  {
+   "name": "shield-alert",
+   "categories": [
+    1,
+    2,
+    19
+   ],
+   "occurrences": 3,
+   "lucide": "alias",
+   "lucideCanonical": "shield-exclamation-point"
+  },
+  {
+   "name": "shield-x",
+   "categories": [
+    1,
+    19
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "shield-x"
+  },
+  {
+   "name": "loader",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "loader"
+  },
+  {
+   "name": "loader-circle",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "loader-circle"
+  },
+  {
+   "name": "loader-pinwheel",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "loader-pinwheel"
+  },
+  {
+   "name": "clock",
+   "categories": [
+    1,
+    4,
+    6,
+    8,
+    9,
+    10,
+    12,
+    14,
+    20,
+    22,
+    23
+   ],
+   "occurrences": 11,
+   "lucide": "canonical",
+   "lucideCanonical": "clock"
+  },
+  {
+   "name": "timer",
+   "categories": [
+    1,
+    22
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "timer"
+  },
+  {
+   "name": "hourglass",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "hourglass"
+  },
+  {
+   "name": "ban",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "ban"
+  },
+  {
+   "name": "sun",
+   "categories": [
+    1,
+    12,
+    23
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "sun"
+  },
+  {
+   "name": "moon",
+   "categories": [
+    1,
+    23
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "moon"
+  },
+  {
+   "name": "sun-moon",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "sun-moon"
+  },
+  {
+   "name": "sun-medium",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "sun-medium"
+  },
+  {
+   "name": "monitor",
+   "categories": [
+    1,
+    5,
+    16,
+    22
+   ],
+   "occurrences": 4,
+   "lucide": "canonical",
+   "lucideCanonical": "monitor"
+  },
+  {
+   "name": "monitor-cog",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "monitor-cog"
+  },
+  {
+   "name": "monitor-sun",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "missing",
+   "lucideCanonical": null
+  },
+  {
+   "name": "moon-star",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "moon-star"
+  },
+  {
+   "name": "palette",
+   "categories": [
+    1,
+    18
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "palette"
+  },
+  {
+   "name": "paintbrush",
+   "categories": [
+    1,
+    11,
+    18
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "paintbrush"
+  },
+  {
+   "name": "brush",
+   "categories": [
+    1,
+    18
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "brush"
+  },
+  {
+   "name": "contrast",
+   "categories": [
+    1
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "contrast"
+  },
+  {
+   "name": "eye",
+   "categories": [
+    1,
+    6,
+    19
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "eye"
+  },
+  {
+   "name": "eye-off",
+   "categories": [
+    1,
+    6,
+    19
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "eye-off"
+  },
+  {
+   "name": "eye-closed",
+   "categories": [
+    1,
+    19
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "eye-closed"
+  },
+  {
+   "name": "sparkles",
+   "categories": [
+    1,
+    17
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "sparkles"
+  },
+  {
+   "name": "wand",
+   "categories": [
+    1,
+    17
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "wand"
+  },
+  {
+   "name": "wand-sparkles",
+   "categories": [
+    1,
+    17,
+    18
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "wand-sparkles"
+  },
+  {
+   "name": "user",
+   "categories": [
+    2,
+    23
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "user"
+  },
+  {
+   "name": "user-round",
+   "categories": [
+    2,
+    8,
+    9,
+    14,
+    20,
+    21,
+    23
+   ],
+   "occurrences": 8,
+   "lucide": "canonical",
+   "lucideCanonical": "user-round"
+  },
+  {
+   "name": "users",
+   "categories": [
+    2,
+    8,
+    13,
+    14,
+    20,
+    21,
+    22
+   ],
+   "occurrences": 8,
+   "lucide": "canonical",
+   "lucideCanonical": "users"
+  },
+  {
+   "name": "users-round",
+   "categories": [
+    2,
+    13,
+    20,
+    21,
+    22
+   ],
+   "occurrences": 5,
+   "lucide": "canonical",
+   "lucideCanonical": "users-round"
+  },
+  {
+   "name": "user-plus",
+   "categories": [
+    2,
+    13
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "user-plus"
+  },
+  {
+   "name": "user-minus",
+   "categories": [
+    2
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "user-minus"
+  },
+  {
+   "name": "user-check",
+   "categories": [
+    2,
+    19
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "user-check"
+  },
+  {
+   "name": "user-x",
+   "categories": [
+    2,
+    19
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "user-x"
+  },
+  {
+   "name": "user-cog",
+   "categories": [
+    2
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "user-cog"
+  },
+  {
+   "name": "user-pen",
+   "categories": [
+    2
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "user-pen"
+  },
+  {
+   "name": "user-search",
+   "categories": [
+    2,
+    14
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "user-search"
+  },
+  {
+   "name": "user-round-check",
+   "categories": [
+    2,
+    9,
+    14
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "user-round-check"
+  },
+  {
+   "name": "user-round-plus",
+   "categories": [
+    2,
+    13
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "user-round-plus"
+  },
+  {
+   "name": "user-round-minus",
+   "categories": [
+    2
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "user-round-minus"
+  },
+  {
+   "name": "user-round-x",
+   "categories": [
+    2
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "user-round-x"
+  },
+  {
+   "name": "circle-user",
+   "categories": [
+    2
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "circle-user"
+  },
+  {
+   "name": "contact",
+   "categories": [
+    2,
+    14
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "contact"
+  },
+  {
+   "name": "contact-round",
+   "categories": [
+    2,
+    14
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "contact-round"
+  },
+  {
+   "name": "id-card",
+   "categories": [
+    2
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "id-card"
+  },
+  {
+   "name": "badge",
+   "categories": [
+    2,
+    14
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "badge"
+  },
+  {
+   "name": "fingerprint",
+   "categories": [
+    2,
+    15,
+    19
+   ],
+   "occurrences": 4,
+   "lucide": "alias",
+   "lucideCanonical": "fingerprint-pattern"
+  },
+  {
+   "name": "key",
+   "categories": [
+    2,
+    11,
+    19
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "key"
+  },
+  {
+   "name": "key-round",
+   "categories": [
+    2,
+    11,
+    19
+   ],
+   "occurrences": 4,
+   "lucide": "canonical",
+   "lucideCanonical": "key-round"
+  },
+  {
+   "name": "key-square",
+   "categories": [
+    2
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "key-square"
+  },
+  {
+   "name": "lock",
+   "categories": [
+    2,
+    15,
+    19
+   ],
+   "occurrences": 4,
+   "lucide": "canonical",
+   "lucideCanonical": "lock"
+  },
+  {
+   "name": "lock-keyhole",
+   "categories": [
+    2,
+    19
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "lock-keyhole"
+  },
+  {
+   "name": "lock-keyhole-open",
+   "categories": [
+    2,
+    19
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "lock-keyhole-open"
+  },
+  {
+   "name": "unlock",
+   "categories": [
+    2,
+    19
+   ],
+   "occurrences": 3,
+   "lucide": "alias",
+   "lucideCanonical": "lock-open"
+  },
+  {
+   "name": "shield",
+   "categories": [
+    2,
+    19,
+    22
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "shield"
+  },
+  {
+   "name": "shield-ban",
+   "categories": [
+    2,
+    19
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "shield-ban"
+  },
+  {
+   "name": "shield-off",
+   "categories": [
+    2,
+    19
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "shield-off"
+  },
+  {
+   "name": "log-in",
+   "categories": [
+    2
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "log-in"
+  },
+  {
+   "name": "log-out",
+   "categories": [
+    2
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "log-out"
+  },
+  {
+   "name": "user-round-cog",
+   "categories": [
+    2,
+    19
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "user-round-cog"
+  },
+  {
+   "name": "scan-face",
+   "categories": [
+    2,
+    19
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "scan-face"
+  },
+  {
+   "name": "scan-eye",
+   "categories": [
+    2,
+    19
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "scan-eye"
+  },
+  {
+   "name": "at-sign",
+   "categories": [
+    2,
+    3,
+    13
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "at-sign"
+  },
+  {
+   "name": "crown",
+   "categories": [
+    2,
+    22
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "crown"
+  },
+  {
+   "name": "shield-user",
+   "categories": [
+    2
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "shield-user"
+  },
+  {
+   "name": "award",
+   "categories": [
+    2,
+    8,
+    13,
+    14,
+    20,
+    22
+   ],
+   "occurrences": 6,
+   "lucide": "canonical",
+   "lucideCanonical": "award"
+  },
+  {
+   "name": "mail",
+   "categories": [
+    3,
+    14
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "mail"
+  },
+  {
+   "name": "mail-open",
+   "categories": [
+    3
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "mail-open"
+  },
+  {
+   "name": "mail-check",
+   "categories": [
+    3
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "mail-check"
+  },
+  {
+   "name": "mail-warning",
+   "categories": [
+    3
+   ],
+   "occurrences": 1,
+   "lucide": "alias",
+   "lucideCanonical": "mail-exclamation-point"
+  },
+  {
+   "name": "mail-question",
+   "categories": [
+    3
+   ],
+   "occurrences": 1,
+   "lucide": "alias",
+   "lucideCanonical": "mail-question-mark"
+  },
+  {
+   "name": "mail-plus",
+   "categories": [
+    3
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "mail-plus"
+  },
+  {
+   "name": "mail-x",
+   "categories": [
+    3
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "mail-x"
+  },
+  {
+   "name": "inbox",
+   "categories": [
+    3
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "inbox"
+  },
+  {
+   "name": "send-horizontal",
+   "categories": [
+    3,
+    13
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "send-horizontal"
+  },
+  {
+   "name": "message-circle",
+   "categories": [
+    3,
+    6,
+    13,
+    17
+   ],
+   "occurrences": 4,
+   "lucide": "canonical",
+   "lucideCanonical": "message-circle"
+  },
+  {
+   "name": "message-square",
+   "categories": [
+    3,
+    13
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "message-square"
+  },
+  {
+   "name": "messages-square",
+   "categories": [
+    3,
+    13,
+    17
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "messages-square"
+  },
+  {
+   "name": "messages-circle",
+   "categories": [
+    3
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "messages-circle"
+  },
+  {
+   "name": "message-square-text",
+   "categories": [
+    3
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "message-square-text"
+  },
+  {
+   "name": "message-square-plus",
+   "categories": [
+    3
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "message-square-plus"
+  },
+  {
+   "name": "message-square-reply",
+   "categories": [
+    3
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "message-square-reply"
+  },
+  {
+   "name": "message-square-share",
+   "categories": [
+    3
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "message-square-share"
+  },
+  {
+   "name": "message-square-warning",
+   "categories": [
+    3
+   ],
+   "occurrences": 1,
+   "lucide": "alias",
+   "lucideCanonical": "message-square-exclamation-point"
+  },
+  {
+   "name": "message-circle-heart",
+   "categories": [
+    3
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "message-circle-heart"
+  },
+  {
+   "name": "phone",
+   "categories": [
+    3,
+    10,
+    14
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "phone"
+  },
+  {
+   "name": "phone-call",
+   "categories": [
+    3
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "phone-call"
+  },
+  {
+   "name": "phone-incoming",
+   "categories": [
+    3
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "phone-incoming"
+  },
+  {
+   "name": "phone-outgoing",
+   "categories": [
+    3
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "phone-outgoing"
+  },
+  {
+   "name": "phone-missed",
+   "categories": [
+    3
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "phone-missed"
+  },
+  {
+   "name": "phone-off",
+   "categories": [
+    3
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "phone-off"
+  },
+  {
+   "name": "video",
+   "categories": [
+    3,
+    6,
+    13,
+    17,
+    18
+   ],
+   "occurrences": 5,
+   "lucide": "canonical",
+   "lucideCanonical": "video"
+  },
+  {
+   "name": "video-off",
+   "categories": [
+    3,
+    13,
+    18
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "video-off"
+  },
+  {
+   "name": "video-call",
+   "categories": [
+    3
+   ],
+   "occurrences": 1,
+   "lucide": "missing",
+   "lucideCanonical": null
+  },
+  {
+   "name": "mic",
+   "categories": [
+    3,
+    13,
+    17,
+    18,
+    20,
+    23
+   ],
+   "occurrences": 6,
+   "lucide": "canonical",
+   "lucideCanonical": "mic"
+  },
+  {
+   "name": "mic-off",
+   "categories": [
+    3,
+    18,
+    23
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "mic-off"
+  },
+  {
+   "name": "headphones",
+   "categories": [
+    3,
+    18
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "headphones"
+  },
+  {
+   "name": "headset",
+   "categories": [
+    3,
+    22
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "headset"
+  },
+  {
+   "name": "bell",
+   "categories": [
+    3,
+    13,
+    20,
+    23
+   ],
+   "occurrences": 4,
+   "lucide": "canonical",
+   "lucideCanonical": "bell"
+  },
+  {
+   "name": "bell-ring",
+   "categories": [
+    3,
+    13
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "bell-ring"
+  },
+  {
+   "name": "bell-dot",
+   "categories": [
+    3
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "bell-dot"
+  },
+  {
+   "name": "bell-off",
+   "categories": [
+    3
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "bell-off"
+  },
+  {
+   "name": "bell-check",
+   "categories": [
+    3
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "bell-check"
+  },
+  {
+   "name": "bell-plus",
+   "categories": [
+    3
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "bell-plus"
+  },
+  {
+   "name": "bell-minus",
+   "categories": [
+    3
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "bell-minus"
+  },
+  {
+   "name": "megaphone",
+   "categories": [
+    3,
+    13
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "megaphone"
+  },
+  {
+   "name": "radio",
+   "categories": [
+    3,
+    13
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "radio"
+  },
+  {
+   "name": "rss",
+   "categories": [
+    3,
+    6
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "rss"
+  },
+  {
+   "name": "globe",
+   "categories": [
+    3,
+    7,
+    12,
+    13,
+    21
+   ],
+   "occurrences": 5,
+   "lucide": "canonical",
+   "lucideCanonical": "globe"
+  },
+  {
+   "name": "shopping-cart",
+   "categories": [
+    4,
+    23
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "shopping-cart"
+  },
+  {
+   "name": "shopping-bag",
+   "categories": [
+    4,
+    10,
+    23
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "shopping-bag"
+  },
+  {
+   "name": "shopping-basket",
+   "categories": [
+    4,
+    10
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "shopping-basket"
+  },
+  {
+   "name": "shopping-cart-plus",
+   "categories": [
+    4
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "shopping-cart-plus"
+  },
+  {
+   "name": "shopping-cart-minus",
+   "categories": [
+    4
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "shopping-cart-minus"
+  },
+  {
+   "name": "store",
+   "categories": [
+    4
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "store"
+  },
+  {
+   "name": "store-icon",
+   "categories": [
+    4
+   ],
+   "occurrences": 1,
+   "lucide": "missing",
+   "lucideCanonical": null
+  },
+  {
+   "name": "package",
+   "categories": [
+    4,
+    21
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "package"
+  },
+  {
+   "name": "package-check",
+   "categories": [
+    4
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "package-check"
+  },
+  {
+   "name": "package-plus",
+   "categories": [
+    4
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "package-plus"
+  },
+  {
+   "name": "package-minus",
+   "categories": [
+    4
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "package-minus"
+  },
+  {
+   "name": "package-x",
+   "categories": [
+    4
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "package-x"
+  },
+  {
+   "name": "box",
+   "categories": [
+    4
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "box"
+  },
+  {
+   "name": "boxes",
+   "categories": [
+    4
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "boxes"
+  },
+  {
+   "name": "barcode",
+   "categories": [
+    4
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "barcode"
+  },
+  {
+   "name": "scan-barcode",
+   "categories": [
+    4
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "scan-barcode"
+  },
+  {
+   "name": "tag",
+   "categories": [
+    4,
+    6
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "tag"
+  },
+  {
+   "name": "tags",
+   "categories": [
+    4,
+    6
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "tags"
+  },
+  {
+   "name": "ticket",
+   "categories": [
+    4,
+    12,
+    20
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "ticket"
+  },
+  {
+   "name": "gift",
+   "categories": [
+    4,
+    20,
+    21
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "gift"
+  },
+  {
+   "name": "shirt",
+   "categories": [
+    4
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "shirt"
+  },
+  {
+   "name": "watch",
+   "categories": [
+    4
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "watch"
+  },
+  {
+   "name": "gem",
+   "categories": [
+    4
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "gem"
+  },
+  {
+   "name": "heart",
+   "categories": [
+    4,
+    9,
+    13,
+    21,
+    23
+   ],
+   "occurrences": 5,
+   "lucide": "canonical",
+   "lucideCanonical": "heart"
+  },
+  {
+   "name": "heart-handshake",
+   "categories": [
+    4,
+    21
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "heart-handshake"
+  },
+  {
+   "name": "bookmark",
+   "categories": [
+    4,
+    6,
+    13,
+    20,
+    23
+   ],
+   "occurrences": 5,
+   "lucide": "canonical",
+   "lucideCanonical": "bookmark"
+  },
+  {
+   "name": "bookmark-check",
+   "categories": [
+    4,
+    13
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "bookmark-check"
+  },
+  {
+   "name": "star",
+   "categories": [
+    4,
+    13
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "star"
+  },
+  {
+   "name": "star-half",
+   "categories": [
+    4
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "star-half"
+  },
+  {
+   "name": "star-filled",
+   "categories": [
+    4
+   ],
+   "occurrences": 1,
+   "lucide": "missing",
+   "lucideCanonical": null
+  },
+  {
+   "name": "badge-percent",
+   "categories": [
+    4
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "badge-percent"
+  },
+  {
+   "name": "credit-card",
+   "categories": [
+    4,
+    10,
+    15,
+    20,
+    21
+   ],
+   "occurrences": 5,
+   "lucide": "canonical",
+   "lucideCanonical": "credit-card"
+  },
+  {
+   "name": "credit-card-check",
+   "categories": [
+    4
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "credit-card-check"
+  },
+  {
+   "name": "credit-card-plus",
+   "categories": [
+    4
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "credit-card-plus"
+  },
+  {
+   "name": "credit-card-minus",
+   "categories": [
+    4
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "credit-card-minus"
+  },
+  {
+   "name": "credit-card-x",
+   "categories": [
+    4
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "credit-card-x"
+  },
+  {
+   "name": "wallet",
+   "categories": [
+    4,
+    11,
+    14,
+    15,
+    21
+   ],
+   "occurrences": 5,
+   "lucide": "canonical",
+   "lucideCanonical": "wallet"
+  },
+  {
+   "name": "wallet-cards",
+   "categories": [
+    4,
+    15
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "wallet-cards"
+  },
+  {
+   "name": "banknote",
+   "categories": [
+    4,
+    14,
+    15,
+    21
+   ],
+   "occurrences": 4,
+   "lucide": "canonical",
+   "lucideCanonical": "banknote"
+  },
+  {
+   "name": "coins",
+   "categories": [
+    4,
+    15,
+    21
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "coins"
+  },
+  {
+   "name": "circle-dollar-sign",
+   "categories": [
+    4,
+    15
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "circle-dollar-sign"
+  },
+  {
+   "name": "badge-dollar-sign",
+   "categories": [
+    4,
+    15
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "badge-dollar-sign"
+  },
+  {
+   "name": "receipt",
+   "categories": [
+    4,
+    10,
+    15,
+    20
+   ],
+   "occurrences": 4,
+   "lucide": "canonical",
+   "lucideCanonical": "receipt"
+  },
+  {
+   "name": "receipt-text",
+   "categories": [
+    4,
+    15
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "receipt-text"
+  },
+  {
+   "name": "receipt-indian-rupee",
+   "categories": [
+    4
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "receipt-indian-rupee"
+  },
+  {
+   "name": "hand-coins",
+   "categories": [
+    4,
+    15,
+    21
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "hand-coins"
+  },
+  {
+   "name": "landmark",
+   "categories": [
+    4,
+    7,
+    11,
+    15
+   ],
+   "occurrences": 4,
+   "lucide": "canonical",
+   "lucideCanonical": "landmark"
+  },
+  {
+   "name": "calculator",
+   "categories": [
+    4,
+    5,
+    8,
+    11,
+    15
+   ],
+   "occurrences": 5,
+   "lucide": "canonical",
+   "lucideCanonical": "calculator"
+  },
+  {
+   "name": "percent",
+   "categories": [
+    4,
+    5,
+    15
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "percent"
+  },
+  {
+   "name": "chart-no-axes-combined",
+   "categories": [
+    4,
+    5
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "chart-no-axes-combined"
+  },
+  {
+   "name": "truck",
+   "categories": [
+    4,
+    10,
+    21
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "truck"
+  },
+  {
+   "name": "truck-electric",
+   "categories": [
+    4
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "truck-electric"
+  },
+  {
+   "name": "package-open",
+   "categories": [
+    4
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "package-open"
+  },
+  {
+   "name": "package-search",
+   "categories": [
+    4
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "package-search"
+  },
+  {
+   "name": "map-pin",
+   "categories": [
+    4,
+    7,
+    10,
+    11,
+    12,
+    14,
+    20,
+    21,
+    23
+   ],
+   "occurrences": 9,
+   "lucide": "canonical",
+   "lucideCanonical": "map-pin"
+  },
+  {
+   "name": "map-pinned",
+   "categories": [
+    4,
+    7,
+    12
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "map-pinned"
+  },
+  {
+   "name": "map",
+   "categories": [
+    4,
+    7,
+    11,
+    12,
+    20
+   ],
+   "occurrences": 5,
+   "lucide": "canonical",
+   "lucideCanonical": "map"
+  },
+  {
+   "name": "route",
+   "categories": [
+    4,
+    7
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "route"
+  },
+  {
+   "name": "navigation",
+   "categories": [
+    4,
+    7
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "navigation"
+  },
+  {
+   "name": "warehouse",
+   "categories": [
+    4,
+    11
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "warehouse"
+  },
+  {
+   "name": "container",
+   "categories": [
+    4
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "container"
+  },
+  {
+   "name": "clipboard-list",
+   "categories": [
+    4,
+    5,
+    8,
+    11,
+    14,
+    15
+   ],
+   "occurrences": 6,
+   "lucide": "canonical",
+   "lucideCanonical": "clipboard-list"
+  },
+  {
+   "name": "calendar-check",
+   "categories": [
+    4,
+    5,
+    9,
+    14,
+    20
+   ],
+   "occurrences": 5,
+   "lucide": "canonical",
+   "lucideCanonical": "calendar-check"
+  },
+  {
+   "name": "layout-dashboard",
+   "categories": [
+    5
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "layout-dashboard"
+  },
+  {
+   "name": "layout-grid",
+   "categories": [
+    5
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "layout-grid"
+  },
+  {
+   "name": "layout-list",
+   "categories": [
+    5
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "layout-list"
+  },
+  {
+   "name": "layout-template",
+   "categories": [
+    5
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "layout-template"
+  },
+  {
+   "name": "grid-2x2",
+   "categories": [
+    5
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "grid-2x2"
+  },
+  {
+   "name": "grid-3x3",
+   "categories": [
+    5
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "grid-3x3"
+  },
+  {
+   "name": "columns-2",
+   "categories": [
+    5
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "columns-2"
+  },
+  {
+   "name": "rows-2",
+   "categories": [
+    5
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "rows-2"
+  },
+  {
+   "name": "table",
+   "categories": [
+    5
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "table"
+  },
+  {
+   "name": "table-properties",
+   "categories": [
+    5
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "table-properties"
+  },
+  {
+   "name": "kanban",
+   "categories": [
+    5
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "kanban"
+  },
+  {
+   "name": "panels-top-left",
+   "categories": [
+    5
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "panels-top-left"
+  },
+  {
+   "name": "app-window",
+   "categories": [
+    5
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "app-window"
+  },
+  {
+   "name": "app-window-mac",
+   "categories": [
+    5
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "app-window-mac"
+  },
+  {
+   "name": "monitor-dot",
+   "categories": [
+    5
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "monitor-dot"
+  },
+  {
+   "name": "computer",
+   "categories": [
+    5
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "computer"
+  },
+  {
+   "name": "laptop",
+   "categories": [
+    5,
+    16
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "laptop"
+  },
+  {
+   "name": "tablet",
+   "categories": [
+    5,
+    16
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "tablet"
+  },
+  {
+   "name": "smartphone",
+   "categories": [
+    5,
+    16,
+    23
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "smartphone"
+  },
+  {
+   "name": "chart-bar",
+   "categories": [
+    5,
+    15
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "chart-bar"
+  },
+  {
+   "name": "chart-line",
+   "categories": [
+    5,
+    15,
+    17
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "chart-line"
+  },
+  {
+   "name": "chart-pie",
+   "categories": [
+    5,
+    15
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "chart-pie"
+  },
+  {
+   "name": "chart-area",
+   "categories": [
+    5
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "chart-area"
+  },
+  {
+   "name": "chart-no-axes-column",
+   "categories": [
+    5
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "chart-no-axes-column"
+  },
+  {
+   "name": "chart-no-axes-gantt",
+   "categories": [
+    5
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "chart-no-axes-gantt"
+  },
+  {
+   "name": "chart-scatter",
+   "categories": [
+    5
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "chart-scatter"
+  },
+  {
+   "name": "chart-network",
+   "categories": [
+    5
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "chart-network"
+  },
+  {
+   "name": "chart-spline",
+   "categories": [
+    5
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "chart-spline"
+  },
+  {
+   "name": "trending-up",
+   "categories": [
+    5,
+    15
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "trending-up"
+  },
+  {
+   "name": "trending-down",
+   "categories": [
+    5,
+    15
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "trending-down"
+  },
+  {
+   "name": "activity",
+   "categories": [
+    5,
+    9,
+    17
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "activity"
+  },
+  {
+   "name": "gauge",
+   "categories": [
+    5
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "gauge"
+  },
+  {
+   "name": "gauge-circle",
+   "categories": [
+    5
+   ],
+   "occurrences": 1,
+   "lucide": "alias",
+   "lucideCanonical": "circle-gauge"
+  },
+  {
+   "name": "target",
+   "categories": [
+    5,
+    22
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "target"
+  },
+  {
+   "name": "crosshair",
+   "categories": [
+    5,
+    22
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "crosshair"
+  },
+  {
+   "name": "sigma",
+   "categories": [
+    5
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "sigma"
+  },
+  {
+   "name": "database",
+   "categories": [
+    5,
+    16,
+    17,
+    19
+   ],
+   "occurrences": 4,
+   "lucide": "canonical",
+   "lucideCanonical": "database"
+  },
+  {
+   "name": "database-zap",
+   "categories": [
+    5
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "database-zap"
+  },
+  {
+   "name": "file-chart-column",
+   "categories": [
+    5,
+    15
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "file-chart-column"
+  },
+  {
+   "name": "file-chart-line",
+   "categories": [
+    5
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "file-chart-line"
+  },
+  {
+   "name": "presentation",
+   "categories": [
+    5,
+    8,
+    20
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "presentation"
+  },
+  {
+   "name": "calendar",
+   "categories": [
+    5,
+    6,
+    10,
+    12,
+    14,
+    20,
+    21,
+    22,
+    23
+   ],
+   "occurrences": 9,
+   "lucide": "canonical",
+   "lucideCanonical": "calendar"
+  },
+  {
+   "name": "calendar-days",
+   "categories": [
+    5,
+    6,
+    8,
+    12,
+    20
+   ],
+   "occurrences": 5,
+   "lucide": "canonical",
+   "lucideCanonical": "calendar-days"
+  },
+  {
+   "name": "calendar-clock",
+   "categories": [
+    5,
+    14,
+    20
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "calendar-clock"
+  },
+  {
+   "name": "calendar-plus",
+   "categories": [
+    5,
+    20
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "calendar-plus"
+  },
+  {
+   "name": "calendar-x",
+   "categories": [
+    5,
+    20
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "calendar-x"
+  },
+  {
+   "name": "clipboard-pen",
+   "categories": [
+    5
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "clipboard-pen"
+  },
+  {
+   "name": "list",
+   "categories": [
+    5,
+    6
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "list"
+  },
+  {
+   "name": "list-check",
+   "categories": [
+    5,
+    6
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "list-check"
+  },
+  {
+   "name": "list-todo",
+   "categories": [
+    5
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "list-todo"
+  },
+  {
+   "name": "list-ordered",
+   "categories": [
+    5,
+    6
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "list-ordered"
+  },
+  {
+   "name": "list-plus",
+   "categories": [
+    5
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "list-plus"
+  },
+  {
+   "name": "workflow",
+   "categories": [
+    5,
+    16,
+    17
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "workflow"
+  },
+  {
+   "name": "git-branch",
+   "categories": [
+    5,
+    16
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "git-branch"
+  },
+  {
+   "name": "git-merge",
+   "categories": [
+    5,
+    16
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "git-merge"
+  },
+  {
+   "name": "git-pull-request",
+   "categories": [
+    5,
+    16
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "git-pull-request"
+  },
+  {
+   "name": "folder",
+   "categories": [
+    5,
+    6
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "folder"
+  },
+  {
+   "name": "folder-open",
+   "categories": [
+    5,
+    6
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "folder-open"
+  },
+  {
+   "name": "folder-plus",
+   "categories": [
+    5,
+    6
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "folder-plus"
+  },
+  {
+   "name": "folder-check",
+   "categories": [
+    5
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "folder-check"
+  },
+  {
+   "name": "folder-search",
+   "categories": [
+    5
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "folder-search"
+  },
+  {
+   "name": "notebook",
+   "categories": [
+    5,
+    6,
+    8
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "notebook"
+  },
+  {
+   "name": "book-open",
+   "categories": [
+    5,
+    6,
+    8
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "book-open"
+  },
+  {
+   "name": "newspaper",
+   "categories": [
+    6
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "newspaper"
+  },
+  {
+   "name": "file-text",
+   "categories": [
+    6,
+    11,
+    14
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "file-text"
+  },
+  {
+   "name": "file",
+   "categories": [
+    6
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "file"
+  },
+  {
+   "name": "file-plus",
+   "categories": [
+    6,
+    14
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "file-plus"
+  },
+  {
+   "name": "file-minus",
+   "categories": [
+    6
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "file-minus"
+  },
+  {
+   "name": "file-edit",
+   "categories": [
+    6
+   ],
+   "occurrences": 1,
+   "lucide": "alias",
+   "lucideCanonical": "file-pen"
+  },
+  {
+   "name": "file-check",
+   "categories": [
+    6,
+    14
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "file-check"
+  },
+  {
+   "name": "file-search",
+   "categories": [
+    6,
+    14
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "file-search"
+  },
+  {
+   "name": "file-image",
+   "categories": [
+    6
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "file-image"
+  },
+  {
+   "name": "file-video",
+   "categories": [
+    6
+   ],
+   "occurrences": 1,
+   "lucide": "alias",
+   "lucideCanonical": "file-play"
+  },
+  {
+   "name": "file-audio",
+   "categories": [
+    6
+   ],
+   "occurrences": 1,
+   "lucide": "alias",
+   "lucideCanonical": "file-headphone"
+  },
+  {
+   "name": "file-code",
+   "categories": [
+    6,
+    16
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "file-code"
+  },
+  {
+   "name": "book",
+   "categories": [
+    6,
+    8
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "book"
+  },
+  {
+   "name": "book-text",
+   "categories": [
+    6,
+    8
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "book-text"
+  },
+  {
+   "name": "book-marked",
+   "categories": [
+    6
+   ],
+   "occurrences": 1,
+   "lucide": "alias",
+   "lucideCanonical": "book-bookmark"
+  },
+  {
+   "name": "notebook-pen",
+   "categories": [
+    6,
+    8,
+    17
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "notebook-pen"
+  },
+  {
+   "name": "pen",
+   "categories": [
+    6,
+    8
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "pen"
+  },
+  {
+   "name": "pen-line",
+   "categories": [
+    6
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "pen-line"
+  },
+  {
+   "name": "highlighter",
+   "categories": [
+    6,
+    8
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "highlighter"
+  },
+  {
+   "name": "text",
+   "categories": [
+    6
+   ],
+   "occurrences": 1,
+   "lucide": "alias",
+   "lucideCanonical": "text-align-start"
+  },
+  {
+   "name": "text-cursor",
+   "categories": [
+    6
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "text-cursor"
+  },
+  {
+   "name": "heading",
+   "categories": [
+    6
+   ],
+   "occurrences": 1,
+   "lucide": "alias",
+   "lucideCanonical": "letter-h"
+  },
+  {
+   "name": "quote",
+   "categories": [
+    6
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "quote"
+  },
+  {
+   "name": "blockquote",
+   "categories": [
+    6
+   ],
+   "occurrences": 1,
+   "lucide": "missing",
+   "lucideCanonical": null
+  },
+  {
+   "name": "image",
+   "categories": [
+    6,
+    13,
+    17,
+    18,
+    23
+   ],
+   "occurrences": 5,
+   "lucide": "canonical",
+   "lucideCanonical": "image"
+  },
+  {
+   "name": "images",
+   "categories": [
+    6,
+    13,
+    18
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "images"
+  },
+  {
+   "name": "gallery-horizontal",
+   "categories": [
+    6,
+    18
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "gallery-horizontal"
+  },
+  {
+   "name": "camera",
+   "categories": [
+    6,
+    12,
+    13,
+    18,
+    23
+   ],
+   "occurrences": 5,
+   "lucide": "canonical",
+   "lucideCanonical": "camera"
+  },
+  {
+   "name": "clapperboard",
+   "categories": [
+    6,
+    18,
+    20
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "clapperboard"
+  },
+  {
+   "name": "bookmark-plus",
+   "categories": [
+    6
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "bookmark-plus"
+  },
+  {
+   "name": "search-check",
+   "categories": [
+    7
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "search-check"
+  },
+  {
+   "name": "search-x",
+   "categories": [
+    7
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "search-x"
+  },
+  {
+   "name": "map-pin-plus",
+   "categories": [
+    7
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "map-pin-plus"
+  },
+  {
+   "name": "map-pin-check",
+   "categories": [
+    7
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "map-pin-check"
+  },
+  {
+   "name": "map-pin-house",
+   "categories": [
+    7
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "map-pin-house"
+  },
+  {
+   "name": "map-pin-search",
+   "categories": [
+    7
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "map-pin-search"
+  },
+  {
+   "name": "map-pin-off",
+   "categories": [
+    7
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "map-pin-off"
+  },
+  {
+   "name": "map-pins",
+   "categories": [
+    7
+   ],
+   "occurrences": 1,
+   "lucide": "missing",
+   "lucideCanonical": null
+  },
+  {
+   "name": "navigation-2",
+   "categories": [
+    7
+   ],
+   "occurrences": 1,
+   "lucide": "alias",
+   "lucideCanonical": "navigation-vertical"
+  },
+  {
+   "name": "compass",
+   "categories": [
+    7,
+    11,
+    12
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "compass"
+  },
+  {
+   "name": "locate",
+   "categories": [
+    7
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "locate"
+  },
+  {
+   "name": "locate-fixed",
+   "categories": [
+    7
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "locate-fixed"
+  },
+  {
+   "name": "locate-off",
+   "categories": [
+    7
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "locate-off"
+  },
+  {
+   "name": "route-off",
+   "categories": [
+    7
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "route-off"
+  },
+  {
+   "name": "waypoints",
+   "categories": [
+    7
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "waypoints"
+  },
+  {
+   "name": "earth",
+   "categories": [
+    7,
+    12,
+    21
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "earth"
+  },
+  {
+   "name": "earth-lock",
+   "categories": [
+    7
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "earth-lock"
+  },
+  {
+   "name": "building",
+   "categories": [
+    7,
+    11,
+    14,
+    15
+   ],
+   "occurrences": 4,
+   "lucide": "canonical",
+   "lucideCanonical": "building"
+  },
+  {
+   "name": "map-plus",
+   "categories": [
+    7
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "map-plus"
+  },
+  {
+   "name": "map-minus",
+   "categories": [
+    7
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "map-minus"
+  },
+  {
+   "name": "signpost",
+   "categories": [
+    7
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "signpost"
+  },
+  {
+   "name": "signpost-big",
+   "categories": [
+    7
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "signpost-big"
+  },
+  {
+   "name": "plane",
+   "categories": [
+    7,
+    12
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "plane"
+  },
+  {
+   "name": "car",
+   "categories": [
+    7,
+    11,
+    12
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "car"
+  },
+  {
+   "name": "bike",
+   "categories": [
+    7,
+    10,
+    12
+   ],
+   "occurrences": 3,
+   "lucide": "alias",
+   "lucideCanonical": "person-cycling"
+  },
+  {
+   "name": "bus",
+   "categories": [
+    7,
+    12
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "bus"
+  },
+  {
+   "name": "train",
+   "categories": [
+    7
+   ],
+   "occurrences": 1,
+   "lucide": "alias",
+   "lucideCanonical": "tram-front"
+  },
+  {
+   "name": "ship",
+   "categories": [
+    7,
+    12
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "ship"
+  },
+  {
+   "name": "footprints",
+   "categories": [
+    7
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "footprints"
+  },
+  {
+   "name": "graduation-cap",
+   "categories": [
+    8,
+    14
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "graduation-cap"
+  },
+  {
+   "name": "school",
+   "categories": [
+    8
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "school"
+  },
+  {
+   "name": "university",
+   "categories": [
+    8
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "university"
+  },
+  {
+   "name": "library",
+   "categories": [
+    8
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "library"
+  },
+  {
+   "name": "library-big",
+   "categories": [
+    8
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "library-big"
+  },
+  {
+   "name": "book-open-check",
+   "categories": [
+    8
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "book-open-check"
+  },
+  {
+   "name": "book-plus",
+   "categories": [
+    8
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "book-plus"
+  },
+  {
+   "name": "book-search",
+   "categories": [
+    8
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "book-search"
+  },
+  {
+   "name": "notebook-tabs",
+   "categories": [
+    8
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "notebook-tabs"
+  },
+  {
+   "name": "pencil-ruler",
+   "categories": [
+    8
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "pencil-ruler"
+  },
+  {
+   "name": "eraser",
+   "categories": [
+    8
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "eraser"
+  },
+  {
+   "name": "microscope",
+   "categories": [
+    8,
+    9
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "microscope"
+  },
+  {
+   "name": "atom",
+   "categories": [
+    8,
+    17
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "atom"
+  },
+  {
+   "name": "brain",
+   "categories": [
+    8,
+    9,
+    17
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "brain"
+  },
+  {
+   "name": "dna",
+   "categories": [
+    8,
+    9
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "dna"
+  },
+  {
+   "name": "flask-conical",
+   "categories": [
+    8
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "flask-conical"
+  },
+  {
+   "name": "test-tube",
+   "categories": [
+    8
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "test-tube"
+  },
+  {
+   "name": "projector",
+   "categories": [
+    8,
+    20
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "projector"
+  },
+  {
+   "name": "lectern",
+   "categories": [
+    8
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "lectern"
+  },
+  {
+   "name": "certificate",
+   "categories": [
+    8
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "certificate"
+  },
+  {
+   "name": "medal",
+   "categories": [
+    8,
+    20,
+    22
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "medal"
+  },
+  {
+   "name": "trophy",
+   "categories": [
+    8,
+    20,
+    22
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "trophy"
+  },
+  {
+   "name": "heart-pulse",
+   "categories": [
+    9
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "heart-pulse"
+  },
+  {
+   "name": "stethoscope",
+   "categories": [
+    9
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "stethoscope"
+  },
+  {
+   "name": "hospital",
+   "categories": [
+    9
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "hospital"
+  },
+  {
+   "name": "ambulance",
+   "categories": [
+    9
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "ambulance"
+  },
+  {
+   "name": "syringe",
+   "categories": [
+    9
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "syringe"
+  },
+  {
+   "name": "pill",
+   "categories": [
+    9
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "pill"
+  },
+  {
+   "name": "pill-bottle",
+   "categories": [
+    9
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "pill-bottle"
+  },
+  {
+   "name": "tablets",
+   "categories": [
+    9
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "tablets"
+  },
+  {
+   "name": "bandage",
+   "categories": [
+    9
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "bandage"
+  },
+  {
+   "name": "briefcase-medical",
+   "categories": [
+    9
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "briefcase-medical"
+  },
+  {
+   "name": "cross",
+   "categories": [
+    9
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "cross"
+  },
+  {
+   "name": "clipboard-plus",
+   "categories": [
+    9
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "clipboard-plus"
+  },
+  {
+   "name": "clipboard-pulse",
+   "categories": [
+    9
+   ],
+   "occurrences": 1,
+   "lucide": "missing",
+   "lucideCanonical": null
+  },
+  {
+   "name": "thermometer",
+   "categories": [
+    9
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "thermometer"
+  },
+  {
+   "name": "thermometer-sun",
+   "categories": [
+    9
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "thermometer-sun"
+  },
+  {
+   "name": "thermometer-snowflake",
+   "categories": [
+    9
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "thermometer-snowflake"
+  },
+  {
+   "name": "bone",
+   "categories": [
+    9
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "bone"
+  },
+  {
+   "name": "virus",
+   "categories": [
+    9
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "virus"
+  },
+  {
+   "name": "germ",
+   "categories": [
+    9
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "germ"
+  },
+  {
+   "name": "scan-heart",
+   "categories": [
+    9
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "scan-heart"
+  },
+  {
+   "name": "bed",
+   "categories": [
+    9,
+    11,
+    12
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "bed"
+  },
+  {
+   "name": "accessibility",
+   "categories": [
+    9
+   ],
+   "occurrences": 1,
+   "lucide": "alias",
+   "lucideCanonical": "person-wheelchair-mobility"
+  },
+  {
+   "name": "shield-plus",
+   "categories": [
+    9
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "shield-plus"
+  },
+  {
+   "name": "utensils",
+   "categories": [
+    10
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "utensils"
+  },
+  {
+   "name": "utensils-crossed",
+   "categories": [
+    10
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "utensils-crossed"
+  },
+  {
+   "name": "chef-hat",
+   "categories": [
+    10
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "chef-hat"
+  },
+  {
+   "name": "cooking-pot",
+   "categories": [
+    10
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "cooking-pot"
+  },
+  {
+   "name": "soup",
+   "categories": [
+    10
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "soup"
+  },
+  {
+   "name": "pizza",
+   "categories": [
+    10
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "pizza"
+  },
+  {
+   "name": "sandwich",
+   "categories": [
+    10
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "sandwich"
+  },
+  {
+   "name": "beef",
+   "categories": [
+    10
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "beef"
+  },
+  {
+   "name": "fish",
+   "categories": [
+    10
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "fish"
+  },
+  {
+   "name": "salad",
+   "categories": [
+    10
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "salad"
+  },
+  {
+   "name": "apple",
+   "categories": [
+    10
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "apple"
+  },
+  {
+   "name": "carrot",
+   "categories": [
+    10
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "carrot"
+  },
+  {
+   "name": "milk",
+   "categories": [
+    10
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "milk"
+  },
+  {
+   "name": "coffee",
+   "categories": [
+    10
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "coffee"
+  },
+  {
+   "name": "cup-soda",
+   "categories": [
+    10
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "cup-soda"
+  },
+  {
+   "name": "wine",
+   "categories": [
+    10
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "wine"
+  },
+  {
+   "name": "beer",
+   "categories": [
+    10
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "beer"
+  },
+  {
+   "name": "glass-water",
+   "categories": [
+    10
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "glass-water"
+  },
+  {
+   "name": "cake",
+   "categories": [
+    10
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "cake"
+  },
+  {
+   "name": "ice-cream",
+   "categories": [
+    10
+   ],
+   "occurrences": 1,
+   "lucide": "alias",
+   "lucideCanonical": "ice-cream-cone"
+  },
+  {
+   "name": "cookie",
+   "categories": [
+    10
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "cookie"
+  },
+  {
+   "name": "house",
+   "categories": [
+    11,
+    21,
+    23
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "house"
+  },
+  {
+   "name": "houses",
+   "categories": [
+    11
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "houses"
+  },
+  {
+   "name": "building-2",
+   "categories": [
+    11,
+    14
+   ],
+   "occurrences": 2,
+   "lucide": "alias",
+   "lucideCanonical": "building-complex"
+  },
+  {
+   "name": "building-3",
+   "categories": [
+    11
+   ],
+   "occurrences": 1,
+   "lucide": "missing",
+   "lucideCanonical": null
+  },
+  {
+   "name": "building-4",
+   "categories": [
+    11
+   ],
+   "occurrences": 1,
+   "lucide": "missing",
+   "lucideCanonical": null
+  },
+  {
+   "name": "door-open",
+   "categories": [
+    11
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "door-open"
+  },
+  {
+   "name": "door-closed",
+   "categories": [
+    11
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "door-closed"
+  },
+  {
+   "name": "bed-double",
+   "categories": [
+    11,
+    12
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "bed-double"
+  },
+  {
+   "name": "bath",
+   "categories": [
+    11
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "bath"
+  },
+  {
+   "name": "bathroom",
+   "categories": [
+    11
+   ],
+   "occurrences": 1,
+   "lucide": "missing",
+   "lucideCanonical": null
+  },
+  {
+   "name": "sofa",
+   "categories": [
+    11
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "sofa"
+  },
+  {
+   "name": "armchair",
+   "categories": [
+    11
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "armchair"
+  },
+  {
+   "name": "lamp",
+   "categories": [
+    11
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "lamp"
+  },
+  {
+   "name": "ruler",
+   "categories": [
+    11
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "ruler"
+  },
+  {
+   "name": "car-front",
+   "categories": [
+    11,
+    12
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "car-front"
+  },
+  {
+   "name": "parking-square",
+   "categories": [
+    11
+   ],
+   "occurrences": 1,
+   "lucide": "alias",
+   "lucideCanonical": "square-letter-p"
+  },
+  {
+   "name": "trees",
+   "categories": [
+    11
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "trees"
+  },
+  {
+   "name": "trees-icon",
+   "categories": [
+    11
+   ],
+   "occurrences": 1,
+   "lucide": "missing",
+   "lucideCanonical": null
+  },
+  {
+   "name": "fence",
+   "categories": [
+    11
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "fence"
+  },
+  {
+   "name": "hammer",
+   "categories": [
+    11,
+    16
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "hammer"
+  },
+  {
+   "name": "plane-takeoff",
+   "categories": [
+    12
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "plane-takeoff"
+  },
+  {
+   "name": "plane-landing",
+   "categories": [
+    12
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "plane-landing"
+  },
+  {
+   "name": "luggage",
+   "categories": [
+    12
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "luggage"
+  },
+  {
+   "name": "backpack",
+   "categories": [
+    12
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "backpack"
+  },
+  {
+   "name": "briefcase",
+   "categories": [
+    12,
+    14
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "briefcase"
+  },
+  {
+   "name": "hotel",
+   "categories": [
+    12
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "hotel"
+  },
+  {
+   "name": "tent",
+   "categories": [
+    12
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "tent"
+  },
+  {
+   "name": "tent-tree",
+   "categories": [
+    12
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "tent-tree"
+  },
+  {
+   "name": "ship-wheel",
+   "categories": [
+    12
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "ship-wheel"
+  },
+  {
+   "name": "train-front",
+   "categories": [
+    12
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "train-front"
+  },
+  {
+   "name": "fuel",
+   "categories": [
+    12
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "fuel"
+  },
+  {
+   "name": "ticket-check",
+   "categories": [
+    12,
+    20
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "ticket-check"
+  },
+  {
+   "name": "cloud",
+   "categories": [
+    12,
+    16
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "cloud"
+  },
+  {
+   "name": "cloud-sun",
+   "categories": [
+    12
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "cloud-sun"
+  },
+  {
+   "name": "mountain",
+   "categories": [
+    12
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "mountain"
+  },
+  {
+   "name": "mountain-snow",
+   "categories": [
+    12
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "mountain-snow"
+  },
+  {
+   "name": "palmtree",
+   "categories": [
+    12
+   ],
+   "occurrences": 1,
+   "lucide": "alias",
+   "lucideCanonical": "tree-palm"
+  },
+  {
+   "name": "binoculars",
+   "categories": [
+    12
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "binoculars"
+  },
+  {
+   "name": "passport",
+   "categories": [
+    12
+   ],
+   "occurrences": 1,
+   "lucide": "missing",
+   "lucideCanonical": null
+  },
+  {
+   "name": "user-round-search",
+   "categories": [
+    13
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "user-round-search"
+  },
+  {
+   "name": "heart-crack",
+   "categories": [
+    13
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "heart-crack"
+  },
+  {
+   "name": "thumbs-up",
+   "categories": [
+    13
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "thumbs-up"
+  },
+  {
+   "name": "thumbs-down",
+   "categories": [
+    13
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "thumbs-down"
+  },
+  {
+   "name": "hash",
+   "categories": [
+    13
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "hash"
+  },
+  {
+   "name": "hashtag",
+   "categories": [
+    13
+   ],
+   "occurrences": 1,
+   "lucide": "missing",
+   "lucideCanonical": null
+  },
+  {
+   "name": "flag",
+   "categories": [
+    13
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "flag"
+  },
+  {
+   "name": "flag-triangle-right",
+   "categories": [
+    13
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "flag-triangle-right"
+  },
+  {
+   "name": "link",
+   "categories": [
+    13
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "link"
+  },
+  {
+   "name": "link-2",
+   "categories": [
+    13
+   ],
+   "occurrences": 1,
+   "lucide": "alias",
+   "lucideCanonical": "link-horizontal"
+  },
+  {
+   "name": "briefcase-business",
+   "categories": [
+    14
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "briefcase-business"
+  },
+  {
+   "name": "file-user",
+   "categories": [
+    14
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "file-user"
+  },
+  {
+   "name": "clock-3",
+   "categories": [
+    14
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "clock-3"
+  },
+  {
+   "name": "handshake",
+   "categories": [
+    14,
+    15,
+    21
+   ],
+   "occurrences": 3,
+   "lucide": "canonical",
+   "lucideCanonical": "handshake"
+  },
+  {
+   "name": "arrow-left-right",
+   "categories": [
+    15
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "arrow-left-right"
+  },
+  {
+   "name": "scale",
+   "categories": [
+    15
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "scale"
+  },
+  {
+   "name": "file-spreadsheet",
+   "categories": [
+    15
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "file-spreadsheet"
+  },
+  {
+   "name": "code",
+   "categories": [
+    16,
+    17
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "code"
+  },
+  {
+   "name": "code-2",
+   "categories": [
+    16
+   ],
+   "occurrences": 1,
+   "lucide": "alias",
+   "lucideCanonical": "code-xml"
+  },
+  {
+   "name": "code-xml",
+   "categories": [
+    16
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "code-xml"
+  },
+  {
+   "name": "terminal",
+   "categories": [
+    16,
+    17
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "terminal"
+  },
+  {
+   "name": "terminal-square",
+   "categories": [
+    16
+   ],
+   "occurrences": 1,
+   "lucide": "alias",
+   "lucideCanonical": "square-terminal"
+  },
+  {
+   "name": "braces",
+   "categories": [
+    16
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "braces"
+  },
+  {
+   "name": "brackets",
+   "categories": [
+    16
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "brackets"
+  },
+  {
+   "name": "parentheses",
+   "categories": [
+    16
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "parentheses"
+  },
+  {
+   "name": "binary",
+   "categories": [
+    16
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "binary"
+  },
+  {
+   "name": "database-backup",
+   "categories": [
+    16
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "database-backup"
+  },
+  {
+   "name": "server",
+   "categories": [
+    16,
+    19
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "server"
+  },
+  {
+   "name": "server-cog",
+   "categories": [
+    16
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "server-cog"
+  },
+  {
+   "name": "server-crash",
+   "categories": [
+    16
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "server-crash"
+  },
+  {
+   "name": "server-off",
+   "categories": [
+    16
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "server-off"
+  },
+  {
+   "name": "cloud-upload",
+   "categories": [
+    16
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "cloud-upload"
+  },
+  {
+   "name": "cloud-download",
+   "categories": [
+    16
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "cloud-download"
+  },
+  {
+   "name": "cloud-check",
+   "categories": [
+    16
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "cloud-check"
+  },
+  {
+   "name": "cloud-cog",
+   "categories": [
+    16
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "cloud-cog"
+  },
+  {
+   "name": "cloud-off",
+   "categories": [
+    16
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "cloud-off"
+  },
+  {
+   "name": "git-commit",
+   "categories": [
+    16
+   ],
+   "occurrences": 1,
+   "lucide": "alias",
+   "lucideCanonical": "git-commit-horizontal"
+  },
+  {
+   "name": "github",
+   "categories": [
+    16
+   ],
+   "occurrences": 1,
+   "lucide": "missing",
+   "lucideCanonical": null
+  },
+  {
+   "name": "gitlab",
+   "categories": [
+    16
+   ],
+   "occurrences": 1,
+   "lucide": "missing",
+   "lucideCanonical": null
+  },
+  {
+   "name": "network",
+   "categories": [
+    16,
+    17
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "network"
+  },
+  {
+   "name": "network-off",
+   "categories": [
+    16
+   ],
+   "occurrences": 1,
+   "lucide": "missing",
+   "lucideCanonical": null
+  },
+  {
+   "name": "webhook",
+   "categories": [
+    16
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "webhook"
+  },
+  {
+   "name": "api",
+   "categories": [
+    16
+   ],
+   "occurrences": 1,
+   "lucide": "missing",
+   "lucideCanonical": null
+  },
+  {
+   "name": "blocks",
+   "categories": [
+    16
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "blocks"
+  },
+  {
+   "name": "cpu",
+   "categories": [
+    16,
+    17
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "cpu"
+  },
+  {
+   "name": "gpu",
+   "categories": [
+    16
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "gpu"
+  },
+  {
+   "name": "memory-stick",
+   "categories": [
+    16
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "memory-stick"
+  },
+  {
+   "name": "hard-drive",
+   "categories": [
+    16
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "hard-drive"
+  },
+  {
+   "name": "keyboard",
+   "categories": [
+    16
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "keyboard"
+  },
+  {
+   "name": "mouse",
+   "categories": [
+    16
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "mouse"
+  },
+  {
+   "name": "bug",
+   "categories": [
+    16
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "bug"
+  },
+  {
+   "name": "bug-off",
+   "categories": [
+    16
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "bug-off"
+  },
+  {
+   "name": "wrench",
+   "categories": [
+    16
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "wrench"
+  },
+  {
+   "name": "command",
+   "categories": [
+    16
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "command"
+  },
+  {
+   "name": "bot",
+   "categories": [
+    17
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "bot"
+  },
+  {
+   "name": "brain-circuit",
+   "categories": [
+    17
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "brain-circuit"
+  },
+  {
+   "name": "nodes",
+   "categories": [
+    17
+   ],
+   "occurrences": 1,
+   "lucide": "missing",
+   "lucideCanonical": null
+  },
+  {
+   "name": "orbit",
+   "categories": [
+    17
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "orbit"
+  },
+  {
+   "name": "audio-lines",
+   "categories": [
+    17,
+    18
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "audio-lines"
+  },
+  {
+   "name": "image-plus",
+   "categories": [
+    17,
+    18
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "image-plus"
+  },
+  {
+   "name": "image-sparkles",
+   "categories": [
+    17,
+    18
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "image-sparkles"
+  },
+  {
+   "name": "scan-search",
+   "categories": [
+    17
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "scan-search"
+  },
+  {
+   "name": "zap",
+   "categories": [
+    17,
+    22
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "zap"
+  },
+  {
+   "name": "zap-off",
+   "categories": [
+    17
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "zap-off"
+  },
+  {
+   "name": "rocket",
+   "categories": [
+    17,
+    22
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "rocket"
+  },
+  {
+   "name": "lightbulb",
+   "categories": [
+    17
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "lightbulb"
+  },
+  {
+   "name": "lightbulb-off",
+   "categories": [
+    17
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "lightbulb-off"
+  },
+  {
+   "name": "camera-off",
+   "categories": [
+    18
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "camera-off"
+  },
+  {
+   "name": "aperture",
+   "categories": [
+    18
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "aperture"
+  },
+  {
+   "name": "image-minus",
+   "categories": [
+    18
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "image-minus"
+  },
+  {
+   "name": "image-down",
+   "categories": [
+    18
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "image-down"
+  },
+  {
+   "name": "image-up",
+   "categories": [
+    18
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "image-up"
+  },
+  {
+   "name": "image-crop",
+   "categories": [
+    18
+   ],
+   "occurrences": 1,
+   "lucide": "missing",
+   "lucideCanonical": null
+  },
+  {
+   "name": "image-play",
+   "categories": [
+    18
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "image-play"
+  },
+  {
+   "name": "gallery-vertical",
+   "categories": [
+    18
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "gallery-vertical"
+  },
+  {
+   "name": "film",
+   "categories": [
+    18
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "film"
+  },
+  {
+   "name": "videotape",
+   "categories": [
+    18
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "videotape"
+  },
+  {
+   "name": "play",
+   "categories": [
+    18
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "play"
+  },
+  {
+   "name": "pause",
+   "categories": [
+    18
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "pause"
+  },
+  {
+   "name": "circle-play",
+   "categories": [
+    18
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "circle-play"
+  },
+  {
+   "name": "circle-pause",
+   "categories": [
+    18
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "circle-pause"
+  },
+  {
+   "name": "volume",
+   "categories": [
+    18
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "volume"
+  },
+  {
+   "name": "volume-1",
+   "categories": [
+    18
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "volume-1"
+  },
+  {
+   "name": "volume-2",
+   "categories": [
+    18,
+    23
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "volume-2"
+  },
+  {
+   "name": "volume-x",
+   "categories": [
+    18
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "volume-x"
+  },
+  {
+   "name": "music",
+   "categories": [
+    18
+   ],
+   "occurrences": 1,
+   "lucide": "alias",
+   "lucideCanonical": "eighth-notes"
+  },
+  {
+   "name": "music-2",
+   "categories": [
+    18
+   ],
+   "occurrences": 1,
+   "lucide": "alias",
+   "lucideCanonical": "eighth-note"
+  },
+  {
+   "name": "crop",
+   "categories": [
+    18
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "crop"
+  },
+  {
+   "name": "focus",
+   "categories": [
+    18
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "focus"
+  },
+  {
+   "name": "file-lock",
+   "categories": [
+    19
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "file-lock"
+  },
+  {
+   "name": "folder-lock",
+   "categories": [
+    19
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "folder-lock"
+  },
+  {
+   "name": "globe-lock",
+   "categories": [
+    19
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "globe-lock"
+  },
+  {
+   "name": "wifi",
+   "categories": [
+    19,
+    23
+   ],
+   "occurrences": 2,
+   "lucide": "canonical",
+   "lucideCanonical": "wifi"
+  },
+  {
+   "name": "wifi-off",
+   "categories": [
+    19
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "wifi-off"
+  },
+  {
+   "name": "vpn",
+   "categories": [
+    19
+   ],
+   "occurrences": 1,
+   "lucide": "missing",
+   "lucideCanonical": null
+  },
+  {
+   "name": "alarm-clock",
+   "categories": [
+    20
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "alarm-clock"
+  },
+  {
+   "name": "ticket-percent",
+   "categories": [
+    20
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "ticket-percent"
+  },
+  {
+   "name": "scan-qr-code",
+   "categories": [
+    20
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "scan-qr-code"
+  },
+  {
+   "name": "party-popper",
+   "categories": [
+    20
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "party-popper"
+  },
+  {
+   "name": "mic-vocal",
+   "categories": [
+    20
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "mic-vocal"
+  },
+  {
+   "name": "hand-heart",
+   "categories": [
+    21
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "hand-heart"
+  },
+  {
+   "name": "hand-helping",
+   "categories": [
+    21
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "hand-helping"
+  },
+  {
+   "name": "home",
+   "categories": [
+    21,
+    23
+   ],
+   "occurrences": 2,
+   "lucide": "alias",
+   "lucideCanonical": "house"
+  },
+  {
+   "name": "donate",
+   "categories": [
+    21
+   ],
+   "occurrences": 1,
+   "lucide": "missing",
+   "lucideCanonical": null
+  },
+  {
+   "name": "leaf",
+   "categories": [
+    21
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "leaf"
+  },
+  {
+   "name": "sprout",
+   "categories": [
+    21
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "sprout"
+  },
+  {
+   "name": "tree-deciduous",
+   "categories": [
+    21
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "tree-deciduous"
+  },
+  {
+   "name": "droplets",
+   "categories": [
+    21
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "droplets"
+  },
+  {
+   "name": "droplet",
+   "categories": [
+    21
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "droplet"
+  },
+  {
+   "name": "hand",
+   "categories": [
+    21
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "hand"
+  },
+  {
+   "name": "gamepad",
+   "categories": [
+    22
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "gamepad"
+  },
+  {
+   "name": "gamepad-2",
+   "categories": [
+    22
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "gamepad-2"
+  },
+  {
+   "name": "gamepad-directional",
+   "categories": [
+    22
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "gamepad-directional"
+  },
+  {
+   "name": "joystick",
+   "categories": [
+    22
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "joystick"
+  },
+  {
+   "name": "swords",
+   "categories": [
+    22
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "swords"
+  },
+  {
+   "name": "flame",
+   "categories": [
+    22
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "flame"
+  },
+  {
+   "name": "skull",
+   "categories": [
+    22
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "skull"
+  },
+  {
+   "name": "ghost",
+   "categories": [
+    22
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "ghost"
+  },
+  {
+   "name": "dice-1",
+   "categories": [
+    22
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "dice-1"
+  },
+  {
+   "name": "dice-2",
+   "categories": [
+    22
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "dice-2"
+  },
+  {
+   "name": "dice-3",
+   "categories": [
+    22
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "dice-3"
+  },
+  {
+   "name": "dice-4",
+   "categories": [
+    22
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "dice-4"
+  },
+  {
+   "name": "dice-5",
+   "categories": [
+    22
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "dice-5"
+  },
+  {
+   "name": "dice-6",
+   "categories": [
+    22
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "dice-6"
+  },
+  {
+   "name": "dices",
+   "categories": [
+    22
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "dices"
+  },
+  {
+   "name": "chess-king",
+   "categories": [
+    22
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "chess-king"
+  },
+  {
+   "name": "chess-queen",
+   "categories": [
+    22
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "chess-queen"
+  },
+  {
+   "name": "chess-bishop",
+   "categories": [
+    22
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "chess-bishop"
+  },
+  {
+   "name": "chess-knight",
+   "categories": [
+    22
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "chess-knight"
+  },
+  {
+   "name": "chess-rook",
+   "categories": [
+    22
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "chess-rook"
+  },
+  {
+   "name": "chess-pawn",
+   "categories": [
+    22
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "chess-pawn"
+  },
+  {
+   "name": "podium",
+   "categories": [
+    22
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "podium"
+  },
+  {
+   "name": "bluetooth",
+   "categories": [
+    23
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "bluetooth"
+  },
+  {
+   "name": "battery",
+   "categories": [
+    23
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "battery"
+  },
+  {
+   "name": "battery-charging",
+   "categories": [
+    23
+   ],
+   "occurrences": 1,
+   "lucide": "canonical",
+   "lucideCanonical": "battery-charging"
+  }
+ ]
+}

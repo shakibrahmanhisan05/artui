@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"train-front","parts":[{"id":"tr","o":[12,18],"els":[{"r":"s","d":"M5 8A4.8 4.8 0 0 1 9.8 3.2h4.4A4.8 4.8 0 0 1 19 8v7.6a2.6 2.6 0 0 1-2.6 2.6H7.6A2.6 2.6 0 0 1 5 15.6z"},{"r":"d","d":"M5 11.2h14"},{"r":"d","d":"M8.6 14.8h.01"},{"r":"d","d":"M15.4 14.8h.01"},{"r":"d","d":"M12 3.2v8"},{"r":"l","d":"M7.6 21.2l1.6-3"},{"r":"l","d":"M16.4 21.2l-1.6-3"}]}],"motion":{"trigger":"hover","concept":"Train approaches: a short surge toward the viewer and settle, with a two-tone horn.","tracks":[{"p":"tr","at":0,"seq":[{"ms":140,"to":{"s":1.06},"e":"out"},{"k":300,"c":13}]}],"dur":791},"sound":[{"v":"digital","at":0,"f":311,"n":[0,4],"d":120,"g":0.2}]};
+export default def;

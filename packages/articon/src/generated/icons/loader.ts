@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"loader","parts":[{"id":"sp","o":[12,12],"els":[{"r":"l","d":"M12 7.8L12 3.2"},{"r":"l","d":"M14.97 9.03L18.223 5.777"},{"r":"l","d":"M16.2 12L20.8 12"},{"r":"l","d":"M14.97 14.97L18.223 18.223"},{"r":"l","d":"M12 16.2L12 20.8"},{"r":"l","d":"M9.03 14.97L5.777 18.223"},{"r":"l","d":"M7.8 12L3.2 12"},{"r":"l","d":"M9.03 9.03L5.777 5.777"}]}],"motion":{"trigger":"hover","concept":"Spokes advance exactly one step (45°) per play — a single tick of progress; call play() repeatedly for indeterminate loading.","tracks":[{"p":"sp","at":0,"seq":[{"ms":460,"to":{"r":45},"e":"mech"}],"sym":45}],"dur":460},"sound":[{"v":"tick","at":420,"f":2600,"d":30,"g":0.2}]};
+export default def;

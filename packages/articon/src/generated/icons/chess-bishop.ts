@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"chess-bishop","parts":[{"id":"pc","o":[12,20.6],"els":[{"r":"s","d":"M12 3.4c2.6 2.2 4 4.4 4 6.6a4 4 0 0 1-8 0c0-2.2 1.4-4.4 4-6.6z"},{"r":"s","d":"M9.4 14l-.8 3.6h6.8l-.8-3.6z"},{"r":"s","d":"M7.4 17.6h9.2a1.2 1.2 0 0 1 1.2 1.2v0.6a1.2 1.2 0 0 1 -1.2 1.2h-9.2a1.2 1.2 0 0 1 -1.2 -1.2v-0.6a1.2 1.2 0 0 1 1.2 -1.2Z"},{"r":"d","d":"M12.8 6.8l-2 2"},{"r":"d","d":"M8.6 14h6.8"}]}],"motion":{"trigger":"hover","concept":"Bishop glides along its diagonal and sets down.","tracks":[{"p":"pc","at":0,"seq":[{"ms":140,"to":{"x":1,"y":-1},"e":"out"},{"ms":110,"to":{},"e":"in"},{"k":520,"c":19}]}],"dur":674},"sound":[{"v":"wood","at":250,"f":360,"d":60,"g":0.32}]};
+export default def;

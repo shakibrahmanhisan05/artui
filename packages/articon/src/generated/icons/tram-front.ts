@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"tram-front","parts":[{"id":"tram","o":[12,18],"els":[{"r":"s","d":"M7.6 4.6h8.8a2.6 2.6 0 0 1 2.6 2.6v8.4a2.6 2.6 0 0 1 -2.6 2.6h-8.8a2.6 2.6 0 0 1 -2.6 -2.6v-8.4a2.6 2.6 0 0 1 2.6 -2.6Z"},{"r":"d","d":"M5 10.6h14"},{"r":"d","d":"M8.6 15h.01"},{"r":"d","d":"M15.4 15h.01"},{"r":"l","d":"M9 4.6l3-2 3 2"},{"r":"l","d":"M7.6 21.2l1.6-3"},{"r":"l","d":"M16.4 21.2l-1.6-3"}]}],"motion":{"trigger":"hover","concept":"Tram sways gently on its rails while the bell rings once.","tracks":[{"p":"tram","at":0,"seq":[{"ms":120,"to":{"r":-3},"e":"out"},{"ms":120,"to":{"r":2},"e":"out"},{"k":260,"c":13}]}],"dur":829},"sound":[{"v":"metal","at":0,"f":1760,"d":260,"g":0.22}]};
+export default def;

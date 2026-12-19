@@ -27,19 +27,19 @@ Phase 0 fills the **Exact** column after `npm view`; this table is the one part 
 
 | Tool | Constraint | Source | Exact (Phase 0) |
 |---|---|---|---|
-| Node | 24 LTS (verify) | ADR-15 | _Phase 0 fills_ |
-| pnpm | 10.x (verify) | ADR-15 | _Phase 0 fills_ |
-| TypeScript | ^7.0.2 in packages (from zips); `apps/web` may pin 5.9 if `astro check` needs it | §D1/§D2, DIGEST-FIX-2 | _Phase 0 fills_ |
-| React / React DOM | ^19.3.1 (from zips) | §D2 | _Phase 0 fills_ |
-| Astro | 6.x (verify) + `@astrojs/react`, `@astrojs/mdx` | ADR-01 | _Phase 0 fills_ |
-| esbuild / tsx / vitest | ^0.28.2 / ^4.23.15 / ^5.1.2 (from zips) | §D1 | _Phase 0 fills_ |
-| Wrangler | 4.x (verify) | ADR-02 | _Phase 0 fills_ |
-| Convex | latest (verify) + `@convex-dev/rate-limiter` | ADR-09 | _Phase 0 fills_ |
-| MCP SDK | `@modelcontextprotocol/sdk` latest 1.x (verify) | ADR-07 | _Phase 0 fills_ |
-| Satori / resvg-js | latest (verify) | ADR-11 | _Phase 0 fills_ |
-| Lenis | latest (verify) | ADR-04 | _Phase 0 fills_ |
-| Playwright | latest (Chromium, WebKit, Firefox) | ADR-13 | _Phase 0 fills_ |
-| Changesets | latest | ADR-13 | _Phase 0 fills_ |
+| Node | 24 LTS (verify) | ADR-15 | 24.24.0 (24 = maintenance LTS; 26.15.1 is active LTS) — CI via `.nvmrc` 24 · checked 20 Dec 2026 |
+| pnpm | 10.x (verify) | ADR-15 | 10.34.10 (`packageManager`; pnpm 12.30.1 exists, spec keeps 10.x) |
+| TypeScript | ^7.0.2 in packages (from zips); `apps/web` may pin 5.9 if `astro check` needs it | §D1/§D2, DIGEST-FIX-2 | 7.1.2 (packages) |
+| React / React DOM | ^19.3.1 (from zips) | §D2 | 19.3.1 / 19.3.1 |
+| Astro | 6.x (verify) + `@astrojs/react`, `@astrojs/mdx` | ADR-01 | astro 6.4.8 + @astrojs/react 5.0.7 + @astrojs/mdx 6.0.3 + @astrojs/sitemap 3.7.8 (Astro 7.5.2 is latest; ⟦ASK: astro_major⟧) |
+| esbuild / tsx / vitest | ^0.28.2 / ^4.23.15 / ^5.1.2 (from zips) | §D1 | 0.28.2 / 4.23.16 / 5.1.2 (jsdom pinned 31.2.0, see PROGRESS Verify notes) |
+| Wrangler | 4.x (verify) | ADR-02 | 4.176.0 |
+| Convex | latest (verify) + `@convex-dev/rate-limiter` | ADR-09 | convex 1.52.0 + @convex-dev/rate-limiter 0.5.0 |
+| MCP SDK | `@modelcontextprotocol/sdk` latest 1.x (verify) | ADR-07 | @modelcontextprotocol/sdk 1.32.3 |
+| Satori / resvg-js | latest (verify) | ADR-11 | satori 0.67.1 / @resvg/resvg-js 2.6.2 |
+| Lenis | latest (verify) | ADR-04 | 1.3.32 |
+| Playwright | latest (Chromium, WebKit, Firefox) | ADR-13 | playwright / @playwright/test 1.66.1 · @axe-core/playwright 4.14.1 · @lhci/cli 0.18.0 |
+| Changesets | latest | ADR-13 | @changesets/cli 3.2.0 (config schema 4.1.0) |
 
 ## 4. Commands (root; pnpm)
 | Task | Command |

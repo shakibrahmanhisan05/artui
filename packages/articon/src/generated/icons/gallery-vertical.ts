@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"gallery-vertical","parts":[{"id":"sides","o":[12,12],"els":[{"r":"l","d":"M5 2.6h14"},{"r":"l","d":"M5 21.4h14"}]},{"id":"card","o":[12,12],"els":[{"r":"s","d":"M5.6 6.4h12.8a2 2 0 0 1 2 2v7.2a2 2 0 0 1 -2 2h-12.8a2 2 0 0 1 -2 -2v-7.2a2 2 0 0 1 2 -2Z"}]}],"motion":{"trigger":"hover","concept":"Feed scrolls: the card slides up toward the next item and springs back.","tracks":[{"p":"card","at":0,"seq":[{"ms":150,"to":{"y":-2.2},"e":"out"},{"k":260,"c":14}]}],"dur":730},"sound":[{"v":"air","at":0,"f":1800,"f2":900,"d":130,"g":0.18}]};
+export default def;

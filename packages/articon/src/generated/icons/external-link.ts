@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"external-link","parts":[{"id":"box","o":[12,12],"els":[{"r":"l","d":"M18.6 13.4v4.4a2.4 2.4 0 0 1-2.4 2.4H6.2a2.4 2.4 0 0 1-2.4-2.4V7.8a2.4 2.4 0 0 1 2.4-2.4h4.4"}]},{"id":"ar","o":[17,7],"els":[{"r":"l","d":"M14.6 3.8h5.6v5.6"},{"r":"l","d":"M20.2 3.8l-8.6 8.6"}]}],"motion":{"trigger":"hover","concept":"Arrow leaps out of the window frame toward the top-right, then returns; the frame stays put.","tracks":[{"p":"ar","at":0,"seq":[{"ms":80,"to":{"x":-0.6,"y":0.6},"e":"in"},{"ms":150,"to":{"x":1.4,"y":-1.4},"e":"out"},{"k":320,"c":14}]}],"dur":853},"sound":[{"v":"air","at":80,"f":900,"f2":2400,"d":140,"g":0.22,"pan":[0,0.15]}]};
+export default def;

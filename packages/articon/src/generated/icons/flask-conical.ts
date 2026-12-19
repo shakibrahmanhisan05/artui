@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"flask-conical","parts":[{"id":"fl","o":[12,21],"els":[{"r":"s","d":"M10.2 2.8v6.4L4.6 18.6a1.8 1.8 0 0 0 1.6 2.6h11.6a1.8 1.8 0 0 0 1.6-2.6l-5.6-9.4V2.8"},{"r":"l","d":"M9 2.8h6"}],"kids":[{"id":"liq","o":[12,15.2],"els":[{"r":"d","d":"M6.6 15.2h10.8"}]}]}],"motion":{"trigger":"hover","concept":"Flask swirls gently and the liquid inside sloshes, bubbling twice.","tracks":[{"p":"fl","at":0,"seq":[{"ms":140,"to":{"r":-5},"e":"out"},{"ms":140,"to":{"r":4},"e":"out"},{"k":280,"c":13}]},{"p":"liq","at":60,"seq":[{"ms":140,"to":{"r":8},"e":"out"},{"k":391,"c":12}]}],"dur":948},"sound":[{"v":"drop","at":80,"f":800,"d":50,"g":0.16},{"v":"drop","at":190,"f":1100,"d":45,"g":0.14}]};
+export default def;

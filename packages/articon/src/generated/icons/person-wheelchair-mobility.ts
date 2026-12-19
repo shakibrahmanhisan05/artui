@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"person-wheelchair-mobility","parts":[{"id":"chair","o":[11,16],"els":[{"r":"l","d":"M9.6 7.2v6.2h5.4l2.4 5.4h2"},{"r":"l","d":"M9.6 10.2h4.4"},{"r":"l","d":"M6.6 11.4a5.2 5.2 0 1 0 7.2 6.4"}],"kids":[{"id":"head","o":[10,4],"els":[{"r":"s","d":"M8.2 4a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0Z"}]}]}],"motion":{"trigger":"hover","concept":"Wheelchair rolls forward a short way and settles; the rider leans in.","tracks":[{"p":"chair","at":0,"seq":[{"ms":200,"to":{"x":1.4},"e":"inOut"},{"k":280,"c":14}]},{"p":"head","at":0,"seq":[{"ms":110,"to":{"x":0.5},"e":"out"},{"k":360,"c":14}]}],"dur":766},"sound":[{"v":"rubber","at":0,"f":200,"d":80,"g":0.16}]};
+export default def;

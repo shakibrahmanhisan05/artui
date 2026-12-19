@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"wallet","parts":[{"id":"w","o":[12,20],"els":[{"r":"s","d":"M19.4 7.4V5.6a1.6 1.6 0 0 0-1.6-1.6H5.4a2.2 2.2 0 0 0 0 4.4h14.2a1.6 1.6 0 0 1 1.6 1.6v8.8a1.6 1.6 0 0 1-1.6 1.6H5.4a2.2 2.2 0 0 1-2.2-2.2V6.2"}],"kids":[{"id":"clasp","o":[17.4,14],"els":[{"r":"d","d":"M17.4 14h.01"}]}]}],"motion":{"trigger":"hover","concept":"Wallet flap flexes as it opens a crack and snaps shut on the clasp.","tracks":[{"p":"w","at":0,"seq":[{"ms":110,"to":{"sy":1.04,"y":-0.4},"e":"out"},{"k":380,"c":14}]},{"p":"clasp","at":60,"seq":[{"ms":70,"to":{"s":1.8},"e":"out"},{"k":420,"c":13}]}],"dur":741},"sound":[{"v":"click","at":130,"f":1900,"g":0.3}]};
+export default def;

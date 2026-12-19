@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"pause","parts":[{"id":"l","o":[7.7,12],"els":[{"r":"s","d":"M6.8 4h1.8a1.2 1.2 0 0 1 1.2 1.2v13.6a1.2 1.2 0 0 1 -1.2 1.2h-1.8a1.2 1.2 0 0 1 -1.2 -1.2v-13.6a1.2 1.2 0 0 1 1.2 -1.2Z"}]},{"id":"r","o":[16.3,12],"els":[{"r":"s","d":"M15.4 4h1.8a1.2 1.2 0 0 1 1.2 1.2v13.6a1.2 1.2 0 0 1 -1.2 1.2h-1.8a1.2 1.2 0 0 1 -1.2 -1.2v-13.6a1.2 1.2 0 0 1 1.2 -1.2Z"}]}],"motion":{"trigger":"hover","concept":"Pause bars separate slightly and settle back together.","tracks":[{"p":"l","at":0,"seq":[{"ms":110,"to":{"x":-0.9},"e":"out"},{"k":400,"c":15}]},{"p":"r","at":0,"seq":[{"ms":110,"to":{"x":0.9},"e":"out"},{"k":400,"c":15}]}],"dur":701},"sound":[{"v":"click","at":0,"f":1900,"g":0.3}]};
+export default def;

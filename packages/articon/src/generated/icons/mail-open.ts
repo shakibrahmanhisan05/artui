@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"mail-open","parts":[{"id":"env","o":[12,21],"els":[{"r":"s","d":"M21.2 9.8v8.8a2.4 2.4 0 0 1-2.4 2.4H5.2a2.4 2.4 0 0 1-2.4-2.4V9.8a2 2 0 0 1 .9-1.7l7.2-4.6a2 2 0 0 1 2.2 0l7.2 4.6a2 2 0 0 1 .9 1.7z"},{"r":"d","d":"M3.4 9.6l8.6 5.6 8.6-5.6"}],"kids":[{"id":"letter","o":[12,10],"els":[{"r":"d","d":"M7 12V8.4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1V12"}]}]}],"motion":{"trigger":"hover","concept":"A letter rises a few units out of the open envelope and settles back in.","tracks":[{"p":"letter","at":0,"seq":[{"ms":180,"to":{"y":-2.2},"e":"out"},{"ms":60,"to":{"y":-2.2},"e":"lin"},{"k":260,"c":15}]}],"dur":805},"sound":[{"v":"paper","at":0,"d":160,"g":0.3}]};
+export default def;

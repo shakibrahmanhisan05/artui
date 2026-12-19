@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"key-square","parts":[{"id":"k","o":[8,16],"els":[{"r":"s","d":"M5.4 11.8h4.4a2 2 0 0 1 2 2v4.4a2 2 0 0 1 -2 2h-4.4a2 2 0 0 1 -2 -2v-4.4a2 2 0 0 1 2 -2Z"},{"r":"d","d":"M7.6 16h.01"},{"r":"l","d":"M11.8 12.2l8-8"},{"r":"l","d":"M17.4 6.6l2.6 2.6"},{"r":"l","d":"M14.8 9.2l1.8 1.8"}]}],"motion":{"trigger":"hover","concept":"Square-bow key slides in and turns, then returns.","tracks":[{"p":"k","at":0,"seq":[{"ms":110,"to":{"x":0.9,"y":-0.9},"e":"out"},{"ms":140,"to":{"x":0.9,"y":-0.9,"r":-14},"e":"out"},{"k":300,"c":14}]}],"dur":800},"sound":[{"v":"tick","at":110,"f":2100,"d":40,"g":0.3},{"v":"click","at":250,"f":1700,"g":0.35}]};
+export default def;

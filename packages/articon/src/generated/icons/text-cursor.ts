@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"text-cursor","parts":[{"id":"ib","o":[12,12],"els":[{"r":"l","d":"M12 4.8v14.4"},{"r":"l","d":"M8.8 3.6c1.4 0 2.6.4 3.2 1.2.6-.8 1.8-1.2 3.2-1.2"},{"r":"l","d":"M8.8 20.4c1.4 0 2.6-.4 3.2-1.2.6.8 1.8 1.2 3.2 1.2"}]}],"motion":{"trigger":"hover","concept":"I-beam cursor blinks once — a slow dip, never a rapid flash.","tracks":[{"p":"ib","at":0,"seq":[{"ms":120,"to":{"o":0.15},"e":"inOut"},{"ms":80,"to":{"o":0.15},"e":"lin"},{"ms":160,"to":{},"e":"inOut"}]}],"dur":360},"sound":[{"v":"tick","at":0,"f":2800,"d":20,"g":0.14}]};
+export default def;

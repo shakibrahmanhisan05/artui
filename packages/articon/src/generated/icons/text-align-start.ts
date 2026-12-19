@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"text-align-start","parts":[{"id":"a","o":[3.6,6],"els":[{"r":"l","d":"M3.6 6h16.8"}]},{"id":"b","o":[3.6,12],"els":[{"r":"l","d":"M3.6 12h10.4"}]},{"id":"c","o":[3.6,18],"els":[{"r":"l","d":"M3.6 18h13.6"}]}],"motion":{"trigger":"hover","concept":"Lines slide in from the right and align flush to the left edge.","tracks":[{"p":"a","at":0,"seq":[{"ms":110,"to":{"x":2.2},"e":"out"},{"k":380,"c":15}]},{"p":"b","at":50,"seq":[{"ms":110,"to":{"x":2.2},"e":"out"},{"k":380,"c":15}]},{"p":"c","at":100,"seq":[{"ms":110,"to":{"x":2.2},"e":"out"},{"k":380,"c":15}]}],"dur":785},"sound":[{"v":"tick","at":0,"f":2400,"d":25,"g":0.16}]};
+export default def;

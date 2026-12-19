@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"circle-play","parts":[{"id":"c","o":[12,12],"els":[{"r":"s","d":"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z"}],"kids":[{"id":"tri","o":[12,12],"els":[{"r":"d","d":"M10 8.6a.6.6 0 0 1 .9-.5l5 3.4a.6.6 0 0 1 0 1l-5 3.4a.6.6 0 0 1-.9-.5z"}]}]}],"motion":{"trigger":"hover","concept":"Play triangle nudges forward inside the disc and settles — playback begins.","tracks":[{"p":"tri","at":0,"seq":[{"ms":110,"to":{"x":1.2},"e":"out"},{"k":360,"c":13}]}],"dur":757},"sound":[{"v":"click","at":0,"f":2400,"g":0.3},{"v":"digital","at":40,"f":660,"n":[0,7],"d":60,"g":0.16}]};
+export default def;

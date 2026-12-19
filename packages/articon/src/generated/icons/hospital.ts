@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"hospital","parts":[{"id":"bld","o":[12,21],"els":[{"r":"s","d":"M5.6 6.8h12.8a1.6 1.6 0 0 1 1.6 1.6v11a1.6 1.6 0 0 1 -1.6 1.6h-12.8a1.6 1.6 0 0 1 -1.6 -1.6v-11a1.6 1.6 0 0 1 1.6 -1.6Z"},{"r":"d","d":"M10 21v-3.4h4V21"},{"r":"l","d":"M2.6 21h18.8"}],"kids":[{"id":"cross","o":[12,12],"els":[{"r":"d","d":"M12 9.6v4.8"},{"r":"d","d":"M9.6 12h4.8"}]}]}],"motion":{"trigger":"hover","concept":"The cross on the building pulses once, calm and steady.","tracks":[{"p":"cross","at":0,"seq":[{"ms":110,"to":{"s":1.3},"e":"out"},{"k":320,"c":13}]}],"dur":774},"sound":[{"v":"digital","at":0,"f":880,"n":[0,7],"d":70,"g":0.18}]};
+export default def;

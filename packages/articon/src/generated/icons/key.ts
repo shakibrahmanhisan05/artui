@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"key","parts":[{"id":"k","o":[8,16],"els":[{"r":"s","d":"M3.4 16.4a4.2 4.2 0 1 0 8.4 0a4.2 4.2 0 1 0 -8.4 0Z"},{"r":"l","d":"M10.6 13.4l9.4-9.4"},{"r":"l","d":"M17.6 6.4l2.4 2.4"},{"r":"l","d":"M14.8 9.2l1.8 1.8"}]}],"motion":{"trigger":"hover","concept":"Key slides into the lock along its shaft, then turns — insert and twist — and returns.","tracks":[{"p":"k","at":0,"seq":[{"ms":110,"to":{"x":0.9,"y":-0.9},"e":"out"},{"ms":140,"to":{"x":0.9,"y":-0.9,"r":-14},"e":"out"},{"k":300,"c":14}]}],"dur":800},"sound":[{"v":"tick","at":110,"f":2200,"d":40,"g":0.3},{"v":"click","at":250,"f":1800,"g":0.35}]};
+export default def;

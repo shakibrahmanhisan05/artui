@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"fish","parts":[{"id":"body","o":[14,12],"els":[{"r":"s","d":"M8.4 12c1.8-3.2 4.4-5 7.4-5 3 0 5 1.8 6 5-1 3.2-3 5-6 5-3 0-5.6-1.8-7.4-5z"},{"r":"d","d":"M17.6 11h.01"}],"kids":[{"id":"tail","o":[8.4,12],"els":[{"r":"s","d":"M8.4 12L3 8.2v7.6z"}]}]}],"motion":{"trigger":"hover","concept":"Fish swims forward with a swish of its tail and glides back.","tracks":[{"p":"body","at":0,"seq":[{"ms":200,"to":{"x":1.2},"e":"inOut"},{"k":220,"c":13}]},{"p":"tail","at":0,"seq":[{"ms":70,"to":{"r":14},"e":"out"},{"ms":80,"to":{"r":-12},"e":"out"},{"k":381,"c":12}]}],"dur":869},"sound":[{"v":"drop","at":0,"f":700,"d":60,"g":0.18}]};
+export default def;

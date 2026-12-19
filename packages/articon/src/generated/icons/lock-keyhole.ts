@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"lock-keyhole","parts":[{"id":"lb","o":[12,21],"els":[{"r":"s","d":"M7 10.4h10a2.4 2.4 0 0 1 2.4 2.4v6a2.4 2.4 0 0 1 -2.4 2.4h-10a2.4 2.4 0 0 1 -2.4 -2.4v-6a2.4 2.4 0 0 1 2.4 -2.4Z"},{"r":"d","d":"M10.6 14.8a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0Z"},{"r":"d","d":"M12 16.2v1.8"}],"kids":[{"id":"shk","o":[12,10.4],"els":[{"r":"l","d":"M8 10.4V7.6a4 4 0 0 1 8 0v2.8"}]}]}],"motion":{"trigger":"hover","concept":"Shackle lifts and drops shut over the keyhole; the body holds still.","tracks":[{"p":"shk","at":0,"seq":[{"ms":120,"to":{"y":-1.9},"e":"out"},{"ms":90,"to":{},"e":"in"},{"k":560,"c":20}]}],"dur":619},"sound":[{"v":"click","at":210,"f":2300,"g":0.45}]};
+export default def;

@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"message-square-text","parts":[{"id":"mb","o":[4.4,20.4],"els":[{"r":"s","d":"M3.6 6.1a2 2 0 0 1 2-2h12.8a2 2 0 0 1 2 2v9.2a2 2 0 0 1-2 2H9.1l-4 3.3a.9.9 0 0 1-1.5-.7z"}],"kids":[{"id":"g","o":[12,10.6],"els":[{"r":"d","d":"M8.76 8.44H15.24"},{"r":"d","d":"M8.76 10.6H15.24"},{"r":"d","d":"M8.76 12.76H13.08"}],"dr":1}]}],"motion":{"trigger":"hover","concept":"Text lines write in, top to bottom. Message card swells slightly.","tracks":[{"p":"mb","at":0,"seq":[{"ms":100,"to":{"s":1.04},"e":"out"},{"k":340,"c":13}]},{"p":"g","at":90,"seq":[{"ms":60,"to":{"draw":0},"e":"in"},{"ms":420,"to":{},"e":"lin"}]}],"dur":758},"sound":[{"v":"scratch","at":150,"d":300,"g":0.25,"f":5200}]};
+export default def;

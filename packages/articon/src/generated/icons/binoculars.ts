@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"binoculars","parts":[{"id":"bn","o":[12,12],"els":[{"r":"s","d":"M2.4 16a4.2 4.2 0 1 0 8.4 0a4.2 4.2 0 1 0 -8.4 0Z"},{"r":"s","d":"M13.2 16a4.2 4.2 0 1 0 8.4 0a4.2 4.2 0 1 0 -8.4 0Z"},{"r":"l","d":"M4.6 11.6L6 5.4a1.4 1.4 0 0 1 1.4-1h1.2A1.4 1.4 0 0 1 10 5.8v5.6"},{"r":"l","d":"M19.4 11.6L18 5.4a1.4 1.4 0 0 0-1.4-1h-1.2A1.4 1.4 0 0 0 14 5.8v5.6"},{"r":"l","d":"M10 12.6h4"}]}],"motion":{"trigger":"hover","concept":"Binoculars scan left, then right, and settle on the view.","tracks":[{"p":"bn","at":0,"seq":[{"ms":160,"to":{"x":-1.2},"e":"inOut"},{"ms":200,"to":{"x":1},"e":"inOut"},{"k":260,"c":15}]}],"dur":925},"sound":[{"v":"glass","at":360,"f":3000,"d":70,"g":0.18}]};
+export default def;

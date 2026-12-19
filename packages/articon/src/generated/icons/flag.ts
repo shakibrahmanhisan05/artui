@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"flag","parts":[{"id":"pole","o":[4.6,21],"els":[{"r":"l","d":"M4.6 21.4V3.6"}]},{"id":"fl","o":[4.6,9],"els":[{"r":"s","d":"M4.6 4.4c2.4-1.6 4.6-1.6 7 0s4.6 1.6 7 0v9.4c-2.4 1.6-4.6 1.6-7 0s-4.6-1.6-7 0z"}]}],"motion":{"trigger":"hover","concept":"Flag waves in two soft ripples on its pole.","tracks":[{"p":"fl","at":0,"seq":[{"ms":100,"to":{"sx":0.88,"sy":1.04},"e":"out"},{"ms":100,"to":{"sx":1.04,"sy":0.97},"e":"out"},{"k":333,"c":12}]}],"dur":877},"sound":[{"v":"air","at":0,"f":700,"f2":1200,"d":180,"g":0.14}]};
+export default def;

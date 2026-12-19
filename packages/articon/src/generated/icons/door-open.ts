@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"door-open","parts":[{"id":"frame","o":[12,21],"els":[{"r":"l","d":"M14.2 3.4h3.2a1.6 1.6 0 0 1 1.6 1.6V21"},{"r":"l","d":"M3 21h18"}]},{"id":"door","o":[14.2,12],"els":[{"r":"s","d":"M14.2 21V3.4L7 4.8a1.2 1.2 0 0 0-1 1.2v14.6z"},{"r":"d","d":"M11.2 12.4h.01"}]}],"motion":{"trigger":"hover","concept":"Door swings a little wider on its hinge and settles back ajar.","tracks":[{"p":"door","at":0,"seq":[{"ms":160,"to":{"sx":0.7},"e":"out"},{"k":260,"c":12}]}],"dur":860},"sound":[{"v":"wood","at":0,"f":180,"d":140,"g":0.18}]};
+export default def;

@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"search-check","parts":[{"id":"lens","o":[10.6,10.6],"els":[{"r":"s","d":"M3.8 10.6a6.8 6.8 0 1 0 13.6 0a6.8 6.8 0 1 0 -13.6 0Z"},{"r":"l","d":"M15.6 15.6l4.8 4.8"}],"kids":[{"id":"g","o":[10.6,10.6],"els":[{"r":"d","d":"M7.5 10.662L9.577 12.708L13.7 8.554"}],"dr":1}]}],"motion":{"trigger":"hover","concept":"Check stroke retracts and draws in with a crisp completion. Lens tilts briefly.","tracks":[{"p":"lens","at":0,"seq":[{"ms":120,"to":{"r":-8},"e":"out"},{"k":300,"c":13}]},{"p":"g","at":90,"seq":[{"ms":80,"to":{"draw":0},"e":"in"},{"ms":300,"to":{},"e":"out"}]}],"dur":771},"sound":[{"v":"glass","at":430,"f":2900,"d":120,"g":0.4}]};
+export default def;

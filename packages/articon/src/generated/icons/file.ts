@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"file","parts":[{"id":"doc","o":[12,21.2],"els":[{"r":"s","d":"M13.8 2.8H7.2A2.2 2.2 0 0 0 5 5v14a2.2 2.2 0 0 0 2.2 2.2h9.6A2.2 2.2 0 0 0 19 19V8z"}],"kids":[{"id":"fold","o":[13.8,8],"els":[{"r":"d","d":"M13.8 2.8V7a1 1 0 0 0 1 1H19"}]}]}],"motion":{"trigger":"hover","concept":"Page lifts off the desk and the corner fold flicks.","tracks":[{"p":"doc","at":0,"seq":[{"ms":120,"to":{"y":-1.1},"e":"out"},{"k":320,"c":14}]},{"p":"fold","at":50,"seq":[{"ms":110,"to":{"s":0.7},"e":"out"},{"k":300,"c":12}]}],"dur":860},"sound":[{"v":"paper","at":60,"d":110,"g":0.35}]};
+export default def;

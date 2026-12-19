@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"clock","parts":[{"id":"face","o":[12,12],"els":[{"r":"s","d":"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z"}],"kids":[{"id":"hr","o":[12,12],"els":[{"r":"d","d":"M12 12l3.6 2.2"}]},{"id":"min","o":[12,12],"els":[{"r":"d","d":"M12 12V6.4"}]}]}],"motion":{"trigger":"hover","concept":"Minute hand sweeps one full hour and stops; the hour hand ticks once in response. Never spins endlessly.","tracks":[{"p":"min","at":0,"seq":[{"ms":680,"to":{"r":360},"e":"inOut"}],"sym":360},{"p":"hr","at":520,"seq":[{"ms":80,"to":{"r":6},"e":"out"},{"k":1370,"c":25.9}]}],"dur":944},"sound":[{"v":"tick","at":0,"f":2700,"d":30,"g":0.22},{"v":"tick","at":670,"f":2400,"d":40,"g":0.26}]};
+export default def;

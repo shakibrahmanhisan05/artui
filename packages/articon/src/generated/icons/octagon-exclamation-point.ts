@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"octagon-exclamation-point","parts":[{"id":"oct","o":[12,12],"els":[{"r":"s","d":"M15.597 3.316L20.684 8.403L20.684 15.597L15.597 20.684L8.403 20.684L3.316 15.597L3.316 8.403L8.403 3.316Z"}],"kids":[{"id":"g","o":[12,12],"els":[{"r":"d","d":"M12 8.76V12.72"},{"r":"d","d":"M12 15.24H12.036"}]}]}],"motion":{"trigger":"hover","concept":"Exclamation lifts and drops back with a short firm landing. Stop sign presses in firmly.","tracks":[{"p":"oct","at":0,"seq":[{"ms":90,"to":{"s":0.93},"e":"in"},{"k":420,"c":14}]},{"p":"g","at":90,"seq":[{"ms":110,"to":{"y":-2},"e":"out"},{"k":460,"c":15}]}],"dur":775},"sound":[{"v":"wood","at":260,"f":560,"d":55,"g":0.45}]};
+export default def;

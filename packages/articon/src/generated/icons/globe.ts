@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"globe","parts":[{"id":"gl","o":[12,12],"els":[{"r":"s","d":"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z"},{"r":"d","d":"M3 12h18"}],"kids":[{"id":"mer","o":[12,12],"els":[{"r":"d","d":"M12 3a13.6 13.6 0 0 1 0 18 13.6 13.6 0 0 1 0-18z"}]}]}],"motion":{"trigger":"hover","concept":"Globe turns: the meridian sweeps edge-on and comes back around.","tracks":[{"p":"mer","at":0,"seq":[{"ms":220,"to":{"sx":0.08},"e":"in"},{"ms":300,"to":{},"e":"out"},{"k":408,"c":21}]}],"dur":941},"sound":[{"v":"air","at":0,"f":500,"f2":1100,"d":300,"g":0.2,"pan":[-0.12,0.12]}]};
+export default def;

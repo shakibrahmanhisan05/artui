@@ -1,0 +1,61 @@
+# ADR-13 ci.yml. Phase 0 skeleton: install → build packages → lint → typecheck → test → secret scan → support check.
+# Later phases add: package QA, registry build, web build, Playwright, axe, Lighthouse CI.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: build, lint, typecheck, test, support check
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6 # version comes from "packageManager" in package.json
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build packages
+        run: pnpm build
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Unit tests
+        run: pnpm test
+
+      - name: Secret pattern scan (AC-S40-3)
+        # Spec .md files are excluded: they quote the pattern itself.
+        run: |
+          if git grep -I -n -E "(sk_|ghp_|xox|AKIA)" -- . ':(exclude)*.md'; then
+            echo "::error::Possible secret in a tracked file (see lines above)."
+            exit 1
+          fi
+
+      - name: Support values check (S-40)
+        env:
+          SUPPORT_SHA256: ${{ secrets.SUPPORT_SHA256 }}
+          SUPPORT_REQUIRED: ${{ vars.SUPPORT_REQUIRED }}
+          # Forks and Dependabot PRs cannot read the secret; CODEOWNERS still guards support.ts.
+          SUPPORT_SKIP_HASH: ${{ github.event_name == 'pull_request' && (github.event.pull_request.head.repo.fork || github.actor == 'dependabot[bot]') }}
+        run: node scripts/check-support.mjs

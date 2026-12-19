@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"terminal","parts":[{"id":"pr","o":[7,12],"els":[{"r":"l","d":"M4.4 17.4l5.6-5.4-5.6-5.4"}]},{"id":"cur","o":[16,18.6],"els":[{"r":"l","d":"M12.4 18.6h7.2"}]}],"motion":{"trigger":"hover","concept":"Prompt nudges forward and the cursor blinks once, ready for input.","tracks":[{"p":"pr","at":0,"seq":[{"ms":90,"to":{"x":1},"e":"out"},{"k":420,"c":14}]},{"p":"cur","at":60,"seq":[{"ms":110,"to":{"o":0.1},"e":"inOut"},{"ms":70,"to":{"o":0.1},"e":"lin"},{"ms":140,"to":{},"e":"inOut"}]}],"dur":693},"sound":[{"v":"click","at":0,"f":2600,"g":0.22}]};
+export default def;

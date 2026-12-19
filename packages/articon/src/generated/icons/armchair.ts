@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"armchair","parts":[{"id":"ch","o":[12,19.2],"els":[{"r":"s","d":"M4.4 13.4a2 2 0 0 1 4 0v1.6h7.2v-1.6a2 2 0 0 1 4 0v4.2a1.6 1.6 0 0 1-1.6 1.6H6a1.6 1.6 0 0 1-1.6-1.6z"},{"r":"l","d":"M6.4 11.4V7A2.4 2.4 0 0 1 8.8 4.6h6.4A2.4 2.4 0 0 1 17.6 7v4.4"},{"r":"l","d":"M6.6 19.2v1.6"},{"r":"l","d":"M17.4 19.2v1.6"}]}],"motion":{"trigger":"hover","concept":"Armchair cushion sinks as someone settles in, then springs back.","tracks":[{"p":"ch","at":0,"seq":[{"ms":110,"to":{"sy":0.94},"e":"out"},{"k":381,"c":12}]}],"dur":829},"sound":[{"v":"rubber","at":0,"f":130,"d":100,"g":0.2}]};
+export default def;

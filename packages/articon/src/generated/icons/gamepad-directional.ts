@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"gamepad-directional","parts":[{"id":"dp","o":[12,12],"els":[{"r":"s","d":"M9.6 3.4h4.8v6.2h6.2v4.8h-6.2v6.2H9.6v-6.2H3.4V9.6h6.2z"},{"r":"d","d":"M12 5.6l-.9 1.2h1.8z"},{"r":"d","d":"M12 18.4l-.9-1.2h1.8z"},{"r":"d","d":"M5.6 12l1.2-.9v1.8z"},{"r":"d","d":"M18.4 12l-1.2-.9v1.8z"}]}],"motion":{"trigger":"hover","concept":"D-pad rocks toward the right as it is pressed, then recentres.","tracks":[{"p":"dp","at":0,"seq":[{"ms":70,"to":{"x":0.8,"sx":0.96},"e":"out"},{"k":480,"c":15}]}],"dur":636},"sound":[{"v":"click","at":0,"f":2200,"g":0.26}]};
+export default def;

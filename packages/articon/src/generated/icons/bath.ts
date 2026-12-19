@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"bath","parts":[{"id":"tub","o":[12,20],"els":[{"r":"s","d":"M3 12h18v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"},{"r":"l","d":"M7 20l-1 1.6"},{"r":"l","d":"M17 20l1 1.6"}]},{"id":"tap","o":[8,7],"els":[{"r":"l","d":"M6.4 12V5.4a2 2 0 0 1 3.6-1.2"}]}],"motion":{"trigger":"hover","concept":"Tap turns and the tub fills with a gentle bob of the water line.","tracks":[{"p":"tap","at":0,"seq":[{"ms":120,"to":{"r":8},"e":"out"},{"k":300,"c":13}]},{"p":"tub","at":80,"seq":[{"ms":100,"to":{"sy":0.96},"e":"out"},{"k":340,"c":12}]}],"dur":852},"sound":[{"v":"drop","at":60,"f":700,"d":50,"g":0.16},{"v":"drop","at":140,"f":900,"d":50,"g":0.14}]};
+export default def;

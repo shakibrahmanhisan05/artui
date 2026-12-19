@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"cup-soda","parts":[{"id":"cup","o":[12,20],"els":[{"r":"s","d":"M5.6 8.6h12.8l-1.4 11.6a1.6 1.6 0 0 1-1.6 1.4H8.6A1.6 1.6 0 0 1 7 20.2z"},{"r":"l","d":"M4.4 8.6h15.2"}]},{"id":"straw","o":[12,8.6],"els":[{"r":"l","d":"M12 8.6l1.4-5.6 3.2-.6"}]}],"motion":{"trigger":"hover","concept":"Straw bobs with a sip; the cup squeezes slightly.","tracks":[{"p":"straw","at":0,"seq":[{"ms":90,"to":{"y":0.8},"e":"out"},{"k":360,"c":12}]},{"p":"cup","at":40,"seq":[{"ms":90,"to":{"sx":0.95},"e":"out"},{"k":380,"c":13}]}],"dur":765},"sound":[{"v":"pop","at":0,"f":600,"f2":400,"d":50,"g":0.18}]};
+export default def;

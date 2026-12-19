@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"circle-check-big","parts":[{"id":"ring","o":[12,12],"els":[{"r":"l","d":"M18.894 6.215A9 9 0 1 1 15.371 3.655"}]},{"id":"ck","o":[12,12],"els":[{"r":"l","d":"M8 11.2l3.4 3.4 9.4-9.4"}],"dr":1}],"motion":{"trigger":"hover","concept":"Oversized check sweeps out through the open ring while the ring turns slightly to meet it.","tracks":[{"p":"ck","at":0,"seq":[{"ms":80,"to":{"draw":0},"e":"in"},{"ms":320,"to":{},"e":"out"}]},{"p":"ring","at":60,"seq":[{"ms":160,"to":{"r":-14},"e":"out"},{"k":260,"c":14}]}],"dur":800},"sound":[{"v":"glass","at":360,"f":2700,"d":140,"g":0.38}]};
+export default def;

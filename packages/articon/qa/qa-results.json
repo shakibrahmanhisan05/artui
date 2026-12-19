@@ -1,0 +1,17 @@
+{
+ "ok": true,
+ "errors": [],
+ "warnings": [],
+ "stats": {
+  "icons": 597,
+  "svgChecked": 2985,
+  "pathsChecked": 2309,
+  "tracks": 1067,
+  "soundEvents": 937,
+  "durationMs": {
+   "min": 360,
+   "median": 793,
+   "max": 949
+  }
+ }
+}

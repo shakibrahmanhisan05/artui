@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"trending-down","parts":[{"id":"ln","o":[12,12],"els":[{"r":"l","d":"M2.8 6.6l6.4 6.4 4-4 7.8 7.8"}],"dr":1},{"id":"ar","o":[19,15],"els":[{"r":"l","d":"M15 16.8h6v-6"}]}],"motion":{"trigger":"hover","concept":"Trend line falls as it draws; the arrowhead pushes forward down-right.","tracks":[{"p":"ln","at":0,"seq":[{"ms":50,"to":{"draw":0},"e":"in"},{"ms":380,"to":{},"e":"inOut"}]},{"p":"ar","at":320,"seq":[{"ms":90,"to":{"x":1,"y":1},"e":"out"},{"k":603,"c":16.4}]}],"dur":921},"sound":[{"v":"digital","at":410,"f":880,"n":[0,-3,-7],"d":50,"g":0.18}]};
+export default def;

@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"gauge","parts":[{"id":"arc","o":[12,14.6],"els":[{"r":"l","d":"M4.6 18.6a8.6 8.6 0 1 1 14.8 0"}]},{"id":"needle","o":[12,14.6],"els":[{"r":"l","d":"M12 14.6l3.8-3.8"}]},{"id":"hub","o":[12,14.6],"els":[{"r":"s","d":"M10.6 14.6a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0Z"}]}],"motion":{"trigger":"hover","concept":"Needle sweeps back to zero, surges past its reading, and settles on it.","tracks":[{"p":"needle","at":0,"seq":[{"ms":160,"to":{"r":-95},"e":"inOut"},{"ms":220,"to":{"r":10},"e":"out"},{"k":529,"c":16.3}]}],"dur":917},"sound":[{"v":"tick","at":160,"f":1800,"d":30,"g":0.2},{"v":"tick","at":380,"f":2600,"d":30,"g":0.22}]};
+export default def;

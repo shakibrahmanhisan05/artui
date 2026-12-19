@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"pill","parts":[{"id":"pill","o":[12,12],"els":[{"r":"s","d":"M18.505 5.495L18.505 5.495A3.8 3.8 45 0 1 18.505 10.869L10.869 18.505A3.8 3.8 45 0 1 5.495 18.505L5.495 18.505A3.8 3.8 45 0 1 5.495 13.131L13.131 5.495A3.8 3.8 45 0 1 18.505 5.495Z"},{"r":"d","d":"M9.313 9.313L14.687 14.687"}]}],"motion":{"trigger":"hover","concept":"Capsule tumbles half a turn (symmetric) and lands.","tracks":[{"p":"pill","at":0,"seq":[{"ms":220,"to":{"r":90,"y":-1},"e":"out"},{"ms":220,"to":{"r":180},"e":"in"},{"k":520,"c":20,"to":{"r":180}}],"sym":180}],"dur":862},"sound":[{"v":"wood","at":220,"f":900,"d":25,"g":0.22}]};
+export default def;

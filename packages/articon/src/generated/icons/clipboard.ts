@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"clipboard","parts":[{"id":"board","o":[12,21.4],"els":[{"r":"s","d":"M15.4 4.4h1.6a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2h1.6"}],"kids":[{"id":"clip","o":[12,6],"els":[{"r":"s","d":"M9.8 2.6h4.4a1.2 1.2 0 0 1 1.2 1.2v1.2a1.2 1.2 0 0 1 -1.2 1.2h-4.4a1.2 1.2 0 0 1 -1.2 -1.2v-1.2a1.2 1.2 0 0 1 1.2 -1.2Z"}]}]}],"motion":{"trigger":"hover","concept":"Clip lifts and snaps down onto the board.","tracks":[{"p":"clip","at":0,"seq":[{"ms":100,"to":{"y":-1.4},"e":"out"},{"ms":80,"to":{},"e":"in"},{"k":520,"c":20}]}],"dur":602},"sound":[{"v":"click","at":180,"f":2600,"g":0.4}]};
+export default def;

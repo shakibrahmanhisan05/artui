@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"megaphone","parts":[{"id":"cone","o":[5,12],"els":[{"r":"s","d":"M3.6 9.8v4.4a1.4 1.4 0 0 0 1.4 1.4h2.2l7.6 4.2a1 1 0 0 0 1.4-.9V5.1a1 1 0 0 0-1.4-.9L7.2 8.4H5a1.4 1.4 0 0 0-1.4 1.4z"},{"r":"l","d":"M7.4 15.6l1 4.2"}]},{"id":"wave","o":[19,12],"els":[{"r":"l","d":"M19.2 9.2a4 4 0 0 1 0 5.6"}]}],"motion":{"trigger":"hover","concept":"Megaphone kicks back slightly as the sound wave flares out in front.","tracks":[{"p":"cone","at":0,"seq":[{"ms":80,"to":{"x":-0.8},"e":"out"},{"k":400,"c":14}]},{"p":"wave","at":40,"seq":[{"ms":90,"to":{"x":1.2,"sy":1.25},"e":"out"},{"k":360,"c":12}]}],"dur":787},"sound":[{"v":"digital","at":0,"f":523,"n":[0,7],"d":60,"g":0.22}]};
+export default def;

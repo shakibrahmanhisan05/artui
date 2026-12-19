@@ -1,0 +1,4 @@
+# Money values are typed by Hisan only (specs.md S-40). Any change needs his review.
+/apps/web/src/config/support.ts @shakibrahmanhisan05
+/scripts/check-support.mjs @shakibrahmanhisan05
+/.github/CODEOWNERS @shakibrahmanhisan05

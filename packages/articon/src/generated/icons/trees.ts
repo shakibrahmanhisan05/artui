@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"trees","parts":[{"id":"t1","o":[8,21],"els":[{"r":"s","d":"M3 8.6a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z"},{"r":"l","d":"M8 13.6v7.4"}]},{"id":"t2","o":[16.6,21],"els":[{"r":"s","d":"M16.6 4.4l4 6.4h-2.4l2.6 4.6h-8.4l2.6-4.6h-2.4z"},{"r":"l","d":"M16.6 15.4v5.6"}]},{"id":"ground","o":[12,21],"els":[{"r":"l","d":"M2.6 21h18.8"}]}],"motion":{"trigger":"hover","concept":"Both trees sway in a breeze, one after the other.","tracks":[{"p":"t1","at":0,"seq":[{"ms":180,"to":{"r":5},"e":"inOut"},{"k":349,"c":13}]},{"p":"t2","at":80,"seq":[{"ms":180,"to":{"r":-5},"e":"inOut"},{"k":349,"c":13}]}],"dur":913},"sound":[{"v":"air","at":0,"f":500,"f2":900,"d":300,"g":0.14}]};
+export default def;

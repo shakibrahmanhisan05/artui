@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"panel-left","parts":[{"id":"fr","o":[12,12],"els":[{"r":"s","d":"M5.8 3.6h12.4a2.6 2.6 0 0 1 2.6 2.6v11.6a2.6 2.6 0 0 1 -2.6 2.6h-12.4a2.6 2.6 0 0 1 -2.6 -2.6v-11.6a2.6 2.6 0 0 1 2.6 -2.6Z"}],"kids":[{"id":"div","o":[12,12],"els":[{"r":"d","d":"M9.4 3.6v16.8"}]}]}],"motion":{"trigger":"hover","concept":"The panel divider slides as if the panel is being resized, then springs back into place.","tracks":[{"p":"div","at":0,"seq":[{"ms":150,"to":{"x":1.6},"e":"out"},{"k":300,"c":14}]}],"dur":700},"sound":[{"v":"air","at":0,"f":900,"f2":1600,"d":130,"g":0.16},{"v":"tick","at":150,"f":2200,"d":35,"g":0.2}]};
+export default def;

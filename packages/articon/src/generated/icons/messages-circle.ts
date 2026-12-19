@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"messages-circle","parts":[{"id":"back","o":[20,12],"els":[{"r":"l","d":"M9.2 6.2a7 7 0 0 1 12 5.6 7 7 0 0 1-.6 2.4l.8 3.4-3.2-1"}]},{"id":"front","o":[3,21],"els":[{"r":"s","d":"M9.4 8.6a6.4 6.4 0 1 1-2.9 12.1l-3.3.9.9-3.2A6.4 6.4 0 0 1 9.4 8.6z"}]}],"motion":{"trigger":"hover","concept":"Front bubble pops, then the bubble behind replies.","tracks":[{"p":"front","at":0,"seq":[{"ms":100,"to":{"s":1.08},"e":"out"},{"k":340,"c":12}]},{"p":"back","at":140,"seq":[{"ms":100,"to":{"x":0.6,"y":-0.6},"e":"out"},{"k":340,"c":12}]}],"dur":912},"sound":[{"v":"pop","at":100,"f":440,"f2":740,"d":60,"g":0.28,"pan":-0.1},{"v":"pop","at":240,"f":620,"f2":960,"d":60,"g":0.24,"pan":0.12}]};
+export default def;

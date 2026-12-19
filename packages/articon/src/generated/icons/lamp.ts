@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"lamp","parts":[{"id":"stand","o":[12,20.6],"els":[{"r":"l","d":"M12 10.2v10.4"},{"r":"l","d":"M8.4 20.6h7.2"}]},{"id":"shade","o":[12,3],"els":[{"r":"s","d":"M8.4 2.8h7.2l2.6 7.4H5.8z"}],"kids":[{"id":"cord","o":[15.4,10.2],"els":[{"r":"l","d":"M15.4 10.2v3"}]}]}],"motion":{"trigger":"hover","concept":"Pull-cord tugs, the shade swings, and the lamp clicks on.","tracks":[{"p":"cord","at":0,"seq":[{"ms":90,"to":{"y":1.2},"e":"out"},{"k":420,"c":13}]},{"p":"shade","at":90,"seq":[{"ms":110,"to":{"r":5},"e":"out"},{"k":356,"c":12}]}],"dur":860},"sound":[{"v":"click","at":90,"f":2000,"g":0.3}]};
+export default def;

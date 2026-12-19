@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"lectern","parts":[{"id":"stand","o":[12,20.6],"els":[{"r":"l","d":"M12 12.4v8.2"},{"r":"l","d":"M7.6 20.6h8.8"}]},{"id":"desk","o":[12,12],"els":[{"r":"s","d":"M4.6 10.8L18 6.6a1 1 0 0 1 1.3 1v3.8a1 1 0 0 1-1 1H5.6a1 1 0 0 1-1-1z"}]}],"motion":{"trigger":"hover","concept":"Speaker sets their notes on the slanted desk; it dips and settles on its column.","tracks":[{"p":"desk","at":0,"seq":[{"ms":110,"to":{"y":0.8,"r":-3},"e":"out"},{"k":360,"c":13}]}],"dur":757},"sound":[{"v":"wood","at":110,"f":280,"d":70,"g":0.26}]};
+export default def;

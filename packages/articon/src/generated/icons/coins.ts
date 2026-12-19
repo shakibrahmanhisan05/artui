@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"coins","parts":[{"id":"back","o":[15,9],"els":[{"r":"l","d":"M9.178 7.548A6 6 0 1 1 16.452 14.822"}]},{"id":"front","o":[9,15],"els":[{"r":"s","d":"M3 15a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z"},{"r":"d","d":"M6 15a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z"}]}],"motion":{"trigger":"hover","concept":"Front coin hops and clinks down against the coin behind it.","tracks":[{"p":"front","at":0,"seq":[{"ms":110,"to":{"y":-1.6},"e":"out"},{"ms":100,"to":{},"e":"in"},{"k":520,"c":16}]},{"p":"back","at":200,"seq":[{"ms":50,"to":{"x":0.4,"y":-0.4},"e":"out"},{"k":500,"c":16}]}],"dur":800},"sound":[{"v":"metal","at":210,"f":2400,"d":120,"g":0.24},{"v":"tick","at":260,"f":3400,"d":40,"g":0.16}]};
+export default def;

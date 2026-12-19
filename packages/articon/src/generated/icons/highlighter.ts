@@ -1,0 +1,3 @@
+import type { IconDef } from '../../core/types';
+const def: IconDef = {"name":"highlighter","parts":[{"id":"mk","o":[10,14],"els":[{"r":"s","d":"M14.6 4.4a1.6 1.6 0 0 1 2.2 0l2.8 2.8a1.6 1.6 0 0 1 0 2.2l-7 7-5-5z"},{"r":"l","d":"M7.6 11.4l-2.4 2.4 1.2 2 2 1.2 2.4-2.4"}]},{"id":"hl","o":[7,20.4],"els":[{"r":"l","d":"M3.4 20.4h7.4"}],"dr":1}],"motion":{"trigger":"hover","concept":"Highlighter swipes along the line, which draws in beneath its tip.","tracks":[{"p":"mk","at":0,"seq":[{"ms":90,"to":{"x":-1},"e":"out"},{"ms":200,"to":{"x":1},"e":"inOut"},{"k":320,"c":15}]},{"p":"hl","at":60,"seq":[{"ms":50,"to":{"draw":0},"e":"in"},{"ms":260,"to":{},"e":"inOut"}]}],"dur":822},"sound":[{"v":"scratch","at":60,"d":240,"g":0.22,"f":3000}]};
+export default def;
