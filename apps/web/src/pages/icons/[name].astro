@@ -36,11 +36,13 @@ const description = (rec.description || rec.motionSummary).slice(0, 155);
       </ol>
     </nav>
     <div class="icon-detail">
-      <IconPreview client:idle name={rec.name} svg={rec.svg.outline} reactCode={reactCode} s={strings} />
-      <div>
+      <div class="icon-detail__info">
         <h1>{rec.displayName}</h1>
         {rec.description && <p>{rec.description}</p>}
         <p class="muted"><code>{INSTALL.articon}</code></p>
+      </div>
+      <div class="icon-detail__preview">
+        <IconPreview client:idle name={rec.name} svg={rec.svg.outline} reactCode={reactCode} s={strings} />
       </div>
     </div>
   </div>

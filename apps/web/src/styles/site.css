@@ -37,17 +37,18 @@
   }
   @media (min-width: 768px) { .site-container { --site-margin: 32px; } }
 
-  h1, h2, h3 {
+  /* Page headings only: ArtUI components (footer, cards) keep their own heading styles. */
+  main :is(h1, h2, h3) {
     font-family: var(--aui-font-display);
     font-weight: 560;
     letter-spacing: 0;
     line-height: var(--aui-lh-display);
     font-variation-settings: 'SOFT' 0;
   }
-  h1 { font-size: 40px; line-height: 44px; margin: 0 0 var(--aui-s-4); }
-  @media (min-width: 1024px) { h1 { font-size: 72px; line-height: 76px; } }
-  h2 { font-size: 28px; line-height: 32px; }
-  @media (min-width: 1024px) { h2 { font-size: 44px; line-height: 48px; } }
+  main h1 { font-size: 40px; line-height: 44px; margin: 0 0 var(--aui-s-4); }
+  @media (min-width: 1024px) { main h1 { font-size: 72px; line-height: 76px; } }
+  main h2 { font-size: 28px; line-height: 32px; }
+  @media (min-width: 1024px) { main h2 { font-size: 44px; line-height: 48px; } }
   code, pre, kbd { font-family: var(--aui-font-code); }
 
   .section { padding-block: 56px; }
@@ -59,7 +60,8 @@
   .site-brand { display: inline-flex; align-items: baseline; gap: var(--aui-s-2); color: var(--aui-c-text); text-decoration: none; }
   .site-brand__word { font-family: var(--aui-font-display); font-size: 22px; font-weight: 600; }
   .site-brand__by { font-family: var(--aui-font-ui); font-size: 12px; color: var(--aui-c-text-muted); }
-  .site-lang { font-family: system-ui, sans-serif; } /* never pulls a Bengali web font on Latin pages */
+  .site-lang { font-family: system-ui, sans-serif; color: var(--aui-c-text); text-decoration: none; padding-inline: var(--aui-s-2); }
+  .site-lang:hover { text-decoration: underline; text-underline-offset: 0.2em; } /* never pulls a Bengali web font on Latin pages */
 
   /* Footer lines (S-01) */
   .site-footer-lines { display: grid; gap: var(--aui-s-2); padding-block: var(--aui-s-5); font-size: var(--aui-fs-sm); color: var(--aui-c-text-muted); }
@@ -120,8 +122,14 @@
   .crumbs ol { list-style: none; display: flex; gap: var(--aui-s-2); padding: 0; margin: 0; }
   .crumbs li + li::before { content: '/'; margin-inline-end: var(--aui-s-2); color: var(--aui-c-text-subtle); }
   .crumbs a { color: var(--aui-c-text-muted); }
-  .icon-detail { display: grid; gap: var(--aui-s-8); padding-block: var(--aui-s-6) var(--aui-s-10); }
-  @media (min-width: 1024px) { .icon-detail { grid-template-columns: 5fr 7fr; } }
+  /* H1 first in the DOM (reading order, SEO); on desktop the preview sits in the left column (S-05). */
+  .icon-detail { display: grid; gap: var(--aui-s-6); padding-block: var(--aui-s-6) var(--aui-s-10); }
+  .icon-detail > * { min-width: 0; }
+  @media (min-width: 1024px) {
+    .icon-detail { grid-template-columns: 5fr 7fr; grid-template-areas: 'preview info'; gap: var(--aui-s-8); }
+    .icon-detail__info { grid-area: info; }
+    .icon-detail__preview { grid-area: preview; }
+  }
   .icon-stage {
     display: grid;
     place-items: center;
@@ -149,7 +157,7 @@
   }
   @media (min-width: 1024px) { .code-box { font-size: 14px; line-height: 22px; } }
   .copy-fallback { width: 100%; font-family: var(--aui-font-code); font-size: 13px; }
-  .live-count { font-size: var(--aui-fs-sm); color: var(--aui-c-text-muted); font-variant-numeric: tabular-nums; min-height: 1.5em; }
+  .live-count { margin-top: var(--aui-s-2); font-size: var(--aui-fs-sm); color: var(--aui-c-text-muted); font-variant-numeric: tabular-nums; min-height: 1.5em; }
 
   .home-hero { padding-block: 56px; }
   @media (min-width: 1024px) { .home-hero { padding-block: 96px; } }
