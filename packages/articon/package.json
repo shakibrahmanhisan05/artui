@@ -97,6 +97,8 @@
     "sheets": "tsx scripts/sheets.ts && python3 scripts/shoot-sheets.py",
     "gallery": "tsx scripts/gallery.ts",
     "docs": "tsx scripts/docs.ts",
+    "e2e": "playwright test",
+    "e2e:report": "node qa/e2e/report.mjs --commit-copy",
     "all": "npm run build && npm run qa && npm test && npm run docs && npm run sheets && npm run gallery"
   },
   "peerDependencies": {
