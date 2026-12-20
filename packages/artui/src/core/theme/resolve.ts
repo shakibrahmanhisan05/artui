@@ -3,7 +3,7 @@ import { getPalette, withPalette } from './palettes';
 import { contrast } from './color';
 import { STYLE_PACKS } from './packs';
 import { resolveMotion } from '../motion/tokens';
-import type { ColorRoles, Density, PaletteInput, RadiusScale, Recipes, StylePack, ThemeConfig, Typography } from './types';
+import type { ColorRoles, Density, PaletteInput, RadiusScale, Recipes, StylePack, ThemeConfig, Typography, TypographyScript } from './types';
 
 export type Vars = Record<string, string>;
 export interface ResolvedTheme {
@@ -12,6 +12,8 @@ export interface ResolvedTheme {
   light: Vars;
   dark: Vars;
   attrs: Record<string, string>;
+  /** Token overrides for Bengali text (`lang="bn"`) when `typography.script` is `auto`; empty otherwise (`bengali` applies them everywhere). */
+  bengali: Vars;
   roles: { light: ColorRoles; dark: ColorRoles };
   notes: string[];
   contrast: ContrastCheck[];
@@ -101,12 +103,42 @@ function colorVars(r: ColorRoles, depth: Required<NonNullable<ThemeConfig['depth
   return v;
 }
 
-function typeVars(t: Typography, density: Density): Vars {
+/** Bengali font stacks (ENHANCE-ARTUI §3). Fonts are not bundled; install them from @fontsource (docs/BANGLA.md). */
+export const BENGALI_FONTS = {
+  /** UI and body text. */
+  text: '"Hind Siliguri", "Noto Sans Bengali", "Anek Bangla", "Nirmala UI", "Bangla Sangam MN", "Kohinoor Bangla"',
+  /** Headings. */
+  display: '"Noto Serif Bengali", "Noto Sans Bengali", "Hind Siliguri", "Nirmala UI", "Bangla Sangam MN", "Kohinoor Bangla"',
+} as const;
+/** Line-height added to Latin values for Bengali text (S-00: +0.12; headings +0.15 because conjuncts stack taller). */
+export const BENGALI_LINE_HEIGHT = { body: 0.12, display: 0.15, ui: 0.15 } as const;
+
+const GENERIC = new Set(['serif', 'sans-serif', 'monospace', 'cursive', 'fantasy', 'system-ui', 'ui-serif', 'ui-sans-serif', 'ui-monospace', 'ui-rounded', 'emoji', 'math', 'fangsong']);
+/** Put Bengali families before the first generic family of a stack, so the browser falls back to them per glyph before the system default. */
+function withBengaliFallback(stack: string, bn: string): string {
+  const parts = stack.split(',').map((s) => s.trim()).filter(Boolean);
+  const i = parts.findIndex((s) => GENERIC.has(s.toLowerCase()));
+  parts.splice(i < 0 ? parts.length : i, 0, bn);
+  return parts.join(', ');
+}
+const lh = (n: number) => String(+n.toFixed(3));
+
+function typeVars(t: Typography, density: Density): { vars: Vars; bengali: Vars } {
   const s = (n: number) => t.base * t.scale ** n;
   const fluid = (n: number) => { const max = s(n), min = Math.max(s(2), max * 0.72); return `clamp(${px(min)}, ${(max / 9.6).toFixed(3)}cqi + ${px(min * 0.45)}, ${px(max)})`; };
   const ui = density === 'compact' ? 13 : density === 'spacious' ? 15 : 14;
-  return {
-    '--aui-font-display': t.display, '--aui-font-body': t.body, '--aui-font-ui': t.ui, '--aui-font-code': t.code,
+  const script: TypographyScript = t.script ?? 'latin';
+  const bnMetrics: Vars = {
+    '--aui-lh-body': lh(t.lineHeight + BENGALI_LINE_HEIGHT.body), '--aui-lh-display': lh(t.displayLineHeight + BENGALI_LINE_HEIGHT.display), '--aui-lh-ui': lh(1.3 + BENGALI_LINE_HEIGHT.ui),
+    '--aui-tracking-display': '0em', '--aui-tracking-ui': '0em',
+  };
+  const fonts: Vars = script === 'bengali'
+    ? { '--aui-font-display': `${BENGALI_FONTS.display}, ${t.display}`, '--aui-font-body': `${BENGALI_FONTS.text}, ${t.body}`, '--aui-font-ui': `${BENGALI_FONTS.text}, ${t.ui}`, '--aui-font-code': t.code }
+    : script === 'auto'
+      ? { '--aui-font-display': withBengaliFallback(t.display, BENGALI_FONTS.display), '--aui-font-body': withBengaliFallback(t.body, BENGALI_FONTS.text), '--aui-font-ui': withBengaliFallback(t.ui, BENGALI_FONTS.text), '--aui-font-code': t.code }
+      : { '--aui-font-display': t.display, '--aui-font-body': t.body, '--aui-font-ui': t.ui, '--aui-font-code': t.code };
+  const vars: Vars = {
+    ...fonts,
     '--aui-fs-xs': px(Math.max(11, s(-2))), '--aui-fs-sm': px(Math.max(12.5, s(-1))), '--aui-fs-md': px(t.base), '--aui-fs-lg': px(s(1)), '--aui-fs-xl': px(s(2)),
     '--aui-fs-2xl': fluid(3), '--aui-fs-3xl': fluid(4), '--aui-fs-4xl': fluid(5), '--aui-fs-5xl': fluid(6),
     '--aui-fs-ui': px(ui), '--aui-fs-ui-sm': px(ui - 1.5),
@@ -117,7 +149,9 @@ function typeVars(t: Typography, density: Density): Vars {
     '--aui-label-variant': t.labelCase === 'small-caps' ? 'all-small-caps' : 'normal',
     '--aui-numeric': t.numeric === 'tabular' ? 'tabular-nums' : 'normal',
     '--aui-measure': '68ch',
+    ...(script === 'bengali' ? bnMetrics : {}),
   };
+  return { vars, bengali: script === 'auto' ? bnMetrics : {} };
 }
 
 export function resolveTheme(input: ThemeConfig): ResolvedTheme {
@@ -125,6 +159,7 @@ export function resolveTheme(input: ThemeConfig): ResolvedTheme {
   const shape = config.shape as Required<NonNullable<ThemeConfig['shape']>>;
   const depth = config.depth as Required<NonNullable<ThemeConfig['depth']>>;
   const t = config.typography as Typography;
+  const type = typeVars(t, config.density as Density);
   const density = config.density as Density;
   const m = config.motion!;
   const d = DENSITY[density];
@@ -141,7 +176,7 @@ export function resolveTheme(input: ThemeConfig): ResolvedTheme {
     '--aui-r-control': px(R[2]), '--aui-r-surface': px(R[3]), '--aui-r-overlay': px(R[4]), '--aui-r-chip': px(R[6] >= 999 ? 999 : R[1]),
     '--aui-bw': px(BW[shape.border]), '--aui-bw-control': px(Math.max(1, BW[shape.border])), '--aui-bw-strong': px(Math.max(1, BW[shape.border]) + (shape.border === 'bold' ? 1 : 0.5)),
     '--aui-border-style': shape.borderStyle,
-    ...typeVars(t, density),
+    ...type.vars,
   };
   // spacing + density
   [2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80].forEach((v, i) => (shared[`--aui-s-${i + 1}`] = px(v * d.space)));
@@ -168,6 +203,7 @@ export function resolveTheme(input: ThemeConfig): ResolvedTheme {
     'data-aui-density': density,
     'data-aui-motion': m.preference ?? 'auto',
     'data-aui-mode': config.mode!,
+    'data-aui-script': t.script ?? 'latin',
   };
   for (const [k, v] of Object.entries(config.components as Recipes)) attrs[`data-aui-${k}`] = v;
 
@@ -177,6 +213,7 @@ export function resolveTheme(input: ThemeConfig): ResolvedTheme {
     light: { ...colorVars(lightRoles, depth, 'light'), 'color-scheme': 'light' },
     dark: { ...colorVars(darkRoles, depth, 'dark'), 'color-scheme': 'dark' },
     attrs,
+    bengali: type.bengali,
     roles: { light: lightRoles, dark: darkRoles },
     notes: [...light.notes.map((n) => `Light: ${n}`), ...dark.notes.map((n) => `Dark: ${n}`)],
     contrast: [...light.checks, ...dark.checks],
@@ -188,6 +225,8 @@ export function themeToCSS(theme: ResolvedTheme, selector = ':root'): string {
   const block = (sel: string, v: Vars) => `${sel} {\n${Object.entries(v).map(([k, val]) => `  ${k}: ${val};`).join('\n')}\n}`;
   const mode = theme.config.mode;
   const base = block(selector, { ...theme.shared, ...(mode === 'dark' ? theme.dark : theme.light) });
-  if (mode !== 'system') return base + '\n';
-  return `${base}\n@media (prefers-color-scheme: dark) {\n${block(selector, theme.dark).replace(/^/gm, '  ')}\n}\n`;
+  // Bengali text inside a Latin-first theme: line heights and zero letter-spacing for lang="bn" content.
+  const bn = Object.keys(theme.bengali).length ? `\n${block(`${selector}:lang(bn), ${selector} :lang(bn)`, theme.bengali)}` : '';
+  if (mode !== 'system') return base + bn + '\n';
+  return `${base}${bn}\n@media (prefers-color-scheme: dark) {\n${block(selector, theme.dark).replace(/^/gm, '  ')}\n}\n`;
 }
