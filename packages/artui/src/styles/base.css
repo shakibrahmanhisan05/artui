@@ -159,3 +159,20 @@
   .aui-mobile-only { display: none; }
   @container aui-root (max-width: 640px) { .aui-mobile-only { display: block; } .aui-desktop-only { display: none !important; } }
 }
+
+/* ── Bengali line-height floor (S-00; ENHANCE-ARTUI §3) ─────────────────────────────────────────────────────────────────
+   Conjuncts stack above and below the line, so the tight line heights tuned for Latin (1 – 1.35) clip or collide in text
+   boxes that cut their overflow (button labels, badges, chips). Inside lang="bn" the text-carrying parts of the common
+   components get at least 1.5 (1.4 for display titles). The last layer wins over the component rules; Latin text is untouched.
+   Icons, numeric badges, fixed-metric cells and the select control keep their own metrics. */
+@layer artui.recipes {
+  .aui-root :is(
+    .aui-btn, .aui-btn__label, .aui-badge, .aui-tag, .aui-chip, .aui-field__label, .aui-field__hint, .aui-field__error, .aui-field__count,
+    .aui-inlinemsg, .aui-fieldset__legend, .aui-check__label, .aui-check__desc, .aui-optioncard__label, .aui-optioncard__desc,
+    .aui-optioncard__meta, .aui-segmented__item, .aui-togglegroup__item, .aui-tab, .aui-option, .aui-menu__item, .aui-menu__label,
+    .aui-navlink, .aui-step__label, .aui-step__desc, .aui-dropzone__label, .aui-dropzone__desc, .aui-alert__title, .aui-toast__title,
+    .aui-toast__desc, .aui-tooltip, .aui-list__title, .aui-list__desc, .aui-list__meta, .aui-card__eyebrow, .aui-stat__label,
+    .aui-input__control:not(select), .aui-select__trigger, .aui-cmdk__item, .aui-table th, .aui-table td, .aui-kv dt, .aui-kv dd
+  ):lang(bn) { line-height: max(1.5, var(--aui-lh-ui)); }
+  .aui-root :is(h1, h2, h3, h4, h5, h6, .aui-dialog__title, .aui-card__title, .aui-panel__title, .aui-hero__title, .aui-articlecard__title, .aui-pricing__name, .aui-sechead__kicker, .aui-hero__kicker, .aui-completion__title):lang(bn) { line-height: max(1.4, var(--aui-lh-display)); }
+}
