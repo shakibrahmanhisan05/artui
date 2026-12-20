@@ -7,6 +7,7 @@ import { DEMOS_A } from './demos-a';
 import { DEMOS_B } from './demos-b';
 import { DEMOS_C } from './demos-c';
 import { DEMOS_PRESETS } from './demos-presets';
+import { DEMOS_BD } from './demos-bd';
 export type { Demo } from './demo-kit';
 export { TONE_URL } from './demo-kit';
 
@@ -278,4 +279,4 @@ function CartDemo() {
 }
 
 // Every catalogue component and preset has its own live demo; aliases reuse their base's demo.
-for (const set of [DEMOS_A, DEMOS_B, DEMOS_C, DEMOS_PRESETS]) for (const [k, d] of Object.entries(set)) if (!DEMOS[k]) DEMOS[k] = d;
+for (const set of [DEMOS_A, DEMOS_B, DEMOS_C, DEMOS_PRESETS, DEMOS_BD]) for (const [k, d] of Object.entries(set)) if (!DEMOS[k]) DEMOS[k] = d;

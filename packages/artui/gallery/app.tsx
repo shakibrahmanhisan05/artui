@@ -17,7 +17,7 @@ import { MobileApp } from '../examples/mobile-app';
 type Item = ManifestItem;
 const ITEMS = MANIFEST.items;
 const store = { get: <T,>(k: string, d: T): T => { try { const v = localStorage.getItem('artui-gallery:' + k); return v ? JSON.parse(v) : d; } catch { return d; } }, set: (k: string, v: unknown) => { try { localStorage.setItem('artui-gallery:' + k, JSON.stringify(v)); } catch { /* storage unavailable */ } } };
-const DEFAULT_THEME: A.ThemeConfig = A.withPalette({ style: 'clean-minimal', sound: { policy: 'optional', volume: 0.5 } }, 'cloud-dancer-persimmon');
+const DEFAULT_THEME: A.ThemeConfig = A.withPalette({ style: 'clean-minimal', sound: { policy: 'optional', volume: 0.5 }, typography: { script: 'auto' } }, 'cloud-dancer-persimmon');
 
 export const SHOWCASES: { id: string; title: string; recipe: string; render: () => ReactNode; description: string; height?: number; width?: number }[] = [
   { id: 'saas', title: 'SaaS dashboard', recipe: 'saas-dashboard', render: () => <SaasDashboard />, description: 'App shell, KPIs, charts, selectable table with bulk actions, notifications and a command palette.', height: 980 },
@@ -207,6 +207,7 @@ function ThemeLab({ theme, setTheme }: { theme: A.ThemeConfig; setTheme: (t: A.T
             <A.SegmentedControl showLabel label="Mode" value={theme.mode ?? 'light'} onValueChange={(m) => set({ mode: m as A.Mode })} options={[{ value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }, { value: 'system', label: 'System' }]} />
             <A.Slider label="Base size" min={14} max={20} value={theme.typography?.base ?? pack.typography.base} onValueChange={(v) => set({ typography: { ...theme.typography, base: v } })} format={(v) => v + ' px'} />
             <A.Slider label="Type scale" min={1.125} max={1.5} step={0.005} value={theme.typography?.scale ?? pack.typography.scale} onValueChange={(v) => set({ typography: { ...theme.typography, scale: v } })} format={(v) => v.toFixed(3)} />
+            <A.NativeSelect label="Script" hint="Bengali fonts and line heights for lang=bn text" value={theme.typography?.script ?? 'latin'} onChange={(e) => set({ typography: { ...theme.typography, script: e.target.value as A.TypographyScript } })} options={[{ value: 'latin', label: 'Latin' }, { value: 'auto', label: 'Auto (Latin + Bengali fallback)' }, { value: 'bengali', label: 'Bengali first' }]} />
             <A.NativeSelect label="Display font" value={theme.typography?.display ?? ''} placeholder="Pack default" onChange={(e) => set({ typography: { ...theme.typography, display: e.target.value || undefined } })} options={['Fraunces', 'Literata', 'Syne', 'Archivo', 'DM Serif Display', 'Nunito', 'Instrument Sans', 'Silkscreen', 'Atkinson Hyperlegible'].map((f) => ({ value: `"${f}", system-ui, sans-serif`, label: f }))} />
           </A.FormSection>
           <A.FormSection title="Shape, depth & density">
