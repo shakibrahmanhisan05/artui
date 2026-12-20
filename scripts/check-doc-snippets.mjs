@@ -1,4 +1,4 @@
-// AC-S18-1: every docs code block tagged `tsx check` compiles. Blocks are written to apps/web/.snippets (gitignored)
+// AC-S18-1: every docs code block tagged `tsx check` or `ts check` compiles. Blocks are written to apps/web/.snippets (gitignored)
 // and type-checked with strict tsc against the built packages (run after `pnpm build`).
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DOCS = path.join(ROOT, 'apps/web/src/content/docs');
 const OUT = path.join(ROOT, 'apps/web/.snippets');
-const BLOCK = /^```tsx check[^\n]*\n([\s\S]*?)^```/gm;
+const BLOCK = /^```(tsx|ts) check[^\n]*\n([\s\S]*?)^```/gm;
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
@@ -18,9 +18,9 @@ for (const file of readdirSync(DOCS).filter((f) => f.endsWith('.mdx')).sort()) {
   let n = 0;
   for (const m of text.matchAll(BLOCK)) {
     n++;
-    const body = m[1];
+    const body = m[2];
     // A block without import/export is still compiled as its own module.
-    writeFileSync(path.join(OUT, `${file.replace(/\.mdx$/, '')}-${n}.tsx`), /^\s*(import|export)\b/m.test(body) ? body : `${body}\nexport {};\n`);
+    writeFileSync(path.join(OUT, `${file.replace(/\.mdx$/, '')}-${n}.${m[1]}`), /^\s*(import|export)\b/m.test(body) ? body : `${body}\nexport {};\n`);
   }
   count += n;
 }

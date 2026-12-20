@@ -1,6 +1,6 @@
 // PHASE-8 — S-17 /agents (AC-S17-2, AC-S17-3, AC-S41-1, AC-S41-3) and S-42 llms files (AC-S42-1, AC-S42-2).
 import { expect, test, type Page } from '@playwright/test';
-import { AGENT_CLIENTS, INSTALL, MCP_RATE_PER_MIN } from '../../packages/registry/src/install.ts';
+import { AGENT_CLIENTS, CURSOR_DEEPLINK_SHOWN, INSTALL, MCP_RATE_PER_MIN } from '../../packages/registry/src/install.ts';
 // examples.ts has the tool names in TOOLS order (mcp-core test); tools.ts itself imports JSON Playwright can't load.
 import { TOOL_EXAMPLES } from '../../packages/mcp-core/src/examples.ts';
 import { captureClipboard, copied, expectAxeClean, readOut, watchConsole } from './_helpers.ts';
@@ -48,7 +48,7 @@ test('tabs: S-17 order, VS Code and Claude Desktop hidden (AC-S17-2); every code
   const seen = new Set<string>();
   for (const c of SHOWN) {
     await choose(page, mobile, LABELS[c.id]!);
-    if (c.id === 'cursor') await page.getByRole('button', { name: /paste this into your mcp\.json/ }).click();
+    if (c.id === 'cursor' && CURSOR_DEEPLINK_SHOWN) await page.getByRole('button', { name: /paste this into your mcp\.json/ }).click();
     const blocks = (await panelCode(page)).map(norm);
     expect(blocks.length, c.id).toBeGreaterThan(0);
     for (const b of blocks) { expect(ALLOWED.has(b), `${c.id}: ${b}`).toBe(true); seen.add(b); }
@@ -66,7 +66,7 @@ test('copy buttons copy the exact strings', async ({ page }, info) => {
   const expected: string[] = [];
   await page.locator('.agents-endpoint').getByRole('button', { name: /copy/i }).click();
   expected.push(INSTALL.remoteUrl);
-  for (const c of SHOWN.filter((x) => x.id !== 'cursor')) {
+  for (const c of SHOWN.filter((x) => x.id !== 'cursor' || !CURSOR_DEEPLINK_SHOWN)) {
     await choose(page, mobile, LABELS[c.id]!);
     const panel = page.locator('.agents-panel:visible');
     const blocks = (await panelCode(page)).map(norm);
@@ -78,7 +78,16 @@ test('copy buttons copy the exact strings', async ({ page }, info) => {
   expect(await copied(page)).toEqual(expected);
 });
 
+test('Cursor: until click-tested, the tab shows the mcp.json entry and no deeplink (PROGRESS §5)', async ({ page }, info) => {
+  test.skip(CURSOR_DEEPLINK_SHOWN, 'the deeplink button is shown: the next test covers it');
+  await ready(page);
+  await choose(page, isMobile(info.project.name), 'Cursor');
+  await expect(page.locator('a[href^="cursor:"]')).toHaveCount(0);
+  await expect(page.locator('.agents-panel:visible .aui-code__pre')).toHaveText(INSTALL.cursorJson);
+});
+
 test('Cursor: the deeplink decodes to the S-41 JSON (AC-S41-3); without Cursor the mcp.json fallback opens', async ({ page }, info) => {
+  test.skip(!CURSOR_DEEPLINK_SHOWN, 'hidden until click-tested in real Cursor (PROGRESS §5); readmes.test checks the decoded JSON');
   await ready(page);
   await choose(page, isMobile(info.project.name), 'Cursor');
   const button = page.getByRole('link', { name: 'Add to Cursor' });

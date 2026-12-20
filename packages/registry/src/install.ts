@@ -61,7 +61,7 @@ export const RATE_LIMIT_MESSAGE = `Rate limit reached (${MCP_RATE_PER_MIN} calls
  *  Claude Desktop (no S-41 format) stay hidden, and their users follow "Other clients" (C-11). */
 export const AGENT_CLIENTS = [
   { id: 'claude-code', tab: 'claudecode', shown: true, verifiedAs: 'S-41 Claude Code' },
-  { id: 'cursor', tab: 'cursor', shown: true, verifiedAs: 'S-41 Cursor' },
+  { id: 'cursor', tab: 'cursor', shown: true, verifiedAs: 'S-41 Cursor mcp.json' },
   { id: 'codex', tab: 'codex', shown: true, verifiedAs: 'S-41 Codex' },
   { id: 'vscode', tab: 'vscode', shown: false, verifiedAs: 'S-41 VS Code' },
   { id: 'desktop', tab: 'desktop', shown: false, verifiedAs: 'S-41 Claude Desktop' },
@@ -69,3 +69,7 @@ export const AGENT_CLIENTS = [
   { id: 'local', tab: 'local', shown: true, verifiedAs: null },
 ] as const;
 export type AgentClientId = (typeof AGENT_CLIENTS)[number]['id'];
+
+/** The "Add to Cursor" deeplink button (S-17) shows only once PROGRESS.md §5's "S-41 Cursor deeplink" row is ✅ (a
+ *  click-test in real Cursor; tested). Until then the Cursor tab shows the verified mcp.json entry. */
+export const CURSOR_DEEPLINK_SHOWN = false;

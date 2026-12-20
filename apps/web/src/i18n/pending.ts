@@ -148,10 +148,12 @@ export const pending = {
   // Phase 8 (S-17 /agents, S-18 docs): UI text named in the layout lines with no copy-table key ⟦ASK: copy_keys_missing⟧.
   'agents.tabs': 'Your client', // label of the client Tabs / Select (S-17)
   'agents.code.terminal': 'Terminal', // code block titles
+  'agents.code.transport': 'Streamable HTTP', // endpoint card: the transport (S-32)
   'agents.code.remote': 'Remote server',
   'agents.code.stdio': 'Local server (stdio)',
   'agents.step.run': 'Run this in a terminal:', // S-17 "steps (≤ 3)"
   'agents.step.config': 'Or add it to the config file:',
+  'agents.step.cursorJson': 'Paste this into your Cursor mcp.json:', // Cursor tab until the deeplink is click-tested (S-17)
   'agents.step.plugin': 'Want the skill too? Install the plugin below.',
   'agents.step.other': 'Add one of these to your client’s MCP settings. Remote needs nothing installed; local works offline after one run.',
   'agents.step.local': 'Runs on your computer with a copy of the registry. Add it to your client with one of these:',

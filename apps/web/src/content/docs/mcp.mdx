@@ -8,15 +8,19 @@ order: 7
 
 The ArtUI MCP server gives an AI agent read-only access to Articon icons, ArtUI components, palettes, templates, themes and design rules. It needs no key and no account.
 
+{/* install:remoteUrl */}
 ```text
 https://artui.tarunno.tech/mcp
 ```
+{/* /install */}
 
 You can also run the same server on your own machine:
 
+{/* install:local */}
 ```sh
 npx -y @tarunno/artui-mcp
 ```
+{/* /install */}
 
 Every tool is read-only. Every result carries the registry version it came from and a link to the item's page on this site.
 
@@ -24,25 +28,32 @@ Every tool is read-only. Every result carries the registry version it came from 
 
 Claude Code, remote server:
 
+{/* install:claudeCode */}
 ```sh
 claude mcp add --transport http artui https://artui.tarunno.tech/mcp
 ```
+{/* /install */}
 
 Claude Code, local server:
 
+{/* install:claudeCodeLocal */}
 ```sh
 claude mcp add artui -- npx -y @tarunno/artui-mcp
 ```
+{/* /install */}
 
 The Claude Code plugin adds the server and a skill that tells the agent the order to call the tools (`design_rules`, then search, then get). Run these in Claude Code, one at a time:
 
+{/* install:claudePlugin */}
 ```text
 /plugin marketplace add shakibrahmanhisan05/artui
 /plugin install artui@artui
 ```
+{/* /install */}
 
 Cursor, as an MCP server entry:
 
+{/* install:cursorJson */}
 ```json
 {
   "mcpServers": {
@@ -52,22 +63,28 @@ Cursor, as an MCP server entry:
   }
 }
 ```
+{/* /install */}
 
 Codex:
 
+{/* install:codex */}
 ```sh
 codex mcp add artui --url https://artui.tarunno.tech/mcp
 ```
+{/* /install */}
 
 The same setting as a config file entry:
 
+{/* install:codexToml */}
 ```toml
 [mcp_servers.artui]
 url = "https://artui.tarunno.tech/mcp"
 ```
+{/* /install */}
 
 Other clients that read a JSON config can use the URL above, or run the local server:
 
+{/* install:otherStdioJson */}
 ```json
 {
   "mcpServers": {
@@ -81,6 +98,7 @@ Other clients that read a JSON config can use the URL above, or run the local se
   }
 }
 ```
+{/* /install */}
 
 Click-by-click steps for each client are on [/agents](/agents). Product names are trademarks of their owners. ArtUI is not affiliated with Anthropic, OpenAI, Cursor or any agent vendor.
 
@@ -97,12 +115,14 @@ The local server speaks MCP over stdio. Your client starts it, so you do not kee
 
 Use an MCP client for normal work. To test the remote server by hand, send both content headers:
 
+{/* install:curlSearch */}
 ```sh
 curl -s https://artui.tarunno.tech/mcp \
   -H 'content-type: application/json' \
   -H 'accept: application/json, text/event-stream' \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search_icons","arguments":{"query":"bell","limit":5}}}'
 ```
+{/* /install */}
 
 ## Tools
 
@@ -200,7 +220,15 @@ The remote server accepts `POST` only, with `content-type: application/json` and
 
 ### Rate limit reached
 
-The message reads `Rate limit reached (60 calls/min). Wait a minute, or run the local server: npx -y @tarunno/artui-mcp`. Wait a minute and try again, or switch your client to the local server, which has no limit.
+The message reads:
+
+{/* install:rateLimitMessage */}
+```text
+Rate limit reached (60 calls/min). Wait a minute, or run the local server: npx -y @tarunno/artui-mcp
+```
+{/* /install */}
+
+Wait a minute and try again, or switch your client to the [local server](#the-local-server), which has no limit.
 
 ### Invalid arguments
 
@@ -212,4 +240,4 @@ The tool answers with a message such as `No icon named "belll". Try search_icons
 
 ### Internal error
 
-The message reads `Internal error; retry later or use the local server.` Retry after a moment. If it keeps happening, run `npx -y @tarunno/artui-mcp`, which does not depend on the remote server.
+The message reads `Internal error; retry later or use the local server.` Retry after a moment. If it keeps happening, switch to the [local server](#the-local-server), which does not depend on the remote server.

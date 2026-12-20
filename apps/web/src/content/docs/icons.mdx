@@ -6,9 +6,11 @@ order: 2
 
 ## Install
 
+{/* install:npmArticon */}
 ```sh
 npm i @tarunno/articon
 ```
+{/* /install */}
 
 React 18 or later is an optional peer dependency. You only need it for `@tarunno/articon/react`. Browse every icon on [/icons](/icons), or open one, such as [bell](/icons/bell), to copy its code.
 
@@ -109,7 +111,7 @@ Triggers attach to the nearest interactive ancestor (a button, a link, or an ele
 
 Articon follows `prefers-reduced-motion` and renders the static icon. If your product has its own motion setting, tell Articon:
 
-```ts
+```ts check
 import { setMotionPreference } from '@tarunno/articon';
 
 setMotionPreference('reduce'); // 'system' (default) follows the OS; 'reduce' never animates; 'full' always animates

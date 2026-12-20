@@ -19,7 +19,7 @@ import workerUrl from './draw/draw.worker.ts?worker&url';
 export interface DrawStrings {
   canvas: string; tools: string; undo: string; clear: string; stroke: string; thin: string; bold: string;
   text: string; title: string; match: string; empty: string; weak: string; none: string; request: string;
-  loading: string; errFeatures: string; errWorker: string; offline: string; live: string; notifications: string;
+  loading: string; errFeatures: string; errWorker: string; offline: string; live: string; noText: string; notifications: string;
 }
 type Pt = [number, number];
 type Result = { name: string; pct: number };
@@ -64,7 +64,7 @@ function Draw({ s }: { s: DrawStrings }) {
   const [status, setStatus] = useState<Status>('loading');
   const [results, setResults] = useState<Result[]>([]);
   const [q, setQ] = useState('');
-  const [textResults, setTextResults] = useState<string[]>([]);
+  const [text, setText] = useState<{ q: string; names: string[] }>({ q: '', names: [] }); // names: the text results for q
   const [mode, setMode] = useState<'draw' | 'text'>('draw');
   const [live, setLive] = useState('');
 
@@ -261,13 +261,20 @@ function Draw({ s }: { s: DrawStrings }) {
   const onText = (value: string) => {
     setQ(value);
     setMode(value.trim() ? 'text' : 'draw');
-    void loadSearch().then((search) => setTextResults(value.trim() ? search(value, { limit: 12 }).map((r) => r.name) : []));
+    const query = value.trim();
+    void loadSearch().then((search) => setText({ q: query, names: query ? search(query, { limit: 12 }).map((r) => r.name) : [] }));
   };
 
   // ---- results ----
   const showText = mode === 'text' && q.trim() !== '';
-  const tiles: Result[] = showText ? textResults.map((name) => ({ name, pct: -1 })) : results;
-  const message = showText ? null
+  const textDone = showText && text.q === q.trim(); // the search has answered this exact query
+  const tiles: Result[] = showText ? (textDone ? text.names : []).map((name) => ({ name, pct: -1 })) : results;
+  const noText = textDone && !text.names.length ? s.noText.replace('{q}', text.q) : null;
+  // S-06 Accessibility: the same announcement for text results as for drawn ones (the text field is the non-drawing path).
+  const announce = !showText ? live
+    : !textDone ? ''
+    : noText ?? s.live.replace('{n}', String(text.names.length)).replace('{name}', text.names[0]!);
+  const message = showText ? noText
     : status === 'worker' ? s.errWorker
     : status === 'features' ? s.errFeatures
     : !count ? s.empty
@@ -317,7 +324,7 @@ function Draw({ s }: { s: DrawStrings }) {
         {(count > 0 || showText) && (
           <p className="draw-none">{s.none} <Button href={requestHref} variant="ghost" size="sm">{s.request}</Button></p>
         )}
-        <div className="aui-vh" aria-live="polite">{showText ? '' : live}</div>
+        <div className="aui-vh" aria-live="polite">{announce}</div>
       </section>
     </div>
   );

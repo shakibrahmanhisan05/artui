@@ -6,9 +6,11 @@ order: 8
 
 ## Run it
 
+{/* install:cliAddButton */}
 ```sh
 npx @tarunno/artui-cli add button
 ```
+{/* /install */}
 
 The package is `@tarunno/artui-cli` and the command is `artui`. You do not need to install it: `npx` runs it. It needs Node 20 or later. To keep it on your machine, install the package and run `artui`.
 
@@ -22,9 +24,11 @@ The package is `@tarunno/artui-cli` and the command is `artui`. You do not need 
 
 ## init
 
+{/* install:cliInit */}
 ```sh
 npx @tarunno/artui-cli init
 ```
+{/* /install */}
 
 Run it in your project folder. It finds Astro, Next.js or Vite from the config file (`astro.config.*`, `next.config.*` or `vite.config.*`, in that order), writes `artui.json`, and asks before installing `@tarunno/artui` and `@tarunno/articon` with your package manager. The question is `Install 2 packages with <pm>? (Y/n)`. If you answer no, or there is no terminal to ask, it prints the command to run yourself and exits with 2.
 
@@ -59,9 +63,11 @@ At the end it prints the import lines, the stylesheets to import once in your ap
 
 ## create
 
+{/* install:cliCreate */}
 ```sh
 npx @tarunno/artui-cli create <template> --target vite
 ```
+{/* /install */}
 
 Creates a project folder from a template, writes the theme files, and installs dependencies. Pick a template slug on [/templates](/templates). The folder layout and the flags are in [templates](/docs/templates).
 

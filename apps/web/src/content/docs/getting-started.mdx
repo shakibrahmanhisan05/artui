@@ -24,23 +24,29 @@ Motion follows the visitor's reduced-motion setting. Sound is off until someone 
 
 Copy a component into your project and own the code. The CLI writes the files and prints the import lines.
 
+{/* install:cliAddButton */}
 ```sh
 npx @tarunno/artui-cli add button
 ```
+{/* /install */}
 
 The shadcn CLI works too:
 
+{/* install:shadcnButton */}
 ```sh
 npx shadcn@latest add https://artui.tarunno.tech/r/button.json
 ```
+{/* /install */}
 
 ### Install the packages
 
+{/* install:npmEach */}
 ```sh
 npm i @tarunno/artui
 npm i @tarunno/articon
 npm i @tarunno/artui-palettes
 ```
+{/* /install */}
 
 You only need the ones you use. `@tarunno/artui` works without Articon: every icon slot takes an Articon component, any React node, or nothing.
 
@@ -48,9 +54,11 @@ You only need the ones you use. `@tarunno/artui` works without Articon: every ic
 
 Add the ArtUI MCP server to your agent. It can then search icons and components, read their props and code, pick palettes and build themes.
 
+{/* install:claudeCode */}
 ```sh
 claude mcp add --transport http artui https://artui.tarunno.tech/mcp
 ```
+{/* /install */}
 
 Setup for other clients is on [/agents](/agents), and the tools are listed in [MCP](/docs/mcp).
 
@@ -68,9 +76,11 @@ npm install
 
 ### 2. Install ArtUI and Articon
 
+{/* install:npmArtuiArticon */}
 ```sh
 npm i @tarunno/artui @tarunno/articon
 ```
+{/* /install */}
 
 React 18.3 or later is required. Articon is optional.
 
@@ -167,7 +177,9 @@ import Hero from '../components/Hero';
 
 If the build cannot resolve the packages, add them to `vite.ssr.noExternal` in `astro.config.mjs`. This site does:
 
-```ts
+```ts check
+import { defineConfig } from 'astro/config';
+
 export default defineConfig({
   vite: { ssr: { noExternal: ['@tarunno/artui', '@tarunno/articon'] } },
 });

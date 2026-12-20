@@ -4,7 +4,7 @@
 import { CodeBlock } from '@tarunno/artui';
 import { TOOL_EXAMPLES } from 'mcp-core/examples';
 import { TOOLS } from 'mcp-core/tools';
-import { AGENT_CLIENTS, INSTALL, MCP_RATE_PER_MIN } from 'registry/install';
+import { AGENT_CLIENTS, CURSOR_DEEPLINK_SHOWN, INSTALL, MCP_RATE_PER_MIN } from 'registry/install';
 import Base from '../layouts/Base.astro';
 import '@tarunno/artui/styles/content.css'; // CodeBlock (install commands, tool examples)
 import AgentsInstall, { TrackedCode, type Block, type ClientPanel } from '../components/AgentsInstall.tsx';
@@ -23,10 +23,9 @@ const panelFor: Record<string, Omit<ClientPanel, 'id' | 'label'>> = {
       { text: t('agents.step.plugin'), blocks: [] },
     ],
   },
-  cursor: {
-    steps: [],
-    cursor: { deeplink: INSTALL.cursorDeeplink, fallback: json(INSTALL.cursorJson, 'mcp.json') },
-  },
+  cursor: CURSOR_DEEPLINK_SHOWN
+    ? { steps: [], cursor: { deeplink: INSTALL.cursorDeeplink, fallback: json(INSTALL.cursorJson, 'mcp.json') } }
+    : { steps: [{ text: t('agents.step.cursorJson'), blocks: [json(INSTALL.cursorJson, 'mcp.json')] }] },
   codex: {
     steps: [
       { text: t('agents.step.run'), blocks: [sh(INSTALL.codex)] },
@@ -74,7 +73,7 @@ const examples = (['agents.ex1', 'agents.ex2', 'agents.ex3', 'agents.ex4', 'agen
 
     <section class="agents-endpoint" aria-labelledby="endpoint">
       <h2 id="endpoint">{t('agents.endpoint')}</h2>
-      <TrackedCode client:visible client="generic" block={{ title: 'Streamable HTTP', code: INSTALL.remoteUrl, language: 'text' }} />
+      <TrackedCode client:visible client="generic" block={{ title: t('agents.code.transport'), code: INSTALL.remoteUrl, language: 'text' }} />
       <p class="muted tabular">{t('agents.endpoint.note', { registryVersion })}</p>
     </section>
 

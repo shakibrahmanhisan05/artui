@@ -10,17 +10,21 @@ There are three routes. They give you the same components, so pick the one that 
 
 ### The npm package
 
+{/* install:npmArtui */}
 ```sh
 npm i @tarunno/artui
 ```
+{/* /install */}
 
 React and React DOM 18.3 or later are peer dependencies. `@tarunno/articon` is an optional peer: install it if you want animated icons in the icon slots. Imports are tree-shakeable, so you only ship what you use.
 
 ### Copy the source with the CLI
 
+{/* install:cliAddButton */}
 ```sh
 npx @tarunno/artui-cli add button
 ```
+{/* /install */}
 
 The CLI copies the component, the shared core it needs and the stylesheets into `src/components/artui`. Then it prints the import lines. This is a dry run for `button`, trimmed:
 
@@ -42,9 +46,11 @@ Files you have changed are kept and reported as yours. Add `--overwrite` to repl
 
 ### The shadcn CLI
 
+{/* install:shadcnButton */}
 ```sh
 npx shadcn@latest add https://artui.tarunno.tech/r/button.json
 ```
+{/* /install */}
 
 Each item is a registry entry that lists its files, the shared core and the stylesheets it depends on. The files target `components/artui/`. Each component page has its install lines. Try [Button](/components/button).
 

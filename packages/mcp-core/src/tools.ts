@@ -208,7 +208,7 @@ const getComponentTool: ToolDef = {
 const listPalettesTool: ToolDef = {
   name: 'list_palettes',
   title: 'List ArtUI palettes',
-  description: 'The 68 curated ArtUI palettes (light and dark, including Bangladesh palettes), with key colours, what each is best for and text contrast.',
+  description: 'The curated ArtUI palettes (light and dark, including Bangladesh palettes), with key colours, what each is best for and text contrast.',
   inputSchema: {
     type: 'object',
     properties: {

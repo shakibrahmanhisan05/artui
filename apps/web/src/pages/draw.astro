@@ -10,7 +10,8 @@ const s: DrawStrings = {
   thin: t('draw.stroke.thin'), bold: t('draw.stroke.bold'), text: t('draw.text.label'), title: t('draw.results.title'),
   match: t('draw.results.match', { pct: '{pct}' }), empty: t('draw.empty'), weak: t('draw.weak'), none: t('draw.none'),
   request: t('draw.request'), loading: t('draw.loading'), errFeatures: t('draw.error.features'), errWorker: t('draw.error.worker'),
-  offline: t('draw.offline.ready'), live: t('draw.live', { n: '{n}', name: '{name}' }), notifications: t('comp.notifications'),
+  offline: t('draw.offline.ready'), live: t('draw.live', { n: '{n}', name: '{name}' }),
+  noText: t('icons.empty', { q: '{q}' }), notifications: t('comp.notifications'),
 };
 ---
 <Base title={t('seo.title.page', { title: t('draw.h1') })} description={t('draw.hint')} current="draw">

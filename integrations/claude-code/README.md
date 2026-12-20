@@ -2,7 +2,7 @@
 
 A Claude Code plugin with two parts:
 
-- the **`artui` MCP server** (remote, `https://artui.tarunno.tech/mcp`): read-only access to Articon icons, ArtUI components, palettes, templates, themes and design rules;
+- the **`artui` MCP server** (the remote server, nothing to run): read-only access to Articon icons, ArtUI components, palettes, templates, themes and design rules;
 - the **`artui` skill**: when to use ArtUI and the order to call the tools (`design_rules`, then search, then get).
 
 ArtUI is free and MIT-licensed. No key, no sign-up. Not affiliated with or endorsed by Anthropic.
@@ -18,7 +18,7 @@ Run these in Claude Code, one at a time:
 ```
 <!-- /install -->
 
-The marketplace file sits at the repository root (`.claude-plugin/marketplace.json`) and points to `plugins/artui` here. From a clone, `/plugin marketplace add ./integrations/claude-code` works too.
+The marketplace file sits at the repository root (`.claude-plugin/marketplace.json`) and points to `plugins/artui` here. From a clone, adding the marketplace by its folder, `./integrations/claude-code`, works too.
 
 ## Only the MCP server
 

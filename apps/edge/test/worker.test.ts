@@ -8,6 +8,7 @@ import { contract, OUT } from 'mcp-core/contract';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import worker from '../src/index.ts';
 import { pendingCounts, type Env } from '../src/mcp.ts';
+import { MCP_RATE_PER_MIN, RATE_LIMIT_MESSAGE } from 'registry/install';
 
 const assets = {
   async fetch(input: RequestInfo) {
@@ -57,9 +58,16 @@ describe('edge rules', () => {
     const r = await call(makeEnv(), { method: 'POST', body: '{}', headers: { 'content-type': 'application/json' } });
     expect(r.status).toBe(429);
     expect(r.headers.get('retry-after')).toBe('60');
-    expect(((await r.json()) as { error: { code: number; message: string } }).error).toMatchObject({ code: -32000, message: expect.stringContaining('60 calls/min') });
+    expect(((await r.json()) as { error: { code: number; message: string } }).error).toMatchObject({ code: -32000, message: RATE_LIMIT_MESSAGE });
     const none = await call({ ASSETS: assets }, { method: 'POST', body: '{}' });
     expect(none.status).toBe(500);
+  });
+
+  it('the limiter binding in wrangler.jsonc allows MCP_RATE_PER_MIN calls a minute (the number /agents and the docs show)', async () => {
+    const jsonc = await readFile(new URL('../wrangler.jsonc', import.meta.url), 'utf8');
+    const config = JSON.parse(jsonc.replace(/^\s*\/\/.*$/gm, '')) as { ratelimits: { name: string; simple: { limit: number; period: number } }[] };
+    const limiter = config.ratelimits.find((r) => r.name === 'MCP_RATE_LIMITER');
+    expect(limiter?.simple).toEqual({ limit: MCP_RATE_PER_MIN, period: 60 });
   });
 
   it('413 for bodies over 64 KB', async () => {

@@ -2,6 +2,7 @@
 name: artui
 description: Use when building or restyling a React web UI (Astro, Next.js, Vite) and the work needs icons, components, a colour palette, a theme or a page template, or when the person names ArtUI, Articon or a Bangla/Bangladesh design. Calls the artui MCP server in the order design_rules, search, get, then installs with the ArtUI CLI, npm or shadcn.
 ---
+<!-- Generated from packages/registry/src/integrations.ts: edit it there, then run pnpm --filter registry readmes. -->
 
 # ArtUI
 

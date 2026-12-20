@@ -68,6 +68,12 @@ test('AC-S06-5: the text field returns the same icons as the /icons search', asy
   await expect(tiles(page).first()).toHaveText('bell');
   const drawn = await tiles(page).allTextContents();
   await expect(page.locator('.draw-tile__bar')).toHaveCount(0); // text results have no similarity bar
+  // S-06 Accessibility: text results are announced like drawn ones; no match says so (the /icons empty message).
+  await expect(page.locator('.draw-results [aria-live]')).toHaveText(`${drawn.length} matches, top: bell`);
+  await page.getByRole('searchbox', { name: 'Searching by text instead?' }).fill('zzqx');
+  await expect(page.locator('.draw-message')).toHaveText('No icon matches "zzqx" yet.');
+  await expect(page.locator('.draw-results [aria-live]')).toHaveText('No icon matches "zzqx" yet.');
+  await expect(tiles(page)).toHaveCount(0);
   await page.goto('/icons');
   await hydrated(page);
   await page.getByRole('searchbox').first().fill('bell');

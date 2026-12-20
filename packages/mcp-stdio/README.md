@@ -69,7 +69,7 @@ Step-by-step setup for each client: https://artui.tarunno.tech/agents
 | `get_icon` | One icon as React, SVG, HTML, Vue or an agent prompt |
 | `search_components` | ArtUI components and presets |
 | `get_component` | Install line, import, props, keyboard and ARIA; `format: "source"` adds the files |
-| `list_palettes` | The 68 palettes, light and dark |
+| `list_palettes` | The curated palettes, light and dark |
 | `get_palette` | One palette as CSS, Tailwind, shadcn, tokens, ThemeConfig or JSON |
 | `list_templates` | Starter templates |
 | `get_template` | The command that creates a project from a template |
