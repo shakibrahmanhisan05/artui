@@ -29,7 +29,9 @@ export default function App() {
 | Motion | 8 personalities × 3 intensities, spring easing sampled to CSS `linear()`, durations inside the spec ranges (press 70–160 ms, micro 100–220, control 160–280, menu 160–300, dialog 200–380, spatial 250–500), `auto / reduced / none` preference that can only reduce |
 | Sound | One shared `AudioContext`, 13 synthesised cues, off by default, throttled, one cue per event, `silent / essential / optional` policies, two-way link with Articon's sound settings |
 | Components | Navigation (headers, bars, sidebars, rails, mobile docks, tabs, menus, breadcrumbs, pagination, steppers, footers), actions, forms and pickers, overlays, feedback, surfaces, data tables and views, charts, content, media, commerce, account, social, AI, developer and industry components |
-| Gallery | Built with ArtUI: all 68 palettes live (index on the overview, a specimen page with every role and its contrast), search, filters, anatomy inspector, viewport previews, theme lab, state playgrounds, copyable usage/tokens/JSON, accessibility and motion notes, 8 full-page showcases |
+| Gallery | Built with ArtUI: all 68 palettes live (index on the overview, a specimen page with every role and its contrast), search, filters, anatomy inspector, viewport previews, theme lab, state playgrounds, copyable usage/tokens/JSON, accessibility and motion notes, the 14 templates |
+| Templates | 14 full pages built only from ArtUI and Articon (`@tarunno/artui/templates/<slug>`), each with metadata, demo-labelled sample content and a starter export for Vite, Next.js or Astro. See [Templates](#templates) |
+| Illustrations and marketing motion | `ScenePlaceholder` (12 original flat scenes drawn with theme tokens only, so they follow every palette and both modes) and six landing-page motion components (`ScrollReveal`, `NumberTicker`, `TextReveal`, `Marquee`, `SpotlightCard`, `StickyStorySection`), each with a rest state and a reduced-motion path. See [docs/MOTION.md](docs/MOTION.md) |
 | Registry | `@tarunno/artui/registry`: every catalogue name with its status (planned / implemented / tested / documented), kind (component, preset, alias, feature, planned), ARIA pattern, keyboard model, motion, reduced-motion behaviour and sound policy |
 
 Bangla and Bangladesh: `typography.script` (`latin | auto | bengali`) for Bengali fonts and line heights, `formatBDT` / `formatNumber` / `parseBanglaDigits`, and six Bangladesh components (`BDPhoneField`, `BDAddressFields`, `DeliveryZonePicker`, `MobileWalletPicker`, `CODNotice`, `CashOnDeliveryCheckout`). See [docs/BANGLA.md](docs/BANGLA.md).
@@ -47,6 +49,23 @@ npm run qa:a11y      # axe-core over every gallery route (needs a local static s
 ```
 
 Imports are tree-shakeable (`sideEffects: ["*.css"]`). Styles are in `@layer artui.base, artui.components, artui.recipes`, so your own unlayered CSS always wins. Per-family files live at `@tarunno/artui/styles/*.css` if you want only part of the stylesheet.
+
+## Templates
+
+Fourteen complete pages, in `src/templates/`: `saas-landing`, `saas-dashboard`, `ai-workspace`, `agency`, `portfolio`, `editorial`, `storefront`, `bd-cod-storefront` (Bangla, cash on delivery), `restaurant`, `healthcare`, `university`, `coaching-centre` (Bangla), `ngo-donation` and `mobile-app`.
+
+```tsx
+import { ThemeRoot, withPalette } from '@tarunno/artui';
+import Page, { meta } from '@tarunno/artui/templates/restaurant';   // needs @tarunno/articon too
+
+<ThemeRoot theme={withPalette({ style: meta.stylePack, ...meta.theme }, meta.recommendedPalettes[0])} lang={meta.lang}><Page /></ThemeRoot>
+```
+
+- Each module exports the page (default) and `meta`: `slug, name, description, tags, recommendedPalettes, stylePack, sections, componentsUsed, iconsUsed, lang, layout`. `@tarunno/artui/templates` lists the slugs and loads any template lazily.
+- All names, prices, addresses and images are demo content and say so on the page. There are no ratings, testimonials, client logos or invented numbers.
+- `pnpm template:export <slug> --target vite|next|astro [--out dir]` writes a runnable starter: the page, `artui.theme.json`, the theme CSS, fonts and a build script. `pnpm templates:build` writes the same starters as JSON for the CLI (`artui create`) and the site, to `dist/templates/`.
+- `pnpm templates:sync` regenerates `componentsUsed` and `iconsUsed` from the sources (a test fails when they are stale).
+- QA: `node qa/template_shots.mjs` (screenshots at 1280 and 390, axe in light and dark, console errors, layout shift) and `npx tsx qa/template-exports.ts` (builds the exported starters outside the repo). A template is marked `qa: "pass"` in `dist/templates/index.json` only when those checks pass **and** its slug is listed in `templates/review.json` after a human review.
 
 ## Machine-readable docs and copy-paste source
 
@@ -68,4 +87,4 @@ Imports are tree-shakeable (`sideEffects: ["*.css"]`). Styles are in `@layer art
 
 ## Credits
 
-The gallery and showcases load ten open-source type families (Archivo, Atkinson Hyperlegible, DM Serif Display, Fraunces, IBM Plex Mono, Instrument Sans, Literata, Nunito, Silkscreen, Syne) from Fontsource under the SIL Open Font License. The library itself ships no fonts: packs name font stacks with system fallbacks. All component designs, illustrations (`ImagePlaceholder`) and sounds are original to ArtUI.
+The gallery and showcases load ten open-source type families (Archivo, Atkinson Hyperlegible, DM Serif Display, Fraunces, IBM Plex Mono, Instrument Sans, Literata, Nunito, Silkscreen, Syne) from Fontsource under the SIL Open Font License. The library itself ships no fonts: packs name font stacks with system fallbacks. All component designs, illustrations (`ImagePlaceholder`, `ScenePlaceholder`), template content and sounds are original to ArtUI.

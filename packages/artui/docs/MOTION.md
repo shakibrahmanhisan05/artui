@@ -33,3 +33,22 @@ In base CSS, reduced or none sets travel, scale and spatial durations to zero an
 ## Per-family concepts
 
 The registry records a motion concept and a reduced-motion fallback for every family. For example, overlays scale and fade in from their anchor and only fade when reduced. Navigation indicators glide and jump when reduced. Charts draw lines once on mount and show the final state when reduced. Progress bars animate their fill. Indeterminate bars and rings fade in place when reduced and stand still when motion is `none`.
+
+## Marketing motion (v1.1)
+
+Six components for landing pages, in `components/marketing.tsx`. The rules they share:
+
+- **Rest state first.** The server render is the finished page: full text, the final number, a static list, every story step. Nothing needs JavaScript to be readable.
+- **Motion only at the full level.** Each effect runs only when `motionLevel()` is full: no OS reduce setting, and no `data-aui-motion="reduced|none"` on the root.
+- **Once, forwards.** Reveals, the ticker and the text entrance run once, on first view, and never reverse. Content that is already on screen when the page mounts is not hidden and replayed, unless you pass `animateOnMount`. That avoids a flash of content and keeps layout shift at zero.
+
+| Component | Motion | Interruption | Reduced motion |
+| --- | --- | --- | --- |
+| `ScrollReveal` | Rises or fades in when it enters the viewport | Focus moving into a hidden block reveals it at once | Static, always visible |
+| `NumberTicker` | Counts from `from` to `value` once | Final value is in a visually hidden span from the start; the moving digits are `aria-hidden` | Static final value |
+| `TextReveal` | Words enter one by one | Full text in a visually hidden span while the words move; afterwards a plain text node | Plain text |
+| `Marquee` | The only loop in ArtUI | Pauses on hover, on focus inside, and with a visible Pause button (WCAG 2.2.2); the loop copy is `aria-hidden` and `inert` | Wrapping static list, no duplicate |
+| `SpotlightCard` | A soft tint follows a mouse or pen | Leaves with the pointer; no tint on touch | Tint sits in the centre while hovered or focused |
+| `StickyStorySection` | Sticky stage beside the steps on wide screens, with a progress rail that follows the scroll | Steps are a real ordered list; keyboard and screen readers read it in order | Two-column static list, each step with its media inline (also on the server and on narrow screens) |
+
+Every row has a reduced-motion test in `tests/marketing.test.tsx`. The templates in `src/templates/` use these components and are screenshot under `prefers-reduced-motion: reduce` by `qa/template_shots.mjs`.
