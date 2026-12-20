@@ -55,6 +55,7 @@ d('exports map', () => {
     expect(entry.SEARCH_WEIGHTS.exactName).toBe(100);
     const sub = await import(path.join(ROOT, 'dist/search/index.js'));
     expect(sub.searchIcons('bell')[0].name).toBe('bell');
+    for (const fn of ['scoreIcon', 'prepareIcon', 'prepareQuery', 'createIconSearch']) expect(typeof sub[fn], fn).toBe('function');
     expect(pkg.exports['./search-index.json']).toBe('./dist-data/search-index.json');
   });
 });

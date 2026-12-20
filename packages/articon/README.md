@@ -4,6 +4,7 @@
 
 597 original icons that move like the things they draw. Every icon is built from named parts with real pivots: a bell swings from its hanger and its clapper lags behind, a trash lid opens on its hinge, a pin drops onto the map and squashes slightly. Motion settles on springs, plays once and stops. Each icon also has a short synthesized sound tied to its motion. Sound stays off until the person using your product turns it on.
 
+<!-- Phase 5: the counts in this list and in the intro (597 icons, 620 names, 23 categories, 62 aliases, 2,985 SVG files) are measured on the current build; update them from dist-data/registry.json when the Bangladesh pack lands. -->
 - **Coverage:** every one of the 620 names in the 23-category catalogue resolves to a drawn icon (`qa/COVERAGE.md`).
 - **Five variants from one drawing:** `outline`, `solid`, `duotone`, `tonal`, `glass`.
 - **Lucide-compatible names:** canonical names follow Lucide 1.89; 62 legacy and catalogue spellings are aliases.
@@ -86,7 +87,7 @@ icon.play();
 defineArticonElement(loadIcon); // enables <articon-icon name="bell" variant="duotone" animate="hover">
 ```
 
-Static files are under `@tarunno/articon/svg/<variant>/<name>.svg` (2,985 files). They use `currentColor` and need no JavaScript.
+Static files are under `@tarunno/articon/svg/<variant>/<name>.svg` (2,985 files). They use `currentColor` and need no JavaScript. <!-- Phase 5: update the file count. -->
 
 ## Search
 
@@ -110,7 +111,7 @@ searchIcons('mute', { category: 'communication' });
 | token prefix (per query word) | 20 |
 | category | 10 |
 
-Each signal that fires adds its weight once. Queries are normalised with NFKC, lowercased, stripped of Latin diacritics, and Bangla digits become Latin digits in numeric words; simple English plurals fold (`notifications` finds `notification`). Tags and Bangla keywords are written most-defining-first, and an earlier entry scores a fraction of a point more than a later one (less than 1 point in total, so it only separates equal scores). Remaining ties break by name.
+An icon's score is its strongest signal, so the tiers always rank in this order: exact name, alias, name prefix, tag or Bangla keyword, token prefix (per query word, at most three), category. Other signals that also fire only separate equal scores, by less than 3 points in total. The exact-name signal compares the query as typed: `users` finds the `users` icon before `user`. Queries are normalised with NFKC, lowercased, stripped of Latin diacritics, and Bangla digits become Latin digits in numeric words; simple English plurals fold (`notifications` finds `notification`). Tags and Bangla keywords are written most-defining-first, and an earlier entry scores a fraction of a point more than a later one. Remaining ties break by name. `@tarunno/articon/search` also exports `scoreIcon`, `prepareIcon` and `prepareQuery`, so other indexes can reuse the exact scoring.
 
 To avoid bundling the index, fetch `@tarunno/articon/search-index.json` yourself and call `createIconSearch(index)`. The index file is compact and stays within a 150 KB gzip budget.
 
@@ -125,10 +126,10 @@ npx -y @tarunno/artui-mcp                                               # local 
 
 Setup for other clients, the agent skill and the plain-text catalogue are described at [artui.tarunno.tech/agents](https://artui.tarunno.tech/agents) and [artui.tarunno.tech/llms.txt](https://artui.tarunno.tech/llms.txt). Every icon's record (`tags`, `keywordsBn`, `description`, `motionSummary`) is in `dist-data/registry.json`. Not affiliated with Anthropic, OpenAI, Cursor or any agent vendor.
 
-## Bangladesh pack
+## Bangla and the Bangladesh pack
 
-Release 1.0.0 adds a Bangladesh pack of original icons in the `bangladesh` category: taka (৳) money icons, a brand-neutral mobile wallet, cash on delivery, rickshaw, CNG auto, river launch, country boat, local bus, Shaheed Minar, four places of worship drawn with equal weight, hilsa and cha. Aliases include `bdt` for the taka sign. The pack is drawn without any payment-brand logos. Bangla search already works for the whole set today.
-<!-- Phase 5: replace this paragraph with the real icon list and counts from dist-data/registry.json once the pack is merged. -->
+Every icon carries Bangla search keywords (`keywordsBn`), so queries such as `ঘণ্টা` (bell) or `টাকা` (money) work today.
+<!-- Phase 5: add the Bangladesh pack here (icon list, aliases, category and counts from dist-data/registry.json) once it is merged. Do not list icons before they exist. -->
 
 ## Variants
 
