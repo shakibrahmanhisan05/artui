@@ -47,6 +47,9 @@ const documented = (n: string) => new RegExp(`(?:^|[\\s{,])${n}\\s*:\\s*\\{`, 'm
 // axe-core results from qa/a11y.py (routes with any WCAG A/AA violation), if the QA run exists.
 const axePath = path.join(root, 'qa/out/a11y.json');
 const axeRan = fs.existsSync(axePath);
+// qa/out is git-ignored, so on a fresh checkout there is no sweep: keep the result recorded in the committed manifest instead of overwriting it with "not run".
+const prevAxe = new Map<string, string>();
+if (!axeRan) try { for (const i of JSON.parse(fs.readFileSync(path.join(root, 'registry/manifest.json'), 'utf8')).items as { name: string; checks?: { axe?: string } }[]) if (i.checks?.axe && i.checks.axe !== 'not run') prevAxe.set(i.name, i.checks.axe); } catch { /* no previous manifest */ }
 const axeFail = new Set<string>(axeRan ? Object.values(JSON.parse(fs.readFileSync(axePath, 'utf8')) as Record<string, { routes: string[] }>).flatMap((v) => v.routes.map((r) => r.replace(/\(\d+\)$/, ''))) : []);
 const demoOf = (n: string, of?: string) => (documented(n) ? n : of && documented(of) ? of : undefined);
 
@@ -66,7 +69,7 @@ const items = parseCatalogue().map((c) => {
   const checks = kind === 'planned' ? undefined : {
     behaviour: tested(c.name) ? 'direct' : of && tested(of) ? 'via ' + of : 'none',
     ssr: demo ? 'rendered + hydrated' : 'none',
-    axe: demo && axeRan ? (axeFail.has('/c/' + demo) ? 'violations' : 'clean') : 'not run',
+    axe: demo && axeRan ? (axeFail.has('/c/' + demo) ? 'violations' : 'clean') : prevAxe.get(c.name) ?? 'not run',
     demo,
   };
   return { name: c.name, category: c.section, subcategory: c.subsection, kind, status, of, note, file: d?.file, family: fam, checks, ...(kind === 'planned' ? {} : { ...FAMILIES[fam], ...META_OVERRIDE[c.name] }) };
