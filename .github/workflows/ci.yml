@@ -40,6 +40,9 @@ jobs:
           PUBLIC_CONVEX_URL: https://convex-mock.invalid
         run: pnpm build
 
+      - name: Articon QA (icon checks; keyword completeness + 6 KB per-icon gate after PHASE 2)
+        run: pnpm --filter @tarunno/articon run qa
+
       - name: Budgets (S-38 CSS/JS per page)
         run: pnpm budgets
 
