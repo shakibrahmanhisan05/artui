@@ -2,6 +2,9 @@ import type { IconDef, PartDef, SoundEv, Track } from '../core/types';
 import { compileMotion, findPart, sampleTrack } from '../core/motion';
 import type { Authored } from './kit';
 import { clone } from './kit';
+import { applyTrim, loadTrims } from './soundTrim';
+
+const TRIMS = loadTrims();
 
 /** Turn an authored icon into the runtime IconDef: mark draw parts, resolve sound sync points, compute duration. */
 /** Motion budget: icons should settle within this many ms (prompt: ≈450–950 ms). */
@@ -23,7 +26,8 @@ function budgetSprings(tracks: Track[]) {
   tracks.forEach((tr) => tr.seq.forEach((sg) => { if (sg.k != null) { sg.k = Math.round(sg.k); sg.c = Math.round((sg.c ?? 0) * 10) / 10; } }));
 }
 
-export function compileIcon(a: Authored): IconDef {
+/** `o.trim: false` compiles the authored gains untouched (used by the loudness pass to measure the baseline). */
+export function compileIcon(a: Authored, o: { trim?: boolean } = {}): IconDef {
   const parts: PartDef[] = clone(a.parts);
   const tracks = clone(a.tracks);
   budgetSprings(tracks);
@@ -45,7 +49,8 @@ export function compileIcon(a: Authored): IconDef {
     if (end == null) throw new Error(`${a.name}: sound sync "${at}" has no such segment`);
     return Math.max(0, Math.round(end + (m[3] ? +m[3] : 0)));
   };
-  const sound: SoundEv[] = a.sound.map((s) => ({ ...s, at: resolveAt(s.at) }));
+  const resolved: SoundEv[] = a.sound.map((s) => ({ ...s, at: resolveAt(s.at) }));
+  const sound: SoundEv[] = o.trim === false ? resolved : applyTrim(resolved, TRIMS[a.name] ?? 0);
   const def: IconDef = {
     name: a.name,
     parts,

@@ -35,16 +35,26 @@ function ensure(): AudioContext | null {
   const AC = getCtor();
   if (!AC || !userHasInteracted()) return null;
   ctx = new AC({ latencyHint: 'interactive' });
-  const comp = ctx.createDynamicsCompressor();
+  master = createChain(ctx);
+  return ctx;
+}
+
+/**
+ * The output stage every sound passes through: master gain (starts silent) into a gentle compressor into the
+ * destination. Shared by live playback and the offline loudness pass (scripts/sound-measure.ts), so what is
+ * measured is what ships.
+ */
+export function createChain(c: BaseAudioContext): GainNode {
+  const comp = c.createDynamicsCompressor();
   comp.threshold.value = -20;
   comp.knee.value = 8;
   comp.ratio.value = 8;
   comp.attack.value = 0.002;
   comp.release.value = 0.12;
-  master = ctx.createGain();
-  master.gain.value = 0;
-  master.connect(comp).connect(ctx.destination);
-  return ctx;
+  const m = c.createGain();
+  m.gain.value = 0;
+  m.connect(comp).connect(c.destination);
+  return m;
 }
 
 /** Call from an explicit user gesture (e.g. the "enable sound" toggle) to warm the context. */
@@ -54,7 +64,7 @@ export function unlockAudio(): boolean {
   return !!c;
 }
 
-function noiseBuf(c: AudioContext): AudioBuffer {
+function noiseBuf(c: BaseAudioContext): AudioBuffer {
   if (noise && noise.sampleRate === c.sampleRate) return noise;
   const len = Math.floor(c.sampleRate * 1);
   noise = c.createBuffer(1, len, c.sampleRate);
@@ -76,7 +86,7 @@ function env(g: AudioParam, t: number, peak: number, att: number, dec: number) {
   g.exponentialRampToValueAtTime(0.0001, t + att + dec);
 }
 
-function osc(c: AudioContext, type: OscillatorType, f: number, t: number, end: number, f2?: number, glide = 0.03) {
+function osc(c: BaseAudioContext, type: OscillatorType, f: number, t: number, end: number, f2?: number, glide = 0.03) {
   const o = c.createOscillator();
   o.type = type;
   o.frequency.setValueAtTime(f, t);
@@ -86,7 +96,7 @@ function osc(c: AudioContext, type: OscillatorType, f: number, t: number, end: n
   return o;
 }
 
-function noiseSrc(c: AudioContext, t: number, end: number) {
+function noiseSrc(c: BaseAudioContext, t: number, end: number) {
   const n = c.createBufferSource();
   n.buffer = noiseBuf(c);
   n.loop = true;
@@ -95,7 +105,7 @@ function noiseSrc(c: AudioContext, t: number, end: number) {
   return n;
 }
 
-function filt(c: AudioContext, type: BiquadFilterType, f: number, q = 0.8) {
+function filt(c: BaseAudioContext, type: BiquadFilterType, f: number, q = 0.8) {
   const b = c.createBiquadFilter();
   b.type = type;
   b.frequency.value = f;
@@ -103,7 +113,7 @@ function filt(c: AudioContext, type: BiquadFilterType, f: number, q = 0.8) {
   return b;
 }
 
-type VoiceFn = (c: AudioContext, out: AudioNode, t: number, ev: SoundEv) => number;
+type VoiceFn = (c: BaseAudioContext, out: AudioNode, t: number, ev: SoundEv) => number;
 
 function partials(ratios: number[], amps: number[], defF: number, defD: number, type: OscillatorType = 'sine'): VoiceFn {
   return (c, out, t, ev) => {
@@ -318,31 +328,48 @@ export function playSound(events: SoundEv[], key: object, panBias = 0): boolean 
   const density = Math.pow(AUDIO_LIMITS.density, recent.length);
   recent.push(now);
   master.gain.setTargetAtTime(cfg.volume * 0.9, c.currentTime, 0.01);
-  const t0 = c.currentTime + 0.005;
+  scheduleEvents(c, master, events, c.currentTime + 0.005, { density, panBias, spatial: cfg.spatial }, (bus, end) => {
+    active++;
+    setTimeout(() => {
+      active = Math.max(0, active - 1);
+      bus.disconnect();
+    }, Math.max(50, (end - c.currentTime) * 1000 + 60));
+  });
+  return true;
+}
+
+/**
+ * Build the node graph for `events` (bus gain, optional stereo pan, voice) on any audio context, starting at
+ * `t0` seconds. `onVoice` runs per event with its bus and end time. Used by `playSound` and by the offline
+ * loudness pass.
+ */
+export function scheduleEvents(
+  c: BaseAudioContext,
+  dest: AudioNode,
+  events: SoundEv[],
+  t0: number,
+  o: { density: number; panBias: number; spatial: boolean },
+  onVoice?: (bus: GainNode, end: number) => void,
+): void {
   for (const ev of events) {
     const at = typeof ev.at === 'number' ? ev.at : 0;
     const t = t0 + at / 1000;
     const bus = c.createGain();
-    bus.gain.value = density;
+    bus.gain.value = o.density;
     let node: AudioNode = bus;
-    if (cfg.spatial && typeof c.createStereoPanner === 'function') {
+    if (o.spatial && typeof c.createStereoPanner === 'function') {
       const p = c.createStereoPanner();
-      const clamp = (v: number) => Math.max(-AUDIO_LIMITS.maxPan, Math.min(AUDIO_LIMITS.maxPan, v + panBias));
+      const clamp = (v: number) => Math.max(-AUDIO_LIMITS.maxPan, Math.min(AUDIO_LIMITS.maxPan, v + o.panBias));
       const pan = ev.pan ?? 0;
       if (Array.isArray(pan)) {
         p.pan.setValueAtTime(clamp(pan[0]), t);
         p.pan.linearRampToValueAtTime(clamp(pan[1]), t + T(ev.d ?? 150));
       } else p.pan.value = clamp(pan);
-      bus.connect(p).connect(master);
-    } else bus.connect(master);
-    active++;
+      bus.connect(p).connect(dest);
+    } else bus.connect(dest);
     const end = VOICES[ev.v](c, node, t, ev);
-    setTimeout(() => {
-      active = Math.max(0, active - 1);
-      bus.disconnect();
-    }, Math.max(50, (end - c.currentTime) * 1000 + 60));
+    onVoice?.(bus, end);
   }
-  return true;
 }
 
 export const VOICE_NAMES = Object.keys(VOICES) as Voice[];
