@@ -10,7 +10,7 @@
 import fs from 'node:fs'; import path from 'node:path';
 import { parseCatalogue } from './catalogue';
 import * as A from '../src/index';
-import { FAMILIES, FAMILY_OVERRIDE, SECTION_FAMILY, FEATURES, PLANNED } from '../src/registry/meta';
+import { FAMILIES, FAMILY_OVERRIDE, META_OVERRIDE, SECTION_FAMILY, FEATURES, PLANNED } from '../src/registry/meta';
 
 const root = path.resolve(import.meta.dirname, '..');
 const files = fs.readdirSync(path.join(root, 'src/components')).filter((f) => f.endsWith('.tsx'));
@@ -23,6 +23,9 @@ for (const [f, s] of Object.entries(src)) {
     if (!eq) { decl.set(name, { file: f, kind: 'component' }); continue; }
     const alias = rest.match(/^([A-Z]\w*)\s*;/);
     if (alias) { decl.set(name, { file: f, kind: 'alias', base: alias[1] }); continue; }
+    // A one-line forwardRef wrapper that returns another component with fixed props (`function Fab(p, ref) { return <Base ref={ref} extended {...p} />; }`) is a preset of that base.
+    const wrapper = rest.match(/^forwardRef<.*?>\(function \w+\([^)]*\)\s*\{\s*return <([A-Z]\w*)[\s/>]/);
+    if (wrapper && wrapper[1] !== name) { decl.set(name, { file: f, kind: 'preset', base: wrapper[1] }); continue; }
     if (/^forwardRef<[^>]*>\(function /.test(rest) || /^Object\.assign\(/.test(rest) || /^preset\(/.test(rest) || /^typed\(/.test(rest)) {
       const p = rest.match(/^(?:preset|typed)\('/); decl.set(name, { file: f, kind: p ? 'preset' : 'component', base: p ? (rest.startsWith('typed') ? 'TextField' : 'Button') : undefined }); continue;
     }
@@ -66,7 +69,7 @@ const items = parseCatalogue().map((c) => {
     axe: demo && axeRan ? (axeFail.has('/c/' + demo) ? 'violations' : 'clean') : 'not run',
     demo,
   };
-  return { name: c.name, category: c.section, subcategory: c.subsection, kind, status, of, note, file: d?.file, family: fam, checks, ...(kind === 'planned' ? {} : FAMILIES[fam]) };
+  return { name: c.name, category: c.section, subcategory: c.subsection, kind, status, of, note, file: d?.file, family: fam, checks, ...(kind === 'planned' ? {} : { ...FAMILIES[fam], ...META_OVERRIDE[c.name] }) };
 });
 const count = (k: string, v: string) => items.filter((i) => (i as any)[k] === v).length;
 const summary = { total: items.length, byKind: Object.fromEntries(['component', 'preset', 'alias', 'feature', 'planned'].map((k) => [k, count('kind', k)])), byStatus: Object.fromEntries(['documented', 'tested', 'implemented', 'planned'].map((k) => [k, count('status', k)])), generated: new Date().toISOString() };

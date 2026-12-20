@@ -21,7 +21,7 @@ describe('dist/registry/r', () => {
 
   it('has an item for every component, preset and alias, named by its kebab-case slug', () => {
     const wanted = manifest.items.filter((i) => ['component', 'preset', 'alias'].includes(i.kind));
-    expect(wanted.length).toBe(652 + 274);
+    expect(wanted.length).toBe(658 + 274);
     expect(wanted.filter((i) => !items.has(slugOf(i.name))).map((i) => i.name)).toEqual([]);
     expect(items.get('date-picker').meta.registryName).toBe('DatePicker');
     expect(items.get('faq-accordion').title).toBe('FAQAccordion');
