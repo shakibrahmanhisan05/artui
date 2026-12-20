@@ -600,19 +600,25 @@ export const StatusPage = ServiceHealthGrid;
 
 // ═══ Industry compositions ════════════════════════════════════════════════
 /** Quiz question: single choice, explicit Check, feedback in text with explanation; locks after checking. */
-export function QuizQuestion({ question, options, correct, explanation, onAnswer, n, total }: { question: ReactNode; options: Option[]; correct: string; explanation?: ReactNode; onAnswer?: (ok: boolean) => void; n?: number; total?: number }) {
+export interface QuizLabels { counter: (n: number, total: number) => string; check: string; correct: string; wrong: string; correctAnswer: string; yourAnswer: string }
+const QUIZ_EN: QuizLabels = { counter: (n, t) => `Question ${n} of ${t}`, check: 'Check answer', correct: 'Correct', wrong: 'Not quite', correctAnswer: 'Correct answer', yourAnswer: 'Your answer' };
+export function QuizQuestion({ question, options, correct, explanation, onAnswer, n, total, labels }: { question: ReactNode; options: Option[]; correct: string; explanation?: ReactNode; onAnswer?: (ok: boolean) => void; n?: number; total?: number; /** Replaces the built-in English text. */ labels?: Partial<QuizLabels> }) {
+  const t = { ...QUIZ_EN, ...labels };
   const [v, setV] = useState<string>(); const [checked, setChecked] = useState(false); const ok = v === correct;
   const cue = useCue();
   return (
     <Card className="aui-quiz" data-result={checked ? (ok ? 'correct' : 'wrong') : undefined}>
-      {n && total && <p className="aui-label">Question {n} of {total}</p>}
-      <RadioCardGroup legend={question} columns={1} options={options.map((o) => ({ ...o, meta: checked && o.value === correct ? <Badge tone="success" size="sm">Correct answer</Badge> : checked && o.value === v ? <Badge tone="danger" size="sm">Your answer</Badge> : undefined, disabled: checked }))} value={v} onValueChange={setV} />
-      {checked ? <Alert tone={ok ? 'success' : 'danger'} title={ok ? 'Correct' : 'Not quite'} live="polite">{explanation}</Alert> : <Button disabled={!v} onClick={(e) => { setChecked(true); cue(ok ? 'success' : 'error', e); onAnswer?.(ok); }}>Check answer</Button>}
+      {n && total && <p className="aui-label">{t.counter(n, total)}</p>}
+      <RadioCardGroup legend={question} columns={1} options={options.map((o) => ({ ...o, meta: checked && o.value === correct ? <Badge tone="success" size="sm">{t.correctAnswer}</Badge> : checked && o.value === v ? <Badge tone="danger" size="sm">{t.yourAnswer}</Badge> : undefined, disabled: checked }))} value={v} onValueChange={setV} />
+      {checked ? <Alert tone={ok ? 'success' : 'danger'} title={ok ? t.correct : t.wrong} live="polite">{explanation}</Alert> : <Button disabled={!v} onClick={(e) => { setChecked(true); cue(ok ? 'success' : 'error', e); onAnswer?.(ok); }}>{t.check}</Button>}
     </Card>
   );
 }
 export const QuizCard = QuizQuestion;
-export const LessonList = ({ lessons }: { lessons: { id: string; title: string; duration: string; status: 'done' | 'current' | 'locked' | 'todo'; href?: string }[] }) => <ol className="aui-lessons">{lessons.map((l, i) => <li key={l.id} data-status={l.status}><span className="aui-lessons__n aui-num" aria-hidden="true">{l.status === 'done' ? <G.Check size={14} /> : i + 1}</span>{l.href && l.status !== 'locked' ? <a href={l.href} aria-current={l.status === 'current' ? 'step' : undefined}>{l.title}</a> : <span>{l.title}</span>}<span className="aui-vh"> ({{ done: 'completed', current: 'in progress', locked: 'locked', todo: 'not started' }[l.status]})</span><span className="aui-muted aui-num">{l.duration}</span></li>)}</ol>;
+type LessonStatus = 'done' | 'current' | 'locked' | 'todo';
+const LESSON_EN: Record<LessonStatus, string> = { done: 'completed', current: 'in progress', locked: 'locked', todo: 'not started' };
+/** `labels` replaces the screen-reader status words (English by default). */
+export const LessonList = ({ lessons, labels }: { lessons: { id: string; title: string; duration: string; status: LessonStatus; href?: string }[]; labels?: Partial<Record<LessonStatus, string>> }) => <ol className="aui-lessons">{lessons.map((l, i) => <li key={l.id} data-status={l.status}><span className="aui-lessons__n aui-num" aria-hidden="true">{l.status === 'done' ? <G.Check size={14} /> : i + 1}</span>{l.href && l.status !== 'locked' ? <a href={l.href} aria-current={l.status === 'current' ? 'step' : undefined}>{l.title}</a> : <span>{l.title}</span>}<span className="aui-vh"> ({{ ...LESSON_EN, ...labels }[l.status]})</span><span className="aui-muted aui-num">{l.duration}</span></li>)}</ol>;
 export const GradeBadge = ({ grade, pass = true }: { grade: string; pass?: boolean }) => <Badge tone={pass ? 'success' : 'danger'} variant="solid" size="md">{grade}<span className="aui-vh">{pass ? ' (pass)' : ' (fail)'}</span></Badge>;
 /** Vitals: each reading with unit, reference range, and in/out-of-range status in words. */
 export function VitalsPanel({ vitals }: { vitals: { label: string; value: number; unit: string; range: [number, number]; time?: string }[] }) {
