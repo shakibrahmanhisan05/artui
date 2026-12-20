@@ -1,12 +1,68 @@
 {
   "name": "@tarunno/artui-palettes",
   "version": "0.1.0",
-  "private": false,
-  "description": "68 colour palettes for ArtUI (JSON + CSS custom properties).",
+  "description": "68 curated colour palettes for websites and apps, as JSON, CSS custom properties, Tailwind v4 @theme, shadcn/ui variables, W3C design tokens and ArtUI ThemeConfig snippets.",
+  "keywords": [
+    "color-palette",
+    "colour-palette",
+    "design-tokens",
+    "tailwindcss",
+    "tailwind-v4",
+    "shadcn",
+    "artui",
+    "theme",
+    "dark-mode",
+    "wcag",
+    "accessibility"
+  ],
   "license": "MIT",
+  "author": "The ArtUI authors",
+  "homepage": "https://artui.tarunno.tech/palettes",
+  "bugs": {
+    "url": "https://github.com/tarunno/artui/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tarunno/artui.git",
+    "directory": "packages/palettes"
+  },
+  "type": "module",
+  "main": "./palettes.json",
+  "exports": {
+    ".": "./palettes.json",
+    "./palettes.json": "./palettes.json",
+    "./palettes.css": "./palettes.css",
+    "./instructions": "./COLOR-PALETTES-AI-INSTRUCTIONS.md",
+    "./css/*": "./dist/css/*",
+    "./tailwind/*": "./dist/tailwind/*",
+    "./shadcn/*": "./dist/shadcn/*",
+    "./tokens/*": "./dist/tokens/*",
+    "./themeconfig/*": "./dist/themeconfig/*",
+    "./all.css": "./dist/all.css",
+    "./all.shadcn.css": "./dist/all.shadcn.css",
+    "./all.tokens.json": "./dist/all.tokens.json",
+    "./all.json": "./dist/all.json",
+    "./all.ts": "./dist/all.ts",
+    "./exports.json": "./dist/exports.json",
+    "./package.json": "./package.json"
+  },
   "files": [
     "palettes.json",
     "palettes.css",
-    "COLOR-PALETTES-AI-INSTRUCTIONS.md"
-  ]
+    "COLOR-PALETTES-AI-INSTRUCTIONS.md",
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test \"test/*.test.mjs\""
+  }
 }
