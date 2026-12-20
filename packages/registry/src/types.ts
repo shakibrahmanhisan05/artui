@@ -42,3 +42,87 @@ export interface RegistryMeta {
   counts: Record<string, number>;
   files: Record<string, string>;
 }
+
+// ── Components (S-34, from @tarunno/artui dist/docs + dist/registry) ──
+export type ComponentKind = 'component' | 'preset';
+export type ComponentStatus = 'tested' | 'documented' | 'implemented';
+
+export interface ComponentRecord {
+  name: string;
+  /** kebab-case URL segment (PX-059): /components/{slug}, /r/{slug}.json */
+  slug: string;
+  kind: ComponentKind;
+  category: string;
+  categorySlug: string;
+  family: string;
+  status: ComponentStatus;
+  description: string;
+  states: string[];
+  presetOf?: string;
+  docs: boolean;
+  /** ArtUI manifest `checks.behaviour`: "none", "direct" or "via <Component>" (AC-S07-2 filter). */
+  behaviour: string;
+  /** Stylesheet family file name (`@tarunno/artui/styles/{styleFamily}.css`). */
+  styleFamily: string;
+}
+
+export interface ComponentInstall {
+  package: string;
+  import: string;
+  css: string[];
+  shadcn: string;
+  cli: string;
+}
+
+export interface ComponentDetail extends ComponentRecord {
+  /** The ArtUI docs JSON for this item (props[], anatomy[], keyboard[], aria, motion, sound, examples[] …). */
+  docsJson: Record<string, unknown>;
+  install: ComponentInstall;
+  /** Same-family items (S-08 Related), at most 8, catalogue order. */
+  related: string[];
+}
+
+export interface ComponentCategory {
+  slug: string;
+  title: string;
+  count: number;
+}
+
+// ── Palettes (S-34, from @tarunno/artui-palettes) ──
+export const PALETTE_ROLES = [
+  'bg', 'surface', 'surface_raised', 'text', 'muted', 'border', 'border_strong', 'primary', 'on_primary',
+  'accent', 'accent2', 'focus', 'selection', 'success', 'warning', 'danger', 'info',
+] as const;
+export type PaletteRole = (typeof PALETTE_ROLES)[number];
+export const PALETTE_EXPORTS = ['css', 'tailwind', 'shadcn', 'tokens', 'themeconfig'] as const;
+export type PaletteExport = (typeof PALETTE_EXPORTS)[number];
+
+export interface PaletteRecord {
+  rank: number;
+  name: string;
+  slug: string;
+  category: string;
+  /** group slug: /palettes/group/{group} */
+  group: string;
+  mode: 'light' | 'dark';
+  vibe: string;
+  best_for: string;
+  colors: Record<PaletteRole, string>;
+  type_pairing: string;
+  contrast: { text_on_bg: number; muted_on_bg: number; primary_on_bg: number; on_primary: number };
+  /** Paths of the generated export files inside the palettes package (`palettes/{slug}.json` holds the contents). */
+  exports: Record<PaletteExport, string>;
+}
+
+export interface PaletteDetail extends PaletteRecord {
+  /** Byte-equal copies of the palettes package's generated files (AC-S11-1), plus the raw JSON record. */
+  exportText: Record<PaletteExport | 'json', string>;
+  /** S-11 Similar palettes: 4 nearest by primary/accent hue distance, same mode. */
+  similar: string[];
+}
+
+export interface PaletteGroup {
+  slug: string;
+  title: string;
+  count: number;
+}

@@ -255,6 +255,12 @@ importers:
         specifier: workspace:*
         version: link:../articon
     devDependencies:
+      '@tarunno/artui':
+        specifier: workspace:*
+        version: link:../artui
+      '@tarunno/artui-palettes':
+        specifier: workspace:*
+        version: link:../palettes
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12

@@ -9,7 +9,8 @@
     "./search": "./src/search.ts",
     "./categories": "./src/categories.ts",
     "./types": "./src/types.ts",
-    "./out/*": "./out/*"
+    "./out/*": "./out/*",
+    "./names": "./src/names.ts"
   },
   "scripts": {
     "build": "tsx src/build.ts",
@@ -17,6 +18,8 @@
     "typecheck": "tsc --noEmit -p ."
   },
   "devDependencies": {
+    "@tarunno/artui": "workspace:*",
+    "@tarunno/artui-palettes": "workspace:*",
     "@types/node": "^26.6.12",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2",
