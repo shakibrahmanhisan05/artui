@@ -14,7 +14,7 @@
    "implemented": 708,
    "planned": 0
   },
-  "generated": "2026-12-20T05:14:18.217Z"
+  "generated": "2026-12-20T19:10:56.575Z"
  },
  "items": [
   {
@@ -10735,7 +10735,7 @@
   {
    "name": "BDAddressFields",
    "category": "Form fields and input controls",
-   "subcategory": "Field composition",
+   "subcategory": "Bangladesh fields",
    "kind": "component",
    "status": "documented",
    "file": "bd.tsx",
