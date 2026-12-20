@@ -35,12 +35,13 @@
     "./styles/*": "./dist/styles/*",
     "./registry": "./dist/registry/manifest.json",
     "./docs/*": "./dist/docs/*",
-    "./r/*": "./dist/registry/r/*",
     "./package.json": "./package.json"
   },
   "files": [
     "dist",
+    "!dist/registry/r",
     "docs",
+    "!docs/PLAN.md",
     "README.md",
     "LICENSE"
   ],
