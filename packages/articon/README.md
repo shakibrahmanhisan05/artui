@@ -196,7 +196,8 @@ subscribe((cfg) => saveToYourSettings(cfg.sound));       // persist only through
 ```
 
 - **When sounds play.** By default, on press and `play()` only. Hover and focus are silent unless you opt in with `onHover` or `sound="always"`.
-- **Before first interaction.** Nothing is created or played until the page has had a user interaction. Sounds are dropped, never queued.
+- **Before first interaction.** Nothing is created or played until the page has had a user interaction. Sounds are dropped, never queued. One exception: when the browser is still starting audio (Firefox and Safari start a new context suspended), the latest press waits up to 600 ms and then plays; if the browser is slower than that it is dropped.
+- **Turning sound on.** `setSoundEnabled(true)` called inside a click also warms the audio context, so the next press is audible even if your switch forgets `unlockAudio()`. A saved preference restored at page load creates nothing until the person's first interaction.
 - **Spam control.** Each icon waits 140 ms between plays. Globally there are at most 8 events per 700 ms, gain falls to 0.7× with each recent event, and at most 10 voices sound at once.
 - **Spatial audio.** Panning is subtle (±0.35 at most) and follows the moving part plus the icon's position on screen. Mono playback sounds correct.
 - **Never essential.** Sound never carries meaning on its own. Every success, error or navigation cue is also visible.

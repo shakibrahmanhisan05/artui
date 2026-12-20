@@ -1,10 +1,12 @@
 import type { SoundEv, Voice } from './types';
-import { getConfig } from './config';
+import { getConfig, subscribe } from './config';
 
 /**
  * One lazily created, shared AudioContext for every icon. Nothing is constructed during SSR,
  * before the user has interacted with the page, or while sound is disabled. Sounds are never
- * queued: if the context is not running at trigger time the sound is dropped.
+ * queued: if the context is not running at trigger time the sound is dropped, with one exception.
+ * A context that is still starting (Firefox and Safari create it suspended even inside a click) holds
+ * the latest sound for up to GRACE_MS so the very first press is not lost.
  */
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
@@ -15,6 +17,17 @@ const lastByKey = new WeakMap<object, number>();
 let active = 0;
 
 export const AUDIO_LIMITS = { minIntervalMs: 140, windowMs: 700, maxPerWindow: 8, maxVoices: 10, density: 0.7, maxPan: 0.35 };
+
+/**
+ * How long the latest sound waits for a still-starting context to reach "running" before it is dropped.
+ * Measured in Firefox (headless, Windows): 71 to 96 ms from creation to running when idle, 459 ms with eight
+ * browsers running at once. Longer than this and the click that asked for the sound is already history.
+ */
+export const GRACE_MS = 600;
+/** Upper bound on how long a voice's nodes are kept when the audio clock is not advancing (suspended context). */
+const MAX_HOLD_MS = 5000;
+let waiting: { events: SoundEv[]; key: object; panBias: number; at: number } | null = null;
+const clockMs = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
 
 /** Testing hook: inspect whether a context exists without creating one. */
 export const audioState = () => ({ created: !!ctx, state: ctx?.state ?? 'none', active });
@@ -63,6 +76,14 @@ export function unlockAudio(): boolean {
   if (c && c.state !== 'running') void c.resume();
   return !!c;
 }
+
+// Turning sound on IS the opt-in gesture. When that happens while the browser still counts the click as
+// active, warm the context right there, so the first press afterwards is audible even if the host's switch
+// only calls setSoundEnabled(true). Outside a gesture (a saved preference restored at load) nothing is created.
+subscribe((c) => {
+  if (!c.sound.enabled || typeof navigator === 'undefined') return;
+  if ((navigator as any).userActivation?.isActive) unlockAudio();
+});
 
 function noiseBuf(c: BaseAudioContext): AudioBuffer {
   if (noise && noise.sampleRate === c.sampleRate) return noise;
@@ -308,12 +329,14 @@ const VOICES: Record<Voice, VoiceFn> = {
 
 /**
  * Play an icon's sound events. `key` identifies the instance for per-icon throttling.
- * Returns false when skipped (disabled, no gesture yet, throttled, or context not running).
+ * Returns true when the sound is scheduled now, or held for up to GRACE_MS while the browser finishes starting
+ * audio (then it plays, or is dropped). Returns false when skipped: disabled, no gesture yet, throttled, over the
+ * density caps, or no Web Audio.
  */
 export function playSound(events: SoundEv[], key: object, panBias = 0): boolean {
   const cfg = getConfig().sound;
   if (!cfg.enabled || cfg.volume <= 0 || !events.length) return false;
-  const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+  const now = clockMs();
   const last = lastByKey.get(key);
   if (last != null && now - last < AUDIO_LIMITS.minIntervalMs) return false;
   while (recent.length && now - recent[0] > AUDIO_LIMITS.windowMs) recent.shift();
@@ -321,21 +344,46 @@ export function playSound(events: SoundEv[], key: object, panBias = 0): boolean 
   const c = ensure();
   if (!c || !master) return false;
   if (c.state !== 'running') {
-    void c.resume(); // never queue: this sound is dropped, the next gesture will play
-    return false;
+    // The browser is still starting audio. Keep only the latest sound, only for GRACE_MS; the promise below
+    // plays it if the context gets to "running" in time, otherwise it is dropped, never queued.
+    const mine = (waiting = { events, key, panBias, at: now });
+    const done = () => { if (waiting === mine) waiting = null; };
+    c.resume().then(
+      () => {
+        if (waiting !== mine) return;
+        done();
+        if (c.state === 'running' && clockMs() - mine.at <= GRACE_MS) start(c, mine.events, mine.key, mine.panBias);
+      },
+      done,
+    );
+    return true;
   }
+  start(c, events, key, panBias);
+  return true;
+}
+
+/** Schedule the sound on a running context and keep its nodes only as long as the audio clock needs them. */
+function start(c: AudioContext, events: SoundEv[], key: object, panBias: number): void {
+  const cfg = getConfig().sound;
+  if (!cfg.enabled || cfg.volume <= 0 || !master) return;
+  const now = clockMs();
   lastByKey.set(key, now);
   const density = Math.pow(AUDIO_LIMITS.density, recent.length);
   recent.push(now);
   master.gain.setTargetAtTime(cfg.volume * 0.9, c.currentTime, 0.01);
   scheduleEvents(c, master, events, c.currentTime + 0.005, { density, panBias, spatial: cfg.spatial }, (bus, end) => {
     active++;
-    setTimeout(() => {
+    const began = clockMs();
+    // Clean up by the AUDIO clock, not the wall clock: a context whose clock starts late (slow audio device,
+    // loaded machine) must not have its voice disconnected before it has played.
+    const release = () => {
+      const left = end - c.currentTime;
+      if (left > 0.03 && clockMs() - began < MAX_HOLD_MS) return void setTimeout(release, Math.max(50, left * 1000 + 60));
       active = Math.max(0, active - 1);
       bus.disconnect();
-    }, Math.max(50, (end - c.currentTime) * 1000 + 60));
+    };
+    setTimeout(release, Math.max(50, (end - c.currentTime) * 1000 + 60));
   });
-  return true;
 }
 
 /**
