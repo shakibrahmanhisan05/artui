@@ -18,6 +18,8 @@ cp -r gallery/dist /tmp/gal && (cd /tmp && python3 -m http.server 8765)   # the 
 | `python3 qa/matrix.py packs out.png` | contact sheet: one specimen under all 15 style packs × light/dark (`node scripts/preview.mjs qa/dev/specimen.tsx /tmp/spec` first) |
 | `python3 qa/matrix.py palettes out.png '["slug", ...]'` | contact sheet: specimen across curated palettes (`qa/dev/specimen.tsx` reads `?palette=`) |
 | `python3 qa/new_sheets.py` | 16-per-sheet contact sheets of component demos (`THEME='{json}'` seeds the gallery theme) |
+| `npx tsx scripts/bd-sheet.tsx` | writes the Bangladesh components review sheet to `qa/sheets/bd-components/index.html` (9 specimens × light/dark × 390/1280 px, Bangla text; git-ignored, never deployed) |
+| `QA_CHANNEL=chrome node qa/bd_shots.mjs` | opens that sheet in a real browser, saves one screenshot per specimen to `qa/out/<date>/phase-6/`, and checks Bengali text for clipped glyph ink (conjuncts), overflow, letter-spacing, line-height floors and font loading. Needs `@playwright/test`'s browser, or `QA_CHANNEL=chrome` for the installed Chrome |
 | `python3 qa/shots.py '{json}'` | screenshots of chosen routes, with an optional contact sheet |
 
 Results from the last run are in `qa/out/` and summarised in `docs/COVERAGE.md` and `docs/ACCESSIBILITY.md`.
