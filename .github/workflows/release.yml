@@ -13,6 +13,10 @@ concurrency:
 jobs:
   version:
     name: Version PR (Changesets)
+    # Off until Phase 14 (no version PR is needed before the first release): set the repository variable
+    # RELEASE_PR=on, after ticking Settings → Actions → General → "Allow GitHub Actions to create and approve
+    # pull requests" (the action fails without it).
+    if: vars.RELEASE_PR == 'on'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -27,9 +31,9 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - uses: changesets/action@v2
         with:
-          version: pnpm exec changeset version
-          title: "chore: version packages"
-          commit: "chore: version packages"
+          version-script: pnpm exec changeset version
+          pr-title: "chore: version packages"
+          commit-message: "chore: version packages"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
