@@ -15,7 +15,7 @@ export const BD_PHONE_PATTERN = /^01[3-9]\d{8}$/;
 /**
  * Normalise what a person typed into the national 11-digit form when it can be recognised.
  * Accepts Bangla or Latin digits, spaces, hyphens, dots and brackets, and the country code written as `+880`, `880` or `00880`.
- *   "+880 1712-345678" → "01712345678"      "০১৭১২ ৩৪৫৬৭৮" → "01712345678"
+ *   "+880 1700-000000" → "01700000000"      "০১৭০০ ০০০০০০" → "01700000000"
  * Anything that cannot be an 11-digit national number is returned as its digits only, so validation then fails visibly.
  */
 export function normalizeBDPhone(input: string): string {
@@ -25,7 +25,7 @@ export function normalizeBDPhone(input: string): string {
   if (d.startsWith('00880')) d = d.slice(5);
   else if (d.startsWith('880') && (plus || d.length > 11)) d = d.slice(3);
   else if (plus && d.startsWith('88') && d.length > 11) d = d.slice(2);
-  if (d.length === 10 && d.startsWith('1')) d = '0' + d; // +880 1712… written without the trunk zero
+  if (d.length === 10 && d.startsWith('1')) d = '0' + d; // +880 1700… written without the trunk zero
   return d;
 }
 
@@ -34,7 +34,7 @@ export function isValidBDPhone(input: string): boolean {
   return BD_PHONE_PATTERN.test(normalizeBDPhone(input));
 }
 
-/** `01712345678` → `01712 345678` (national) or `+880 1712 345678` (international). Unrecognised input is returned as typed. */
+/** `01700000000` → `01700 000000` (national) or `+880 1700 000000` (international). Unrecognised input is returned as typed. */
 export function formatBDPhone(input: string, opts: { digits?: DigitSet; international?: boolean } = {}): string {
   const n = normalizeBDPhone(input);
   if (!BD_PHONE_PATTERN.test(n)) return String(input);

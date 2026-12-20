@@ -21,8 +21,8 @@ export function toBanglaDigits(input: string | number): string {
 }
 
 /**
- * Replace every Bangla digit (০–৯) with its Latin equivalent, so user input such as "০১৭১২৩৪৫৬৭৮" can be validated
- * and stored as "01712345678". Other characters are left alone.
+ * Replace every Bangla digit (০–৯) with its Latin equivalent, so user input such as "০১৭০০০০০০০০০" can be validated
+ * and stored as "01700000000". Other characters are left alone.
  */
 export function parseBanglaDigits(input: string): string {
   return String(input).replace(/[০-৯]/g, (d) => String(BN_DIGITS.indexOf(d)));

@@ -36,4 +36,8 @@ export * from './components/more-overlays';
 export * from './components/more-data';
 export * from './components/documents';
 export * from './components/more-domain';
+export * from './core/format';
+export { BD_PHONE_PATTERN, BD_STRINGS, normalizeBDPhone, isValidBDPhone, formatBDPhone, type BDLocale, type BDStrings } from './core/bd';
+export * from './components/bd';
+export { BD_DIVISIONS, BD_DISTRICTS, BD_UPAZILAS, districtsOf, upazilasOf, geoName, type BDGeoRow } from './components/bd-geo';
 export { encodeQr, qrPath, type QrEcc, type QrMatrix } from './core/qr';
