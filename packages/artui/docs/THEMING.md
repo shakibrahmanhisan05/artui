@@ -59,6 +59,10 @@ Every adjustment is reported in `resolveTheme(theme).notes` and `checks` (pair, 
 
 A pack is a `StyleProfile`: shape, depth, typography, density, motion personality, motif and component recipes (button, card, nav, input, focus, header, tabs, badge). It carries a sample palette for previews only. It never imposes colour.
 
+## Bengali script
+
+`typography: { script: 'latin' | 'auto' | 'bengali' }` (default `'latin'`). `'auto'` adds Bengali font fallbacks and, inside `lang="bn"`, Bengali line heights (+0.12 body, +0.15 display and UI) with letter-spacing off; `'bengali'` puts the Bengali stack first everywhere. Fonts are not bundled. Install lines, the stacks and the Bangladesh components are in [BANGLA.md](BANGLA.md).
+
 ## Website recipes
 
 `RECIPES` holds 10 complete starting points: saas-dashboard, ecommerce-storefront, editorial-publication, university-portal, healthcare-booking, creative-portfolio, corporate-institutional, ai-workspace, developer-console and events-booking. Each recipe pairs a theme with a layout note, and `recipe(id).theme` returns the theme.

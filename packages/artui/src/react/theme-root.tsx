@@ -27,7 +27,9 @@ export const ThemeRoot = forwardRef<HTMLDivElement, ThemeRootProps>(function The
   const m = resolved.config.mode!;
   const sel = `[data-aui-theme="${id}"]`;
   const css = useMemo(() => {
-    const base = block(sel, resolved.shared) + block(sel, m === 'dark' ? resolved.dark : resolved.light);
+    // typography.script 'auto': Bengali line heights and zero letter-spacing for lang="bn" content (the root itself or any descendant).
+    const bn = Object.keys(resolved.bengali).length ? block(`${sel}:lang(bn),${sel} :lang(bn)`, resolved.bengali) : '';
+    const base = block(sel, resolved.shared) + block(sel, m === 'dark' ? resolved.dark : resolved.light) + bn;
     return m === 'system' ? base + `@media (prefers-color-scheme: dark){${block(sel, resolved.dark)}}` : base;
   }, [resolved, sel, m]);
   const [portal, setPortal] = useState<HTMLElement | null>(null);

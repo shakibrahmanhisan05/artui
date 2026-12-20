@@ -30,6 +30,15 @@
   .aui-num { font-variant-numeric: var(--aui-numeric); }
   .aui-muted { color: var(--aui-c-text-muted); }
 
+  /* ── Bengali text (S-00): no letter-spacing, no faux italic, taller lines ───────────────────────────────────────────
+     Letter-spacing breaks the joined conjuncts of Bengali, so it is forced off for every element inside lang="bn" (!important
+     in the first layer wins over component rules in later layers). The line heights come from the theme: --aui-lh-* are raised
+     inside :lang(bn) when typography.script is 'auto' (see ThemeRoot) and everywhere when it is 'bengali'. */
+  .aui-root:lang(bn), .aui-root:lang(bn) *, .aui-root :lang(bn), .aui-root :lang(bn) *, .aui-root:lang(bn) *::before, .aui-root:lang(bn) *::after, .aui-root :lang(bn) *::before, .aui-root :lang(bn) *::after {
+    letter-spacing: normal !important; font-synthesis: weight;
+  }
+  .aui-root [lang|='bn'] { line-height: var(--aui-lh-body); }
+
   /* ── tones: any component with data-tone exposes --t-* for its own rules ───────────── */
   .aui-root [data-tone], .aui-root { --t: var(--aui-c-brand); --t-fg: var(--aui-c-brand-fg); --t-hover: var(--aui-c-brand-hover); --t-pressed: var(--aui-c-brand-pressed); --t-subtle: var(--aui-c-brand-subtle); --t-text: var(--aui-c-brand-ink); --t-border: var(--aui-c-brand);  --t-mark: var(--aui-c-brand-mark); }
   .aui-root [data-tone='neutral'] { --t: var(--aui-c-text); --t-fg: var(--aui-c-text-inverse); --t-hover: var(--aui-c-text-muted); --t-pressed: var(--aui-c-text); --t-subtle: var(--aui-c-surface-sunken); --t-text: var(--aui-c-text); --t-border: var(--aui-c-border-strong);  --t-mark: var(--aui-c-text); }
@@ -149,4 +158,21 @@
 @layer artui.base {
   .aui-mobile-only { display: none; }
   @container aui-root (max-width: 640px) { .aui-mobile-only { display: block; } .aui-desktop-only { display: none !important; } }
+}
+
+/* ── Bengali line-height floor (S-00; ENHANCE-ARTUI §3) ─────────────────────────────────────────────────────────────────
+   Conjuncts stack above and below the line, so the tight line heights tuned for Latin (1 – 1.35) clip or collide in text
+   boxes that cut their overflow (button labels, badges, chips). Inside lang="bn" the text-carrying parts of the common
+   components get at least 1.5 (1.4 for display titles). The last layer wins over the component rules; Latin text is untouched.
+   Icons, numeric badges, fixed-metric cells and the select control keep their own metrics. */
+@layer artui.recipes {
+  .aui-root :is(
+    .aui-btn, .aui-btn__label, .aui-badge, .aui-tag, .aui-chip, .aui-field__label, .aui-field__hint, .aui-field__error, .aui-field__count,
+    .aui-inlinemsg, .aui-fieldset__legend, .aui-check__label, .aui-check__desc, .aui-optioncard__label, .aui-optioncard__desc,
+    .aui-optioncard__meta, .aui-segmented__item, .aui-togglegroup__item, .aui-tab, .aui-option, .aui-menu__item, .aui-menu__label,
+    .aui-navlink, .aui-step__label, .aui-step__desc, .aui-dropzone__label, .aui-dropzone__desc, .aui-alert__title, .aui-toast__title,
+    .aui-toast__desc, .aui-tooltip, .aui-list__title, .aui-list__desc, .aui-list__meta, .aui-card__eyebrow, .aui-stat__label,
+    .aui-input__control:not(select), .aui-select__trigger, .aui-cmdk__item, .aui-table th, .aui-table td, .aui-kv dt, .aui-kv dd
+  ):lang(bn) { line-height: max(1.5, var(--aui-lh-ui)); }
+  .aui-root :is(h1, h2, h3, h4, h5, h6, .aui-dialog__title, .aui-card__title, .aui-panel__title, .aui-hero__title, .aui-articlecard__title, .aui-pricing__name, .aui-sechead__kicker, .aui-hero__kicker, .aui-completion__title):lang(bn) { line-height: max(1.4, var(--aui-lh-display)); }
 }

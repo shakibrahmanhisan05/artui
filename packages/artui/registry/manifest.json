@@ -1,20 +1,20 @@
 {
  "summary": {
-  "total": 926,
+  "total": 932,
   "byKind": {
-   "component": 505,
+   "component": 511,
    "preset": 147,
    "alias": 274,
    "feature": 0,
    "planned": 0
   },
   "byStatus": {
-   "documented": 218,
+   "documented": 224,
    "tested": 0,
    "implemented": 708,
    "planned": 0
   },
-  "generated": "2026-12-12T02:00:32.911Z"
+  "generated": "2026-12-20T05:14:18.217Z"
  },
  "items": [
   {
@@ -10694,6 +10694,78 @@
     "invalid",
     "disabled",
     "read-only"
+   ]
+  },
+  {
+   "name": "BDPhoneField",
+   "category": "Form fields and input controls",
+   "subcategory": "Bangladesh fields",
+   "kind": "component",
+   "status": "documented",
+   "file": "bd.tsx",
+   "family": "field",
+   "checks": {
+    "behaviour": "direct",
+    "ssr": "rendered + hydrated",
+    "axe": "not run",
+    "demo": "BDPhoneField"
+   },
+   "pattern": "Native <input type=\"tel\"> in a FormField; label, hint and error linked by id; aria-invalid after the field is left; lang on the root; a hidden input carries the normalised 11-digit number",
+   "keyboard": "Native text editing; validation runs when focus leaves the field",
+   "motion": "The error fades in on its reserved line; nothing moves",
+   "reduced": "Instant",
+   "sound": "silent",
+   "anatomy": [
+    "field",
+    "label",
+    "hint",
+    "control",
+    "error",
+    "hidden input"
+   ],
+   "states": [
+    "empty",
+    "typing",
+    "valid",
+    "invalid",
+    "required-missing",
+    "disabled"
+   ]
+  },
+  {
+   "name": "BDAddressFields",
+   "category": "Form fields and input controls",
+   "subcategory": "Field composition",
+   "kind": "component",
+   "status": "documented",
+   "file": "bd.tsx",
+   "family": "field",
+   "checks": {
+    "behaviour": "direct",
+    "ssr": "rendered + hydrated",
+    "axe": "not run",
+    "demo": "BDAddressFields"
+   },
+   "pattern": "fieldset + legend with three native <select>s (division, district, upazila) and a text input; each linked to its label and error; a dependent select is disabled until its parent is chosen",
+   "keyboard": "Native select keys (↑↓, type-ahead, Enter/Space opens); Tab between fields",
+   "motion": "None: choosing a parent re-fills the child list in place",
+   "reduced": "n/a",
+   "sound": "silent",
+   "anatomy": [
+    "legend",
+    "division",
+    "district",
+    "upazila",
+    "address line",
+    "error"
+   ],
+   "states": [
+    "empty",
+    "division chosen",
+    "district chosen",
+    "filled",
+    "invalid",
+    "disabled"
    ]
   },
   {
@@ -24363,6 +24435,152 @@
     "out of stock",
     "adding",
     "added"
+   ]
+  },
+  {
+   "name": "DeliveryZonePicker",
+   "category": "E-commerce, checkout, and marketplace components",
+   "subcategory": "Bangladesh checkout",
+   "kind": "component",
+   "status": "documented",
+   "file": "bd.tsx",
+   "family": "choice",
+   "checks": {
+    "behaviour": "direct",
+    "ssr": "rendered + hydrated",
+    "axe": "not run",
+    "demo": "DeliveryZonePicker"
+   },
+   "pattern": "Native radio group in a fieldset/legend, drawn as cards; the fee is announced as \"Delivery fee: …\"",
+   "keyboard": "↑↓←→ move and select (native radios), Tab leaves the group",
+   "motion": "Card border and tint resolve over the control token; the check mark appears on select",
+   "reduced": "Instant colour change",
+   "sound": "Optional select cue",
+   "anatomy": [
+    "legend",
+    "card",
+    "label",
+    "description",
+    "arrival time",
+    "fee",
+    "check mark",
+    "error"
+   ],
+   "states": [
+    "unselected",
+    "selected",
+    "focus-visible",
+    "disabled",
+    "invalid",
+    "empty"
+   ]
+  },
+  {
+   "name": "MobileWalletPicker",
+   "category": "E-commerce, checkout, and marketplace components",
+   "subcategory": "Bangladesh checkout",
+   "kind": "component",
+   "status": "documented",
+   "file": "bd.tsx",
+   "family": "choice",
+   "checks": {
+    "behaviour": "direct",
+    "ssr": "rendered + hydrated",
+    "axe": "not run",
+    "demo": "MobileWalletPicker"
+   },
+   "pattern": "Radio card group for the wallet; the how-to-pay panel (ordered steps, number, amount) follows it and its arrival is announced politely; the transaction ID is a labelled text field",
+   "keyboard": "Arrows move between wallets; Tab reaches Copy and the transaction ID; Enter/Space activates Copy",
+   "motion": "The panel rises in once on the spatial token; Copy swaps its label for two seconds",
+   "reduced": "No rise; the label swap stays",
+   "sound": "Optional select cue on the wallet choice",
+   "anatomy": [
+    "legend",
+    "wallet card",
+    "steps",
+    "number",
+    "copy button",
+    "amount",
+    "transaction ID",
+    "error"
+   ],
+   "states": [
+    "none chosen",
+    "wallet chosen",
+    "copied",
+    "transaction ID invalid",
+    "disabled wallet"
+   ]
+  },
+  {
+   "name": "CODNotice",
+   "category": "E-commerce, checkout, and marketplace components",
+   "subcategory": "Bangladesh checkout",
+   "kind": "component",
+   "status": "documented",
+   "file": "bd.tsx",
+   "family": "feedback",
+   "checks": {
+    "behaviour": "direct",
+    "ssr": "rendered + hydrated",
+    "axe": "not run",
+    "demo": "CODNotice"
+   },
+   "pattern": "<aside role=\"note\"> labelled by its title; static content, not a live region",
+   "keyboard": "Not interactive",
+   "motion": "None",
+   "reduced": "n/a",
+   "sound": "silent",
+   "anatomy": [
+    "icon",
+    "title",
+    "text",
+    "call line"
+   ],
+   "states": [
+    "default"
+   ]
+  },
+  {
+   "name": "CashOnDeliveryCheckout",
+   "category": "E-commerce, checkout, and marketplace components",
+   "subcategory": "Bangladesh checkout",
+   "kind": "component",
+   "status": "documented",
+   "file": "bd.tsx",
+   "family": "commerce",
+   "checks": {
+    "behaviour": "direct",
+    "ssr": "rendered + hydrated",
+    "axe": "not run",
+    "demo": "CashOnDeliveryCheckout"
+   },
+   "pattern": "Section with an ordered step list (aria-current=\"step\"); every step has a heading that takes focus when the step changes; errors are announced and focus moves to the first invalid field; the result is announced in role=\"status\"",
+   "keyboard": "Native controls; Continue and Back are buttons; no custom shortcuts",
+   "motion": "Each step panel rises in once on the spatial token",
+   "reduced": "No movement",
+   "sound": "Optional tap on the buttons (theme sound policy)",
+   "anatomy": [
+    "step list",
+    "step count",
+    "step heading",
+    "order lines",
+    "totals",
+    "zone picker",
+    "contact fields",
+    "review",
+    "notice",
+    "actions",
+    "confirmation"
+   ],
+   "states": [
+    "summary",
+    "delivery area",
+    "contact",
+    "confirm",
+    "placing",
+    "failed",
+    "placed"
    ]
   },
   {

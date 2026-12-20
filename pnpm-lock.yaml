@@ -164,6 +164,9 @@ importers:
       '@fontsource/fraunces':
         specifier: ^5.3.1
         version: 5.3.2
+      '@fontsource/hind-siliguri':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource/ibm-plex-mono':
         specifier: ^5.3.2
         version: 5.3.2
@@ -171,6 +174,9 @@ importers:
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource/literata':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/noto-serif-bengali':
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource/nunito':
@@ -1061,6 +1067,9 @@ packages:
   '@fontsource/fraunces@5.3.2':
     resolution: {integrity: sha512-l14CWHpshd4LpLBQKL9EqVq7i7MD3ku3VZHjmSuH5UVaGSA6jl1zEWoNroEuRslzJHOcoP8CIz8zOru+5oWReQ==}
 
+  '@fontsource/hind-siliguri@5.3.1':
+    resolution: {integrity: sha512-Y8NnJ/D6AYcskDVc8piwhZfWwFRCyZ3hz5urOX1KuaJrbEPzxKZQrEezvSRdlq4W95OZF1n1AFewruRH76Fv+A==}
+
   '@fontsource/ibm-plex-mono@5.3.2':
     resolution: {integrity: sha512-FTiS2Eikv25AeMo5qslJhEAV4VWzREQE37VzgXCd3ekccNCGaegEhJdj+rPTvAIxNbshImF1GzOcLFQR9d6T/w==}
 
@@ -1069,6 +1078,9 @@ packages:
 
   '@fontsource/literata@5.3.1':
     resolution: {integrity: sha512-qcxAcxa/JMLbPHHGTV759HD3peVXKTB4pnfxnegSz1BbJwFs448zv8ek46nb5xHE349Ms1W0/L2ZmB8dz4OFag==}
+
+  '@fontsource/noto-serif-bengali@5.3.1':
+    resolution: {integrity: sha512-26yzYtxUGdLwI4RcRpkrE57wN/K+ANeYPGbP0z37zEoQmoFG7Ve3I7ewjsbr47Nk4LkrR2abuw5jdEjxTmB49A==}
 
   '@fontsource/nunito@5.3.1':
     resolution: {integrity: sha512-3/rJbalkzyF1Hj6lXnS15AJc+B8fLWLmSGtseDLYFKaNyamJXz6fMNUMbvpnkAQShRaLiS+su5t7oap4UpvlIA==}
@@ -4703,11 +4715,15 @@ snapshots:
 
   '@fontsource/fraunces@5.3.2': {}
 
+  '@fontsource/hind-siliguri@5.3.1': {}
+
   '@fontsource/ibm-plex-mono@5.3.2': {}
 
   '@fontsource/instrument-sans@5.3.1': {}
 
   '@fontsource/literata@5.3.1': {}
+
+  '@fontsource/noto-serif-bengali@5.3.1': {}
 
   '@fontsource/nunito@5.3.1': {}
 

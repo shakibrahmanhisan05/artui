@@ -216,6 +216,114 @@ export function Example() {
 }
 `;
 export const OVERRIDES: Record<string, Example[]> = {
+  BDPhoneField: [
+    { title: 'Basic', code: `import { BDPhoneField } from '@tarunno/artui';
+
+export function Example() {
+  return <BDPhoneField locale="bn" required name="phone" />;
+}
+` },
+    { title: 'Read the normalised number', code: `import { useState } from 'react';
+import { BDPhoneField } from '@tarunno/artui';
+
+export function Example() {
+  const [phone, setPhone] = useState('');
+  return (
+    <BDPhoneField
+      value={phone}
+      onValueChange={(typed, { normalized, valid }) => {
+        setPhone(typed); // "+880 1700-000000" or "০১৭০০-০০০০০০"
+        console.log(normalized, valid); // "01700000000", true
+      }}
+    />
+  );
+}
+` },
+  ],
+  BDAddressFields: [
+    { title: 'Basic', code: `import { useState } from 'react';
+import { BDAddressFields, EMPTY_BD_ADDRESS, validateBDAddress } from '@tarunno/artui';
+
+export function Example() {
+  const [address, setAddress] = useState(EMPTY_BD_ADDRESS);
+  const [errors, setErrors] = useState({});
+  return (
+    <form noValidate onSubmit={(e) => { e.preventDefault(); setErrors(validateBDAddress(address, { locale: 'bn' })); }}>
+      <BDAddressFields locale="bn" name="shipping" value={address} onValueChange={setAddress} errors={errors} />
+      <button type="submit">জমা দিন</button>
+    </form>
+  );
+}
+` },
+  ],
+  DeliveryZonePicker: [
+    { title: 'Basic', code: `import { DeliveryZonePicker } from '@tarunno/artui';
+
+export function Example() {
+  return (
+    <DeliveryZonePicker
+      locale="bn"
+      zones={[
+        { id: 'in', label: 'ঢাকার ভেতরে', fee: 60, eta: { min: 1, max: 2 } },
+        { id: 'out', label: 'ঢাকার বাইরে', fee: 120, eta: { min: 3, max: 5 } },
+      ]}
+      onValueChange={(id, zone) => console.log(id, zone.fee)}
+    />
+  );
+}
+` },
+  ],
+  MobileWalletPicker: [
+    { title: 'Basic', code: `import { MobileWalletPicker } from '@tarunno/artui';
+
+// Names, numbers and logos come from your app: ArtUI ships none.
+export function Example() {
+  return (
+    <MobileWalletPicker
+      locale="bn"
+      amount={2120}
+      wallets={[
+        { id: 'a', name: 'Wallet A', number: '01XXXXXXXXX' },
+        { id: 'b', name: 'Wallet B', number: '01YYYYYYYYY' },
+      ]}
+      onValueChange={(id, wallet) => console.log(id, wallet.name)}
+      onTrxIdChange={(trxId) => console.log(trxId)}
+    />
+  );
+}
+` },
+  ],
+  CODNotice: [
+    { title: 'Basic', code: `import { CODNotice } from '@tarunno/artui';
+
+export function Example() {
+  return <CODNotice locale="bn" amount={2120} />;
+}
+` },
+  ],
+  CashOnDeliveryCheckout: [
+    { title: 'Basic', code: `import { CashOnDeliveryCheckout } from '@tarunno/artui';
+
+export function Example() {
+  return (
+    <CashOnDeliveryCheckout
+      locale="bn"
+      items={[
+        { id: 'p1', name: 'সুতির পাঞ্জাবি', variant: 'M', qty: 2, price: 850 },
+        { id: 'p2', name: 'গামছা', qty: 1, price: 300 },
+      ]}
+      zones={[
+        { id: 'in', label: 'ঢাকার ভেতরে', fee: 60, eta: { min: 1, max: 2 } },
+        { id: 'out', label: 'ঢাকার বাইরে', fee: 120, eta: { min: 3, max: 5 } },
+      ]}
+      onPlaceOrder={async (order) => {
+        await fetch('/api/orders', { method: 'POST', body: JSON.stringify(order) });
+      }}
+    />
+  );
+}
+` },
+  ],
   Tabs: [{ title: 'Basic', code: tabs('Tabs', 'Tabs') }, { title: 'With options', code: tabs('Tabs', 'Tabs', ' variant="pill"') }],
   PillTabs: [{ title: 'Basic', code: tabs('PillTabs', 'PillTabs, Tabs') }],
   UnderlineTabs: [{ title: 'Basic', code: tabs('UnderlineTabs', 'UnderlineTabs, Tabs') }],
