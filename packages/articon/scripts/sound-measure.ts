@@ -1,12 +1,12 @@
 /**
  * Objective sound pass (ENHANCE-ARTICON section 6). Claude cannot listen, so every icon's sound is rendered
  * through an OfflineAudioContext in headless Chromium using the shipped audio graph, and measured: sample peak
- * (dBFS), momentary loudness (LUFS, BS.1770 K-weighted, 400 ms), duration and spectral centroid.
+ * (dBFS), loudness (LUFS, BS.1770 K-weighted, 400 ms and 100 ms windows), duration and spectral centroid.
  *
  *   tsx scripts/sound-measure.ts            measure the authored gains, trim outliers, write the reports
  *   tsx scripts/sound-measure.ts --verify   re-measure the compiled output (out/gallery-data.json) and compare
  *
- * Outliers are icons more than 3 LU from the median of their dominant voice. Their gains get a per-icon trim
+ * Outliers are icons more than 3 LU (100 ms window) from the median of their dominant voice. Their gains get a per-icon trim
  * (src/data/sound-trim.json, applied at build time) that moves them to the median. Trims are measured again
  * until they land within 1 LU. Nothing here says a sound is "good": that needs a human listening pass.
  */
@@ -83,8 +83,8 @@ async function main() {
     const groups = new Map<Voice, string[]>();
     for (const d of base) groups.set(voice.get(d.name)!, [...(groups.get(voice.get(d.name)!) ?? []), d.name]);
     const med = new Map<Voice, number>();
-    for (const [v, names] of groups) if (names.length >= MIN_GROUP) med.set(v, median(names.map((n) => before.get(n)!.lufsM)));
-    const isOutlier = (n: string, m: SoundMetrics) => med.has(voice.get(n)!) && Math.abs(m.lufsM - med.get(voice.get(n)!)!) > OUTLIER_LU;
+    for (const [v, names] of groups) if (names.length >= MIN_GROUP) med.set(v, median(names.map((n) => before.get(n)!.lufs100)));
+    const isOutlier = (n: string, m: SoundMetrics) => med.has(voice.get(n)!) && Math.abs(m.lufs100 - med.get(voice.get(n)!)!) > OUTLIER_LU;
     const outliers = base.filter((d) => isOutlier(d.name, before.get(d.name)!)).map((d) => d.name);
 
     // 2. normalise outliers to the median, measuring each trim (the compressor makes level non-linear)
@@ -94,13 +94,13 @@ async function main() {
     let pending = outliers;
     for (let pass = 0; pass < 8 && pending.length; pass++) {
       for (const n of pending) {
-        const delta = med.get(voice.get(n)!)! - after.get(n)!.lufsM;
+        const delta = med.get(voice.get(n)!)! - after.get(n)!.lufs100;
         trim.set(n, Math.max(-MAX_TRIM_DB, Math.min(MAX_TRIM_DB, (trim.get(n) ?? 0) + delta)));
       }
       const byName = new Map(base.map((d) => [d.name, d]));
       const re = await measureAll(measure, pending.map((n) => ({ name: n, events: applyTrim(byName.get(n)!.sound, r1(trim.get(n)!)) })));
       for (const [n, m] of re) after.set(n, m);
-      pending = pending.filter((n) => Math.abs(after.get(n)!.lufsM - med.get(voice.get(n)!)!) > SETTLE_LU && (trim.get(n)! < MAX_TRIM_DB && trim.get(n)! > -MAX_TRIM_DB) && pass < 7);
+      pending = pending.filter((n) => Math.abs(after.get(n)!.lufs100 - med.get(voice.get(n)!)!) > SETTLE_LU && (trim.get(n)! < MAX_TRIM_DB && trim.get(n)! > -MAX_TRIM_DB) && pass < 7);
     }
     for (const n of outliers) {
       const t = r1(trim.get(n)!);
@@ -113,8 +113,8 @@ async function main() {
 
     // 3. final numbers, medians recomputed on the final data
     const finalMed = new Map<Voice, number>();
-    for (const [v, names] of groups) if (names.length >= MIN_GROUP) finalMed.set(v, median(names.map((n) => after.get(n)!.lufsM)));
-    const stillOut = base.filter((d) => finalMed.has(voice.get(d.name)!) && Math.abs(after.get(d.name)!.lufsM - finalMed.get(voice.get(d.name)!)!) > OUTLIER_LU).map((d) => d.name);
+    for (const [v, names] of groups) if (names.length >= MIN_GROUP) finalMed.set(v, median(names.map((n) => after.get(n)!.lufs100)));
+    const stillOut = base.filter((d) => finalMed.has(voice.get(d.name)!) && Math.abs(after.get(d.name)!.lufs100 - finalMed.get(voice.get(d.name)!)!) > OUTLIER_LU).map((d) => d.name);
 
     const data = {
       generated: new Date().toISOString().slice(0, 10),
@@ -139,7 +139,7 @@ async function runVerify(measure: Measure) {
   const now = await measureAll(measure, shipped.map((d) => ({ name: d.name, events: d.sound })));
   let worst = 0, worstName = '';
   for (const i of recorded.icons) {
-    const dl = Math.abs(now.get(i.name)!.lufsM - i.after.lufsM);
+    const dl = Math.abs(now.get(i.name)!.lufs100 - i.after.lufs100);
     if (dl > worst) { worst = dl; worstName = i.name; }
   }
   console.log(`verify: ${shipped.length} shipped sounds re-measured; largest difference from the recorded final loudness ${worst.toFixed(2)} LU (${worstName})`);
@@ -160,28 +160,28 @@ function markdown(d: any, n: number): string {
   P('## Method');
   P();
   P(`- Every icon's sound events (and one canonical event per voice) are rendered through an OfflineAudioContext in headless ${d.method.browser}, using the shipped graph (\`createChain\` and \`scheduleEvents\` in \`src/core/audio.ts\`): per-event bus, stereo pan, master gain, compressor. 48 kHz, stereo, library defaults (volume ${d.method.volume}, spatial on), first sound of a burst (no density falloff), master gain at its steady state. Noise voices are seeded so every run measures the same samples.`);
-  P('- Peak: sample peak over both channels, dBFS. Loudness: ITU-R BS.1770-4 K-weighting, both channels summed, maximum over sliding 400 ms windows (momentary, "LUFS-M"). The real short-term window is 3 s, which is mostly silence for a sound under 600 ms, so it is not used. "LUFS-A" is the same loudness over the audible span only. Duration: first to last sample above -60 dBFS. Centroid: spectral centroid of the audible span.');
-  P(`- Voice of an icon = the voice with the largest total relative gain among its events. Outlier = more than ${d.method.outlierLU} LU from the median LUFS-M of its voice. Voices with fewer than ${d.method.minGroup} icons are measured but not normalised (a median of so few means nothing).`);
+  P('- Peak: sample peak over both channels, dBFS. Loudness: ITU-R BS.1770-4 K-weighting, both channels summed, maximum over sliding windows. "LUFS-100" uses 100 ms windows and is the number used to find outliers and trim: a 400 ms window averages a 10 ms click with 390 ms of silence, so clicks read far quieter than tones that are heard as similarly loud. "LUFS-M" is the standard momentary measure (400 ms windows), reported for reference. The real short-term window (3 s) is mostly silence for a sound under 600 ms, so it is not used. "LUFS-A" is the same loudness over the audible span only. Duration: first to last sample above -60 dBFS. Centroid: spectral centroid of the audible span.');
+  P(`- Voice of an icon = the voice with the largest total relative gain among its events. Outlier = more than ${d.method.outlierLU} LU from the median LUFS-100 of its voice. Voices with fewer than ${d.method.minGroup} icons are measured but not normalised (a median of so few means nothing).`);
   P('- Outliers get a per-icon trim in `src/data/sound-trim.json`, applied at build time on top of the authored gains (capped at gain 0.6). Each trim is re-measured until the icon is within 1 LU of its voice median.');
   P();
   P('## Summary (⟦MEASURE: sound_loudness⟧)');
   P();
-  P(`- ${n} icon sounds and ${VOICE_NAMES.length} voices measured. Loudness (LUFS-M) of the shipped sounds: ${rng('lufsM', all)}, median ${median(all.map((x) => x.lufsM)).toFixed(1)}. Sample peak: ${rng('peakDb', all)} dBFS. Duration: ${Math.min(...all.map((x) => x.durationMs))} to ${Math.max(...all.map((x) => x.durationMs))} ms, median ${Math.round(median(all.map((x) => x.durationMs)))} ms.`);
+  P(`- ${n} icon sounds and ${VOICE_NAMES.length} voices measured. Loudness of the shipped sounds, LUFS-100: ${rng('lufs100', all)}, median ${median(all.map((x) => x.lufs100)).toFixed(1)}; LUFS-M (400 ms): ${rng('lufsM', all)}, median ${median(all.map((x) => x.lufsM)).toFixed(1)}. Sample peak: ${rng('peakDb', all)} dBFS. Duration: ${Math.min(...all.map((x) => x.durationMs))} to ${Math.max(...all.map((x) => x.durationMs))} ms, median ${Math.round(median(all.map((x) => x.durationMs)))} ms.`);
   P(`- Outliers (more than ${d.method.outlierLU} LU from their voice median): ${d.outliers.before.length} before trimming, ${d.outliers.after.length} after. Trims applied: ${icons.filter((i) => i.trimDb).length}${icons.some((i) => i.clamped) ? `; ${icons.filter((i) => i.clamped).length} limited by the 0.6 gain cap` : ''}.`);
   P('- Not measured: how the sounds feel on speakers or headphones, or whether any is irritating. That is the listening pass.');
   P();
   P('## Per voice');
   P();
-  P('| Voice | Sound | Icons | Canonical event LUFS-M / peak dBFS | Median LUFS-M (before) | Range before | Outliers before | Trims | Median LUFS-M (after) | Range after | Outliers after | Median peak dBFS | Median duration ms | Median centroid Hz |');
+  P('| Voice | Sound | Icons | Canonical event LUFS-100 / peak dBFS | Median LUFS-100 (before) | Range before | Outliers before | Trims | Median LUFS-100 (after) | Range after | Outliers after | Median peak dBFS | Median duration ms | Median centroid Hz |');
   P('|---|---|---|---|---|---|---|---|---|---|---|---|---|---|');
   for (const v of VOICE_NAMES) {
     const g = icons.filter((i) => i.voice === v);
     const c = d.voices[v];
-    if (!g.length) { P(`| ${v} | ${VOICE_INFO[v]} | 0 | ${f(c.lufsM)} / ${f(c.peakDb)} | - | - | - | - | - | - | - | - | - | - |`); continue; }
+    if (!g.length) { P(`| ${v} | ${VOICE_INFO[v]} | 0 | ${f(c.lufs100)} / ${f(c.peakDb)} | - | - | - | - | - | - | - | - | - | - |`); continue; }
     const mb = d.medians.before[v], ma = d.medians.after[v];
-    const rg = (k: 'before' | 'after') => `${Math.min(...g.map((i) => i[k].lufsM)).toFixed(1)} to ${Math.max(...g.map((i) => i[k].lufsM)).toFixed(1)}`;
+    const rg = (k: 'before' | 'after') => `${Math.min(...g.map((i) => i[k].lufs100)).toFixed(1)} to ${Math.max(...g.map((i) => i[k].lufs100)).toFixed(1)}`;
     const ob = g.filter((i) => d.outliers.before.includes(i.name)).length, oa = g.filter((i) => d.outliers.after.includes(i.name)).length;
-    P(`| ${v} | ${VOICE_INFO[v]} | ${g.length} | ${f(c.lufsM)} / ${f(c.peakDb)} | ${mb === undefined ? 'not normalised' : f(mb)} | ${rg('before')} | ${ob} | ${g.filter((i) => i.trimDb).length} | ${ma === undefined ? '-' : f(ma)} | ${rg('after')} | ${oa} | ${f(median(g.map((i) => i.after.peakDb)))} | ${Math.round(median(g.map((i) => i.after.durationMs)))} | ${Math.round(median(g.map((i) => i.after.centroidHz)))} |`);
+    P(`| ${v} | ${VOICE_INFO[v]} | ${g.length} | ${f(c.lufs100)} / ${f(c.peakDb)} | ${mb === undefined ? 'not normalised' : f(mb)} | ${rg('before')} | ${ob} | ${g.filter((i) => i.trimDb).length} | ${ma === undefined ? '-' : f(ma)} | ${rg('after')} | ${oa} | ${f(median(g.map((i) => i.after.peakDb)))} | ${Math.round(median(g.map((i) => i.after.durationMs)))} | ${Math.round(median(g.map((i) => i.after.centroidHz)))} |`);
   }
   const tr = icons.filter((i) => i.trimDb);
   P();
@@ -189,18 +189,18 @@ function markdown(d: any, n: number): string {
   P();
   if (!tr.length) P('None.');
   else {
-    P('| Icon | Voice | LUFS-M before | LUFS-M after | Trim dB | Note |');
+    P('| Icon | Voice | LUFS-100 before | LUFS-100 after | Trim dB | Note |');
     P('|---|---|---|---|---|---|');
-    for (const i of tr) P(`| ${i.name} | ${i.voice} | ${f(i.before.lufsM)} | ${f(i.after.lufsM)} | ${i.trimDb > 0 ? '+' : ''}${i.trimDb.toFixed(1)} | ${i.clamped ? 'limited by gain cap 0.6' : ''} |`);
+    for (const i of tr) P(`| ${i.name} | ${i.voice} | ${f(i.before.lufs100)} | ${f(i.after.lufs100)} | ${i.trimDb > 0 ? '+' : ''}${i.trimDb.toFixed(1)} | ${i.clamped ? 'limited by gain cap 0.6' : ''} |`);
   }
   P();
   P(`## Every icon (${n})`);
   P();
-  P('Shipped values (after trims). Peak dBFS, LUFS-M, LUFS-A, duration ms, centroid Hz, trim dB.');
+  P('Shipped values (after trims). Peak dBFS, LUFS-100, LUFS-M (400 ms), LUFS-A, duration ms, centroid Hz, trim dB.');
   P();
   P('| Icon | Voice | Events | Peak | LUFS-M | LUFS-A | Dur | Centroid | Trim |');
-  P('|---|---|---|---|---|---|---|---|---|');
-  for (const i of icons) P(`| ${i.name} | ${i.voice} | ${i.events} | ${f(i.after.peakDb)} | ${f(i.after.lufsM)} | ${f(i.after.lufsA)} | ${i.after.durationMs} | ${i.after.centroidHz} | ${i.trimDb ? (i.trimDb > 0 ? '+' : '') + i.trimDb.toFixed(1) : ''} |`);
+  P('|---|---|---|---|---|---|---|---|---|---|');
+  for (const i of icons) P(`| ${i.name} | ${i.voice} | ${i.events} | ${f(i.after.peakDb)} | ${f(i.after.lufs100)} | ${f(i.after.lufsM)} | ${f(i.after.lufsA)} | ${i.after.durationMs} | ${i.after.centroidHz} | ${i.trimDb ? (i.trimDb > 0 ? '+' : '') + i.trimDb.toFixed(1) : ''} |`);
   return L.join('\n') + '\n';
 }
 

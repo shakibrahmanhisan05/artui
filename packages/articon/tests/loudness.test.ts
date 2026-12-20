@@ -34,6 +34,15 @@ describe('loudness measures (BS.1770 K-weighting at 48 kHz)', () => {
     expect(20 * Math.log10(ratio20)).toBeLessThan(-12);
     expect(rms(kWeight(sine(8000, 1, 1)))).toBeGreaterThan(rms(sine(8000, 1, 1)) * 1.3);
   });
+  it('a 10 ms click reads much quieter in a 400 ms window than in a 100 ms window; a steady tone does not', () => {
+    const burst = new Float32Array(SR);
+    burst.set(sine(2000, 0.5, 0.01), Math.round(0.2 * SR));
+    const tone = sine(2000, 0.5, 0.8);
+    const z = new Float32Array(SR), zt = new Float32Array(tone.length);
+    const b = analyse(burst, z), t = analyse(tone, zt);
+    expect(b.lufs100 - b.lufsM).toBeGreaterThan(5); // 100 ms window: about 10 LU less dilution than 400 ms
+    expect(Math.abs(t.lufs100 - t.lufsM)).toBeLessThan(0.5);
+  });
   it('duration is the span above -60 dBFS and onset is where it starts', () => {
     const l = new Float32Array(SR); // 1 s of silence
     l.set(sine(1000, 0.5, 0.2), Math.round(0.3 * SR));

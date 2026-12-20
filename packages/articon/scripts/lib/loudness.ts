@@ -4,8 +4,10 @@
  *
  *  - peak: sample peak in dBFS over both channels.
  *  - lufsM: BS.1770-4 K-weighted loudness, maximum over sliding 400 ms windows (momentary loudness), both
- *    channels summed. This is the "short-term loudness (LUFS approximation)" used for outlier detection: the
- *    real short-term window is 3 s, which would be mostly silence for sounds under 600 ms.
+ *    channels summed. The real short-term window is 3 s, which would be mostly silence for sounds under 600 ms.
+ *  - lufs100: the same K-weighted loudness, maximum over sliding 100 ms windows. A 400 ms window averages a 10 ms
+ *    click with 390 ms of silence, so clicks read far quieter than tones that are heard as similarly loud (loudness
+ *    integrates over roughly 100 to 200 ms). This is the measure used to find outliers and trim gains.
  *  - lufsA: the same K-weighted loudness over the active span only (no silence dilution).
  *  - durationMs: first to last sample above -60 dBFS.
  *  - centroidHz: spectral centroid of the active span (Hann window, magnitude spectrum).
@@ -37,9 +39,9 @@ const meanSquare = (x: Float64Array, from: number, to: number) => {
   return s / Math.max(1, to - from);
 };
 
-/** Maximum momentary loudness (400 ms windows, 50 ms hop, zero-padded at the end). */
-export function momentaryMax(l: Float64Array, r: Float64Array, sr = SR): number {
-  const win = Math.round(0.4 * sr), hop = Math.round(0.05 * sr);
+/** Maximum loudness over sliding windows of `secs` (hop = secs / 8, zero-padded at the end). */
+export function windowMax(l: Float64Array, r: Float64Array, secs: number, sr = SR): number {
+  const win = Math.round(secs * sr), hop = Math.max(1, Math.round(win / 8));
   let best = -Infinity;
   for (let s = 0; s < l.length; s += hop) {
     const e = s + win;
@@ -91,9 +93,13 @@ export function centroid(mono: Float32Array | Float64Array, sr = SR): number {
   return den > 0 ? num / den : 0;
 }
 
+/** Momentary loudness: maximum over 400 ms windows. */
+export const momentaryMax = (l: Float64Array, r: Float64Array, sr = SR) => windowMax(l, r, 0.4, sr);
+
 export interface SoundMetrics {
   peakDb: number;
   lufsM: number;
+  lufs100: number;
   lufsA: number;
   durationMs: number;
   centroidHz: number;
@@ -109,7 +115,7 @@ export function analyse(left: Float32Array, right: Float32Array, sr = SR): Sound
     if (m > peak) peak = m;
     if (m > GATE) { if (first < 0) first = i; last = i; }
   }
-  if (first < 0) return { peakDb: -120, lufsM: -120, lufsA: -120, durationMs: 0, centroidHz: 0, onsetMs: 0 };
+  if (first < 0) return { peakDb: -120, lufsM: -120, lufs100: -120, lufsA: -120, durationMs: 0, centroidHz: 0, onsetMs: 0 };
   const kl = kWeight(left), kr = kWeight(right);
   const lufsA = lufs(meanSquare(kl, first, last + 1) + meanSquare(kr, first, last + 1));
   const mono = new Float32Array(last + 1 - first);
@@ -117,6 +123,7 @@ export function analyse(left: Float32Array, right: Float32Array, sr = SR): Sound
   return {
     peakDb: round(20 * Math.log10(peak)),
     lufsM: round(momentaryMax(kl, kr, sr)),
+    lufs100: round(windowMax(kl, kr, 0.1, sr)),
     lufsA: round(lufsA),
     durationMs: Math.round(((last + 1 - first) / sr) * 1000),
     centroidHz: Math.round(centroid(mono, sr)),
