@@ -9,8 +9,13 @@
     "./search": "./src/search.ts",
     "./categories": "./src/categories.ts",
     "./types": "./src/types.ts",
-    "./out/*": "./out/*",
-    "./names": "./src/names.ts"
+    "./names": "./src/names.ts",
+    "./install": "./src/install.ts",
+    "./icon-code": "./src/icon-code.ts",
+    "./theme": "./src/theme.ts",
+    "./theme-state": "./src/theme-state.ts",
+    "./design-rules": "./src/design-rules.ts",
+    "./out/*": "./out/*"
   },
   "scripts": {
     "build": "tsx src/build.ts",
@@ -18,7 +23,6 @@
     "typecheck": "tsc --noEmit -p ."
   },
   "devDependencies": {
-    "@tarunno/artui": "workspace:*",
     "@tarunno/artui-palettes": "workspace:*",
     "@types/node": "^26.6.12",
     "tsx": "^4.23.16",
@@ -26,6 +30,7 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
-    "@tarunno/articon": "workspace:*"
+    "@tarunno/articon": "workspace:*",
+    "@tarunno/artui": "workspace:*"
   }
 }

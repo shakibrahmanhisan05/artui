@@ -18,6 +18,8 @@
   "ratelimits": [
     { "name": "MCP_RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 60, "period": 60 } }
   ],
+  // S-32 usage counts go to Convex POST /mcp-stats (public origin; the shared secret is a Worker secret, never here).
+  "vars": { "CONVEX_SITE_URL": "https://descriptive-cricket-245.eu-west-1.convex.site" },
   "observability": { "enabled": true }
   // Custom domain (T9): once tarunno.tech is Active on Cloudflare, add
   //   "routes": [{ "pattern": "artui.tarunno.tech", "custom_domain": true }]

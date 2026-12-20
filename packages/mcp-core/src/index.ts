@@ -1,4 +1,4 @@
-export { createServer, INSTRUCTIONS } from './server.ts';
-export { TOOLS, searchIconsTool, type ToolDef } from './tools.ts';
+export { createServer, cacheKey, canonicalJSON, INSTRUCTIONS, type ResultCache, type ServerOptions } from './server.ts';
+export { TOOLS, ToolError, searchIconsTool, ICON_CODE_MAX, SOURCE_MAX, type ToolDef, type Out } from './tools.ts';
 export { validateArgs } from './validate.ts';
-export { SITE, MCP_RATE_PER_MIN, type RegistryData } from './data.ts';
+export { Registry, memorySource, sitePath, SITE, MCP_RATE_PER_MIN, type RegistrySource, type ShadcnItem } from './data.ts';

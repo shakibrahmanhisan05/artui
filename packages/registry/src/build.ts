@@ -6,11 +6,12 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statS
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { categorySlugFromNumber } from './categories.ts';
+import { PKG as PACKAGES, cliAdd, npmInstall, shadcnAdd } from './install.ts';
 import { kebab } from './names.ts';
 import {
   ICON_VARIANTS, PALETTE_EXPORTS, PALETTE_ROLES,
   type ComponentCategory, type ComponentDetail, type ComponentRecord, type ComponentStatus, type IconCategory, type IconDetail,
-  type IconRecord, type PaletteDetail, type PaletteGroup, type PaletteRecord, type RegistryMeta,
+  type IconRecord, type PaletteDetail, type PaletteGroup, type PaletteRecord, type RegistryMeta, type TemplateRecord,
 } from './types.ts';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -20,7 +21,6 @@ const OUT = path.join(PKG, 'out');
 const ARTICON = path.join(ROOT, 'packages/articon');
 const ARTUI = path.join(ROOT, 'packages/artui');
 const PALETTES = path.join(ROOT, 'packages/palettes');
-const SITE_ORIGIN = 'https://artui.tarunno.tech';
 
 const readJson = <T>(p: string): T => JSON.parse(readFileSync(p, 'utf8')) as T;
 const writeJson = (rel: string, data: unknown) => {
@@ -139,11 +139,11 @@ function buildComponents() {
       ...rec,
       docsJson: d,
       install: {
-        package: 'npm i @tarunno/artui',
+        package: npmInstall(PACKAGES.artui),
         import: inst.import ?? `import { ${r.name} } from '@tarunno/artui';`,
         css: inst.styles ?? [],
-        shadcn: `npx shadcn@latest add ${SITE_ORIGIN}/r/${r.slug}.json`,
-        cli: `npx @tarunno/artui-cli add ${r.slug}`,
+        shadcn: shadcnAdd(r.slug),
+        cli: cliAdd(r.slug),
       },
       related,
     };
@@ -226,10 +226,18 @@ function listFiles(dir: string, base = dir): string[] {
   });
 }
 
+// S-34 templates/index.json: ArtUI's templates arrive in Phase 9; until then the list is empty (never invented), so
+// list_templates answers [] and the CLI's `create` says the template doesn't exist.
+function buildTemplates() {
+  const templates: TemplateRecord[] = [];
+  writeJson('templates/index.json', templates);
+  return { templates: templates.length };
+}
+
 function main() {
   rmSync(OUT, { recursive: true, force: true });
   mkdirSync(OUT, { recursive: true });
-  const counts = { ...buildIcons(), ...buildComponents(), ...buildPalettes() };
+  const counts = { ...buildIcons(), ...buildComponents(), ...buildPalettes(), ...buildTemplates() };
 
   const hash = createHash('sha256');
   for (const rel of listFiles(OUT).sort()) {
@@ -244,16 +252,19 @@ function main() {
       '@tarunno/articon': pkgVersion('packages/articon'),
       '@tarunno/artui': pkgVersion('packages/artui'),
       '@tarunno/artui-palettes': pkgVersion('packages/palettes'),
+      '@tarunno/artui-cli': pkgVersion('packages/cli'),
+      '@tarunno/artui-mcp': pkgVersion('packages/mcp-stdio'),
     },
     counts,
     files: {
       icons: 'icons/index.json', iconCategories: 'icons/categories.json',
       components: 'components/index.json', componentCategories: 'components/categories.json', aliases: 'components/aliases.json',
       palettes: 'palettes/index.json', paletteGroups: 'palettes/groups.json',
+      templates: 'templates/index.json', draw: 'draw/features.bin', drawNames: 'draw/names.json',
     },
   };
   writeJson('meta.json', meta);
-  console.log(`registry: ${counts.icons} icons (${counts.iconCategories} categories), ${counts.components} components incl. ${counts.presets} presets (${counts.componentPages} pages, ${counts.aliases} aliases, ${counts.componentCategories} categories), ${counts.palettes} palettes (${counts.paletteGroups} groups) → ${meta.registryVersion}`);
+  console.log(`registry: ${counts.icons} icons (${counts.iconCategories} categories), ${counts.components} components incl. ${counts.presets} presets (${counts.componentPages} pages, ${counts.aliases} aliases, ${counts.componentCategories} categories), ${counts.palettes} palettes (${counts.paletteGroups} groups), ${counts.templates} templates → ${meta.registryVersion}`);
 }
 
 main();
