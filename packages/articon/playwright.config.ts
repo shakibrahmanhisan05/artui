@@ -5,6 +5,10 @@ import { defineConfig, devices } from '@playwright/test';
 
 const PORT = 4173;
 const channel = process.env.PW_CHANNEL; // optional: use an installed Chrome for the Chromium projects
+// Comma-separated project names to leave out, e.g. ARTICON_E2E_SKIP=webkit on a machine where WebKit cannot start.
+const skip = (process.env.ARTICON_E2E_SKIP ?? '').split(',').map((x) => x.trim()).filter(Boolean);
+// Tracing every test snapshots the DOM at each action; with 597 inline SVGs on the gallery page that made Firefox
+// take 50+ s per test, so traces are only recorded on the CI retry.
 
 export default defineConfig({
   testDir: './qa/e2e',
@@ -17,12 +21,12 @@ export default defineConfig({
   reporter: [['list'], ['json', { outputFile: './qa/out/playwright-results.json' }], ...(process.env.CI ? ([['html', { outputFolder: './qa/out/playwright-report', open: 'never' }]] as const) : [])],
   globalSetup: './qa/e2e/global-setup.ts',
   globalTeardown: './qa/e2e/global-teardown.ts',
-  use: { baseURL: `http://127.0.0.1:${PORT}`, trace: 'retain-on-failure' },
+  use: { baseURL: `http://127.0.0.1:${PORT}`, trace: 'on-first-retry' },
   webServer: { command: 'node qa/e2e/serve.mjs', url: `http://127.0.0.1:${PORT}/package.json`, reuseExistingServer: !process.env.CI, timeout: 30_000, env: { PORT: String(PORT) } },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'], channel, viewport: { width: 1280, height: 800 } } },
     { name: 'firefox', use: { ...devices['Desktop Firefox'], viewport: { width: 1280, height: 800 } } },
-    { name: 'webkit', use: { ...devices['Desktop Safari'], viewport: { width: 1280, height: 800 } } },
+    { name: 'webkit', use: { ...devices['Desktop Safari'], viewport: { width: 1280, height: 800 }, launchOptions: { timeout: 20_000 } } }, // short launch timeout: a WebKit that cannot start should fail in seconds, not minutes
     { name: 'android-360', use: { ...devices['Pixel 7'], channel, viewport: { width: 360, height: 800 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true } },
-  ],
+  ].filter((p) => !skip.includes(p.name)),
 });

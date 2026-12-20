@@ -55,6 +55,8 @@ async function open(page: Page, query = '') {
 }
 const press = (page: Page, p: { x: number; y: number }, touch = false) => (touch ? page.touchscreen.tap(p.x, p.y) : page.mouse.click(p.x, p.y));
 const settle = (page: Page, ms = 700) => page.waitForTimeout(ms);
+/** Wait (up to 5 s) for real signal at the output stage. A fixed wait is wrong: a new AudioContext's clock can start 20 to 700 ms late on a busy machine. */
+const waitSignal = (page: Page, above = 0.001) => page.waitForFunction((t) => (window as any).__aud.peak > t, above, { timeout: 5000, polling: 25 }).then(() => true, () => false);
 const read = (page: Page) => page.evaluate(() => ({ ...(window as any).__aud, state: (window as any).Articon.audioState(), ret: (window as any).__ret, cold: (window as any).__cold }));
 
 test.describe('sound unlock', () => {
@@ -81,10 +83,11 @@ test.describe('sound unlock', () => {
   test('saved "sound on" + first real press: context runs, playSound true, signal at the output', async ({ page, hasTouch }, info) => {
     await open(page, '?enabled=1');
     await press(page, DIRECT, hasTouch);
-    await settle(page);
+    await waitSignal(page);
     const first = await read(page);
+    await settle(page, 250); // clear the 140 ms per-icon throttle before the second press
     await press(page, DIRECT, hasTouch);
-    await settle(page);
+    await settle(page, 300);
     const second = await read(page);
     record(info, 'sound-first-press', {
       id: 'first-press',
@@ -107,10 +110,10 @@ test.describe('sound unlock', () => {
   test('site-style switch: one click turns sound on, the next press plays', async ({ page, hasTouch }, info) => {
     await open(page);
     await press(page, SWITCH, hasTouch); // setSoundEnabled(true) runs inside this gesture
-    await settle(page, 400);
+    await page.waitForFunction(() => (window as any).Articon.audioState().state === 'running', null, { timeout: 5000, polling: 25 }).catch(() => {});
     const afterSwitch = await read(page);
     await press(page, DIRECT, hasTouch);
-    await settle(page);
+    await waitSignal(page);
     const a = await read(page);
     record(info, 'sound-switch-then-press', {
       id: 'switch',
@@ -120,6 +123,8 @@ test.describe('sound unlock', () => {
       finalState: a.state.state,
       peak: +a.peak.toFixed(4),
     });
+    expect(afterSwitch.ctxCreated, 'turning sound on inside the click warms the context (this switch never calls unlockAudio)').toBe(1);
+    expect(afterSwitch.state.state).toBe('running');
     expect(a.ret[0], 'first icon press after the switch plays').toBe(true);
     expect(a.state.state).toBe('running');
     expect(a.peak).toBeGreaterThan(0.001);
@@ -128,7 +133,7 @@ test.describe('sound unlock', () => {
   test('attached icon: a real press on the host button plays through attach() -> play() -> playSound', async ({ page, hasTouch }, info) => {
     await open(page, '?enabled=1');
     await press(page, HOST, hasTouch);
-    await settle(page);
+    await waitSignal(page);
     const a = await read(page);
     record(info, 'sound-attached-press', { id: 'attached', ctxCreated: a.ctxCreated, finalState: a.state.state, peak: +a.peak.toFixed(4), oscillators: a.oscillators, sources: a.sources });
     expect(a.state.state).toBe('running');
@@ -142,10 +147,11 @@ test.describe('sound unlock', () => {
     await page.keyboard.press('Tab'); // direct
     await page.keyboard.press('Tab'); // host (icon button)
     await page.keyboard.press('Enter');
-    await settle(page);
+    await waitSignal(page);
     const a = await read(page);
+    await settle(page, 400); // let the first sound finish and the throttle clear
     await page.keyboard.press('Space');
-    await settle(page);
+    await settle(page, 700);
     const b = await read(page);
     record(info, 'sound-keyboard', { id: 'keyboard', afterEnter: +a.peak.toFixed(4), afterSpace: +b.peak.toFixed(4), finalState: b.state.state, states: b.states.join('>') });
     expect(b.state.state).toBe('running');

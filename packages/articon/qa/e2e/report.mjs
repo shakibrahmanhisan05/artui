@@ -46,9 +46,10 @@ const GROUPS = [
   ['sound', 'Sound unlock with real user input (8 checks)'],
   ['ssr', 'SSR import in plain Node (browser independent)'],
 ];
-const NOT_LAUNCHED = /Failed to launch|missing dependencies|Executable doesn't exist/i;
+const NOT_LAUNCHED = /Failed to launch|missing dependencies|Executable doesn't exist|browserType\.launch: Timeout/i;
 const cell = (project, group) => {
   const ts = tests.filter((t) => t.project === project && groupOf(t) === group);
+  if (!tests.some((t) => t.project === project)) return 'NOT RUN: project not selected in this run';
   if (!ts.length) return group === 'ssr' && project !== 'chromium' ? 'n/a (runs once)' : 'no result';
   const run = ts.filter((t) => t.status !== 'skipped');
   if (!run.length) return 'skipped';
@@ -152,15 +153,22 @@ P('| Icon | Why it is in the sample | Mask content animated |');
 P('|---|---|---|');
 for (const r of sampleRows.sort((a, b) => a.icon.localeCompare(b.icon))) P(`| ${r.icon} | ${r.why} | ${r.animatedInMasks > 0 ? 'yes' : 'no'} |`);
 
-const blocked = PROJECTS.filter((p) => GROUPS.every(([g]) => !tests.some((t) => t.project === p && groupOf(t) === g) || cell(p, g).startsWith('NOT RUN') || cell(p, g) === 'skipped' || cell(p, g).startsWith('n/a')) && tests.some((t) => t.project === p));
-if (blocked.length) {
-  const sample = tests.find((t) => blocked.includes(t.project) && NOT_LAUNCHED.test(t.error));
+const ran = (p) => tests.some((t) => t.project === p);
+const blocked = PROJECTS.filter((p) => ran(p) && GROUPS.every(([g]) => !tests.some((t) => t.project === p && groupOf(t) === g) || cell(p, g).startsWith('NOT RUN') || cell(p, g) === 'skipped' || cell(p, g).startsWith('n/a')));
+const unselected = PROJECTS.filter((p) => !ran(p));
+if (blocked.length || unselected.length) {
   P();
   P('## Not run in this report');
   P();
-  P(`${blocked.map((p) => LABEL[p]).join(' and ')} could not be launched on the machine that produced this report${sample ? ` (Playwright: "${sample.error.slice(0, 110)}")` : ''}. No result is shown for them and none is implied.`);
-  P();
-  P('Cause on the Windows 11 build machine of 20 Dec 2026: Smart App Control (enforcement mode) blocks Playwright\'s unsigned Firefox and WebKit builds. The Code Integrity log (`Microsoft-Windows-CodeIntegrity/Operational`, events 3033 and 3077) lists `lgpllibs.dll` (Firefox) and `WebKit2.dll` (WebKit) as blocked. Playwright\'s Chromium is allowed. This is a host security policy and was not bypassed. These engines run on a Linux CI runner: see `qa/ci/articon-e2e.yml.example`, and `pnpm --filter @tarunno/articon exec playwright test` needs no other change.');
+  for (const p of blocked) {
+    const sample = tests.find((t) => t.project === p && NOT_LAUNCHED.test(t.error));
+    P(`- **${LABEL[p]}** could not be launched on the machine that produced this report${sample ? ` (Playwright: "${sample.error.replace(/\s+/g, ' ').slice(0, 110)}")` : ''}. No result is shown for it and none is implied.`);
+  }
+  for (const p of unselected) P(`- **${LABEL[p]}** was not selected in this run (ARTICON_E2E_SKIP).`);
+  if (blocked.includes('webkit')) {
+    P();
+    P('WebKit on the Windows 11 build machine of 20 Dec 2026: Smart App Control (enforcement mode) blocks Playwright\'s unsigned WebKit build. The Code Integrity log (`Microsoft-Windows-CodeIntegrity/Operational`, events 3033 and 3077) lists `WebKit2.dll` among the blocked files. This is a host security policy and was not bypassed. WebKit runs on a Linux CI runner: see `qa/ci/articon-e2e.yml.example`; `pnpm --filter @tarunno/articon exec playwright test` needs no other change.');
+  }
 }
 
 const md = out.join('\n') + '\n';
