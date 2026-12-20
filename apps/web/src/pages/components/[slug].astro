@@ -1,0 +1,140 @@
+---
+// S-08 Component detail. Data: registry components/{Name}.json (docs JSON verbatim + install + related). Props come only
+// from the docs JSON (AC-S08-2); missing props → comp.docs.missing, never invented. Live demo = shared frame (see DemoFrame).
+import { Breadcrumbs, StatusBadge, Tag } from '@tarunno/artui';
+import { STYLE_PACK_NAMES } from '@tarunno/artui';
+import Base from '../../layouts/Base.astro';
+import '@tarunno/artui/styles/content.css';
+import '@tarunno/artui/styles/pickers.css';
+import ComponentDemo from '../../components/ComponentDemo.tsx';
+import ComponentInstall from '../../components/ComponentInstall.tsx';
+import { t } from '../../i18n/index.ts';
+import { SITE_PALETTE } from '../../theme/site-theme.ts';
+import { component, componentPages, palettes } from '../../lib/registry.ts';
+
+export function getStaticPaths() {
+  return componentPages().map((c) => ({ params: { slug: c.slug }, props: { name: c.name } }));
+}
+const { name } = Astro.props as { name: string };
+const c = component(name);
+const d = c.docsJson as {
+  props?: { name: string; type: string; values?: string[]; required?: boolean; default?: string; description?: string; fixedByPreset?: boolean }[];
+  anatomy?: string[]; keyboard?: string[]; aria?: string; motion?: { concept?: string; reducedMotion?: string }; sound?: { policy?: string; cues?: string[] };
+  fixedProps?: Record<string, string>;
+};
+const pages = new Map(componentPages().map((p) => [p.name, p]));
+const base = c.presetOf ? pages.get(c.presetOf) : undefined;
+const props = d.props ?? [];
+const hasDesc = props.some((p) => p.description);
+const badge = { tested: ['success', t('comps.badge.tested')], documented: ['info', t('comps.badge.documented')], implemented: ['inactive', t('comps.badge.implemented')] } as const;
+const typeText = (p: (typeof props)[number]) => (p.values && !p.type.includes("'") && !p.type.includes('|') ? `${p.type} (${p.values.map((v) => `'${v}'`).join(' | ')})` : p.type);
+const cues = d.sound?.cues ?? [];
+const desc = t('seo.desc.component', { description: c.description }).slice(0, 160);
+const demoStrings = {
+  demo: t('comp.demo'), theme: t('comp.demo.theme'), reset: t('comp.demo.reset'), palette: t('lab.palette'), mode: t('lab.mode'),
+  light: t('pal.mode.light'), dark: t('pal.mode.dark'), pack: t('lab.pack'), frame: t('comp.demo.frame', { Name: c.name }), error: t('comp.demo.error'),
+};
+const installStrings = {
+  label: t('comp.install'), package: t('comp.install.package'), source: t('comp.install.source'), download: t('comp.install.source.download'),
+  shadcn: t('comp.install.shadcn'), cli: t('comp.install.cli'), copied: t('common.copy.done'), copyFail: t('common.copy.fail'),
+  agent: t('comp.agent'), agentLink: t('comp.agent.link'),
+};
+const imports = [c.install.import, ...c.install.css.map((f) => `import '${f}';`)].join('\n');
+---
+<Base title={t('seo.title.component', { Name: c.name })} description={desc} current="components">
+  <div class="site-container">
+    <div class="crumbs-wrap">
+      <Breadcrumbs label={t('shell.breadcrumb')} items={[{ label: t('comps.h1'), href: '/components' }, { label: c.category, href: `/components/category/${c.categorySlug}` }, { label: c.name }]} />
+    </div>
+    <header class="comp-head">
+      <h1>{c.name}</h1>
+      <p class="comp-head__desc">{c.description}</p>
+      <div class="comp-head__badges">
+        <StatusBadge status={badge[c.status][0]}>{badge[c.status][1]}</StatusBadge>
+        {base && <Tag href={`/components/${base.slug}`}>{t('comp.preset.of', { Base: base.name })}</Tag>}
+      </div>
+    </header>
+
+    <section class="comp-block" aria-labelledby="h-demo">
+      <h2 id="h-demo">{t('comp.demo')}</h2>
+      <ComponentDemo client:visible name={c.name} demo={c.demo ?? c.name} palettes={palettes().map((p) => ({ slug: p.slug, name: p.name }))}
+        packs={[...STYLE_PACK_NAMES]} site={SITE_PALETTE} s={demoStrings} />
+    </section>
+
+    {c.states.length > 0 && (
+      <section class="comp-block" aria-labelledby="h-states">
+        <h2 id="h-states">{t('comp.states')}</h2>
+        <p class="muted">{t('comp.states.note')}</p>
+        <ul class="chip-list" role="list">{c.states.map((st) => <li><Tag>{st}</Tag></li>)}</ul>
+      </section>
+    )}
+
+    <section class="comp-block" aria-labelledby="h-install">
+      <h2 id="h-install">{t('comp.install')}</h2>
+      <ComponentInstall client:visible name={c.name} slug={c.slug} pkg={c.install.package} imports={imports} shadcn={c.install.shadcn} cli={c.install.cli}
+        s={installStrings} notifications={t('comp.notifications')} />
+    </section>
+
+    <section class="comp-block" aria-labelledby="h-props">
+      <h2 id="h-props">{t('comp.props')}</h2>
+      {props.length === 0 ? <p class="muted">{t('comp.docs.missing')}</p> : (
+        <table class="spec-table" data-testid="props-table">
+          <thead><tr>
+            <th scope="col">{t('comp.props.name')}</th><th scope="col">{t('comp.props.type')}</th><th scope="col">{t('comp.props.default')}</th>
+            {hasDesc && <th scope="col">{t('comp.props.description')}</th>}<th scope="col">{t('comp.props.required')}</th>
+          </tr></thead>
+          <tbody>
+            {props.map((p) => (
+              <tr data-prop={p.name}>
+                <th scope="row" data-label={t('comp.props.name')}><code>{p.name}</code></th>
+                <td data-label={t('comp.props.type')}><code>{typeText(p)}</code></td>
+                <td data-label={t('comp.props.default')}>{p.default ? <code>{p.default}</code> : '—'}{p.fixedByPreset && p.default && <span class="muted"> · {t('comp.props.fixed', { value: p.default })}</span>}</td>
+                {hasDesc && <td data-label={t('comp.props.description')}>{p.description ?? '—'}</td>}
+                <td data-label={t('comp.props.required')}>{p.required ? t('comp.yes') : t('comp.no')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </section>
+
+    {d.anatomy && d.anatomy.length > 0 && (
+      <section class="comp-block" aria-labelledby="h-anatomy">
+        <h2 id="h-anatomy">{t('comp.anatomy')}</h2>
+        <ol class="comp-list">{d.anatomy.map((a) => <li>{a}</li>)}</ol>
+      </section>
+    )}
+    {d.keyboard && d.keyboard.length > 0 && (
+      <section class="comp-block" aria-labelledby="h-keyboard">
+        <h2 id="h-keyboard">{t('comp.keyboard')}</h2>
+        <ul class="comp-list">{d.keyboard.map((k) => <li>{k}</li>)}</ul>
+      </section>
+    )}
+    {d.aria && (
+      <section class="comp-block" aria-labelledby="h-aria">
+        <h2 id="h-aria">{t('comp.aria')}</h2>
+        <p>{d.aria}</p>
+      </section>
+    )}
+    {d.motion?.concept && (
+      <section class="comp-block" aria-labelledby="h-motion">
+        <h2 id="h-motion">{t('comp.motion')}</h2>
+        <p>{d.motion.concept}</p>
+        {d.motion.reducedMotion && <p class="muted">{t('comp.motion.reduced', { reducedBehaviour: d.motion.reducedMotion })}</p>}
+      </section>
+    )}
+    <section class="comp-block" aria-labelledby="h-sound">
+      <h2 id="h-sound">{t('comp.sound')}</h2>
+      <p>{cues.length ? t('comp.sound.body', { cues: cues.join(', ') }) : t('comp.sound.silent')}</p>
+    </section>
+
+    {c.related.length > 0 && (
+      <section class="comp-block" aria-labelledby="h-related">
+        <h2 id="h-related">{t('comp.related')}</h2>
+        <ul class="chip-list" role="list">
+          {c.related.map((r) => { const p = pages.get(r); return p && <li><a class="aui-link" href={`/components/${p.slug}`}>{p.name}</a></li>; })}
+        </ul>
+      </section>
+    )}
+  </div>
+</Base>

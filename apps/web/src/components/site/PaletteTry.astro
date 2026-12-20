@@ -1,0 +1,27 @@
+---
+// Delegated "Try on this site" + reset (S-10, AC-S10-2) for any page with [data-try] / [data-try-reset] buttons.
+import { t } from '../../i18n/index.ts';
+---
+<p class="aui-vh" id="pal-live" role="status" aria-live="polite" data-done={t('pal.try.done', { name: '{name}' })}></p>
+<script>
+  import { applySitePalette, resetSitePalette, sitePalette } from '../../lib/site-palette.ts';
+  const live = document.getElementById('pal-live')!;
+  const sync = () => {
+    const cur = sitePalette();
+    for (const b of document.querySelectorAll<HTMLButtonElement>('[data-try]')) b.setAttribute('aria-pressed', String(b.dataset.try === cur));
+    for (const r of document.querySelectorAll<HTMLElement>('[data-try-reset]')) r.hidden = !cur;
+  };
+  document.addEventListener('click', async (e) => {
+    const el = e.target as HTMLElement;
+    const btn = el.closest<HTMLButtonElement>('[data-try]');
+    if (btn) {
+      if (await applySitePalette(btn.dataset.try!)) live.textContent = live.dataset.done!.replace('{name}', btn.dataset.name ?? '');
+      sync();
+    } else if (el.closest('[data-try-reset]')) {
+      resetSitePalette();
+      live.textContent = '';
+      sync();
+    }
+  });
+  sync();
+</script>

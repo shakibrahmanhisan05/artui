@@ -11,6 +11,11 @@ const LIMIT = { css: 40_000, js: 120_000 };
 // The S-38 limits are hard: the 133 KB JS ratchet held while ARTUI trimmed SiteHeader's import chain was removed
 // on 20 Dec 2026 (PR #7: icon pages 132.5 -> 106.4 KB). Keep CEILING equal to LIMIT; a new overage needs an ASK.
 const CEILING = { ...LIMIT };
+// Non-content pages under /frame/ with their own cap: the shared live-demo frame (S-08) holds every ArtUI gallery demo
+// so the 669 component pages stay small, and the static palette previews (S-11) carry the component CSS their
+// composition needs. Both load lazily inside an <iframe> on a content page. ⟦ASK: demo_frame_budget⟧
+const FRAME_CAP = { css: 60_000, js: 360_000 };
+const capOf = (page) => (page.startsWith('/frame/') ? FRAME_CAP : null);
 const gz = new Map();
 const size = (buf) => gzipSync(buf, { level: 9 }).length;
 const fileGz = (url) => {
@@ -29,7 +34,10 @@ const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirect
 const worst = { css: { n: 0, page: '' }, js: { n: 0, page: '' } };
 const over = [];
 const overSpec = { css: 0, js: 0 };
+const frameWorst = { css: { n: 0, page: '' }, js: { n: 0, page: '' } };
+let frames = 0;
 const pages = walk(DIST).filter((f) => f.endsWith('.html'));
+if (!pages.length) { console.error(`::error::no built pages in ${DIST}`); process.exit(1); }
 for (const file of pages) {
   const html = readFileSync(file, 'utf8');
   const page = '/' + file.slice(DIST.length + 1).replace(/\\/g, '/');
@@ -41,6 +49,15 @@ for (const file of pages) {
   for (const m of html.matchAll(/(?:component|renderer)-url="(\/[^"]+\.js)"/g)) jsClosure(m[1], seen);
   let js = [...seen].reduce((n, u) => n + fileGz(u), 0);
   for (const m of html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)) if (m[1].trim()) js += size(Buffer.from(m[1]));
+  const cap = capOf(page);
+  if (cap) {
+    frames++;
+    for (const [k, n] of [['css', css], ['js', js]]) {
+      if (n > cap[k]) over.push(`${page}: ${k.toUpperCase()} ${(n / 1000).toFixed(1)} KB gzip > the frame cap ${cap[k] / 1000} KB`);
+      if (n > frameWorst[k].n) frameWorst[k] = { n, page };
+    }
+    continue;
+  }
   for (const [k, n] of [['css', css], ['js', js]]) {
     if (n > worst[k].n) worst[k] = { n, page };
     if (n > CEILING[k]) over.push(`${page}: ${k.toUpperCase()} ${(n / 1000).toFixed(1)} KB gzip > ${CEILING[k] / 1000} KB`);
@@ -48,7 +65,8 @@ for (const file of pages) {
   }
 }
 const kb = (n) => `${(n / 1000).toFixed(1)} KB`;
-console.log(`budgets: ${pages.length} pages · worst CSS ${kb(worst.css.n)} (${worst.css.page}) · worst JS ${kb(worst.js.n)} (${worst.js.page})`);
+if (frames) console.log(`budgets: ${frames} frame page(s) (capped ${FRAME_CAP.css / 1000}/${FRAME_CAP.js / 1000} KB) · worst CSS ${kb(frameWorst.css.n)} · worst JS ${kb(frameWorst.js.n)} (${frameWorst.js.page})`);
+console.log(`budgets: ${pages.length - frames} content pages · worst CSS ${kb(worst.css.n)} (${worst.css.page}) · worst JS ${kb(worst.js.n)} (${worst.js.page})`);
 for (const k of ['css', 'js']) if (overSpec[k]) console.warn(`::warning::${overSpec[k]} page(s) over the S-38 ${k.toUpperCase()} limit (${LIMIT[k] / 1000} KB) but under the recorded ceiling (${CEILING[k] / 1000} KB).`);
 if (over.length) {
   console.error(`::error::S-38 budget exceeded on ${over.length} page(s):\n${over.slice(0, 20).join('\n')}`);

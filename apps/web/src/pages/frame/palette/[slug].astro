@@ -1,0 +1,48 @@
+---
+// S-11 palette preview: a fixed composition rendered at build time with one palette (static HTML, no JS).
+// Lives in a frame so its component CSS stays off the content page (S-38); embedded lazily by /palettes/[slug].
+import '@fontsource-variable/fraunces/opsz.css';
+import '@fontsource-variable/instrument-sans/wght.css';
+import '@tarunno/artui/styles/base.css';
+import '@tarunno/artui/styles/controls.css';
+import '@tarunno/artui/styles/nav.css';
+import '@tarunno/artui/styles/feedback.css';
+import '@tarunno/artui/styles/overlays.css';
+import '@tarunno/artui/styles/surfaces.css';
+import '@tarunno/artui/styles/content.css';
+import '@tarunno/artui/styles/data.css';
+import '@tarunno/artui/styles/more.css';
+import { withPalette } from '@tarunno/artui';
+import PalettePreview from '../../../components/site/PalettePreview.tsx';
+import { t } from '../../../i18n/index.ts';
+import { SITE_THEME_BASE } from '../../../theme/site-theme.ts';
+import { palette, palettes } from '../../../lib/registry.ts';
+
+export function getStaticPaths() {
+  return palettes().map((p) => ({ params: { slug: p.slug } }));
+}
+const { slug } = Astro.params as { slug: string };
+const p = palette(slug);
+const theme = withPalette(SITE_THEME_BASE, slug, { mode: p.mode });
+const k = ['brand', 'nav1', 'nav2', 'nav3', 'cta', 'hero', 'lead', 'plan', 'price', 'f1', 'f2', 'f3', 'field', 'hint', 'success', 'warning', 'danger', 'info', 'table', 'order', 'customer', 'status', 'toast'] as const;
+const s = { ...Object.fromEntries(k.map((x) => [x, t(`pald.sample.${x}`)])), toastBody: t('pald.sample.toast.body') } as Record<(typeof k)[number] | 'toastBody', string>;
+---
+<!doctype html>
+<html lang="en" class="aui-root">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{t('pald.preview.frame', { name: p.name })}</title>
+    <style is:global>
+      html, body { margin: 0; }
+      .pv { background: var(--aui-c-canvas); color: var(--aui-c-text); min-height: 100vh; }
+      .pv__body { display: grid; gap: 24px; padding: 24px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: start; }
+      .pv__stack { display: grid; gap: 12px; }
+      .pv__wide { grid-column: 1 / -1; }
+    </style>
+  </head>
+  <body>
+    <PalettePreview theme={theme} mode={p.mode} s={s} />
+  </body>
+</html>

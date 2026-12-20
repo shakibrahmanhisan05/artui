@@ -84,7 +84,7 @@ function buildIcons() {
 // ── Components ───────────────────────────────────────────────────────────────
 
 interface DocsIndexItem { name: string; slug: string; kind: string; category: string; categorySlug: string; family: string; status: string; description: string; file: string; styleFamily: string }
-interface ManifestItem { name: string; kind: string; status: string; of?: string; states?: string[]; checks?: { behaviour?: string } }
+interface ManifestItem { name: string; kind: string; status: string; of?: string; states?: string[]; checks?: { behaviour?: string; demo?: string } }
 const need = (p: string, hint: string) => { if (!existsSync(p)) throw new Error(`registry: ${path.relative(ROOT, p)} is missing. ${hint}`); return p; };
 
 function buildComponents() {
@@ -117,6 +117,7 @@ function buildComponents() {
       ...(kind === 'preset' ? { presetOf: d.presetOf ?? m?.of } : {}),
       docs: Array.isArray(d.props) && d.props.length > 0,
       behaviour: m?.checks?.behaviour ?? 'none',
+      demo: m?.checks?.demo ?? null,
       styleFamily: i.styleFamily,
       catalogue,
     });

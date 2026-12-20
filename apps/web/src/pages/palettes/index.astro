@@ -1,0 +1,46 @@
+---
+// S-10 Palettes index: group tabs (route links, All + 7), mode filter, 68 cards; Bangladesh right after Top 2026 with
+// a spotlight banner drawn in dhaka-rickshaw-art. Counts from the registry (AC-S10-1).
+import { SegmentedNavigation } from '@tarunno/artui';
+import Base from '../../layouts/Base.astro';
+import PaletteCards from '../../components/site/PaletteCards.astro';
+import PaletteTry from '../../components/site/PaletteTry.astro';
+import PaletteModeFilter from '../../components/PaletteModeFilter.tsx';
+import { t } from '../../i18n/index.ts';
+import { orderGroups } from '../../lib/palette-ui.ts';
+import { meta, paletteGroups, palettes } from '../../lib/registry.ts';
+
+const all = palettes();
+const groups = orderGroups(paletteGroups());
+if (all.length !== meta().counts.palettes) throw new Error('palette count differs from meta.json');
+const spot = all.find((p) => p.slug === 'dhaka-rickshaw-art')!;
+const modeStrings = { label: t('pal.mode.label'), all: t('pal.mode.all'), light: t('pal.mode.light'), dark: t('pal.mode.dark'), empty: t('pal.empty') };
+---
+<Base title={t('seo.title.page', { title: t('pal.h1') })} description={t('pal.intro')} current="palettes">
+  <div class="site-container">
+    <header class="icons-head">
+      <h1>{t('pal.h1')}</h1>
+      <p class="muted">{t('pal.intro')}</p>
+    </header>
+    <div class="pal-controls">
+      <div class="pal-groups">
+        <SegmentedNavigation label={t('pal.groups')} items={[{ label: t('pal.group.all'), href: '/palettes', current: true }, ...groups.map((g) => ({ label: g.title, href: `/palettes/group/${g.slug}` }))]} />
+      </div>
+      <PaletteModeFilter client:idle s={modeStrings} />
+      <p><button type="button" class="aui-link pal-reset" data-try-reset hidden>{t('lab.site.reset')}</button></p>
+    </div>
+    <p class="icons-empty" id="pal-empty" hidden></p>
+    {groups.map((g) => (
+      <section class="pal-section" data-pal-section id={g.slug} aria-labelledby={`h-${g.slug}`}>
+        <h2 id={`h-${g.slug}`} class="comp-section__title"><a href={`/palettes/group/${g.slug}`}>{g.title}</a><span class="muted tabular comp-section__count">{g.count}</span></h2>
+        {g.slug === 'bangladesh' && (
+          <p class="pal-spot" data-palette="dhaka-rickshaw-art" style={`--spot-bg:${spot.colors.bg};--spot-text:${spot.colors.text};--spot-primary:${spot.colors.primary};--spot-accent:${spot.colors.accent};--spot-accent2:${spot.colors.accent2}`}>
+            {t('pal.bd.spotlight')}
+          </p>
+        )}
+        <PaletteCards items={all.filter((p) => p.group === g.slug)} groups={groups} headingLevel={3} />
+      </section>
+    ))}
+  </div>
+  <PaletteTry />
+</Base>

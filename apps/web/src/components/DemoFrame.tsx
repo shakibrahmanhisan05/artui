@@ -1,0 +1,81 @@
+// Live-demo frame (S-08), rendered only inside /frame/component (noindex, not a content page).
+// The ArtUI gallery's demos cover every component but import the whole library, so they live in this one shared,
+// cached page instead of 669 content pages (S-38 JS budget); each detail page embeds it in a lazy <iframe>.
+// The gallery demos and ThemeRoot come from the same ArtUI source modules, so they share one theme context.
+// Protocol (same origin only): parent → frame {type:'artui-demo', palette, mode, pack} or {type:'artui-theme', config}
+// (Theme Lab: a full ThemeConfig); frame → parent {type:'artui-demo-ready'|'artui-demo-size'|'artui-demo-error', h?}.
+// `?sheet=1` renders the Theme Lab component sheet (S-16: a fixed page of 24 components) instead of one demo.
+import { Component, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { DEMOS } from '../../../../packages/artui/gallery/demos.tsx';
+import { ThemeRoot, withPalette, type ThemeConfig } from '../../../../packages/artui/src/index.ts';
+import { SITE_THEME_BASE } from '../theme/site-theme.ts';
+import { readPrefs } from '../lib/prefs.ts';
+
+type Pack = NonNullable<ThemeConfig['style']>;
+interface State { name: string; palette: string; mode: 'light' | 'dark'; pack: Pack; config?: ThemeConfig }
+const SHEET = ['Button', 'IconButton', 'TextField', 'Select', 'Combobox', 'Checkbox', 'Switch', 'RadioGroup', 'Slider', 'SegmentedControl',
+  'Tabs', 'Badge', 'Tag', 'Alert', 'ProgressBar', 'Avatar', 'Card', 'StatCard', 'Breadcrumbs', 'Pagination', 'Accordion', 'DataTable', 'PricingCard', 'Toast'];
+const post = (msg: Record<string, unknown>) => parent !== window && parent.postMessage(msg, location.origin);
+
+class Boundary extends Component<{ children: ReactNode; fallback: string }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  componentDidCatch() { post({ type: 'artui-demo-error' }); }
+  render() { return this.state.failed ? <p className="demo-frame__error">{this.props.fallback}</p> : this.props.children; }
+}
+
+export default function DemoFrame({ errorText }: { errorText: string }) {
+  const [st, setSt] = useState<State | null>(null);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const q = new URLSearchParams(location.search);
+    setSt({ name: q.get('name') ?? '', palette: q.get('palette') ?? 'cloud-dancer-persimmon', mode: q.get('mode') === 'dark' ? 'dark' : 'light', pack: (q.get('pack') ?? 'clean-minimal') as Pack });
+    const on = (e: MessageEvent) => {
+      if (e.origin !== location.origin) return;
+      if (e.data?.type === 'artui-theme') { const config = e.data.config as ThemeConfig; setSt((s) => (s ? { ...s, config } : s)); return; }
+      if (e.data?.type !== 'artui-demo') return;
+      const { palette, mode, pack } = e.data as Partial<State>;
+      setSt((s) => (s ? { ...s, ...(palette ? { palette } : {}), ...(mode ? { mode } : {}), ...(pack ? { pack } : {}) } : s));
+    };
+    addEventListener('message', on);
+    return () => removeEventListener('message', on);
+  }, []);
+  useLayoutEffect(() => {
+    if (!st || !box.current) return;
+    post({ type: 'artui-demo-ready' });
+    const ro = new ResizeObserver(() => post({ type: 'artui-demo-size', h: Math.ceil(box.current!.getBoundingClientRect().height) }));
+    ro.observe(box.current);
+    return () => ro.disconnect();
+  }, [st?.name]);
+  if (!st) return null;
+  const sheet = st.name === '' && new URLSearchParams(location.search).get('sheet') === '1';
+  const demo = DEMOS[st.name];
+  const prefs = readPrefs();
+  // S-08 states: reduced-motion → motion.preference 'reduced'; sound-on → policy 'optional', otherwise 'silent'.
+  const theme: ThemeConfig = st.config ?? {
+    ...withPalette({ ...SITE_THEME_BASE, style: st.pack }, st.palette, { mode: st.mode }),
+    mode: st.mode,
+    motion: { ...SITE_THEME_BASE.motion!, preference: prefs.motion === 'reduce' ? 'reduced' : 'auto' },
+    sound: { policy: prefs.sound ? 'optional' : 'silent' },
+  } as ThemeConfig;
+  return (
+    <div ref={box} className="demo-frame">
+      <ThemeRoot theme={theme} mode={st.config?.mode ?? st.mode} className={`demo-frame__root${sheet ? ' demo-frame__root--sheet' : ''}`}>
+        {sheet ? (
+          <div className="demo-sheet">
+            {SHEET.filter((n) => DEMOS[n]).map((n) => (
+              <section key={n} className={`demo-sheet__cell${DEMOS[n]!.wide ? ' demo-sheet__cell--wide' : ''}`} aria-label={n}>
+                <p className="demo-sheet__name">{n}</p>
+                <Boundary fallback={errorText}>{DEMOS[n]!.render()}</Boundary>
+              </section>
+            ))}
+          </div>
+        ) : (
+          <Boundary key={st.name} fallback={errorText}>
+            {demo ? <div className={`demo-frame__stage${demo.wide ? ' demo-frame__stage--wide' : ''}`}>{demo.render()}</div> : <p className="demo-frame__error">{errorText}</p>}
+          </Boundary>
+        )}
+      </ThemeRoot>
+    </div>
+  );
+}

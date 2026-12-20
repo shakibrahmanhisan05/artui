@@ -62,6 +62,8 @@ export interface ComponentRecord {
   docs: boolean;
   /** ArtUI manifest `checks.behaviour`: "none", "direct" or "via <Component>" (AC-S07-2 filter). */
   behaviour: string;
+  /** ArtUI gallery demo key (manifest `checks.demo`) used by the live-demo frame; null when the gallery has none. */
+  demo: string | null;
   /** Stylesheet family file name (`@tarunno/artui/styles/{styleFamily}.css`). */
   styleFamily: string;
 }

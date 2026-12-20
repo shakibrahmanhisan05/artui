@@ -1,0 +1,46 @@
+---
+// Shared live-demo frame for /components/[slug] (S-08). Not a content page: noindex, never linked, excluded from the
+// sitemap and from the S-38 per-content-page budget (it is loaded lazily inside the demo panel, once, then cached).
+import '@fontsource-variable/fraunces/opsz.css';
+import '@fontsource-variable/instrument-sans/wght.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@tarunno/artui/styles/base.css';
+import '@tarunno/artui/styles/controls.css';
+import '@tarunno/artui/styles/nav.css';
+import '@tarunno/artui/styles/feedback.css';
+import '@tarunno/artui/styles/overlays.css';
+import '@tarunno/artui/styles/surfaces.css';
+import '@tarunno/artui/styles/content.css';
+import '@tarunno/artui/styles/data.css';
+import '@tarunno/artui/styles/charts.css';
+import '@tarunno/artui/styles/media.css';
+import '@tarunno/artui/styles/pickers.css';
+import '@tarunno/artui/styles/domain.css';
+import '@tarunno/artui/styles/more.css';
+import DemoFrame from '../../components/DemoFrame.tsx';
+import { t } from '../../i18n/index.ts';
+---
+<!doctype html>
+<html lang="en" class="aui-root">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{t('comp.demo')}</title>
+    <style is:global>
+      html, body { margin: 0; background: transparent; }
+      .demo-frame__root { padding: 24px; min-height: 240px; box-sizing: border-box; display: grid; place-items: center; background: var(--aui-c-canvas); color: var(--aui-c-text); }
+      .demo-frame__stage { width: 100%; max-width: 640px; }
+      .demo-frame__stage--wide { max-width: none; }
+      .demo-frame__error { margin: 0; color: var(--aui-c-text-muted); }
+      .demo-frame__root--sheet { display: block; place-items: normal; min-height: 100vh; }
+      .demo-sheet { display: grid; width: 100%; justify-self: stretch; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); align-items: start; }
+      .demo-sheet__cell { padding: 16px; border: var(--aui-bw) solid var(--aui-c-border); border-radius: var(--aui-r-surface); background: var(--aui-c-surface); min-width: 0; }
+      .demo-sheet__cell--wide { grid-column: 1 / -1; }
+      .demo-sheet__name { margin: 0 0 12px; font-size: 12px; color: var(--aui-c-text-muted); font-family: var(--aui-font-code); }
+    </style>
+  </head>
+  <body>
+    <DemoFrame client:only="react" errorText={t('comp.demo.error')} />
+  </body>
+</html>

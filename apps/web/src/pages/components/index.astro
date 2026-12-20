@@ -1,0 +1,44 @@
+---
+// S-07 Components index. Counts from the registry (AC-S07-1); filters island hides cards (AC-S07-2).
+import Base from '../../layouts/Base.astro';
+import '@tarunno/artui/styles/surfaces.css';
+import ComponentCards from '../../components/site/ComponentCards.astro';
+import ComponentFilters from '../../components/ComponentFilters.tsx';
+import { t } from '../../i18n/index.ts';
+import { componentCategories, components, meta } from '../../lib/registry.ts';
+
+const counts = meta().counts;
+const presets = counts.presets!;
+const count = t('comps.count', { components: counts.components! - presets, presets });
+const cats = componentCategories();
+const all = components();
+const s = {
+  search: t('comps.search.placeholder'), kindLabel: t('comps.kind.label'), all: t('comps.kind.all'), components: t('comps.kind.components'),
+  presets: t('comps.kind.presets'), tested: t('comps.tested.only'), filters: t('comps.filters'), results: t('comps.results'),
+  empty: t('comps.empty'), request: t('comps.empty.request'),
+};
+---
+<Base title={t('seo.title.page', { title: t('comps.h1') })} description={count} current="components">
+  <div class="site-container">
+    <header class="icons-head">
+      <h1>{t('comps.h1')}</h1>
+      <p class="muted" data-testid="comps-count">{count}</p>
+      <p class="muted comp-badge-help">{t('comps.badge.help')}</p>
+    </header>
+    <ComponentFilters client:idle s={s} />
+    <div class="comps-layout">
+      <nav class="comps-rail" aria-label={t('comps.categories')}>
+        <ul role="list">
+          {cats.map((c) => <li><a href={`#${c.slug}`}>{c.title}</a> <span class="muted tabular">{c.count}</span></li>)}
+        </ul>
+      </nav>
+      <div class="comps-main">
+        <div class="icons-empty" id="comps-empty" hidden>
+          <p data-empty-text></p>
+          <p><a data-empty-request href="/requests?type=component">{t('comps.empty.request')}</a></p>
+        </div>
+        <ComponentCards categories={cats} items={all} />
+      </div>
+    </div>
+  </div>
+</Base>

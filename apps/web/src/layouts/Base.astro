@@ -18,17 +18,17 @@ import Footer from '../components/Footer.astro';
 import { siteThemeCSS } from '../theme/site-theme.ts';
 import { t } from '../i18n/index.ts';
 
-interface Props { title: string; description?: string; current?: 'icons' | 'home' }
+interface Props { title: string; description?: string; current?: 'icons' | 'home' | 'components' | 'palettes' | 'themelab' }
 const { title, description, current } = Astro.props;
 const indexing = (import.meta.env.INDEXING ?? process.env.INDEXING ?? 'off') === 'on';
 const theme = siteThemeCSS();
 const items = [
   { label: t('shell.nav.icons'), href: '/icons', current: current === 'icons' },
   { label: t('shell.nav.draw'), href: '/draw' },
-  { label: t('shell.nav.components'), href: '/components' },
-  { label: t('shell.nav.palettes'), href: '/palettes' },
+  { label: t('shell.nav.components'), href: '/components', current: current === 'components' },
+  { label: t('shell.nav.palettes'), href: '/palettes', current: current === 'palettes' },
   { label: t('shell.nav.templates'), href: '/templates' },
-  { label: t('shell.nav.themelab'), href: '/theme-lab' },
+  { label: t('shell.nav.themelab'), href: '/theme-lab', current: current === 'themelab' },
   { label: t('shell.nav.agents'), href: '/agents' },
 ];
 const strings = {
@@ -53,6 +53,15 @@ const strings = {
         if (p.theme && p.theme.mode) document.documentElement.dataset.mode = p.theme.mode;
         if (p.motion === 'reduce') document.documentElement.dataset.motion = 'reduce';
         if (p.lowData === true) document.documentElement.dataset.lowdata = 'true';
+        // "Try on this site" / Theme Lab "This site" (S-10, S-16): the chosen palette's CSS, stored by lib/site-palette.ts.
+        var c = localStorage.getItem('artui:theme-css');
+        if (c && p.theme && p.theme.palette) {
+          var s = document.createElement('style');
+          s.id = 'aui-site-palette';
+          s.textContent = c;
+          document.head.appendChild(s);
+          document.documentElement.dataset.palette = p.theme.palette;
+        }
       } catch (e) {}
     </script>
     <style is:inline set:html={theme.css}></style>

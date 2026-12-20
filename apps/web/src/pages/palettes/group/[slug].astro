@@ -1,0 +1,46 @@
+---
+// S-12 Palette group: S-10 filtered to one group; unique metadata per group (AC-S12-1). Bangladesh shows the Bangla intro first.
+import { Breadcrumbs, SegmentedNavigation } from '@tarunno/artui';
+import Base from '../../../layouts/Base.astro';
+import PaletteCards from '../../../components/site/PaletteCards.astro';
+import PaletteTry from '../../../components/site/PaletteTry.astro';
+import PaletteModeFilter from '../../../components/PaletteModeFilter.tsx';
+import { t, toBnDigits } from '../../../i18n/index.ts';
+import { orderGroups } from '../../../lib/palette-ui.ts';
+import { paletteGroups, palettes } from '../../../lib/registry.ts';
+
+export function getStaticPaths() {
+  return paletteGroups().map((g) => ({ params: { slug: g.slug } }));
+}
+const { slug } = Astro.params as { slug: string };
+const groups = orderGroups(paletteGroups());
+const g = groups.find((x) => x.slug === slug)!;
+const items = palettes().filter((p) => p.group === slug);
+const h1 = t('palgroup.h1', { group: g.title });
+const intro = t('palgroup.intro', { count: items.length, group: g.title });
+const modeStrings = { label: t('pal.mode.label'), all: t('pal.mode.all'), light: t('pal.mode.light'), dark: t('pal.mode.dark'), empty: t('pal.empty') };
+---
+<Base title={t('seo.title.page', { title: h1 })} description={intro} current="palettes">
+  <div class="site-container">
+    <div class="crumbs-wrap">
+      <Breadcrumbs label={t('shell.breadcrumb')} items={[{ label: t('pal.h1'), href: '/palettes' }, { label: g.title }]} />
+    </div>
+    <header class="icons-head">
+      <h1>{h1}</h1>
+      {slug === 'bangladesh' && <p lang="bn" class="pal-intro-bn">{t('palgroup.intro.bn', { group: 'বাংলাদেশ', count: toBnDigits(items.length) })}</p>}
+      <p class="muted">{intro}</p>
+    </header>
+    <div class="pal-controls">
+      <div class="pal-groups">
+        <SegmentedNavigation label={t('pal.groups')} items={[{ label: t('pal.group.all'), href: '/palettes' }, ...groups.map((x) => ({ label: x.title, href: `/palettes/group/${x.slug}`, current: x.slug === slug }))]} />
+      </div>
+      <PaletteModeFilter client:idle s={modeStrings} />
+      <p><button type="button" class="aui-link pal-reset" data-try-reset hidden>{t('lab.site.reset')}</button></p>
+    </div>
+    <p class="icons-empty" id="pal-empty" hidden></p>
+    <section class="pal-section" data-pal-section aria-label={h1}>
+      <PaletteCards items={items} groups={groups} />
+    </section>
+  </div>
+  <PaletteTry />
+</Base>
