@@ -247,10 +247,11 @@ importers:
   packages/palettes: {}
 
   packages/registry:
-    devDependencies:
+    dependencies:
       '@tarunno/articon':
         specifier: workspace:*
         version: link:../articon
+    devDependencies:
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12

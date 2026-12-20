@@ -35,4 +35,13 @@ describe('registry build', () => {
     expect(searchIcons('bell', icons)[0]?.record.name).toBe('bell');
     expect(searchIcons('Bell Ring', icons)[0]?.record.name).toBe('bell-ring');
   });
+  it('scorer = Articon searchIcons (S-35.2): every icon name ranks itself first; Bangla and category work', () => {
+    const icons = JSON.parse(readFileSync(path.join(OUT, 'icons/index.json'), 'utf8')) as IconRecord[];
+    const miss = icons.filter((r) => searchIcons(r.name, icons, { limit: 1 })[0]?.record.name !== r.name).map((r) => r.name);
+    expect(miss).toEqual([]);
+    expect(searchIcons('ঘণ্টা', icons, { limit: 5 }).map((h) => h.record.name)).toContain('bell');
+    const inCat = searchIcons('bell', icons, { category: 'communication', limit: 50 });
+    expect(inCat.every((h) => h.record.categories.includes('communication' as IconRecord['categories'][number]))).toBe(true);
+    expect(searchIcons('bell', icons, { limit: 99 }).length).toBeLessThanOrEqual(50);
+  });
 });
