@@ -32,6 +32,8 @@ export default function App() {
 | Gallery | Built with ArtUI: all 68 palettes live (index on the overview, a specimen page with every role and its contrast), search, filters, anatomy inspector, viewport previews, theme lab, state playgrounds, copyable usage/tokens/JSON, accessibility and motion notes, 8 full-page showcases |
 | Registry | `@tarunno/artui/registry`: every catalogue name with its status (planned / implemented / tested / documented), kind (component, preset, alias, feature, planned), ARIA pattern, keyboard model, motion, reduced-motion behaviour and sound policy |
 
+Bangla and Bangladesh: `typography.script` (`latin | auto | bengali`) for Bengali fonts and line heights, `formatBDT` / `formatNumber` / `parseBanglaDigits`, and six Bangladesh components (`BDPhoneField`, `BDAddressFields`, `DeliveryZonePicker`, `MobileWalletPicker`, `CODNotice`, `CashOnDeliveryCheckout`). See [docs/BANGLA.md](docs/BANGLA.md).
+
 See [docs/COVERAGE.md](docs/COVERAGE.md) for honest counts. Nothing is marked "released".
 
 ## Install and build

@@ -331,6 +331,342 @@ This is a high-priority family. Every bar must have responsive behavior, active/
 - `FormSummary`, `ValidationSummary`.
 - `AutosaveIndicator`, `UnsavedChangesNotice`.
 
+### 5.6 Bangladesh fields
+
+- `BDPhoneField` — +880/880, spaces and Bangla digits normalised; `^01[3-9]\d{8}# ArtUI — Master UI Component Catalogue
+
+> A comprehensive catalogue for an original, handcrafted, animated, theme-adaptive website component system. ArtUI is intended to be the component companion to **Articon**: Articon owns icons; ArtUI owns the interactive interface around them.
+
+**Scope:** modern marketing websites, portfolios, editorial sites, blogs, documentation, SaaS, admin dashboards, e-commerce, marketplaces, booking systems, education, healthcare, finance, communities, AI products, developer tools, and mobile-responsive web applications.
+
+**Important:** no catalogue can literally enumerate every component a future product might need. This catalogue covers the reusable component families and common specialist patterns from which uncommon interfaces can be composed. Extend it through the same authoring and QA rules rather than creating one-off, inconsistent widgets.
+
+---
+
+## 0. Product boundary and design philosophy
+
+- **Articon** provides icons, icon artwork variants, icon-specific motion, and optional icon micro-sounds.
+- **ArtUI** provides navigation, bars, layouts, controls, surfaces, forms, overlays, data presentation, feedback, and complete interface patterns.
+- ArtUI must be visually original. Do not copy the source code, precise visual expression, component skins, motion choreography, or assets of Bootstrap, Material UI, shadcn/ui, Radix themes, Ant Design, Chakra, Mantine, or other component libraries. They may be studied for broad interaction conventions and accessibility patterns only.
+- Components are designed as a coherent family but must not force one visual aesthetic onto every product.
+- Brand identity, industry, content purpose, palette, typography, density, shape language, material treatment, motion personality, and visual motif must be configurable independently.
+- Components should remain useful with motion disabled, sound disabled, JavaScript partially unavailable where practical, and on touch, keyboard, screen-reader, and pointer devices.
+
+## 1. Theme, tokens, and visual identity foundations
+
+These are the system foundations, not optional decorative settings.
+
+### 1.1 Theme engine
+
+- `ThemeProvider` — provides theme tokens and user preferences to descendants.
+- `ThemeRoot` — applies theme attributes and CSS custom properties to a bounded application surface.
+- `ThemeSwitcher` — switches between named themes or modes.
+- `ModeSwitcher` — light, dark, system, or product-defined mode.
+- `ThemePresetPicker` — previews and applies curated visual identities.
+- `PaletteEditor` — accepts a complete user-supplied palette.
+- `BrandIdentityEditor` — configures brand name, logo, motif, tone, and style metadata.
+- `ThemePreviewCanvas` — previews components against the current palette and style pack.
+- `ThemeTokenInspector` — displays resolved tokens for design and debugging.
+- `ThemeExportImport` — serializes and restores a theme configuration.
+
+### 1.2 Required design tokens
+
+**Color roles**
+
+- `color.canvas`, `color.surface`, `color.surface-elevated`, `color.surface-sunken`.
+- `color.text`, `color.text-muted`, `color.text-subtle`, `color.text-inverse`.
+- `color.brand`, `color.brand-foreground`, `color.brand-hover`, `color.brand-pressed`.
+- `color.accent`, `color.accent-foreground`.
+- `color.border`, `color.border-strong`, `color.divider`, `color.focus-ring`.
+- `color.success`, `color.warning`, `color.danger`, `color.info`, each with foreground, subtle background, strong background, and border roles.
+- Optional categorical/data-viz palette with distinguishable values that do not rely on hue alone.
+
+**Shape and depth**
+
+- `radius.none`, `radius.xs`, `radius.sm`, `radius.md`, `radius.lg`, `radius.xl`, `radius.2xl`, `radius.pill`.
+- `border.width`, `border.style`, `shadow.xs` through `shadow.2xl`, `shadow.inset`, `shadow.focus`.
+- `surface.material` (flat, paper, glass, soft, elevated, outlined, textured) and `surface.opacity`.
+
+**Typography**
+
+- Font families for display, body, interface, and code.
+- Type scale, weights, line heights, letter spacing, text measure, and responsive heading steps.
+- Optional editorial display face, high-legibility UI face, and tabular-number style.
+
+**Spacing and density**
+
+- Base spacing scale, component padding, control height, row height, and content max-width.
+- Density presets: `compact`, `comfortable`, `spacious`, plus custom density.
+
+**Motion**
+
+- Motion enablement, duration scale, easing curves, spring stiffness/damping, stagger interval, and transition distance.
+- Personality presets: `calm`, `precise`, `playful`, `energetic`, `luxurious`, `mechanical`, `organic`, `editorial`.
+
+**Motif and brand character**
+
+- Brand motif: geometric, organic, botanical, architectural, scientific, playful, technical, heritage, minimal, editorial, or custom.
+- Decorative language: corner cuts, line patterns, dot grids, soft blobs, borders, grain, ruled lines, geometric framing, or no decoration.
+- Motifs may decorate nonessential surfaces, dividers, empty states, and transitions; they must never reduce text legibility or control clarity.
+
+### 1.3 Visual style packs
+
+Implement style packs as token profiles and component recipes, not as unrelated duplicate components:
+
+1. `clean-minimal` — restrained borders, quiet surfaces, clear hierarchy.
+2. `editorial` — expressive typography, rules, intentional asymmetry, spacious rhythm.
+3. `swiss-modernist` — strict grids, strong alignment, systematic typography.
+4. `soft-friendly` — rounded geometry, warm surfaces, gentle motion.
+5. `premium-luxury` — controlled contrast, refined materials, restrained highlights.
+6. `neo-brutalist` — bold borders, hard shadows, confident blocks, direct transitions.
+7. `glass-layered` — translucent layers with strong contrast fallbacks.
+8. `dark-cinematic` — deep surfaces, focused highlights, restrained light effects.
+9. `retro-digital` — pixel-inspired details, monospaced accents, deliberate nostalgia.
+10. `organic-botanical` — natural shapes, soft edges, earthy visual language.
+11. `technical-industrial` — precise grids, utilitarian controls, compact density.
+12. `playful-colorful` — expressive accents and lively but controlled motion.
+13. `academic-institutional` — formal hierarchy, clear navigation, calm colors.
+14. `clinical-trustworthy` — high legibility, calm surfaces, strong state visibility.
+15. `commerce-conversion` — product clarity, focused actions, reassuring checkout cues.
+
+A website can combine a style pack with any palette. A `premium-luxury` style must not require black and gold; a `clinical-trustworthy` style must not require blue; a `playful-colorful` style must not force pastel colors.
+
+---
+
+## 2. Page structure, layout, and responsive primitives
+
+- `AppShell` — full application frame with header, navigation, content, and optional footer.
+- `SiteShell` — marketing/content website frame.
+- `DashboardShell` — application shell with sidebar, toolbar, and content area.
+- `PageContainer` — responsive max-width wrapper.
+- `ContentSection` — semantic section with spacing and optional heading.
+- `Stack` — vertical spacing layout.
+- `Inline` — horizontal alignment layout.
+- `Cluster` — wrapping group of related controls.
+- `Grid` — responsive grid with explicit column presets.
+- `MasonryGrid` — variable-height content layout.
+- `SplitPane` — resizable or fixed two-pane layout.
+- `ResizablePanels` — multi-panel workspace.
+- `SidebarLayout` — primary content with side navigation or context panel.
+- `HolyGrailLayout` — header, footer, main, and optional sidebars.
+- `StickyRegion` — sticky contextual area with safe stacking rules.
+- `ResponsiveSpacer` — breakpoint-aware spacing.
+- `AspectRatioBox` — stable media and card ratio.
+- `Divider` — horizontal, vertical, labeled, or decorative separator.
+- `Rule` — editorial rule or patterned divider.
+- `Surface` — token-based surface primitive.
+- `Inset` — inset content surface.
+- `VisuallyHidden` — accessible visually-hidden content.
+- `SkipLink` — skip to main content.
+- `ScrollArea` — consistent custom or native scrolling region.
+- `ScrollProgress` — page or section reading progress.
+- `BackToTop` — accessible return-to-top action.
+- `AnchorSection` — scroll-linked content section.
+
+## 3. Bars, headers, navigation, and menus
+
+This is a high-priority family. Every bar must have responsive behavior, active/hover/focus states, overflow rules, and a mobile fallback.
+
+### 3.1 Announcement and utility bars
+
+- `AnnouncementBar` — general site announcement.
+- `PromoBar` — offer, discount, campaign, or shipping promotion.
+- `CookieNoticeBar` — compact privacy notice with preferences and dismiss.
+- `MaintenanceBar` — service maintenance status.
+- `SystemStatusBar` — service availability or incident summary.
+- `UtilityBar` — small top row for contact, language, currency, store locator, or utility links.
+- `SocialProofBar` — compact trust metrics or customer logos.
+- `CountdownBar` — event or campaign countdown; must not imply false urgency.
+- `DismissibleNoticeBar` — persistent or session-dismissible message.
+- `TopProgressBar` — thin page reading or route-loading progress.
+
+### 3.2 Website headers and top navigation bars
+
+- `SiteHeader` — canonical responsive site header.
+- `TopNavbar` — horizontal primary navigation.
+- `CenteredNavbar` — centered brand with balanced navigation groups.
+- `SplitNavbar` — brand and navigation distributed across both sides.
+- `MinimalNavbar` — reduced links and compact controls.
+- `TransparentHeroNavbar` — transparent header over a hero image, with contrast-safe scroll state.
+- `StickyNavbar` — remains visible after scrolling.
+- `FixedNavbar` — viewport-fixed header with content offset management.
+- `HideOnScrollNavbar` — hides on downward scroll and returns on upward scroll; never hides focused content.
+- `FloatingNavbar` — inset or floating pill-style navigation.
+- `GlassNavbar` — translucent layer with readable fallback.
+- `MegaNavbar` — navigation with large, structured content panels.
+- `CommerceNavbar` — store logo, categories, search, account, and cart.
+- `DashboardTopbar` — application header with breadcrumbs, search, actions, and profile.
+- `WorkspaceTopbar` — contextual workspace or document title and actions.
+- `EditorToolbar` — formatting and document tools.
+- `SearchHeader` — prominent search-led header.
+- `MobileHeader` — compact mobile top navigation.
+- `MobileMenuHeader` — header for full-screen or sheet navigation.
+
+### 3.3 Side navigation and rails
+
+- `Sidebar` — full vertical navigation.
+- `CollapsibleSidebar` — expanded and icon-only modes.
+- `MiniSidebar` — narrow rail with tooltips.
+- `FloatingSidebar` — detached navigation surface.
+- `InsetSidebar` — sidebar within a content surface.
+- `NestedSidebar` — hierarchical sections and child routes.
+- `SidebarGroup` — labeled section of links.
+- `SidebarItem` — link, active route, disabled route, and badge states.
+- `SidebarSubmenu` — nested expandable links.
+- `SidebarFooter` — account, help, and settings area.
+- `NavigationRail` — compact icon-first navigation rail.
+- `ContextualRail` — tools related to current content.
+- `TreeNavigation` — hierarchical navigation with keyboard support.
+
+### 3.4 Mobile and bottom bars
+
+- `BottomNavigationBar` — fixed or sticky mobile primary navigation.
+- `MobileTabBar` — tab-based bottom navigation.
+- `FloatingBottomBar` — floating bottom pill/toolbar.
+- `BottomActionBar` — persistent contextual action area.
+- `BottomCheckoutBar` — sticky price and checkout action.
+- `BottomPlayerBar` — compact persistent media player.
+- `BottomSheetNavigation` — expanded navigation in a bottom sheet.
+- `MobileActionDock` — floating group of frequent actions.
+- `MobileHeaderBar` — compact top row for mobile.
+- `MobileSearchBar` — mobile search control with focus mode.
+- `MobileToolbar` — horizontally scrollable tool row.
+- `MobileOverflowMenu` — overflow actions for narrow screens.
+- `SafeAreaBar` — respects device safe-area insets.
+
+### 3.5 Navigation subcomponents and patterns
+
+- `NavLink`, `NavGroup`, `NavList`, `NavSection`, `NavBadge`.
+- `DropdownNavigation` — small submenu anchored to a nav item.
+- `MegaMenu` — multi-column navigation panel with featured content.
+- `CategoryMenu` — product/content category navigation.
+- `CommandMenu` — keyboard-driven command list.
+- `Breadcrumbs` — hierarchical location trail.
+- `Pagination` — previous/next and page selection.
+- `InfiniteLoadControl` — explicit load-more control for feed pagination.
+- `Tabs` — content tabs.
+- `PillTabs` — pill-shaped tabs.
+- `UnderlineTabs` — underline-indicator tabs.
+- `SegmentedNavigation` — mutually exclusive view selection.
+- `AnchorNavigation` — in-page section navigation.
+- `TableOfContents` — document outline with active section.
+- `Stepper` — multi-step process navigation.
+- `ProgressStepper` — step completion and current step.
+- `BackLink` — contextual navigation to a parent view.
+- `BackButton` — history-aware or configured back action.
+- `FooterNavigation` — footer link groups.
+- `LanguageSwitcher` — locale selection.
+- `CurrencySwitcher` — currency selection.
+- `RegionSwitcher` — regional storefront selector.
+- `ViewSwitcher` — table/grid/list/kanban mode selector.
+- `FilterChipsBar` — active filter chips with clear actions.
+- `SelectionActionBar` — actions for selected rows/items.
+- `ContextToolbar` — floating contextual tool actions.
+- `StickySectionNav` — section navigation that follows scrolling.
+
+### 3.6 Footer systems
+
+- `SiteFooter` — full site footer.
+- `MinimalFooter` — compact legal and essential links.
+- `MegaFooter` — multi-column footer with newsletter and social links.
+- `CommerceFooter` — store support, payment, shipping, and policies.
+- `AppFooter` — application links, legal details, and status.
+- `FooterLinkGroup` — grouped navigation links.
+- `FooterNewsletter` — email subscription form.
+- `SocialLinks` — social platform links.
+- `LegalBar` — copyright, privacy, terms, and regional links.
+
+---
+
+## 4. Buttons, actions, and action groups
+
+### 4.1 Button family
+
+- `Button` — primary configurable action.
+- `PrimaryButton`, `SecondaryButton`, `TertiaryButton`.
+- `OutlineButton`, `GhostButton`, `TextButton`, `LinkButton`.
+- `DestructiveButton`, `SuccessButton`, `WarningButton`.
+- `IconButton` — icon-only button with accessible name.
+- `IconTextButton` — icon with visible text.
+- `LoadingButton` — loading state without changing width unexpectedly.
+- `SplitButton` — primary action plus secondary menu.
+- `DropdownButton` — button that opens a menu.
+- `ButtonGroup` — related actions with joined visual geometry.
+- `ToggleButton` — pressed/unpressed state.
+- `ToggleButtonGroup` — single or multiple selection.
+- `FloatingActionButton` — primary floating action.
+- `ExtendedFab` — icon and label floating action.
+- `SpeedDial` — expandable set of floating actions.
+- `CopyButton` — copy with visual and optional sound confirmation.
+- `DownloadButton`, `UploadButton`, `PrintButton`, `ShareButton`.
+- `RetryButton`, `RefreshButton`, `CancelButton`, `CloseButton`.
+- `ConfirmAction` — destructive or consequential action with confirmation flow.
+
+### 4.2 Action behavior states
+
+`idle`, `hover`, `focus-visible`, `pressed`, `selected`, `loading`, `success`, `error`, `disabled`, `busy`, and `expanded` where applicable. State changes must be explicit; never rely on color alone to communicate them.
+
+---
+
+## 5. Form fields and input controls
+
+### 5.1 Text and numeric fields
+
+- `TextField`, `TextInput`, `Textarea`, `AutoGrowingTextarea`.
+- `SearchField`, `InlineSearch`, `CommandSearch`.
+- `EmailField`, `PasswordField`, `UsernameField`, `PhoneField`, `UrlField`.
+- `NumberField`, `CurrencyField`, `PercentageField`.
+- `MaskedInput`, `CodeInput`, `OtpInput`, `PinInput`.
+- `DateField`, `TimeField`, `DateTimeField`, `DateRangeField`.
+- `AddressField`, `PostalCodeField`, `InternationalPhoneField`.
+- `CharacterCountField`, `WordCountField`.
+- `ClearableField`, `LeadingIconField`, `TrailingActionField`.
+
+### 5.2 Selection controls
+
+- `Checkbox`, `CheckboxGroup`, `IndeterminateCheckbox`.
+- `Radio`, `RadioGroup`, `RadioCardGroup`.
+- `Switch`, `SwitchGroup`, `SettingsSwitch`.
+- `Select`, `NativeSelect`, `Combobox`, `Autocomplete`.
+- `MultiSelect`, `TagInput`, `TokenInput`.
+- `Listbox`, `OptionList`, `OptionCard`.
+- `SegmentedControl`, `ChoiceChips`, `FilterChips`.
+- `Slider`, `RangeSlider`, `DualRangeSlider`.
+- `RatingInput`, `StarRatingInput`, `EmojiRatingInput`.
+- `ColorPicker`, `ColorSwatchPicker`, `GradientPicker`.
+- `FontPicker`, `IconPicker`, `ThemePicker`.
+- `TreeSelect`, `Cascader`, `HierarchicalSelect`.
+
+### 5.3 Date and time controls
+
+- `DatePicker`, `CalendarPicker`, `DateRangePicker`.
+- `TimePicker`, `TimeRangePicker`.
+- `MonthPicker`, `YearPicker`, `MonthYearPicker`.
+- `WeekPicker`, `MultiDatePicker`.
+- `TimezonePicker`, `SchedulePicker`, `AvailabilityPicker`.
+- `DatePresets` — today, yesterday, last 7 days, custom range.
+
+### 5.4 File and media inputs
+
+- `FileInput`, `FileDropzone`, `MultiFileDropzone`.
+- `ImageUploader`, `AvatarUploader`, `DocumentUploader`.
+- `UploadQueue`, `UploadProgress`, `FilePreview`, `FileAttachment`.
+- `CameraCapture`, `AudioRecorder`, `VideoRecorder`.
+- `DragHandle`, `SortableList`, `ReorderableGrid`.
+
+### 5.5 Field composition
+
+- `FormField` — label, control, hint, and error association.
+- `FieldLabel`, `FieldHint`, `FieldError`, `FieldDescription`.
+- `InputAdornment`, `InputPrefix`, `InputSuffix`.
+- `RequiredMark`, `OptionalMark`.
+- `FormSection`, `FormGroup`, `FormRow`, `FormActions`.
+- `Fieldset`, `Legend`, `InlineValidation`.
+- `PasswordStrength`, `PasswordRequirements`.
+- `FormSummary`, `ValidationSummary`.
+; operator-neutral hint.
+- `BDAddressFields` — division → district → upazila cascading selects plus an address line (bundled open data).
+
 ---
 
 ## 6. Cards, surfaces, and content containers
@@ -491,6 +827,12 @@ Chart animations must be data-faithful. Animation must not change values, hide o
 - `InvoicePreview`, `ReceiptView`, `TaxBreakdown`.
 - `ProductFilterBar`, `FilterSidebar`, `SortMenu`, `ProductResultsHeader`.
 - `MarketplaceSellerCard`, `SellerRating`, `OfferCard`, `BundleBuilder`.
+
+### 13.1 Bangladesh checkout
+
+- `DeliveryZonePicker` — radio cards with a data-driven fee and arrival time.
+- `MobileWalletPicker` — brand-neutral wallet list, "send money" steps and a transaction ID field.
+- `CODNotice`, `CashOnDeliveryCheckout` — cash on delivery: summary → delivery area → contact → confirm, then "we will call to confirm".
 
 ---
 

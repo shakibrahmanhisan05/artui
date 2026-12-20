@@ -7,7 +7,7 @@ const MONO = 'ui-monospace, "SF Mono", Menlo, Consolas, monospace';
 const font = (name: string, fb: string) => `"${name}", ${fb}`;
 
 const T = (p: Partial<Typography>): Typography => ({
-  display: font('Instrument Sans', SANS), body: font('Instrument Sans', SANS), ui: font('Instrument Sans', SANS), code: font('IBM Plex Mono', MONO),
+  display: font('Instrument Sans', SANS), body: font('Instrument Sans', SANS), ui: font('Instrument Sans', SANS), code: font('IBM Plex Mono', MONO), script: 'latin',
   base: 16, scale: 1.25, displayWeight: 600, bodyWeight: 400, uiWeight: 500, strongWeight: 600,
   displayTracking: -0.02, uiTracking: 0, lineHeight: 1.55, displayLineHeight: 1.1, labelCase: 'none', numeric: 'tabular', ...p,
 });

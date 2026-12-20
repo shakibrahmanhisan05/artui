@@ -66,8 +66,18 @@ export interface Recipes {
   badge: 'soft' | 'solid' | 'outline' | 'pixel';
 }
 
+/**
+ * The writing system the theme is tuned for.
+ *  - `latin`   (default) the pack's stacks, unchanged.
+ *  - `bengali` Bengali fonts first (Hind Siliguri for UI and body, Noto Serif Bengali for headings), Bengali line heights, no letter-spacing.
+ *  - `auto`    Latin first with Bengali fonts as per-glyph fallbacks; the Bengali line heights and zero letter-spacing apply inside `lang="bn"` content only.
+ * Fonts are not bundled: install them from @fontsource (see docs/BANGLA.md).
+ */
+export type TypographyScript = 'latin' | 'bengali' | 'auto';
+
 export interface Typography {
   display: string; body: string; ui: string; code: string;
+  script: TypographyScript;
   /** Base size in px and modular scale ratio for the heading steps. */
   base: number; scale: number;
   displayWeight: number; bodyWeight: number; uiWeight: number; strongWeight: number;

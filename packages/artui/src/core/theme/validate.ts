@@ -18,6 +18,7 @@ const ENUMS: [string, string[], (c: any) => unknown][] = [
   ['depth.elevation', ['none', 'subtle', 'standard', 'dramatic', 'hard'], (c) => c.depth?.elevation],
   ['shape.border', ['none', 'hairline', 'fine', 'bold'], (c) => c.shape?.border],
   ['shape.borderStyle', ['solid', 'dashed', 'double'], (c) => c.shape?.borderStyle],
+  ['typography.script', ['latin', 'bengali', 'auto'], (c) => c.typography?.script],
   ['motif', ['none', 'geometric', 'organic', 'botanical', 'architectural', 'scientific', 'playful', 'technical', 'heritage', 'minimal', 'editorial'], (c) => c.motif],
 ];
 const KNOWN = new Set(['name', 'paletteId', 'mode', 'identity', 'palette', 'darkPalette', 'colors', 'darkColors', 'style', 'shape', 'depth', 'typography', 'density', 'motion', 'sound', 'motif', 'components', 'overrides', '$schema', 'version']);
