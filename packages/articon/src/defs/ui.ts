@@ -317,7 +317,7 @@ icon('copy', {
 plain('clipboard', CLIPBOARD);
 inner('clipboard-check', CLIPBOARD, 'check');
 inner('clipboard-plus', CLIPBOARD, 'plus');
-inner('clipboard-pulse', CLIPBOARD, 'pulse', { tags: ['medical', 'vitals', 'extension'] });
+inner('clipboard-pulse', CLIPBOARD, 'pulse');
 icon('clipboard-list', {
   family: 'clipboard',
   parts: [
