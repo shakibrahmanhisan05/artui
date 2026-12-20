@@ -1,0 +1,50 @@
+{
+  "name": "@tarunno/artui-cli",
+  "version": "0.1.0",
+  "description": "ArtUI CLI: add ArtUI components to your project, create a site from a template, and write a theme.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "artui": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shakibrahmanhisan05/artui.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://artui.tarunno.tech/docs/cli",
+  "keywords": [
+    "artui",
+    "cli",
+    "components",
+    "react",
+    "design-system",
+    "shadcn"
+  ],
+  "scripts": {
+    "build": "tsx scripts/build.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "^0.28.2",
+    "mcp-core": "workspace:*",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "registry": "workspace:*",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

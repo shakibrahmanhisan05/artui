@@ -1,0 +1,26 @@
+---
+// S-18 /docs: the nine pages with their one-line descriptions.
+import Base from '../../layouts/Base.astro';
+import { t } from '../../i18n/index.ts';
+import { docHref, docPages } from '../../lib/docs.ts';
+
+const pages = await docPages();
+---
+<Base title={t('seo.title.page', { title: t('docs.h1') })} description={t('docs.intro')} current="docs">
+  <div class="site-container">
+    <header class="agents-head">
+      <h1>{t('docs.h1')}</h1>
+      <p class="agents-intro">{t('docs.intro')}</p>
+    </header>
+    <ul class="docs-index">
+      {pages.map((p) => (
+        <li>
+          <a class="docs-index__card" href={docHref(p.id)}>
+            <span class="docs-index__title">{p.data.title}</span>
+            <span class="docs-index__desc">{p.data.description}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>

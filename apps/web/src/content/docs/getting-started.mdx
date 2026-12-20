@@ -1,0 +1,221 @@
+---
+title: Getting started
+description: What ArtUI is, three ways to use it (copy the source, install the packages, ask your AI agent), and a five-minute React quick start with Vite.
+order: 1
+---
+
+## What ArtUI is
+
+ArtUI is a free, open-source library for building interfaces. It is MIT-licensed and free to use. It comes in parts you can use together or alone.
+
+| Part | Package | What it gives you |
+|---|---|---|
+| Articon | `@tarunno/articon` | Hand-animated icons in five variants. Each icon moves once, on a spring, and has an optional sound. See [icons](/docs/icons). |
+| ArtUI | `@tarunno/artui` | React components. One theme object sets colour, shape, type, density, motion and sound for all of them. See [components](/docs/components). |
+| Palettes | `@tarunno/artui-palettes` | Colour palettes, light and dark, as CSS, Tailwind, shadcn variables, design tokens and ArtUI themes. See [palettes](/docs/palettes). |
+| CLI | `@tarunno/artui-cli` | The `artui` command: copy components into your project, write a theme, start from a template. See [CLI](/docs/cli). |
+| MCP server | `@tarunno/artui-mcp` and a remote server | Read-only access for AI agents. See [MCP](/docs/mcp). |
+
+Motion follows the visitor's reduced-motion setting. Sound is off until someone turns it on. Bangla and Bangladesh are first-class: Bengali typography, taka formatting and checkout components are built in.
+
+## Three ways to use it
+
+### Copy the source
+
+Copy a component into your project and own the code. The CLI writes the files and prints the import lines.
+
+{/* install:cliAddButton */}
+```sh
+npx @tarunno/artui-cli add button
+```
+{/* /install */}
+
+The shadcn CLI works too:
+
+{/* install:shadcnButton */}
+```sh
+npx shadcn@latest add https://artui.tarunno.tech/r/button.json
+```
+{/* /install */}
+
+### Install the packages
+
+{/* install:npmEach */}
+```sh
+npm i @tarunno/artui
+npm i @tarunno/articon
+npm i @tarunno/artui-palettes
+```
+{/* /install */}
+
+You only need the ones you use. `@tarunno/artui` works without Articon: every icon slot takes an Articon component, any React node, or nothing.
+
+### Ask your AI agent
+
+Add the ArtUI MCP server to your agent. It can then search icons and components, read their props and code, pick palettes and build themes.
+
+{/* install:claudeCode */}
+```sh
+claude mcp add --transport http artui https://artui.tarunno.tech/mcp
+```
+{/* /install */}
+
+Setup for other clients is on [/agents](/agents), and the tools are listed in [MCP](/docs/mcp).
+
+## Quick start: React with Vite
+
+This takes about five minutes. You need Node.js 20 or later and npm.
+
+### 1. Create the app
+
+```sh
+npm create vite@latest my-app -- --template react-ts
+cd my-app
+npm install
+```
+
+### 2. Install ArtUI and Articon
+
+{/* install:npmArtuiArticon */}
+```sh
+npm i @tarunno/artui @tarunno/articon
+```
+{/* /install */}
+
+React 18.3 or later is required. Articon is optional.
+
+### 3. Use a theme and two components
+
+The Vite template ships its own page styles in `src/index.css`. Remove the `import './index.css'` line from `src/main.tsx` so they don't compete with the theme. Then replace `src/App.tsx`:
+
+```tsx check
+import { ThemeRoot, Button, TextField, withPalette } from '@tarunno/artui';
+import '@tarunno/artui/styles.css';
+import { Bell } from '@tarunno/articon/react';
+
+const theme = withPalette({ style: 'clean-minimal' }, 'cloud-dancer-persimmon');
+
+export default function App() {
+  return (
+    <ThemeRoot theme={theme}>
+      <main style={{ display: 'grid', gap: 16, maxWidth: 360, padding: 32 }}>
+        <TextField label="Email" type="email" hint="We only use it to reply." />
+        <Button icon={Bell}>Notify me</Button>
+      </main>
+    </ThemeRoot>
+  );
+}
+```
+
+### 4. Run it
+
+```sh
+npm run dev
+```
+
+Open the address Vite prints. Hover or tab to the button: the bell swings once and stops.
+
+### What happened
+
+- `ThemeRoot` turns the theme into CSS custom properties (`--aui-*`) on a wrapper element. Roots nest, so a dark band inside a light page is just another root.
+- `withPalette` applies one of the curated palettes. The style pack sets shape, depth, type, density and motion. It never sets colour.
+- `@tarunno/artui/styles.css` is the whole stylesheet. It uses cascade layers, so your own unlayered CSS always wins. You can load only some families instead: see [components](/docs/components).
+- `icon={Bell}` hands the icon slot an Articon component. ArtUI sizes it, hides it from screen readers, and lets the button's hover, focus and press drive it.
+
+### Change the look
+
+Swap the palette, the pack or the mode. This is a dark editorial theme:
+
+```tsx check
+import { ThemeRoot, Button, withPalette } from '@tarunno/artui';
+import '@tarunno/artui/styles.css';
+
+const dark = withPalette({ style: 'editorial', mode: 'dark' }, 'plum-noir-wasabi');
+
+export const SaveButton = () => (
+  <ThemeRoot theme={dark}>
+    <Button>Save</Button>
+  </ThemeRoot>
+);
+```
+
+Browse [palettes](/palettes), or build a theme visually in the [Theme Lab](/theme-lab). The full list of theme fields is in [theming](/docs/theming).
+
+## Astro
+
+ArtUI components are React components, so in Astro they live in React islands.
+
+1. Add React to your project with `npx astro add react`.
+2. Put the ArtUI code in a `.tsx` component:
+
+```tsx check
+import { ThemeRoot, Button, withPalette } from '@tarunno/artui';
+import { Bell } from '@tarunno/articon/react';
+
+const theme = withPalette({ style: 'clean-minimal' }, 'cloud-dancer-persimmon');
+
+export default function Hero() {
+  return (
+    <ThemeRoot theme={theme}>
+      <Button icon={Bell}>Notify me</Button>
+    </ThemeRoot>
+  );
+}
+```
+
+3. Import the stylesheet once and mount the island with a client directive:
+
+```html
+---
+import '@tarunno/artui/styles.css';
+import Hero from '../components/Hero';
+---
+<Hero client:load />
+```
+
+`client:visible` also works for components below the fold. The theme styles render on the server, so there is no flash of unstyled content.
+
+If the build cannot resolve the packages, add them to `vite.ssr.noExternal` in `astro.config.mjs`. This site does:
+
+```ts check
+import { defineConfig } from 'astro/config';
+
+export default defineConfig({
+  vite: { ssr: { noExternal: ['@tarunno/artui', '@tarunno/articon'] } },
+});
+```
+
+The `artui init` command detects Astro from `astro.config.*`. See the [Astro React guide](https://docs.astro.build/en/guides/integrations-guide/react/) for the integration itself.
+
+## Next.js
+
+Every ArtUI component module and every Articon icon module starts with `'use client'`. You can import them from Server Components in the App Router, and they render on the server. Motion and sound attach in the browser after hydration.
+
+Import the stylesheet in `app/layout.tsx`, and pass the theme as a plain object so only data crosses to the client component:
+
+```tsx check
+import type { ReactNode } from 'react';
+import { ThemeRoot } from '@tarunno/artui';
+import '@tarunno/artui/styles.css';
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <ThemeRoot theme={{ paletteId: 'cloud-dancer-persimmon', style: 'clean-minimal' }}>{children}</ThemeRoot>
+      </body>
+    </html>
+  );
+}
+```
+
+`paletteId` names a curated palette. Set `lang="bn"` on Bangla content and read [theming](/docs/theming) for the Bengali font setup. The [Next.js docs](https://nextjs.org/docs) cover the framework side.
+
+## Where next
+
+- [Icons](/docs/icons): props, variants, triggers, sound and search, plus [draw to find](/docs/icons#draw).
+- [Components](/docs/components): install routes, stylesheets, status meanings.
+- [Theming](/docs/theming) and [palettes](/docs/palettes): make it yours.
+- [Templates](/docs/templates): start a whole site with `artui create`.
+- [MCP](/docs/mcp) and [CLI](/docs/cli): agents and the command line.
+- [Contributing](/docs/contributing): add an icon or a component.

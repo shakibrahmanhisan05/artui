@@ -6,7 +6,12 @@
   "license": "MIT",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./node": "./src/sources.ts",
+    "./contract": "./test/contract.ts",
+    "./data": "./src/data.ts",
+    "./tools": "./src/tools.ts",
+    "./examples": "./src/examples.ts"
   },
   "scripts": {
     "test": "vitest run",

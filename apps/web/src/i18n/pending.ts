@@ -145,4 +145,28 @@ export const pending = {
   'seo.title.iconcat': '{category} icons — free animated SVG · ArtUI', // S-36 table
   'seo.desc.iconcat': '{count} free animated {category} icons for React and HTML, with SVG downloads and agent-ready code.', // S-36 table
   'seo.desc.icon': '{description} Free SVG, React and agent-ready code in 5 variants.', // S-36 table
+  // Phase 8 (S-17 /agents, S-18 docs): UI text named in the layout lines with no copy-table key ⟦ASK: copy_keys_missing⟧.
+  'agents.tabs': 'Your client', // label of the client Tabs / Select (S-17)
+  'agents.code.terminal': 'Terminal', // code block titles
+  'agents.code.transport': 'Streamable HTTP', // endpoint card: the transport (S-32)
+  'agents.code.remote': 'Remote server',
+  'agents.code.stdio': 'Local server (stdio)',
+  'agents.step.run': 'Run this in a terminal:', // S-17 "steps (≤ 3)"
+  'agents.step.config': 'Or add it to the config file:',
+  'agents.step.cursorJson': 'Paste this into your Cursor mcp.json:', // Cursor tab until the deeplink is click-tested (S-17)
+  'agents.step.plugin': 'Want the skill too? Install the plugin below.',
+  'agents.step.other': 'Add one of these to your client’s MCP settings. Remote needs nothing installed; local works offline after one run.',
+  'agents.step.local': 'Runs on your computer with a copy of the registry. Add it to your client with one of these:',
+  'agents.tools.inputs': 'Inputs', // S-17 tools list: "input names"
+  'agents.tools.example': 'Example call', // S-17 tools list: "example call"
+  'agents.plugin.body': 'Adds the MCP server and a skill that tells Claude Code when to use ArtUI and which tools to call first. Run these in Claude Code:',
+  'agents.llms.body': 'Plain-text summaries of ArtUI for agents and search tools:', // S-17 "llms.txt links"
+  'docs.nav': 'Docs pages', // S-18 left nav label / @390 Select label
+  'docs.intro': 'How to use ArtUI: icons, components, theming, palettes, templates, the MCP server and the CLI.', // /docs index
+  'docs.code.copy': 'Copy', // S-18 "Code blocks with Copy"
+  'docs.code.copied': 'Copied',
+  // Phase 8 (S-06): /draw text the spec names without a key ⟦ASK: copy_keys_missing⟧.
+  'draw.live': '{n} matches, top: {name}', // S-06 Accessibility: the live announcement, exact
+  'draw.tools': 'Drawing tools', // toolbar a11y label
+  'draw.stroke.label': 'Stroke width', // the Thin/Bold SegmentedControl's a11y label
 } as const;

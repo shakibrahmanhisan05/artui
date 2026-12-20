@@ -18,6 +18,17 @@ Development-only fonts (package galleries, not shipped in the npm packages): Arc
 ## Data
 - **Bangladesh divisions, districts and upazilas** (`packages/artui/src/components/bd-geo.ts`, used by `BDAddressFields`): generated from [nuhil/bangladesh-geocode](https://github.com/nuhil/bangladesh-geocode) at commit `c4b950b5cd2a65d42d75b12f7fad459e12777df6`. MIT licence, Copyright (c) 2014 Nuhil Mehdy. Names and BBS geocodes only. The full licence text ships with `@tarunno/artui` in `docs/BANGLA.md`.
 
+## Bundled in `@tarunno/artui-mcp`
+The stdio MCP server ships as one bundled file, so the code of these packages is inside it. Their full licence texts ship with the package in `dist/THIRD_PARTY_LICENSES.txt`, generated at build from each package's own licence file (`packages/mcp-stdio/scripts/build.ts`).
+
+| Package | Licence |
+|---|---|
+| `@modelcontextprotocol/sdk` | MIT |
+| `ajv`, `ajv-formats`, `fast-deep-equal`, `json-schema-traverse` | MIT |
+| `fast-uri` | BSD-3-Clause |
+| `zod` | MIT |
+| `zod-to-json-schema` | ISC |
+
 ## Build-time tools
 - `lucide-static` (ISC) is a devDependency of `packages/articon`, read by its build scripts for icon name and alias mapping (`packages/articon/scripts/build.ts`).
 

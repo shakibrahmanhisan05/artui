@@ -1,0 +1,135 @@
+---
+title: CLI
+description: The artui command line. Every command and flag for init, add, create, theme and search, how the offline cache works, and what each exit code means.
+order: 8
+---
+
+## Run it
+
+{/* install:cliAddButton */}
+```sh
+npx @tarunno/artui-cli add button
+```
+{/* /install */}
+
+The package is `@tarunno/artui-cli` and the command is `artui`. You do not need to install it: `npx` runs it. It needs Node 20 or later. To keep it on your machine, install the package and run `artui`.
+
+| Flag | What it does |
+|---|---|
+| `--registry` | Takes a value. Read another registry: a site URL, or a local folder that holds `meta.json`. Every command accepts it. |
+| `--help`, `-h` | Print the usage. With a command, print that command's usage. |
+| `--version`, `-v` | Print the CLI version and the registry version. |
+
+`artui --version` prints a line like `@tarunno/artui-cli 0.1.0 (registry 0.1.0+79c64f58)`. With no command, `artui` prints the help and exits with 1. An unknown flag prints the usage for the command and exits with 1.
+
+## init
+
+{/* install:cliInit */}
+```sh
+npx @tarunno/artui-cli init
+```
+{/* /install */}
+
+Run it in your project folder. It finds Astro, Next.js or Vite from the config file (`astro.config.*`, `next.config.*` or `vite.config.*`, in that order), writes `artui.json`, and asks before installing `@tarunno/artui` and `@tarunno/articon` with your package manager. The question is `Install 2 packages with <pm>? (Y/n)`. If you answer no, or there is no terminal to ask, it prints the command to run yourself and exits with 2.
+
+| Flag | What it does |
+|---|---|
+| `--yes`, `-y` | Install without asking. |
+| `--pm` | The package manager: `npm`, `pnpm`, `yarn` or `bun`. By default it reads your lockfile (`pnpm-lock.yaml`, `yarn.lock`, `bun.lock` or `bun.lockb`, `package-lock.json`), then the tool that started the CLI, then uses npm. |
+| `--palette` | A palette slug for `artui.json`. Default `cloud-dancer-persimmon`. |
+
+If no framework config is found, it stops with `No Astro, Next.js or Vite config here. Run artui init in your project folder.` and exits with 1.
+
+`artui.json` has four fields: `registryVersion` (the registry the project last used), `componentsDir` (default `src/components/artui`), `palette` and `stylePack` (default `clean-minimal`).
+
+## add
+
+```sh
+npx @tarunno/artui-cli add button
+npx @tarunno/artui-cli add button text-field --dry-run
+```
+
+Copies the source of each named component, and everything it needs, into `componentsDir`. It resolves every name before it writes anything, so a typo writes nothing. Names can be PascalCase or slugs, and aliases resolve to their target: `add Autocomplete` adds `Combobox`.
+
+Files you have changed are never overwritten. The CLI reports them as `! <file> is yours now: kept it (use --overwrite to replace)`. Files that already match are reported as unchanged.
+
+At the end it prints the import lines, the stylesheets to import once in your app entry, and any npm packages the copied files also need (for example `npm i @tarunno/articon`).
+
+| Flag | What it does |
+|---|---|
+| `--dir <path>` | Copy into another folder. Default: `componentsDir` from `artui.json`, else `src/components/artui`. |
+| `--dry-run` | Show what would be written and write nothing. |
+| `--overwrite` | Replace files you have changed. |
+
+## create
+
+{/* install:cliCreate */}
+```sh
+npx @tarunno/artui-cli create <template> --target vite
+```
+{/* /install */}
+
+Creates a project folder from a template, writes the theme files, and installs dependencies. Pick a template slug on [/templates](/templates). The folder layout and the flags are in [templates](/docs/templates).
+
+| Flag | What it does |
+|---|---|
+| `--target` | `astro`, `next` or `vite`. Required unless the CLI can ask you in a terminal. |
+| `--dir <name>` | The folder to create. Default: the template's slug. |
+| `--palette <slug>` | Palette for the theme files. Default: the template's first recommended palette. |
+| `--pm` | Package manager, as for `init`. |
+| `--no-install` | Skip the install. |
+
+The folder must be empty or not exist. Otherwise: `Folder "<dir>" isn't empty. Choose another name with --dir.` and exit code 4.
+
+## theme
+
+```sh
+npx @tarunno/artui-cli theme --palette dhaka-rickshaw-art --pack editorial --tailwind
+```
+
+Writes `artui.theme.json` (the theme as JSON) and `src/styles/artui-theme.css` (the theme as `--aui-*` variables). Import the CSS once in your app entry. It then lists any contrast pair that falls short, and prints a [Theme Lab](/theme-lab) link with your choices filled in. If `artui.json` exists, it records the palette and pack there.
+
+| Flag | What it does |
+|---|---|
+| `--palette <slug>` | A palette. Default: `artui.json`, else `cloud-dancer-persimmon`. |
+| `--pack <name>` | A style pack. Default: `artui.json`, else `clean-minimal`. The names are in [theming](/docs/theming). |
+| `--motion <name>` | A motion personality. Default `calm`. |
+| `--mode light` or `--mode dark` | The colour mode. Default: the palette's own mode. |
+| `--tailwind` | Add a Tailwind CSS v4 `@theme` block to the CSS file. |
+
+A wrong value stops with a message such as `--pack must be one of: clean-minimal, editorial, ...` that lists the allowed values, and exit code 1. An unknown palette exits with 3.
+
+## search
+
+```sh
+npx @tarunno/artui-cli search bell
+npx @tarunno/artui-cli search "date picker" --components --json
+```
+
+Prints the top 10 icons and the top 10 components for the query, each with its link on this site. Bangla queries work for icons.
+
+| Flag | What it does |
+|---|---|
+| `--icons` | Search icons only. |
+| `--components` | Search components only. |
+| `--json` | Print JSON with the registry version, instead of text. |
+
+## Offline and other registries
+
+The CLI reads the registry from `https://artui.tarunno.tech` and keeps every file it reads in `~/.cache/artui/<registry version>/`. Set `ARTUI_CACHE_DIR` to use another folder. After one run online, it works offline from the newest cache.
+
+With no network and no cache yet, it stops with `Can't reach artui.tarunno.tech and there's no cached registry yet. Connect once, then it works offline.`
+
+`--registry <url>` reads another site. `--registry <folder>` reads a registry from disk, for example the output of a registry build.
+
+## Exit codes
+
+| Code | Meaning |
+|---|---|
+| `0` | Done. |
+| `1` | Error: a bad flag or value, an unknown command, no framework found, an install that failed, or a registry that could not be read. |
+| `2` | You cancelled. `init` returns it when you answer no, or when there is no terminal to ask in. |
+| `3` | Not found. `add`, `create` and `theme` print `No item named "<name>".` and, when they can, `Did you mean: <suggestions>?`. |
+| `4` | The folder is not empty (`create`). |
+
+`search` exits with 0 even when nothing matches.

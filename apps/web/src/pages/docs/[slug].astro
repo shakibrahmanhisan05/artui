@@ -1,0 +1,82 @@
+---
+// S-18 docs page: left nav (9 pages), content ≤ 720 px, right "On this page" (h2/h3); @390 the nav is a Select and the
+// TOC is hidden. Code blocks get a Copy button (script below). Ends with "Edit this page on GitHub" and prev/next.
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import '@tarunno/artui/styles/pickers.css'; // Select (section menu below 1024 px)
+import DocsNavSelect from '../../components/DocsNavSelect.tsx';
+import { t } from '../../i18n/index.ts';
+import { docHref, docPages, editUrl, type DocEntry } from '../../lib/docs.ts';
+
+export async function getStaticPaths() {
+  const pages = await docPages();
+  return pages.map((entry, i) => ({ params: { slug: entry.id }, props: { entry, prev: pages[i - 1] ?? null, next: pages[i + 1] ?? null } }));
+}
+interface Props { entry: DocEntry; prev: DocEntry | null; next: DocEntry | null }
+const { entry, prev, next } = Astro.props;
+const pages = await docPages();
+const { Content, headings } = await render(entry);
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const here = docHref(entry.id);
+---
+<Base title={t('seo.title.page', { title: entry.data.title })} description={entry.data.description} current="docs">
+  <div class="site-container docs-layout">
+    <nav class="docs-nav" aria-label={t('docs.nav')}>
+      <div class="docs-nav__select">
+        <DocsNavSelect client:visible label={t('docs.nav')} current={here} pages={pages.map((p) => ({ href: docHref(p.id), title: p.data.title }))} />
+      </div>
+      <ul class="docs-nav__list">
+        {pages.map((p) => <li><a href={docHref(p.id)} aria-current={p.id === entry.id ? 'page' : undefined}>{p.data.title}</a></li>)}
+      </ul>
+    </nav>
+
+    <article class="docs-content" data-copy={t('docs.code.copy')} data-copied={t('docs.code.copied')}>
+      <h1>{entry.data.title}</h1>
+      <p class="docs-lede">{entry.data.description}</p>
+      <Content />
+      <footer class="docs-foot">
+        <a class="aui-link" href={editUrl(entry.id)}>{t('docs.edit')}</a>
+        <nav class="docs-pager" aria-label={`${t('docs.prev')} / ${t('docs.next')}`}>
+          {prev && <a class="docs-pager__link" href={docHref(prev.id)} rel="prev"><span class="muted">{t('docs.prev')}</span>{prev.data.title}</a>}
+          {next && <a class="docs-pager__link docs-pager__link--next" href={docHref(next.id)} rel="next"><span class="muted">{t('docs.next')}</span>{next.data.title}</a>}
+        </nav>
+      </footer>
+    </article>
+
+    {toc.length > 0 && (
+      <aside class="docs-toc" aria-labelledby="docs-toc-h">
+        <h2 id="docs-toc-h">{t('docs.onpage')}</h2>
+        <ul>
+          {toc.map((h) => <li data-depth={h.depth}><a href={`#${h.slug}`}>{h.text}</a></li>)}
+        </ul>
+      </aside>
+    )}
+  </div>
+</Base>
+
+<script>
+  import { copyText } from '../../lib/clipboard.ts';
+  const article = document.querySelector<HTMLElement>('.docs-content');
+  if (article) {
+    const label = article.dataset.copy ?? 'Copy';
+    const done = article.dataset.copied ?? 'Copied';
+    for (const pre of article.querySelectorAll<HTMLPreElement>('pre.astro-code')) {
+      const wrap = document.createElement('div');
+      wrap.className = 'docs-code';
+      pre.replaceWith(wrap);
+      wrap.append(pre);
+      pre.tabIndex = 0;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'docs-code__copy';
+      btn.textContent = label;
+      btn.addEventListener('click', async () => {
+        const ok = await copyText(pre.innerText.replace(/\n$/, ''));
+        if (!ok) return;
+        btn.textContent = done;
+        setTimeout(() => { btn.textContent = label; }, 1600);
+      });
+      wrap.append(btn);
+    }
+  }
+</script>

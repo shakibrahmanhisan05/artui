@@ -14,11 +14,16 @@
     "lint": "node scripts/lint.mjs && pnpm -r --if-present run lint",
     "typecheck": "pnpm -r --if-present run typecheck && tsc -p convex/tsconfig.json",
     "registry:build": "pnpm --filter registry run build",
+    "draw:build": "pnpm --filter registry run draw:build",
+    "draw:eval": "pnpm --filter registry exec tsx ../../qa/draw/eval.ts",
     "check:support": "node scripts/check-support.mjs",
     "copy:gen": "node scripts/gen-copy.mjs",
     "copy:check": "node scripts/gen-copy.mjs --check",
     "test:convex": "vitest run",
-    "budgets": "node scripts/check-budgets.mjs"
+    "budgets": "node scripts/check-budgets.mjs",
+    "docs:check": "node scripts/check-doc-snippets.mjs",
+    "links:check": "node scripts/check-links.mjs",
+    "css:check": "node scripts/check-css-layers.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

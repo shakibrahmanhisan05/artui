@@ -1,0 +1,240 @@
+---
+title: Icons
+description: The Articon API for React, plain DOM and a web component, with variants, motion triggers, sound, accessibility, the searchIcons API and draw to find.
+order: 2
+---
+
+## Install
+
+{/* install:npmArticon */}
+```sh
+npm i @tarunno/articon
+```
+{/* /install */}
+
+React 18 or later is an optional peer dependency. You only need it for `@tarunno/articon/react`. Browse every icon on [/icons](/icons), or open one, such as [bell](/icons/bell), to copy its code.
+
+## Use it in React
+
+Each icon is its own module, so your bundle only holds the icons you import. `@tarunno/articon/react/bell` also works as a direct path.
+
+```tsx check
+import { useRef } from 'react';
+import { Bell, Trash, type IconHandle } from '@tarunno/articon/react';
+
+export function Toolbar({ onDelete }: { onDelete: () => Promise<void> }) {
+  const trash = useRef<IconHandle>(null);
+  return (
+    <div>
+      {/* Icon-only control: the button carries the name. */}
+      <button type="button" aria-label="Notifications">
+        <Bell animate="hover" />
+      </button>
+      {/* A standalone icon with its own name. */}
+      <Bell label="3 new notifications" />
+      {/* Action feedback: play when the work finishes. */}
+      <button
+        type="button"
+        aria-label="Delete"
+        onClick={async () => {
+          await onDelete();
+          trash.current?.play();
+        }}
+      >
+        <Trash ref={trash} animate={false} />
+      </button>
+    </div>
+  );
+}
+```
+
+The component modules start with `'use client'`, so they work in the Next.js App Router. On the server they render the final static SVG, with ids that are stable through hydration. Motion and sound attach in the browser. Nothing touches `window`, `matchMedia` or `AudioContext` during server rendering.
+
+### By name
+
+For icons chosen by a CMS or a user setting, resolve the icon from its name. Aliases resolve too, so `alert-triangle` finds `triangle-exclamation-point`.
+
+```tsx check
+import { DynamicIcon } from '@tarunno/articon/react';
+
+export const StatusIcon = ({ name }: { name: string }) => <DynamicIcon name={name} variant="duotone" size={32} />;
+```
+
+Each icon loads as its own chunk. Until it arrives, `DynamicIcon` holds an empty, same-size box, so the layout doesn't shift. For icons above the fold, prefer a static import: those render on the server.
+
+### Props
+
+| Prop | Default | Meaning |
+|---|---|---|
+| `variant` | `'outline'` | `'outline'`, `'solid'`, `'duotone'`, `'tonal'` or `'glass'`. |
+| `size` | `24` | A number (px) or any CSS length. |
+| `strokeWidth` | optical | Override the stroke, in units of the 24-unit grid. By default it is 2 at 16 px or less, 1.75 at 24 px and 1.5 above 32 px. |
+| `animate` | `'hover'` | `'hover'`, `'click'`, `'focus'`, `false`, `'none'`, or an array of triggers. |
+| `sound` | `true` | Whether this icon may sound when sound is on globally. `'always'` also sounds on hover and focus. |
+| `label` | none | Accessible name. Without it the icon is decorative (`aria-hidden`). |
+| `accent` | none | Accent colour for the duotone variant. |
+| `color` | `currentColor` | Any CSS colour. |
+
+Every other SVG prop (`className`, `style`, `onClick`) passes through. The `ref` exposes `play()` and `element`.
+
+## Variants
+
+All five variants come from the same drawing. Each path has a role (shape, line, detail or fill mark), and each variant treats the roles differently.
+
+| Variant | Shapes | Details | Lines |
+|---|---|---|---|
+| `outline` | stroked | stroked | stroked |
+| `solid` | filled | knocked out of the fill | stroked |
+| `duotone` | stroked, with an accent fill | stroked | stroked |
+| `tonal` | filled | knocked out | second, lighter tone |
+| `glass` | stroked, with a frosted gradient | stroked | stroked |
+
+Line-only glyphs such as arrows and chevrons have no surfaces, so they look the same in every variant. Set the duotone accent with the `accent` prop or with CSS:
+
+```css
+.toolbar {
+  --ac-accent: #3553e8;
+  --ac-accent-opacity: 1;
+}
+```
+
+## Animation triggers
+
+Motion plays once and ends on the canonical drawing. Nothing loops by itself.
+
+- `'hover'` plays on pointer hover, on keyboard focus (`:focus-visible`) and on press. Touch has no hover, so touch plays on press.
+- `'click'` plays on press only, and `'focus'` on keyboard focus only.
+- `false` or `'none'` never plays by itself: call `play()`.
+- An array such as `['hover', 'click']` mixes `'hover'`, `'focus'` and `'click'`.
+
+Triggers attach to the nearest interactive ancestor (a button, a link, or an element with a role such as `tab` or `menuitem`). The icon itself never takes the pointer, so the hit target stays yours. Hover and focus never restart a motion that is already running. `play()` always does. Loaders advance one step per `play()`: for an indeterminate loader, call `play()` on an interval.
+
+Articon follows `prefers-reduced-motion` and renders the static icon. If your product has its own motion setting, tell Articon:
+
+```ts check
+import { setMotionPreference } from '@tarunno/articon';
+
+setMotionPreference('reduce'); // 'system' (default) follows the OS; 'reduce' never animates; 'full' always animates
+```
+
+Prefer `'system'`. `'full'` plays motion even when the OS asks for less.
+
+## Sound
+
+Sound is off by default. Turn it on only from a control the person uses, such as a Sound switch.
+
+```tsx check
+import { useState } from 'react';
+import { setSoundEnabled, setVolume, unlockAudio } from '@tarunno/articon/react';
+
+export function SoundSwitch() {
+  const [on, setOn] = useState(false);
+  const toggle = (next: boolean) => {
+    setOn(next);
+    setSoundEnabled(next);
+    if (next) {
+      unlockAudio(); // inside the click handler, so the browser allows audio
+      setVolume(0.5);
+    }
+  };
+  return (
+    <label>
+      <input type="checkbox" checked={on} onChange={(event) => toggle(event.target.checked)} /> Sound
+    </label>
+  );
+}
+```
+
+- **When sounds play.** On press and on `play()`. Hover and focus stay silent unless you set `onHover` through `configure`, or `sound="always"` on an icon.
+- **Before the first interaction.** Nothing is created or played until the page has had a user interaction. Sounds are dropped, never queued.
+- **Spam control.** Each icon waits 140 ms between plays. Globally there are at most 8 events per 700 ms, and at most 10 voices at once. Quick repeats get quieter.
+- **Never essential.** Sound never carries meaning alone. Every cue is also visible.
+
+`configure({ sound: { onHover: false, spatial: true } })` sets these options, and `subscribe(fn)` tells you when they change, so you can save them in your own settings. Every sound is synthesised in the browser with Web Audio. There are no audio files. The voices are tick, glass, metal, wood, rubber, paper, air, digital, click, thud, pop, drop, crackle, spark, engine, pluck and scratch.
+
+## Accessibility
+
+- Put the name on the control: `aria-label` on an icon-only button or link. Leave the icon decorative.
+- Give a standalone, meaningful icon a `label`. It sets `role="img"` and `aria-label`.
+- Keep visible focus styles on your controls. The icon animates on `:focus-visible` exactly as on hover.
+- Status is never colour alone: modifiers carry a shape, such as a check, a cross, an exclamation mark or a slash.
+
+## Plain DOM, Vue, Svelte and others
+
+`@tarunno/articon/dom` has no framework dependency and touches nothing at import time.
+
+```tsx check
+import { loadIcon } from '@tarunno/articon';
+import { defineArticonElement, mount, renderSVG, setSoundEnabled } from '@tarunno/articon/dom';
+import bell from '@tarunno/articon/icons/bell';
+
+const slot = document.querySelector('#slot');
+if (slot) {
+  const icon = mount(slot, bell, { variant: 'solid', label: 'Alerts', animate: 'hover' });
+  icon.play();
+}
+
+// A plain SVG string for a template. It has no motion.
+export const markup = renderSVG(bell, { variant: 'duotone', size: 32, label: 'Alerts' });
+
+// Register <articon-icon> for use in any HTML.
+defineArticonElement(loadIcon);
+setSoundEnabled(false);
+```
+
+`mount` accepts `variant`, `size`, `strokeWidth`, `label`, `animate` and `sound`. It returns `svg`, `play` and `destroy`.
+
+## Web component
+
+`defineArticonElement(loadIcon)` registers `articon-icon`. The second argument changes the tag name.
+
+```html
+<articon-icon name="bell" variant="duotone" size="32" animate="hover" label="Alerts"></articon-icon>
+```
+
+The attributes are `name` (an icon name or alias, required), `variant` (default `outline`), `size` (pixels, default `24`), `animate` (`hover`, `click`, `focus` or `none`, default `hover`), `label` (omit it for a decorative icon) and `sound` (`false` or `always`). Changing an attribute re-renders the icon, and the element has a `play()` method.
+
+## Static SVGs
+
+Every icon ships as a plain file per variant, at `@tarunno/articon/svg/<variant>/<name>.svg`, for example `node_modules/@tarunno/articon/svg/outline/bell.svg`. The files use `currentColor` and need no JavaScript. Icon pages on the site offer the same SVG to copy or download.
+
+The package also exports its data: `@tarunno/articon/registry.json` (every icon with its tags, Bangla keywords, description and motion summary), `aliases.json`, `search-index.json` and `manifest.json`, plus a typed `@tarunno/articon/registry` module.
+
+## Search API
+
+`searchIcons` is a small scorer with no dependency. It looks at each icon's name, aliases, English tags, Bangla keywords and category. The website, the MCP server and the CLI use the same weights.
+
+```tsx check
+import { SEARCH_WEIGHTS, createIconSearch, searchIcons, type SearchIndexData } from '@tarunno/articon/search';
+
+export const bell = searchIcons('notification', { limit: 5 });
+export const money = searchIcons('টাকা', { category: 'finance' });
+export const weights = SEARCH_WEIGHTS;
+
+// To keep the index out of your bundle, fetch it yourself.
+export async function lazySearch(indexUrl: string, query: string) {
+  const index = (await (await fetch(indexUrl)).json()) as SearchIndexData;
+  return createIconSearch(index)(query);
+}
+```
+
+Each result is `{ name, score, match }`, where `match` is the strongest signal. `limit` caps the results (default 12, at least 1). `category` keeps only one category: a slug such as `communication`, or its 1-based number.
+
+The weights are exact name 100, alias 80, name prefix 60, tag or Bangla keyword 40, token prefix 20 per query word, and category 10. An icon's score is its strongest signal, so the tiers always rank in that order. Smaller refinements only separate equal scores: tags and keywords written earlier score a fraction more, and ties break by name. Queries are normalised: NFKC, lowercase, Latin diacritics removed, Bangla digits turned into Latin digits, and simple English plurals folded. The package also exports `scoreIcon`, `prepareIcon` and `prepareQuery`, so another index can reuse the exact scoring.
+
+<span id="draw"></span>
+
+## Draw to find
+
+On [/draw](/draw) you sketch the icon you have in mind and get the closest matches. The method is classical, with no model to download:
+
+1. Your strokes are scaled into a fixed box and drawn at a fixed size.
+2. The drawing is turned into shape features: a distance map of the outline, a few shape descriptors and an edge-orientation histogram.
+3. Those features are compared with features computed ahead of time, at build, from every icon's outline drawing. The closest icons come first.
+4. All of this runs in a Web Worker in your browser. After the first load it works offline.
+
+Your sketch stays in your browser: it is not uploaded. A text box on the same page gives you the full function without drawing.
+
+Matching by shape is limited for icons with fine detail, and loose matches are labelled as loose. We haven't measured how often the right icon appears in the top five yet. When we have, the accuracy will be published here, with the date it was measured.
+
+{/* ⟦MEASURE: draw_top5⟧ */}

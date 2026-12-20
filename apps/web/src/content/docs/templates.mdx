@@ -1,0 +1,84 @@
+---
+title: Templates
+description: Start a whole site from an ArtUI template with one command. Covers artui create, the Astro, Next.js and Vite targets, and the folder you get.
+order: 6
+---
+
+## What a template is
+
+A template is a starter site built from ArtUI components and Articon icons. Each one comes with a style pack, recommended palettes and a list of sections, and you can start it for Astro, Next.js or Vite. The current list, with previews, is on [/templates](/templates).
+
+## Create a project
+
+{/* install:cliCreate */}
+```sh
+npx @tarunno/artui-cli create <template> --target vite
+```
+{/* /install */}
+
+Replace `<template>` with a slug from [/templates](/templates). You need Node 20 or later.
+
+| Flag | What it does |
+|---|---|
+| `--target astro`, `--target next` or `--target vite` | The framework to start with. Required unless you run it in a terminal, where the CLI asks. |
+| `--dir <name>` | The folder to create. The default is the template's slug. |
+| `--palette <slug>` | Use another palette. The default is the template's first recommended palette. |
+| `--pm npm`, `pnpm`, `yarn` or `bun` | The package manager. By default the CLI reads your lockfile, then the tool that started it, then uses npm. |
+| `--no-install` | Create the files and skip the install. |
+
+The folder must be empty or not exist yet. If it is not empty, the CLI stops with exit code 4 and writes:
+
+```text
+Folder "my-site" isn't empty. Choose another name with --dir.
+```
+
+When it finishes, it prints how to run the project:
+
+```text
+Created my-site with the <template> template.
+  cd my-site
+  npm run dev
+```
+
+If the install fails, the CLI keeps the files, says so, and shows the two commands to run yourself. If the template has no version for your target, the CLI says so and suggests the other targets.
+
+## Targets
+
+`--target` takes `astro`, `next` or `vite`. The notes in [getting started](/docs/getting-started) explain how ArtUI sits in each framework.
+
+## The folder after create
+
+The framework files come from the template, for the target you chose. The CLI then writes three files that every project gets:
+
+```text
+my-site/
+  artui.json                 registry version, components folder, palette, style pack
+  artui.theme.json           the theme as a ThemeConfig in JSON
+  src/
+    styles/
+      artui-theme.css        the theme as --aui-* CSS variables
+  …                          the template's own files for your target
+```
+
+`artui.json` records the registry version the project was made from, plus `componentsDir` (default `src/components/artui`), `palette` and `stylePack`. Later `artui add` and `artui theme` commands read it.
+
+## After you create
+
+Run the project with the command the CLI printed, then make it yours:
+
+- Change the theme. `npx @tarunno/artui-cli theme --palette <slug> --pack <pack>` rewrites `artui.theme.json` and `src/styles/artui-theme.css`. Preview choices in the [Theme Lab](/theme-lab).
+- Add components as source: `npx @tarunno/artui-cli add <name>`.
+- Look up icons and components: `npx @tarunno/artui-cli search <query>`.
+- Ask your agent. With the [MCP server](/docs/mcp), `list_templates` returns the templates and `get_template` returns the exact `create` command for a target.
+
+## If it fails
+
+| What you see | What to do |
+|---|---|
+| `No item named "…". Did you mean: …?` (exit 3) | The template slug is wrong. Use one from the suggestions or from [/templates](/templates). |
+| `Folder "…" isn't empty.` (exit 4) | Pass `--dir` with a new folder name. |
+| A message starting `Choose a framework with --target` | You are not in a terminal, so the CLI cannot ask. Add `--target`. |
+| The install exits with an error | Run `cd <folder>` and your package manager's install yourself, or use `--no-install` and install later. |
+| `Can't reach artui.tarunno.tech and there's no cached registry yet.` | Connect once. After one run online the CLI works offline from its cache. |
+
+See [CLI](/docs/cli) for every command and exit code.

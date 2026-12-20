@@ -1,9 +1,11 @@
 // ADR-01: Astro 6 static output + React islands. No SSR adapter: the Worker in apps/edge serves dist/.
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
-import { cpSync, readFileSync, writeFileSync } from 'node:fs';
+import mdx from '@astrojs/mdx';
+import { cpSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { drawServiceWorker } from './src/integrations/draw-sw.mjs';
 
 const REGISTRY_OUT = fileURLToPath(new URL('../../packages/registry/out/', import.meta.url));
 const kebab = (n) => n.replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1-$2').toLowerCase(); // = registry/src/names.ts
@@ -18,9 +20,13 @@ function registryAssets() {
     hooks: {
       'astro:build:done': ({ dir }) => {
         const out = fileURLToPath(dir);
+        // shadcn items at /r/{slug}.json; everything else in the registry (meta, icons, components, palettes,
+        // templates, svg, draw features) at /data/registry/*: the files the remote MCP server reads through ASSETS
+        // (S-32 version-drift rule) and the icon JSON-LD contentUrl (S-34, SEO-PLAN §3).
         cpSync(path.join(REGISTRY_OUT, 'r'), path.join(out, 'r'), { recursive: true });
-        // S-34: out/svg/{name}-{variant}.svg at /data/registry/svg (icon JSON-LD contentUrl, SEO-PLAN §3).
-        cpSync(path.join(REGISTRY_OUT, 'svg'), path.join(out, 'data/registry/svg'), { recursive: true });
+        for (const entry of readdirSync(REGISTRY_OUT)) {
+          if (entry !== 'r') cpSync(path.join(REGISTRY_OUT, entry), path.join(out, 'data/registry', entry), { recursive: true });
+        }
         const read = (rel) => JSON.parse(readFileSync(path.join(REGISTRY_OUT, rel), 'utf8'));
         const aliases = read('components/aliases.json');
         const pages = read('components/index.json');
@@ -37,6 +43,8 @@ function registryAssets() {
         const count = lines.length - 1;
         if (count > 2000) throw new Error(`_redirects has ${count} rules; Workers static assets allow 2,000`);
         writeFileSync(path.join(out, '_redirects'), lines.join('\n') + '\n');
+        const files = readdirSync(out, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).length;
+        if (files > 20000) throw new Error(`dist has ${files} files; Workers static assets allow 20,000`);
       },
     },
   };
@@ -47,6 +55,9 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'never',
   build: { format: 'file' },
-  integrations: [react(), registryAssets()],
+  // drawServiceWorker after registryAssets: it checks the draw features copied into dist/data/registry.
+  integrations: [react(), mdx(), registryAssets(), drawServiceWorker({ registryOut: REGISTRY_OUT })],
+  // S-18 docs code: Shiki's css-variables theme, mapped to --aui-* tokens in site.css, so code follows all 68 palettes.
+  markdown: { shikiConfig: { theme: 'css-variables' } },
   vite: { ssr: { noExternal: ['@tarunno/artui', '@tarunno/articon'] } },
 });

@@ -5,6 +5,7 @@ import { httpRouter } from 'convex/server';
 import { ConvexError } from 'convex/values';
 import { api } from './_generated/api';
 import { httpAction } from './_generated/server';
+import { flushHttp } from './mcpStats';
 
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'POST, OPTIONS', 'access-control-allow-headers': 'content-type' };
 
@@ -30,4 +31,6 @@ export const trackBeacon = httpAction(async (ctx, req) => {
 const http = httpRouter();
 http.route({ path: '/track', method: 'POST', handler: trackBeacon });
 http.route({ path: '/track', method: 'OPTIONS', handler: httpAction(async () => new Response(null, { status: 204, headers: CORS })) });
+// S-31 mcpStats.flush: server-to-server from the Worker (no CORS).
+http.route({ path: '/mcp-stats', method: 'POST', handler: flushHttp });
 export default http;

@@ -128,3 +128,18 @@ export interface PaletteGroup {
   title: string;
   count: number;
 }
+
+// ── Templates (S-34; filled by ArtUI's templates, Phase 9) ──
+export interface TemplateRecord {
+  slug: string;
+  name: string;
+  description: string;
+  tags: string[];
+  recommendedPalettes: string[];
+  stylePack: string;
+  sections: string[];
+  componentsUsed: string[];
+  iconsUsed: string[];
+  screenshots: { desktop: string; phone: string };
+  qa: 'pass' | 'fail';
+}

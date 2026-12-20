@@ -1,0 +1,114 @@
+---
+title: Palettes
+description: Use the ArtUI palettes package on its own or with ArtUI. Covers the CSS, Tailwind, shadcn, tokens, ThemeConfig and JSON export formats, and the licence.
+order: 5
+---
+
+## What it is
+
+`@tarunno/artui-palettes` holds curated colour palettes for websites and apps, light and dark. Each palette is a complete set of 17 colour roles with its measured WCAG contrast ratios. Nothing in the package needs ArtUI: every format works on its own.
+
+{/* install:npmPalettes */}
+```sh
+npm i @tarunno/artui-palettes
+```
+{/* /install */}
+
+Browse them on [/palettes](/palettes). Each palette page shows its colours, its contrast figures, a type pairing and every export format, ready to copy. Try [Cloud Dancer Persimmon](/palettes/cloud-dancer-persimmon).
+
+The 17 roles are `bg`, `surface`, `surface_raised`, `text`, `muted`, `border`, `border_strong`, `primary`, `on_primary`, `accent`, `accent2`, `focus`, `selection`, `success`, `warning`, `danger` and `info`.
+
+## Export formats
+
+| Format | What you get | File in the package |
+|---|---|---|
+| `css` | `[data-palette="slug"]` custom properties such as `--color-bg` | `css/<slug>.css` |
+| `tailwind` | A Tailwind CSS v4 `@theme` block | `tailwind/<slug>.css` |
+| `shadcn` | shadcn/ui variables such as `--background` and `--primary` | `shadcn/<slug>.css` |
+| `tokens` | W3C Design Tokens (DTCG), each colour with a hex fallback | `tokens/<slug>.json` |
+| `themeconfig` | An ArtUI `ThemeConfig` snippet | `themeconfig/<slug>.ts` |
+| `json` | The raw record: name, mode, vibe, best use, colours, type pairing, contrast | `palettes.json` |
+
+Every format is also available in one file for all palettes: `all.css`, `all.shadcn.css`, `all.tokens.json`, `all.json` and `all.ts`. `exports.json` maps each slug to its files. `palettes.css` is every palette as `[data-palette]` rules.
+
+The same formats come from the [CLI](/docs/cli) (`artui theme`) and from the [MCP](/docs/mcp) tool `get_palette`, which takes `format` as `css`, `tailwind`, `shadcn`, `tokens`, `themeconfig` or `json`.
+
+## Use a palette
+
+### Plain CSS
+
+Load `palettes.css` and set the attribute on any element. This is how you switch palettes at runtime.
+
+```html
+<link rel="stylesheet" href="node_modules/@tarunno/artui-palettes/palettes.css" />
+<body data-palette="cloud-dancer-persimmon" style="background: var(--color-bg); color: var(--color-text)">
+```
+
+### Tailwind CSS v4
+
+Import one palette after Tailwind. The roles become theme variables, so utilities such as `bg-bg`, `text-text`, `bg-primary`, `text-on-primary` and `border-border` exist.
+
+```css
+@import "tailwindcss";
+@import "@tarunno/artui-palettes/tailwind/cloud-dancer-persimmon.css";
+```
+
+### shadcn/ui
+
+Import the file after your base styles. A light palette sets `:root`. A dark palette sets `.dark`, so add `class="dark"` to the `html` element. `all.shadcn.css` scopes every palette to `[data-palette]` instead, for switching at runtime.
+
+```css
+@import "@tarunno/artui-palettes/shadcn/plum-noir-wasabi.css";
+```
+
+The palette roles fill the shadcn variables like this:
+
+| shadcn variable | Palette role |
+|---|---|
+| `--background`, `--foreground` | `bg`, `text` |
+| `--card`, `--popover` | `surface`, `surface_raised` |
+| `--primary`, `--primary-foreground` | `primary`, `on_primary` |
+| `--accent` | `selection` |
+| `--destructive` | `danger` |
+| `--border`, `--input`, `--ring` | `border`, `border_strong`, `focus` |
+| `--chart-1` to `--chart-5` | `primary`, `accent`, `accent2`, `info`, `success` |
+
+### Design tokens
+
+Style Dictionary, Tokens Studio and other tools that read DTCG can use the token files. Each colour carries its colour space, its components and a hex fallback.
+
+```json
+{ "color": { "$type": "color", "primary": { "$value": { "colorSpace": "srgb", "components": [0.760784, 0.231373, 0.117647], "hex": "#c23b1e" } } } }
+```
+
+### ArtUI
+
+Apply a palette through the theme engine. ArtUI keeps the palette exact in its own mode, and for the other mode it uses the paired palette when one is listed, or derives it from the primary and accent.
+
+```tsx check
+import { ThemeRoot, Button, partnerOf, getPalette, withPalette } from '@tarunno/artui';
+
+const theme = withPalette({ style: 'clean-minimal' }, 'cloud-dancer-persimmon');
+const palette = getPalette('cloud-dancer-persimmon');
+
+// 'pair' when the palette has a listed partner for the other mode, 'derived' otherwise.
+export const otherMode = palette ? partnerOf(palette).how : undefined;
+
+export const Page = () => (
+  <ThemeRoot theme={theme} mode="system">
+    <Button>Continue</Button>
+  </ThemeRoot>
+);
+```
+
+ArtUI also exports `PALETTES`, the same data, with `PalettePicker` and `PaletteSwatches` components. The package's tests check that the two stay in step.
+
+## Modes and groups
+
+Each palette is exact in its own mode, `light` or `dark`. A dark palette is a redesign of its light partner, not an inversion, so choose the pair that fits instead of flipping one. Palettes are grouped as Top 2026, Elegant, Minimal White, Vibrant, Dark Premium, Industry and Bangladesh. The group slugs are `top-2026`, `elegant`, `minimal-white`, `vibrant`, `dark-premium`, `industry` and `bangladesh`.
+
+Use colour for jobs. Primary is for the main action, links and the current or selected state. Accent is for highlights and data. Everything else is neutral. The package also ships `COLOR-PALETTES-AI-INSTRUCTIONS.md`, a guide to choosing and applying a palette for people and for AI agents. Import it as `@tarunno/artui-palettes/instructions`.
+
+## Licence
+
+MIT. The package carries both copyright lines, ArtUI authors and Articon contributors. Keep the notice when you copy the files. See [/license](/license). Tailwind CSS and shadcn/ui are named only to say which format a file uses. This package is not affiliated with or endorsed by them.

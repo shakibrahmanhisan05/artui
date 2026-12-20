@@ -9,16 +9,27 @@
     "./search": "./src/search.ts",
     "./categories": "./src/categories.ts",
     "./types": "./src/types.ts",
+    "./names": "./src/names.ts",
+    "./install": "./src/install.ts",
+    "./icon-code": "./src/icon-code.ts",
+    "./theme": "./src/theme.ts",
+    "./theme-state": "./src/theme-state.ts",
+    "./design-rules": "./src/design-rules.ts",
     "./out/*": "./out/*",
-    "./names": "./src/names.ts"
+    "./readmes": "./src/readmes.ts",
+    "./licences": "./src/licences.ts",
+    "./integrations": "./src/integrations.ts",
+    "./draw": "./src/draw.ts"
   },
   "scripts": {
     "build": "tsx src/build.ts",
+    "draw:build": "tsx src/draw-build.ts",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit -p ."
+    "typecheck": "tsc --noEmit -p .",
+    "readmes": "tsx src/readmes.ts"
   },
   "devDependencies": {
-    "@tarunno/artui": "workspace:*",
+    "@resvg/resvg-js": "2.6.2",
     "@tarunno/artui-palettes": "workspace:*",
     "@types/node": "^26.6.12",
     "tsx": "^4.23.16",
@@ -26,6 +37,7 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
-    "@tarunno/articon": "workspace:*"
+    "@tarunno/articon": "workspace:*",
+    "@tarunno/artui": "workspace:*"
   }
 }

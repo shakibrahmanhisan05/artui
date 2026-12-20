@@ -1,0 +1,157 @@
+---
+title: Components
+description: Install ArtUI components from npm, as copied source or with shadcn. Covers the CSS family files, ThemeProvider, presets and aliases, and what each status means.
+order: 3
+---
+
+## Install
+
+There are three routes. They give you the same components, so pick the one that fits how you work.
+
+### The npm package
+
+{/* install:npmArtui */}
+```sh
+npm i @tarunno/artui
+```
+{/* /install */}
+
+React and React DOM 18.3 or later are peer dependencies. `@tarunno/articon` is an optional peer: install it if you want animated icons in the icon slots. Imports are tree-shakeable, so you only ship what you use.
+
+### Copy the source with the CLI
+
+{/* install:cliAddButton */}
+```sh
+npx @tarunno/artui-cli add button
+```
+{/* /install */}
+
+The CLI copies the component, the shared core it needs and the stylesheets into `src/components/artui`. Then it prints the import lines. This is a dry run for `button`, trimmed:
+
+```text
+~ src/components/artui/components/buttons.tsx (dry run)
+~ src/components/artui/core/theme/resolve.ts (dry run)
+~ src/components/artui/react/theme-root.tsx (dry run)
+~ src/components/artui/styles/base.css (dry run)
+~ src/components/artui/styles/controls.css (dry run)
+
+Import (paths from src/):
+  import { Button } from './components/artui/components/buttons';
+Add the styles once, in your app entry:
+  import './components/artui/styles/base.css';
+  import './components/artui/styles/controls.css';
+```
+
+Files you have changed are kept and reported as yours. Add `--overwrite` to replace them, `--dry-run` to preview, and `--dir <path>` to copy somewhere else. Aliases resolve to their target: `add Autocomplete` adds `Combobox`. All flags are in [CLI](/docs/cli).
+
+### The shadcn CLI
+
+{/* install:shadcnButton */}
+```sh
+npx shadcn@latest add https://artui.tarunno.tech/r/button.json
+```
+{/* /install */}
+
+Each item is a registry entry that lists its files, the shared core and the stylesheets it depends on. The files target `components/artui/`. Each component page has its install lines. Try [Button](/components/button).
+
+## Using a component
+
+```tsx check
+import { Button, IconButton } from '@tarunno/artui';
+import '@tarunno/artui/styles/base.css';
+import '@tarunno/artui/styles/controls.css';
+import { Bell, Search } from '@tarunno/articon/react';
+
+export const Actions = () => (
+  <>
+    <IconButton label="Search" icon={<Search animate="hover" />} />
+    <Button icon={Bell} iconAnimate="hover">
+      Notify me
+    </Button>
+  </>
+);
+```
+
+An icon slot such as `icon` takes an Articon component type, any React element, or nothing. With a component type, ArtUI sets the size, hides the icon from screen readers, and silences the icon's own sound so one press makes one sound. An element is rendered exactly as you wrote it. Icon-only controls require a `label`, and it becomes the accessible name.
+
+## The CSS family files
+
+The stylesheet is split by component family. You can load it all, or only the families you use.
+
+| Import | What it is |
+|---|---|
+| `@tarunno/artui/styles.css` | Every family, in order. |
+| `@tarunno/artui/styles.min.css` | The same, minified. |
+| `@tarunno/artui/styles/<family>.css` | One family. |
+
+The family files are `base`, `controls`, `pickers`, `nav`, `surfaces`, `feedback`, `overlays`, `data`, `charts`, `content`, `media`, `domain` and `more`. `base` holds the tokens and shared rules, and every component needs it. A component page lists the files it needs. `Button` needs `base` and `controls`.
+
+The CSS is written in cascade layers: `artui.base`, `artui.components` and `artui.recipes`. Your own unlayered CSS always wins, so you can restyle any component without raising specificity. Every colour, radius, size and duration comes from an `--aui-*` custom property, set by the theme.
+
+## ThemeProvider
+
+`ThemeRoot` and `ThemeProvider` are the same component. `ThemeProvider` is the alias to use if you prefer provider naming. It applies one theme to a bounded part of the page.
+
+```tsx check
+import { useState } from 'react';
+import { Button, ThemeProvider, withPalette, type Mode } from '@tarunno/artui';
+
+const theme = withPalette({ style: 'editorial' }, 'jamdani-ivory-indigo');
+
+export function Shell() {
+  const [mode, setMode] = useState<Mode>('system');
+  return (
+    <ThemeProvider theme={theme} mode={mode}>
+      <Button variant="outline" onClick={() => setMode(mode === 'dark' ? 'light' : 'dark')}>
+        Switch mode
+      </Button>
+    </ThemeProvider>
+  );
+}
+```
+
+| Prop | Meaning |
+|---|---|
+| `theme` | A `ThemeConfig`. Required. See [theming](/docs/theming). |
+| `mode` | Overrides the theme's mode at runtime: `'light'`, `'dark'` or `'system'`. |
+| anything else | Passes to the wrapper `div`. |
+
+What it does for the subtree:
+
+- Emits the theme as a scoped `style` element, which renders on the server. There is no flash and no hydration mismatch. In `system` mode the dark colours sit inside `prefers-color-scheme: dark`.
+- Sets the `data-aui-*` attributes that let recipe CSS change structure without touching colour.
+- Hosts the overlay layer, so dialogs and menus keep the theme tokens, and a polite and an assertive live region.
+- Nests. A dark promo band inside a light page is another root with its own theme.
+
+Inside a root, `useTheme()` returns the theme context. It returns `null` outside one.
+
+## Presets and aliases
+
+The catalogue has three kinds of names.
+
+| Kind | What it is | Example |
+|---|---|---|
+| Component | Its own markup, behaviour and styles. | `Button` |
+| Preset | A named configuration of another component. Its page says "Preset of" and the base name. | `PromoBar` is `NoticeBar` with the accent tone and a Promotion label. |
+| Alias | Another name for an existing component, for people who search by a different word. | `Autocomplete` is `Combobox`. |
+
+You can import any of them from `@tarunno/artui`. Presets and aliases add no code of their own: copying one with the CLI or shadcn copies the component it points to. An alias page on the site redirects to its target.
+
+## Status meanings
+
+Every component page and the [components index](/components) show a status badge.
+
+| Status | Meaning |
+|---|---|
+| Implemented | It renders, hydrates on the server and passes the axe accessibility check. It has no behaviour tests of its own yet. |
+| Tested | Its keyboard and ARIA behaviour tests pass in CI. |
+| Documented | Tested, and it also has a page in the component gallery. |
+
+A preset or an alias counts as tested when the component it points to is. The statuses come from the registry.
+
+## Find and read components
+
+- Search and filter on [/components](/components).
+- Each component page lists props with types and defaults, states, keyboard behaviour, ARIA, motion with its reduced-motion behaviour, and sound.
+- The same data is machine-readable: `@tarunno/artui/docs/<Name>.json`, and `@tarunno/artui/registry` for the full catalogue.
+- From a terminal, `npx @tarunno/artui-cli search "date picker"`. From an agent, the `search_components` and `get_component` tools in [MCP](/docs/mcp).
