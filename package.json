@@ -22,7 +22,8 @@
     "test:convex": "vitest run",
     "budgets": "node scripts/check-budgets.mjs",
     "docs:check": "node scripts/check-doc-snippets.mjs",
-    "links:check": "node scripts/check-links.mjs"
+    "links:check": "node scripts/check-links.mjs",
+    "css:check": "node scripts/check-css-layers.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

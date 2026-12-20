@@ -103,6 +103,28 @@ test('tools, limits and endpoint facts come from the shared constants (AC-S17-3)
   await expectAxeClean(page);
 });
 
+test('layout: no sideways scroll; code blocks styled; the header CTA keeps its contrast (ADR-03 layer order)', async ({ page }) => {
+  for (const path of ['/agents', '/docs/getting-started']) {
+    await page.goto(path);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), path).toBeLessThanOrEqual(0);
+  }
+  await page.goto('/agents');
+  const code = page.locator('.aui-code').first();
+  expect(await code.evaluate((el) => getComputedStyle(el).borderStyle)).not.toBe('none'); // content.css loaded
+  const cta = page.locator('header .aui-btn').filter({ hasText: /agent/i }).first();
+  if (await cta.isVisible()) {
+    const ratio = await cta.evaluate((el) => {
+      const lum = (c: string) => {
+        const [r, g, b] = (c.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number).map((v) => v / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+        return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+      };
+      const [a, b] = [lum(getComputedStyle(el).color), lum(getComputedStyle(el).backgroundColor)];
+      return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    });
+    expect(ratio, 'header CTA text contrast').toBeGreaterThanOrEqual(4.5);
+  }
+});
+
 test('llms.txt and llms-full.txt: plain UTF-8, registry version on line 1, size limits (AC-S42-1, AC-S42-2)', async ({ request }) => {
   for (const [file, max] of [['/llms.txt', 10 * 1024], ['/llms-full.txt', 2 * 1024 * 1024]] as const) {
     const res = await request.get(file);

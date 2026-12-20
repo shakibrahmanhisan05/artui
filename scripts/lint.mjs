@@ -20,4 +20,29 @@ if (bad.length) {
   console.error(`::error::Hex colour in site CSS (use --aui-* tokens):\n${bad.join('\n')}`);
   process.exit(1);
 }
-console.log('lint: OK (no hex colours in site CSS)');
+
+// site.css: every class rule sits inside `@layer site` (ADR-03 layer order). A rule appended after the layer's
+// closing brace can land in a trailing @media block and silently apply only there (PHASE 8: /agents, /docs and
+// /draw were unstyled unless reduced motion was on).
+const SITE_CSS = join(ROOT, 'styles/site.css');
+const site = readFileSync(SITE_CSS, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+const outside = [];
+let depth = 0;
+let start = 0;
+let prev = 0; // end of the previous top-level statement or block
+for (let i = 0; i < site.length; i++) {
+  const c = site[i];
+  if (c === ';' && depth === 0) prev = i + 1;
+  if (c === '{' && depth++ === 0) start = i;
+  if (c === '}' && --depth === 0) {
+    const head = site.slice(prev, start).trim();
+    if (head !== '@layer site' && /(^|[\s,{}])\.[a-z]/i.test(site.slice(start, i))) outside.push(head);
+    prev = i + 1;
+  }
+}
+if (depth !== 0) outside.push(`unbalanced braces (depth ${depth} at end of file)`);
+if (outside.length) {
+  console.error(`::error::${SITE_CSS}: class rules outside @layer site:\n  ${outside.join('\n  ')}`);
+  process.exit(1);
+}
+console.log('lint: OK (no hex colours in site CSS; site.css classes inside @layer site)');

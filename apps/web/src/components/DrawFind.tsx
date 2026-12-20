@@ -27,6 +27,7 @@ type Status = 'loading' | 'ready' | 'features' | 'worker';
 type SearchFn = (q: string, o: { limit: number }) => { name: string }[];
 
 const SPACE = 480;
+const MAX_BITMAP = 2048;
 const WIDTH = { thin: 4, bold: 10 } as const;
 const THROTTLE_MS = 150;
 const WEAK = 35;
@@ -94,7 +95,9 @@ function Draw({ s }: { s: DrawStrings }) {
   useEffect(() => {
     const c = canvas.current!;
     const fit = () => {
-      const side = Math.round(c.getBoundingClientRect().width * (window.devicePixelRatio || 1));
+      // The bitmap fills the content box; capped so a missing stylesheet can't feed a resize loop (each pass at
+      // DPR > 1 would grow the canvas).
+      const side = Math.min(MAX_BITMAP, Math.round(c.clientWidth * (window.devicePixelRatio || 1)));
       if (side > 0 && c.width !== side) { c.width = side; c.height = side; }
       paintRef.current();
     };
@@ -220,8 +223,10 @@ function Draw({ s }: { s: DrawStrings }) {
   }, []);
 
   const at = (e: { clientX: number; clientY: number }): Pt => {
-    const r = canvas.current!.getBoundingClientRect();
-    return [Math.round(((e.clientX - r.left) * SPACE * 10) / r.width) / 10, Math.round(((e.clientY - r.top) * SPACE * 10) / r.height) / 10];
+    const c = canvas.current!;
+    const r = c.getBoundingClientRect();
+    const [x0, y0] = [r.left + c.clientLeft, r.top + c.clientTop]; // content box: the border is not drawing area
+    return [Math.round(((e.clientX - x0) * SPACE * 10) / c.clientWidth) / 10, Math.round(((e.clientY - y0) * SPACE * 10) / c.clientHeight) / 10];
   };
   const onDown = (e: ReactPointerEvent<HTMLCanvasElement>) => {
     if (active.current !== null || (e.pointerType === 'mouse' && e.button !== 0)) return;

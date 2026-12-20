@@ -6,6 +6,7 @@ import { TOOL_EXAMPLES } from 'mcp-core/examples';
 import { TOOLS } from 'mcp-core/tools';
 import { AGENT_CLIENTS, INSTALL, MCP_RATE_PER_MIN } from 'registry/install';
 import Base from '../layouts/Base.astro';
+import '@tarunno/artui/styles/content.css'; // CodeBlock (install commands, tool examples)
 import AgentsInstall, { TrackedCode, type Block, type ClientPanel } from '../components/AgentsInstall.tsx';
 import { t, type Key } from '../i18n/index.ts';
 import { meta } from '../lib/registry.ts';

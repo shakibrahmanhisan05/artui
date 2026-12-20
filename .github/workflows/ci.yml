@@ -52,6 +52,9 @@ jobs:
       - name: Links (every internal link and #fragment in dist resolves; S-18)
         run: pnpm links:check
 
+      - name: CSS layer order (every page declares artui.base → components → recipes → site; ADR-03)
+        run: pnpm css:check
+
       - name: Docs snippets (every `tsx check` block in /docs compiles; S-18)
         run: pnpm docs:check
 

@@ -363,12 +363,6 @@
   .home-hero { padding-block: 56px; }
   @media (min-width: 1024px) { .home-hero { padding-block: 96px; } }
   .home-hero p { max-width: 60ch; }
-}
-
-/* View Transitions (S-01); off in reduced motion. */
-@view-transition { navigation: auto; }
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0s !important; }
 
   /* Phase 8 — /agents (S-17) */
   .agents-head { padding-block: var(--aui-s-8) var(--aui-s-5); }
@@ -498,4 +492,11 @@
   @media (max-width: 1023px) {
     .docs-nav__list, .docs-toc { display: none; }
   }
+}
+
+
+/* View Transitions (S-01); off in reduced motion. */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0s !important; }
 }

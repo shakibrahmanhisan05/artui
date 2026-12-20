@@ -37,6 +37,9 @@ test('AC-S06-1: a circle with a vertical line finds the clock / circle / target 
   await expect(page.locator('.draw-results [aria-live="polite"]')).toHaveText(new RegExp(`^12 matches, top: ${names[0]}$`));
   await expect(page.locator('.draw-tile__match').first()).toHaveText(/^\d{1,3}% match$/);
   await expect(page.locator('.draw-tile').first()).toHaveAttribute('href', `/icons/${names[0]}`);
+  // Layout (site.css loaded inside @layer site): the canvas stays ≤ 480 px and nothing scrolls sideways.
+  expect((await page.locator('.draw-canvas').boundingBox())!.width).toBeLessThanOrEqual(480);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
   const timing = await page.evaluate(() => ({
     match: performance.getEntriesByName('draw-match').map((e) => e.duration),
     main: performance.getEntriesByName('draw-main').map((e) => e.duration),
