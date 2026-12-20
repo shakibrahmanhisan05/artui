@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { searchIcons } from '../src/search.ts';
+import { kebab } from '../src/names.ts';
 import type { IconRecord, RegistryMeta } from '../src/types.ts';
 
 const PKG = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -43,5 +44,80 @@ describe('registry build', () => {
     const inCat = searchIcons('bell', icons, { category: 'communication', limit: 50 });
     expect(inCat.every((h) => h.record.categories.includes('communication' as IconRecord['categories'][number]))).toBe(true);
     expect(searchIcons('bell', icons, { limit: 99 }).length).toBeLessThanOrEqual(50);
+  });
+});
+
+// ── Phase 7: components and palettes (S-34, AC-S07-1, AC-S08-2, AC-S10-1, AC-S11-1/2) ──
+describe('components and palettes', () => {
+  const ARTUI_DOCS = path.resolve(PKG, '../artui/dist/docs');
+  const read = <T,>(rel: string): T => JSON.parse(readFileSync(path.join(OUT, rel), 'utf8')) as T;
+  type C = { name: string; slug: string; kind: string; catalogue?: boolean; categorySlug: string; presetOf?: string };
+
+  it('component counts come from the ArtUI docs index (AC-S07-1, AC-S34-3)', () => {
+    const idx = JSON.parse(readFileSync(path.join(ARTUI_DOCS, 'index.json'), 'utf8'));
+    const m = meta().counts;
+    expect(m.components).toBe(idx.items.length);
+    expect(m.presets).toBe(idx.items.filter((i: { kind: string }) => i.kind === 'preset').length);
+    expect(m.componentPages).toBe(idx.items.length + idx.implementations.length);
+    expect(m.aliases).toBe(Object.keys(JSON.parse(readFileSync(path.join(ARTUI_DOCS, 'aliases.json'), 'utf8'))).length);
+    const index = read<C[]>('components/index.json');
+    expect(index.length).toBe(m.componentPages);
+    expect(index.filter((c) => c.catalogue !== false).length).toBe(m.components);
+    const cats = read<{ slug: string; count: number }[]>('components/categories.json');
+    expect(cats.reduce((n, c) => n + c.count, 0)).toBe(m.components);
+  });
+
+  it('slugs follow PX-059 and are unique across items and aliases', () => {
+    const index = read<C[]>('components/index.json');
+    const aliases = read<Record<string, string>>('components/aliases.json');
+    const slugs = [...index.map((c) => c.slug), ...Object.keys(aliases).map(kebab)];
+    expect(new Set(slugs).size).toBe(slugs.length);
+    expect(kebab('DatePicker')).toBe('date-picker');
+    expect(kebab('CODNotice')).toBe('cod-notice');
+    expect(aliases.ImageGallery).toBe('MasonryGallery');
+    for (const target of Object.values(aliases)) expect(index.some((c) => c.name === target)).toBe(true);
+  });
+
+  it('every component detail carries its docs JSON unchanged and a shadcn item (AC-S08-2)', () => {
+    const index = read<C[]>('components/index.json');
+    for (const c of index) {
+      const d = read<{ docsJson: unknown; install: { shadcn: string } }>(`components/${c.name}.json`);
+      const src = readdirSync(ARTUI_DOCS).includes(`${c.name}.json`) ? JSON.parse(readFileSync(path.join(ARTUI_DOCS, `${c.name}.json`), 'utf8')) : null;
+      expect(d.docsJson).toEqual(src);
+      expect(d.install.shadcn).toBe(`npx shadcn@latest add https://artui.tarunno.tech/r/${c.slug}.json`);
+      expect(readdirSync(path.join(OUT, 'r')).includes(`${c.slug}.json`)).toBe(true);
+      if (c.kind === 'preset') expect(c.presetOf).toBeTruthy();
+    }
+  });
+
+  it('68 palettes in groups, exports byte-equal to the palettes package (AC-S10-1, AC-S11-1)', () => {
+    const pal = read<{ slug: string; group: string; exports: Record<string, string> }[]>('palettes/index.json');
+    const src = JSON.parse(readFileSync(path.resolve(PKG, '../palettes/palettes.json'), 'utf8'));
+    expect(pal.length).toBe(src.length);
+    expect(meta().counts.palettes).toBe(src.length);
+    const groups = read<{ slug: string; count: number }[]>('palettes/groups.json');
+    expect(groups.reduce((n, g) => n + g.count, 0)).toBe(src.length);
+    for (const p of pal) {
+      const d = read<{ exportText: Record<string, string>; similar: string[] }>(`palettes/${p.slug}.json`);
+      for (const [k, rel] of Object.entries(p.exports)) expect(d.exportText[k]).toBe(readFileSync(path.resolve(PKG, '../palettes', rel), 'utf8'));
+      expect(d.similar.length).toBe(4);
+    }
+  });
+
+  it('contrast values in the data match a WCAG recomputation within 0.05 (AC-S11-2)', () => {
+    const lum = (hex: string) => {
+      const n = parseInt(hex.slice(1), 16);
+      const ch = [n >> 16, (n >> 8) & 255, n & 255].map((v) => { const c = v / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; });
+      return 0.2126 * ch[0]! + 0.7152 * ch[1]! + 0.0722 * ch[2]!;
+    };
+    const ratio = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x! + 0.05) / (y! + 0.05); };
+    const pal = read<{ slug: string; colors: Record<string, string>; contrast: Record<string, number> }[]>('palettes/index.json');
+    const off: string[] = [];
+    for (const p of pal) {
+      const c = p.colors;
+      const want = { text_on_bg: ratio(c.text!, c.bg!), muted_on_bg: ratio(c.muted!, c.bg!), primary_on_bg: ratio(c.primary!, c.bg!), on_primary: ratio(c.on_primary!, c.primary!) };
+      for (const [k, v] of Object.entries(want)) if (Math.abs(v - p.contrast[k]!) > 0.05) off.push(`${p.slug}.${k}: data ${p.contrast[k]} vs ${v.toFixed(2)}`);
+    }
+    expect(off).toEqual([]);
   });
 });

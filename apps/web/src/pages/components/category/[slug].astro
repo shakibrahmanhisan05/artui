@@ -1,0 +1,52 @@
+---
+// S-09 Component category: S-07 filtered to one category, intro, breadcrumbs, related categories; unique metadata (AC-S09-1).
+import { Breadcrumbs } from '@tarunno/artui';
+import Base from '../../../layouts/Base.astro';
+import '@tarunno/artui/styles/surfaces.css';
+import ComponentCards from '../../../components/site/ComponentCards.astro';
+import ComponentFilters from '../../../components/ComponentFilters.tsx';
+import { t } from '../../../i18n/index.ts';
+import { BRAND_NAME } from '../../../config/site.ts';
+import { componentCategories, components } from '../../../lib/registry.ts';
+
+export function getStaticPaths() {
+  return componentCategories().map((c) => ({ params: { slug: c.slug } }));
+}
+const { slug } = Astro.params as { slug: string };
+const cats = componentCategories();
+const i = cats.findIndex((c) => c.slug === slug);
+const cat = cats[i]!;
+const items = components().filter((c) => c.categorySlug === slug);
+const category = cat.title.charAt(0).toLowerCase() + cat.title.slice(1);
+const intro = t('compcat.intro', { count: items.length, category });
+// Related categories: the neighbours in catalogue order (no invented relation data).
+const related = [cats[i - 1], cats[i + 1], cats[i + 2]].filter((c): c is NonNullable<typeof c> => !!c && c.slug !== slug).slice(0, 3);
+const s = {
+  search: t('comps.search.placeholder'), kindLabel: t('comps.kind.label'), all: t('comps.kind.all'), components: t('comps.kind.components'),
+  presets: t('comps.kind.presets'), tested: t('comps.tested.only'), filters: t('comps.filters'), results: t('comps.results'),
+  empty: t('comps.empty'), request: t('comps.empty.request'),
+};
+---
+<Base title={t('seo.title.compcat', { category: cat.title })} description={t('seo.desc.compcat', { count: items.length, category }).slice(0, 155)} current="components">
+  <div class="site-container">
+    <div class="crumbs-wrap">
+      <Breadcrumbs label={t('shell.breadcrumb')} items={[{ label: BRAND_NAME, href: '/' }, { label: t('comps.h1'), href: '/components' }, { label: cat.title }]} />
+    </div>
+    <header class="icons-head">
+      <h1>{cat.title}</h1>
+      <p class="muted">{intro}</p>
+    </header>
+    <ComponentFilters client:idle s={s} />
+    <div class="icons-empty" id="comps-empty" hidden>
+      <p data-empty-text></p>
+      <p><a data-empty-request href="/requests?type=component">{t('comps.empty.request')}</a></p>
+    </div>
+    <ComponentCards categories={[cat]} items={items} linkCategory={false} />
+    <section class="section" aria-labelledby="related-cats">
+      <h2 id="related-cats">{t('compcat.related')}</h2>
+      <ul class="chip-list" role="list">
+        {related.map((c) => <li><a class="aui-link" href={`/components/category/${c.slug}`}>{c.title}</a> <span class="muted tabular">{c.count}</span></li>)}
+      </ul>
+    </section>
+  </div>
+</Base>

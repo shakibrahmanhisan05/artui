@@ -1,0 +1,34 @@
+---
+// S-10/S-12 palette cards. Static links; "Try on this site" is handled by PaletteTry (delegated, no island).
+import { Button, StatusBadge } from '@tarunno/artui';
+import { t } from '../../i18n/index.ts';
+import { ratioText, STRIP, wcagLevel } from '../../lib/palette-ui.ts';
+import type { PaletteGroup, PaletteRecord } from 'registry/types';
+
+interface Props { items: PaletteRecord[]; groups: PaletteGroup[]; headingLevel?: 2 | 3 }
+const { items, groups, headingLevel = 2 } = Astro.props;
+const H = `h${headingLevel}` as 'h2' | 'h3';
+const groupTitle = new Map(groups.map((g) => [g.slug, g.title]));
+---
+<ul class="pal-grid" role="list">
+  {items.map((p) => {
+    const ratio = p.contrast.text_on_bg;
+    const level = wcagLevel(ratio);
+    return (
+      <li class="pal-card" data-pal data-mode={p.mode} data-group={p.group}>
+        <a class="pal-card__link" href={`/palettes/${p.slug}`}>
+          <span class="pal-strip" aria-hidden="true">
+            {STRIP.map((role) => <span style={`background:${p.colors[role]}`}></span>)}
+          </span>
+          <H class="pal-card__name">{p.name}</H>
+        </a>
+        <p class="pal-card__meta muted">{groupTitle.get(p.group)} · {p.mode === 'dark' ? t('pal.mode.dark') : t('pal.mode.light')}</p>
+        <p class="pal-card__best">{t('pal.bestfor', { bestFor: p.best_for })}</p>
+        <div class="pal-card__foot">
+          <StatusBadge size="sm" status={level ? 'success' : 'warning'}>{level ? `${level} ${ratioText(ratio)}` : ratioText(ratio)}</StatusBadge>
+          <Button size="sm" variant="outline" tone="neutral" data-try={p.slug} data-name={p.name}>{t('pal.try')}</Button>
+        </div>
+      </li>
+    );
+  })}
+</ul>

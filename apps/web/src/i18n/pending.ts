@@ -22,4 +22,84 @@ export const pending = {
   'shell.footer.requests': 'Requests',
   'shell.footer.privacy': 'Privacy',
   'shell.footer.licence': 'Licence',
+  // Phase 7 (S-07…S-16): UI text named in the specs' prose or layout lines with no copy-table key ⟦ASK: copy_keys_missing⟧.
+  'comps.filters': 'Filters', // S-07 @390 "Filters" BottomSheet
+  'comps.kind.label': 'Show', // a11y label of the kind SegmentedControl
+  'comps.results': '{n} shown', // live result count
+  'comps.categories': 'Categories', // category rail label
+  'compcat.intro': '{count} {category}, each themed by one config and ready to copy, install or hand to your agent.', // S-09 prose
+  'compcat.related': 'Related categories', // S-09 prose
+  'comp.props.description': 'Description',
+  'comp.props.fixed': 'Fixed by this preset: {value}',
+  'comp.yes': 'Yes',
+  'comp.no': 'No',
+  'comp.notifications': 'Notifications',
+  'comp.sound.silent': 'Plays no sound.',
+  'comp.agent': 'Ask your agent: "Use the ArtUI component {Name} (get_component name={name})."', // S-08 install, exact
+  'comp.agent.link': 'Set up your agent', // link to /agents
+  'comp.install.agent': 'Agent',
+  'comp.states.note': 'States this component supports:', // interim for the States playground ⟦ASK: component_states_playground⟧
+  'comp.demo.frame': 'Live demo: {Name}', // iframe title
+  'pal.empty': 'No {mode} palettes in this group.', // S-10 states, exact
+  'pal.group.label': 'Group',
+  'pal.mode.label': 'Mode',
+  'pal.mode.all': 'All',
+  'palgroup.h1': '{group} palettes', // S-12, exact
+  'palgroup.intro': '{count} palettes in the {group} group, each with contrast numbers and ready-to-copy tokens.', // S-12, exact
+  'pald.role': 'Role',
+  'pald.pairing': 'Preview its pair',
+  'pald.pairing.own': 'This palette',
+  'pald.preview.frame': 'Preview of {name}',
+  'palgroup.intro.bn': '{group} গ্রুপে {count}টি প্যালেট, প্রতিটির কনট্রাস্ট সংখ্যা আর কপি-রেডি টোকেনসহ।', // S-12, exact (Bangladesh group shows it first)
+  'pal.groups': 'Palette groups',
+  // Palette preview composition (S-11 "a fixed composition"): neutral sample UI text, not claims about ArtUI.
+  'pald.sample.brand': 'Studio',
+  'pald.sample.nav1': 'Work',
+  'pald.sample.nav2': 'About',
+  'pald.sample.nav3': 'Contact',
+  'pald.sample.cta': 'Get started',
+  'pald.sample.hero': 'A calm place to start',
+  'pald.sample.lead': 'Every colour on this page comes from one palette.',
+  'pald.sample.plan': 'Starter',
+  'pald.sample.price': 'Free',
+  'pald.sample.f1': 'One project',
+  'pald.sample.f2': 'Email support',
+  'pald.sample.f3': 'Community access',
+  'pald.sample.field': 'Email address',
+  'pald.sample.hint': 'We never share it.',
+  'pald.sample.success': 'Saved',
+  'pald.sample.warning': 'Check your details',
+  'pald.sample.danger': 'Payment failed',
+  'pald.sample.info': 'New version available',
+  'pald.sample.table': 'Recent orders',
+  'pald.sample.order': 'Order',
+  'pald.sample.customer': 'Customer',
+  'pald.sample.status': 'Status',
+  'pald.sample.toast': 'Changes saved',
+  'pald.sample.toast.body': 'Your profile is up to date.',
+  'pald.hex': 'Hex',
+  'pald.pair': 'Pair',
+  'pald.ratio': 'Ratio',
+  'pald.level': 'Level',
+  'pald.contrast.text_on_bg': 'Text on background',
+  'pald.contrast.muted_on_bg': 'Muted text on background',
+  'pald.contrast.primary_on_bg': 'Primary on background',
+  'pald.contrast.on_primary': 'Text on primary',
+  'pald.large': 'large text only',
+  'pald.export.css': 'CSS variables',
+  'pald.export.tailwind': 'Tailwind v4 @theme',
+  'pald.export.shadcn': 'shadcn variables',
+  'pald.export.tokens': 'Design Tokens JSON',
+  'pald.export.themeconfig': 'ArtUI ThemeConfig',
+  'pald.export.json': 'Raw JSON',
+  'lab.controls': 'Theme controls', // S-16 @390 BottomSheet title / panel label
+  'lab.frame': 'Component sheet preview', // iframe title
+  'lab.export': 'Export', // S-16 bottom bar group label
+  'lab.site.body': 'Your theme now styles this site. Open any page to see it; "Back to the ArtUI theme" undoes it.', // S-16 "This site" target, interim ⟦ASK: copy_keys_missing⟧
+  'seo.title.component': '{Name} — React component · ArtUI', // S-36 table
+  'seo.title.compcat': '{category} — React components · ArtUI', // S-36 table
+  'seo.title.palette': '{name} colour palette — CSS, Tailwind & tokens · ArtUI', // S-36 table
+  'seo.desc.component': '{description} Accessible, themeable, with copy-paste source and shadcn install.', // S-36 table
+  'seo.desc.compcat': '{count} accessible {category} for React, themed by one config. Copy, install or use via MCP.', // S-36 table
+  'seo.desc.palette': '{vibe}. {mode} palette for {bestFor}. Contrast {ratio}:1. Copy as CSS, Tailwind or JSON.', // S-36 table
 } as const;

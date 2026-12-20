@@ -1,0 +1,153 @@
+---
+// S-11 Palette detail. Colours, contrast and exports come straight from the registry (palettes package output);
+// contrast numbers are the data values (AC-S11-2), exports are byte-equal (AC-S11-1).
+import { Breadcrumbs, Button, Tag } from '@tarunno/artui';
+import { getPalette, partnerOf } from '@tarunno/artui';
+import Base from '../../layouts/Base.astro';
+import PaletteCards from '../../components/site/PaletteCards.astro';
+import PaletteTry from '../../components/site/PaletteTry.astro';
+import PaletteExport from '../../components/PaletteExport.tsx';
+import { t } from '../../i18n/index.ts';
+import { ratioText, wcagLevel } from '../../lib/palette-ui.ts';
+import { palette, paletteGroups, palettes } from '../../lib/registry.ts';
+import { PALETTE_ROLES } from 'registry/types';
+
+export function getStaticPaths() {
+  return palettes().map((p) => ({ params: { slug: p.slug } }));
+}
+const { slug } = Astro.params as { slug: string };
+const p = palette(slug);
+const groups = paletteGroups();
+const group = groups.find((g) => g.slug === p.group)!;
+const all = palettes();
+const similar = p.similar.map((s) => all.find((x) => x.slug === s)!).filter(Boolean);
+const partner = partnerOf(getPalette(slug)!).palette;
+const modeLabel = (m: string) => (m === 'dark' ? t('pal.mode.dark') : t('pal.mode.light'));
+const contrastRows = [
+  ['text_on_bg', t('pald.contrast.text_on_bg')],
+  ['muted_on_bg', t('pald.contrast.muted_on_bg')],
+  ['primary_on_bg', t('pald.contrast.primary_on_bg')],
+  ['on_primary', t('pald.contrast.on_primary')],
+] as const;
+const files = [
+  { id: 'css', file: `${slug}.css`, lang: 'css' },
+  { id: 'tailwind', file: `${slug}.tailwind.css`, lang: 'css' },
+  { id: 'shadcn', file: `${slug}.shadcn.css`, lang: 'css' },
+  { id: 'tokens', file: `${slug}.tokens.json`, lang: 'json' },
+  { id: 'themeconfig', file: `${slug}.themeconfig.ts`, lang: 'ts' },
+  { id: 'json', file: `${slug}.json`, lang: 'json' },
+].map((f) => ({ ...f, text: p.exportText[f.id as keyof typeof p.exportText] }));
+const exportStrings = {
+  label: t('pald.export'), zip: t('pald.export.zip'), fail: t('common.copy.fail'), notifications: t('comp.notifications'),
+  tabs: { css: t('pald.export.css'), tailwind: t('pald.export.tailwind'), shadcn: t('pald.export.shadcn'), tokens: t('pald.export.tokens'), themeconfig: t('pald.export.themeconfig'), json: t('pald.export.json') },
+};
+const ratio = p.contrast.text_on_bg;
+const desc = t('seo.desc.palette', { vibe: p.vibe, mode: modeLabel(p.mode), bestFor: p.best_for.toLowerCase(), ratio: ratio.toFixed(1) }).slice(0, 160);
+---
+<Base title={t('seo.title.palette', { name: p.name })} description={desc} current="palettes">
+  <div class="site-container">
+    <div class="crumbs-wrap">
+      <Breadcrumbs label={t('shell.breadcrumb')} items={[{ label: t('pal.h1'), href: '/palettes' }, { label: group.title, href: `/palettes/group/${group.slug}` }, { label: p.name }]} />
+    </div>
+    <header class="comp-head">
+      <h1>{p.name}</h1>
+      <p class="comp-head__desc">{p.vibe}</p>
+      <div class="comp-head__badges">
+        <Tag href={`/palettes/group/${group.slug}`}>{group.title}</Tag>
+        <Tag>{modeLabel(p.mode)}</Tag>
+      </div>
+      <p>{t('pal.bestfor', { bestFor: p.best_for })}</p>
+      <div class="comp-head__badges">
+        <Button data-try={p.slug} data-name={p.name}>{t('pal.try')}</Button>
+        <Button variant="outline" tone="neutral" href={`/theme-lab?palette=${p.slug}`}>{t('pald.themelab')}</Button>
+        <button type="button" class="aui-link pal-reset" data-try-reset hidden>{t('lab.site.reset')}</button>
+      </div>
+    </header>
+
+    <section class="comp-block" aria-labelledby="h-swatches">
+      <h2 id="h-swatches">{t('pald.swatches')}</h2>
+      <ul class="swatch-grid" role="list">
+        {PALETTE_ROLES.map((role) => {
+          const hex = p.colors[role];
+          return (
+            <li>
+              <button type="button" class="swatch" data-hex={hex}>
+                <span class="aui-vh">{t('pald.copy.hex', { hex })}: </span>
+                <span class="swatch__chip" style={`background:${hex}`} aria-hidden="true"></span>
+                <span class="swatch__role">{role}</span>
+                <code class="swatch__hex">{hex}</code>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      <p class="aui-vh" id="swatch-live" role="status" aria-live="polite" data-done={t('common.copy.done')} data-fail={t('common.copy.fail')}></p>
+    </section>
+
+    <section class="comp-block" aria-labelledby="h-preview">
+      <h2 id="h-preview">{t('pald.preview')}</h2>
+      {partner && (
+        <div class="pal-pair" role="group" aria-label={t('pald.pairing')}>
+          <button type="button" class="aui-btn" data-variant="soft" data-tone="neutral" data-size="sm" aria-pressed="true" data-frame={`/frame/palette/${p.slug}`}>{t('pald.pairing.own')} · {modeLabel(p.mode)}</button>
+          <button type="button" class="aui-btn" data-variant="soft" data-tone="neutral" data-size="sm" aria-pressed="false" data-frame={`/frame/palette/${partner.slug}`}>{partner.name} · {modeLabel(partner.mode)}</button>
+        </div>
+      )}
+      <iframe class="pal-preview" src={`/frame/palette/${p.slug}`} title={t('pald.preview.frame', { name: p.name })} loading="lazy"></iframe>
+    </section>
+
+    <section class="comp-block" aria-labelledby="h-contrast">
+      <h2 id="h-contrast">{t('pald.contrast')}</h2>
+      <table class="spec-table" data-testid="contrast-table">
+        <thead><tr><th scope="col">{t('pald.pair')}</th><th scope="col">{t('pald.ratio')}</th><th scope="col">{t('pald.level')}</th></tr></thead>
+        <tbody>
+          {contrastRows.map(([k, label]) => {
+            const r = p.contrast[k];
+            const level = wcagLevel(r);
+            return (
+              <tr data-contrast={k}>
+                <th scope="row" data-label={t('pald.pair')}>{label}</th>
+                <td data-label={t('pald.ratio')} class="tabular">{ratioText(r)}</td>
+                <td data-label={t('pald.level')}>{level === 'AAA' || level === 'AA' ? t('pald.contrast.pass', { level }) : level === 'AA large' ? `${t('pald.contrast.pass', { level: 'AA' })} (${t('pald.large')})` : t('pald.contrast.fail')}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="comp-block" aria-labelledby="h-type">
+      <h2 id="h-type">{t('pald.type')}</h2>
+      <p>{p.type_pairing}</p>
+    </section>
+
+    <section class="comp-block" aria-labelledby="h-export">
+      <h2 id="h-export">{t('pald.export')}</h2>
+      <PaletteExport client:visible slug={p.slug} files={files} s={exportStrings} />
+    </section>
+
+    {similar.length > 0 && (
+      <section class="comp-block" aria-labelledby="h-similar">
+        <h2 id="h-similar">{t('pald.similar')}</h2>
+        <PaletteCards items={similar} groups={groups} headingLevel={3} />
+      </section>
+    )}
+  </div>
+  <PaletteTry />
+  <script>
+    import { copyText } from '../../lib/clipboard.ts';
+    const live = document.getElementById('swatch-live')!;
+    document.addEventListener('click', async (e) => {
+      const sw = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-hex]');
+      if (sw) {
+        const ok = await copyText(sw.dataset.hex!);
+        live.textContent = ok ? `${live.dataset.done} ${sw.dataset.hex}` : live.dataset.fail!;
+        return;
+      }
+      const pair = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-frame]');
+      if (pair) {
+        document.querySelectorAll('[data-frame]').forEach((b) => b.setAttribute('aria-pressed', String(b === pair)));
+        document.querySelector<HTMLIFrameElement>('.pal-preview')!.src = pair.dataset.frame!;
+      }
+    });
+  </script>
+</Base>

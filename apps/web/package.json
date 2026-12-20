@@ -18,6 +18,7 @@
     "@tarunno/articon": "workspace:*",
     "@tarunno/artui": "workspace:*",
     "astro": "6.4.8",
+    "fflate": "0.8.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "registry": "workspace:*"

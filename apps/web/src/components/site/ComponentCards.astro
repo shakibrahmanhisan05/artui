@@ -1,0 +1,42 @@
+---
+// S-07/S-09 cards, grouped by category. Static HTML (every card is a real link); ComponentFilters only hides cards.
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { StatusBadge } from '@tarunno/artui';
+import { t } from '../../i18n/index.ts';
+import { isBehaviourTested, type ComponentEntry } from '../../lib/registry.ts';
+import type { ComponentCategory } from 'registry/types';
+
+interface Props { categories: ComponentCategory[]; items: ComponentEntry[]; headingLevel?: 2 | 3; linkCategory?: boolean }
+const { categories, items, headingLevel = 2, linkCategory = true } = Astro.props;
+const H = `h${headingLevel}` as 'h2' | 'h3';
+const shots = path.resolve(process.cwd(), 'public/shots/components');
+const badge = { tested: ['success', t('comps.badge.tested')], documented: ['info', t('comps.badge.documented')], implemented: ['inactive', t('comps.badge.implemented')] } as const;
+const words = (c: ComponentEntry) => [c.name.toLowerCase(), c.name.replace(/([a-z0-9])([A-Z])/g, '$1 $2').toLowerCase(), c.category.toLowerCase(), c.family, c.description.toLowerCase()].join(' ');
+---
+{categories.map((cat) => {
+  const list = items.filter((c) => c.categorySlug === cat.slug);
+  if (!list.length) return null;
+  return (
+    <section class="comp-section" id={cat.slug} data-comp-section aria-labelledby={`h-${cat.slug}`}>
+      <H class="comp-section__title" id={`h-${cat.slug}`}>
+        {linkCategory ? <a href={`/components/category/${cat.slug}`}>{cat.title}</a> : cat.title}
+        <span class="muted tabular comp-section__count">{list.length}</span>
+      </H>
+      <ul class="comp-grid" role="list">
+        {list.map((c) => (
+          <li data-comp data-k={words(c)} data-kind={c.kind} data-tested={isBehaviourTested(c) ? '1' : '0'}>
+            <a class="comp-card" href={`/components/${c.slug}`}>
+              {existsSync(path.join(shots, `${c.slug}.webp`))
+                ? <img class="comp-card__shot" src={`/shots/components/${c.slug}.webp`} alt="" width="320" height="200" loading="lazy" decoding="async" />
+                : <span class="comp-card__shot comp-card__shot--none" aria-hidden="true">{c.name}</span>}
+              <span class="comp-card__name">{c.name}</span>
+              <span class="comp-card__desc">{c.description}</span>
+              <StatusBadge status={badge[c.status][0]} size="sm">{badge[c.status][1]}</StatusBadge>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+})}
