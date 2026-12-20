@@ -142,7 +142,7 @@ function policyFromEvent(e: CueOptions['event']): SoundPolicy | undefined {
 
 /**
  * Bridge to Articon so one visible toggle controls both libraries and motion preferences agree.
- * Pass Articon's own public config functions (from 'articon' or 'articon/react').
+ * Pass Articon's own public config functions (from '@tarunno/articon' or '@tarunno/articon/react').
  */
 export interface ArticonConfigAPI {
   configure: (p: { sound?: { enabled?: boolean; volume?: number } }) => unknown;

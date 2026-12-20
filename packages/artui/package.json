@@ -3,6 +3,16 @@
   "version": "0.1.0",
   "description": "Original, theme-adaptive, animated React UI components with an opt-in sound layer. Works alone or with Articon icons.",
   "license": "MIT",
+  "author": "ArtUI authors",
+  "homepage": "https://artui.tarunno.tech",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tarunno/artui.git",
+    "directory": "packages/artui"
+  },
+  "bugs": {
+    "url": "https://github.com/tarunno/artui/issues"
+  },
   "type": "module",
   "main": "./dist/esm/index.js",
   "module": "./dist/esm/index.js",
@@ -24,11 +34,14 @@
     "./styles.min.css": "./dist/artui.min.css",
     "./styles/*": "./dist/styles/*",
     "./registry": "./dist/registry/manifest.json",
+    "./docs/*": "./dist/docs/*",
     "./package.json": "./package.json"
   },
   "files": [
     "dist",
+    "!dist/registry/r",
     "docs",
+    "!docs/PLAN.md",
     "README.md",
     "LICENSE"
   ],
@@ -36,9 +49,9 @@
     "*.css"
   ],
   "peerDependencies": {
+    "@tarunno/articon": ">=0.1.0",
     "react": ">=18.3",
-    "react-dom": ">=18.3",
-    "@tarunno/articon": ">=0.1.0"
+    "react-dom": ">=18.3"
   },
   "peerDependenciesMeta": {
     "@tarunno/articon": {
@@ -46,11 +59,13 @@
     }
   },
   "scripts": {
-    "build": "node scripts/build.mjs",
+    "build": "node scripts/build.mjs && tsx scripts/docs-json.ts && tsx scripts/registry-copy.ts",
     "build:lib": "node scripts/build.mjs lib",
     "build:gallery": "node scripts/build.mjs gallery",
     "registry": "tsx scripts/build-registry.ts",
-    "typecheck": "tsc --noEmit -p . && tsc --noEmit -p gallery",
+    "docs:json": "tsx scripts/docs-json.ts",
+    "registry:copy": "tsx scripts/registry-copy.ts",
+    "typecheck": "tsc --noEmit -p . && tsc --noEmit -p gallery && tsc --noEmit -p scripts",
     "test": "vitest run",
     "qa:smoke": "python3 qa/smoke.py",
     "qa:a11y": "python3 qa/a11y.py",
@@ -58,12 +73,22 @@
   },
   "keywords": [
     "react",
+    "react-components",
     "ui",
-    "components",
+    "ui-library",
     "design-system",
+    "components",
     "theming",
+    "design-tokens",
+    "css-variables",
+    "palettes",
     "motion",
+    "animation",
     "accessibility",
+    "a11y",
+    "shadcn-registry",
+    "bangla",
+    "bengali",
     "articon"
   ],
   "devDependencies": {
@@ -92,6 +117,11 @@
     "react-dom": "^19.3.1",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
+    "typescript5": "npm:typescript@5.9.3",
     "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

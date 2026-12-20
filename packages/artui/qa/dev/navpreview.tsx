@@ -1,6 +1,6 @@
 import { createRoot } from 'react-dom/client';
 import { useState } from 'react';
-import { ThemeRoot } from '../../src/react/theme';
+import { ThemeRoot } from '../../src/react/theme-root';
 import { Button, IconButton } from '../../src/components/buttons';
 import { SearchField } from '../../src/components/forms';
 import { Stack, Inline } from '../../src/components/layout';

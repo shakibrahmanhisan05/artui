@@ -1,6 +1,6 @@
 import { createRoot } from 'react-dom/client';
 import { useState } from 'react';
-import { ThemeRoot } from '../../src/react/theme';
+import { ThemeRoot } from '../../src/react/theme-root';
 import { Button, IconButton, ButtonGroup, ToggleButtonGroup, CopyButton, ConfirmAction, ToggleButton } from '../../src/components/buttons';
 import { TextField, PasswordField, NumberField, Checkbox, RadioGroup, Switch, SegmentedControl, ChoiceChips, Slider, RangeSlider, RatingInput, ColorSwatchPicker, OtpInput, Textarea, NativeSelect, RadioCardGroup, SearchField, CurrencyField } from '../../src/components/forms';
 import { Stack, Inline, Surface, Divider, Grid } from '../../src/components/layout';
@@ -26,7 +26,7 @@ function Demo() {
       <Inline gap={3} wrap>
         <ButtonGroup label="View"><Button variant="outline" tone="neutral">Day</Button><Button variant="outline" tone="neutral">Week</Button><Button variant="outline" tone="neutral">Month</Button></ButtonGroup>
         <ToggleButtonGroup label="Align" items={[{ value: 'l', label: 'Left' }, { value: 'c', label: 'Center' }, { value: 'r', label: 'Right' }]} />
-        <CopyButton value="npm i artui" />
+        <CopyButton value="npm i @tarunno/artui" />
         <ConfirmAction onConfirm={() => {}}>Remove</ConfirmAction>
         <ToggleButton defaultPressed>Bold</ToggleButton>
         <Button size="sm" icon={Download} variant="soft" tone="neutral">Export</Button>

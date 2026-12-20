@@ -1,13 +1,13 @@
 # Articon integration
 
-ArtUI uses Articon only through `articon/react`'s public API. Articon's source and build are untouched. The package was installed from its own `npm pack` tarball.
+ArtUI uses Articon only through `@tarunno/articon/react`'s public API. `@tarunno/articon` is an optional peer dependency; in this monorepo it is a `workspace:*` dev dependency.
 
 ## Icon slot
 
 Every `icon`, `iconEnd` and similar prop takes an `IconSource`:
 
 ```tsx
-import { Bell, Search } from 'articon/react';
+import { Bell, Search } from '@tarunno/articon/react';
 <Button icon={Bell}>Notify me</Button>              // component type: ArtUI renders it
 <IconButton label="Search" icon={<Search animate="hover" />} />  // element: rendered as given
 <Button icon={<MyOwnSvg />}>Save</Button>          // anything else
@@ -29,8 +29,8 @@ ArtUI's structural glyphs (chevrons, check, close, drag handle, spinner) are dra
 ## Shared settings
 
 ```ts
-import * as Articon from 'articon/react';
-import { linkArticon } from 'artui';
+import * as Articon from '@tarunno/articon/react';
+import { linkArticon } from '@tarunno/artui';
 const unlink = linkArticon({ configure: Articon.configure, getConfig: Articon.getConfig, subscribe: Articon.subscribe });
 ```
 

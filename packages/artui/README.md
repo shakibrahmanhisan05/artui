@@ -5,9 +5,9 @@ Original React + TypeScript UI components that take on any brand. One `ThemeConf
 ArtUI pairs with Articon for animated icons but does not depend on it: every icon slot takes an Articon component, any React node, or nothing.
 
 ```tsx
-import { ThemeRoot, SiteHeader, Button, TextField, withPalette } from 'artui';
-import 'artui/styles.css';
-import { Bell } from 'articon/react'; // optional
+import { ThemeRoot, SiteHeader, Button, TextField, withPalette } from '@tarunno/artui';
+import '@tarunno/artui/styles.css';
+import { Bell } from '@tarunno/articon/react'; // optional
 
 export default function App() {
   return (
@@ -30,21 +30,28 @@ export default function App() {
 | Sound | One shared `AudioContext`, 13 synthesised cues, off by default, throttled, one cue per event, `silent / essential / optional` policies, two-way link with Articon's sound settings |
 | Components | Navigation (headers, bars, sidebars, rails, mobile docks, tabs, menus, breadcrumbs, pagination, steppers, footers), actions, forms and pickers, overlays, feedback, surfaces, data tables and views, charts, content, media, commerce, account, social, AI, developer and industry components |
 | Gallery | Built with ArtUI: all 68 palettes live (index on the overview, a specimen page with every role and its contrast), search, filters, anatomy inspector, viewport previews, theme lab, state playgrounds, copyable usage/tokens/JSON, accessibility and motion notes, 8 full-page showcases |
-| Registry | `artui/registry`: every catalogue name with its status (planned / implemented / tested / documented), kind (component, preset, alias, feature, planned), ARIA pattern, keyboard model, motion, reduced-motion behaviour and sound policy |
+| Registry | `@tarunno/artui/registry`: every catalogue name with its status (planned / implemented / tested / documented), kind (component, preset, alias, feature, planned), ARIA pattern, keyboard model, motion, reduced-motion behaviour and sound policy |
 
 See [docs/COVERAGE.md](docs/COVERAGE.md) for honest counts. Nothing is marked "released".
 
 ## Install and build
 
 ```sh
-npm install artui react react-dom        # articon is an optional peer
+npm install @tarunno/artui react react-dom        # @tarunno/articon is an optional peer
 npm run build        # dist/esm (per-module ESM), dist/types, dist/artui.css, registry, gallery
 npm test             # vitest: theme, contrast, colour lint, sound, motion, keyboard/ARIA behaviour, SSR + hydration
 npm run typecheck
 npm run qa:a11y      # axe-core over every gallery route (needs a local static server, see qa/README.md)
 ```
 
-Imports are tree-shakeable (`sideEffects: ["*.css"]`). Styles are in `@layer artui.base, artui.components, artui.recipes`, so your own unlayered CSS always wins. Per-family files live at `artui/styles/*.css` if you want only part of the stylesheet.
+Imports are tree-shakeable (`sideEffects: ["*.css"]`). Styles are in `@layer artui.base, artui.components, artui.recipes`, so your own unlayered CSS always wins. Per-family files live at `@tarunno/artui/styles/*.css` if you want only part of the stylesheet.
+
+## Machine-readable docs and copy-paste source
+
+`pnpm build` also writes, for the website, the MCP server and the CLI:
+
+- `dist/docs/<Name>.json` for every component and preset: props with types, defaults and allowed values read from the TypeScript source, description, anatomy, states, keyboard, ARIA, motion and sound, type-checked usage examples, and the modules and stylesheets it needs. `dist/docs/aliases.json` maps each alias to its target; `dist/docs/index.json` lists everything. Shipped in the package as `@tarunno/artui/docs/*`.
+- `dist/registry/r/<name>.json`: [shadcn registry](https://ui.shadcn.com/docs/registry) items (kebab-case file names), served by the site at `https://artui.tarunno.tech/r/<name>.json` and not part of the npm package. `npx shadcn@latest add https://artui.tarunno.tech/r/button.json` copies the source, the shared core and the stylesheets into `components/artui/`. `qa/registry-install/run.mjs` installs items into clean Vite and Next.js apps and builds them.
 
 ## Docs
 
@@ -55,8 +62,7 @@ Imports are tree-shakeable (`sideEffects: ["*.css"]`). Styles are in `@layer art
 - [Articon integration](docs/ARTICON.md): icon slot, who plays which sound, shared settings
 - [Components](docs/COMPONENTS.md): generated reference of every exported name
 - [Coverage](docs/COVERAGE.md): generated status report
-- [Bundle size](docs/BUNDLE_SIZE.md): what an app pays for a few imports (a `Button` with the theme engine is 13.9 KB gzipped; everything is 120 KB)
-- [Plan](docs/PLAN.md): architecture decisions recorded before building
+- [Bundle size](docs/BUNDLE_SIZE.md): what an app pays for a few imports (a `Button` is 3.2 KB gzipped, with ThemeRoot and the theme engine 23.3 KB, a site header with footer and buttons 13.0 KB; everything is 186.0 KB; measured by `scripts/size.mjs`)
 
 ## Credits
 

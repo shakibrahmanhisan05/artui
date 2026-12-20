@@ -151,8 +151,7 @@ export function ToggleButtonGroup(props: { label: string; items: ToggleGroupItem
 export const FloatingActionButton = forwardRef<HTMLButtonElement, Omit<ButtonProps, 'children'> & { label: string; extended?: boolean; position?: 'bottom-end' | 'bottom-start' | 'bottom-center' | 'static' }>(function FloatingActionButton({ label, extended, position = 'bottom-end', icon, className, size = 'lg', ...r }, ref) {
   return <Button ref={ref as any} icon={icon ?? <G.Plus />} size={size} aria-label={extended ? undefined : label} className={cx('aui-fab', className)} data-position={position} data-extended={extended || undefined} shape={extended ? 'pill' : 'round'} {...r}>{extended ? label : undefined}</Button>;
 });
-export const ExtendedFab = forwardRef<HTMLButtonElement, React.ComponentProps<typeof FloatingActionButton>>((p, ref) => <FloatingActionButton ref={ref} extended {...p} />);
-ExtendedFab.displayName = 'ExtendedFab';
+export const ExtendedFab = forwardRef<HTMLButtonElement, React.ComponentProps<typeof FloatingActionButton>>(function ExtendedFab(p, ref) { return <FloatingActionButton ref={ref} extended {...p} />; });
 
 export interface SpeedDialAction { label: string; icon: IconSource; onSelect: () => void }
 /** FAB that discloses a small menu of related actions (menu button pattern, labels always visible). */

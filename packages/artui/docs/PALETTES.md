@@ -118,7 +118,7 @@ Ratios below are the pack's measured WCAG values against the palette background 
 ## Using them
 
 ```ts
-import { withPalette, getPalette, PALETTES, partnerOf } from 'artui';
+import { withPalette, getPalette, PALETTES, partnerOf } from '@tarunno/artui';
 
 const theme = withPalette({ style: 'swiss-modernist' }, 'swiss-grid');      // native mode: light
 const dark = withPalette(theme, 'plum-noir-wasabi');                         // native mode: dark; light from its pair

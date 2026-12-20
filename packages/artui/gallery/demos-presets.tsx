@@ -61,7 +61,7 @@ export const DEMOS_PRESETS: Record<string, Demo> = {
   NewConversationButton: { render: () => <W max={240}><A.NewConversationButton /></W> },
   RegenerateButton: { render: () => <A.RegenerateButton icon={<A.glyphs.Refresh />} /> },
   StopGenerationButton: { render: () => <A.StopGenerationButton /> },
-  CodeCopyButton: { render: () => <I><code className="aui-num">npm install artui</code><A.CodeCopyButton code="npm install artui" /></I> },
+  CodeCopyButton: { render: () => <I><code className="aui-num">npm install @tarunno/artui</code><A.CodeCopyButton code="npm install @tarunno/artui" /></I> },
   SocialLoginButtons: { render: () => <W max={360}><A.SocialLoginButtons providers={[{ id: 'mail', name: 'an email link', icon: Mail }, { id: 'passkey', name: 'a passkey', icon: Lock }, { id: 'sso', name: 'company SSO', icon: Shield }]} onSelect={() => {}} /></W> },
   // form fields
   AutoGrowingTextarea: { render: () => <W max={420}><A.AutoGrowingTextarea label="Message" placeholder="Grows as you type" defaultValue={'First line\nSecond line'} /></W> },
@@ -154,7 +154,7 @@ export const DEMOS_PRESETS: Record<string, Demo> = {
   ModeSelector: { render: () => <Stateful init="chat">{(v, set) => <A.ModeSelector value={v} onValueChange={set} modes={[{ value: 'chat', label: 'Chat' }, { value: 'write', label: 'Write' }, { value: 'research', label: 'Research' }]} />}</Stateful> },
   ReasoningLevelSelector: { render: () => <Stateful init="medium">{(v, set) => <A.ReasoningLevelSelector value={v} onValueChange={set} />}</Stateful> },
   // developer tools
-  ApiKeyList: { render: () => <A.ApiKeyList onRevoke={() => {}} keys={[{ id: 'k1', name: 'Production server', prefix: 'sk_live_7Hc2…', created: 'Sep 2, 2026', lastUsed: '2 min ago', env: 'production' }, { id: 'k2', name: 'CI pipeline', prefix: 'sk_test_Q9x1…', created: 'Oct 14, 2026', lastUsed: 'Yesterday', env: 'staging' }]} />, wide: true },
+  ApiKeyList: { render: () => <A.ApiKeyList onRevoke={() => {}} keys={[{ id: 'k1', name: 'Production server', prefix: 'demo_live_7Hc2…', created: 'Sep 2, 2026', lastUsed: '2 min ago', env: 'production' }, { id: 'k2', name: 'CI pipeline', prefix: 'demo_test_Q9x1…', created: 'Oct 14, 2026', lastUsed: 'Yesterday', env: 'staging' }]} />, wide: true },
   HttpMethodSelector: { render: () => <Stateful init="GET">{(v, set) => <A.HttpMethodSelector value={v} onValueChange={set} />}</Stateful> },
   EnvironmentSelector: { render: () => <Stateful init="staging">{(v, set) => <A.EnvironmentSelector envs={['production', 'staging', 'preview', 'development']} value={v} onValueChange={set} />}</Stateful> },
 };
