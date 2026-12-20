@@ -23,6 +23,7 @@ const cases = {
   'Button only': "import { Button } from '@tarunno/artui'; console.log(Button);",
   'ThemeRoot + Button': "import { ThemeRoot, Button } from '@tarunno/artui'; console.log(ThemeRoot, Button);",
   'Form starter (ThemeRoot, TextField, Select, Checkbox, Button, Dialog)': "import { ThemeRoot, TextField, Select, Checkbox, Button, Dialog } from '@tarunno/artui'; console.log(ThemeRoot, TextField, Select, Checkbox, Button, Dialog);",
+  'Site header chain (SiteHeader, SiteFooter, Button, SegmentedControl; no ThemeRoot)': "import { SiteHeader, SiteFooter, Button, SegmentedControl } from '@tarunno/artui'; console.log(SiteHeader, SiteFooter, Button, SegmentedControl);",
   'Site chrome (SiteHeader, SiteFooter, Breadcrumbs)': "import { ThemeRoot, SiteHeader, SiteFooter, Breadcrumbs } from '@tarunno/artui'; console.log(ThemeRoot, SiteHeader, SiteFooter, Breadcrumbs);",
   'DataTable + LineChart': "import { ThemeRoot, DataTable, LineChart } from '@tarunno/artui'; console.log(ThemeRoot, DataTable, LineChart);",
   'Theme engine only (resolveTheme, themeToCSS)': "import { resolveTheme, themeToCSS } from '@tarunno/artui'; console.log(resolveTheme, themeToCSS);",

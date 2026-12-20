@@ -8,9 +8,13 @@ if (!only || only === 'lib') {
   fs.rmSync(path.join(root, 'dist'), { recursive: true, force: true });
   const entries = walk(path.join(root, 'src')).filter((f) => /\.(ts|tsx)$/.test(f));
   await esbuild.build({ entryPoints: entries, outdir: path.join(root, 'dist/esm'), outbase: path.join(root, 'src'), format: 'esm', jsx: 'automatic', bundle: false, target: 'es2022', logLevel: 'warning' });
+  // Mark top-level component factories pure so bundlers can drop the ones an app never imports. esbuild's own `pure` option
+  // does not annotate imported functions such as forwardRef, and an unannotated top-level call keeps its declaration alive:
+  // one Textarea import would otherwise ship every forwardRef component in forms.js. See tests/treeshake.test.ts.
+  const PURE_FACTORIES = /^((?:export )?(?:const|let|var) [\w$]+ = )(forwardRef|createContext|memo|typed|preset)\(/gm;
   // Rewrite extensionless relative imports to .js so the output runs in Node and bundlers alike.
   for (const f of walk(path.join(root, 'dist/esm'))) {
-    const s = fs.readFileSync(f, 'utf8').replace(/(from\s+|import\s*\(\s*)(['"])(\.{1,2}\/[^'"]+?)\2/g, (m, a, q, p) => { const abs = path.resolve(path.dirname(f), p); const ext = fs.existsSync(abs + '.js') ? '.js' : fs.existsSync(path.join(abs, 'index.js')) ? '/index.js' : ''; return `${a}${q}${p}${ext}${q}`; });
+    const s = fs.readFileSync(f, 'utf8').replace(PURE_FACTORIES, '$1/* @__PURE__ */ $2(').replace(/(from\s+|import\s*\(\s*)(['"])(\.{1,2}\/[^'"]+?)\2/g, (m, a, q, p) => { const abs = path.resolve(path.dirname(f), p); const ext = fs.existsSync(abs + '.js') ? '.js' : fs.existsSync(path.join(abs, 'index.js')) ? '/index.js' : ''; return `${a}${q}${p}${ext}${q}`; });
     fs.writeFileSync(f, s);
   }
   fs.mkdirSync(path.join(root, 'dist/styles'), { recursive: true });

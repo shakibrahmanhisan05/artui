@@ -206,8 +206,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
   return <FormField label={label} hint={hint} error={error} required={required} optional={optional} disabled={disabled} id={id} hideLabel={hideLabel} counter={counter}><FieldConsumer>{control}</FieldConsumer></FormField>;
 });
 const FieldConsumer = ({ children }: { children: (f: FieldCtx | null) => ReactNode }) => <>{children(useField())}</>;
-export const AutoGrowingTextarea = forwardRef<HTMLTextAreaElement, TextareaProps>((p, ref) => <Textarea ref={ref} autoGrow {...p} />);
-AutoGrowingTextarea.displayName = 'AutoGrowingTextarea';
+export const AutoGrowingTextarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function AutoGrowingTextarea(p, ref) { return <Textarea ref={ref} autoGrow {...p} />; });
 
 // ── password ───────────────────────────────────────────────────────────────
 export interface PasswordRule { id: string; label: string; test: (v: string) => boolean }
@@ -295,10 +294,8 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(functi
       ) : undefined} {...p} />
   );
 });
-export const CurrencyField = forwardRef<HTMLInputElement, NumberFieldProps & { currency?: string }>(({ currency = 'USD', ...p }, ref) => <NumberField ref={ref} format={{ style: 'currency', currency }} step={1} steppers={false} {...p} />);
-CurrencyField.displayName = 'CurrencyField';
-export const PercentageField = forwardRef<HTMLInputElement, NumberFieldProps>((p, ref) => <NumberField ref={ref} format={{ style: 'percent', maximumFractionDigits: 1 }} step={0.01} min={0} max={1} {...p} />);
-PercentageField.displayName = 'PercentageField';
+export const CurrencyField = forwardRef<HTMLInputElement, NumberFieldProps & { currency?: string }>(function CurrencyField({ currency = 'USD', ...p }, ref) { return <NumberField ref={ref} format={{ style: 'currency', currency }} step={1} steppers={false} {...p} />; });
+export const PercentageField = forwardRef<HTMLInputElement, NumberFieldProps>(function PercentageField(p, ref) { return <NumberField ref={ref} format={{ style: 'percent', maximumFractionDigits: 1 }} step={0.01} min={0} max={1} {...p} />; });
 
 /** One-time code input: separate cells, paste fills all, arrows/backspace move, autocomplete one-time-code. */
 export function OtpInput({ length = 6, value, defaultValue = '', onValueChange, onComplete, label = 'Verification code', mask, alphanumeric, disabled, invalid }: { length?: number; value?: string; defaultValue?: string; onValueChange?: (v: string) => void; onComplete?: (v: string) => void; label?: string; mask?: boolean; alphanumeric?: boolean; disabled?: boolean; invalid?: boolean }) {

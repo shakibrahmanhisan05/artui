@@ -29,13 +29,12 @@ const CardActions = CardFooter;
 const CardLink = ({ href, children, onClick }: { href: string; children: ReactNode; onClick?: React.MouseEventHandler }) => <a href={href} className="aui-card__link" onClick={onClick}>{children}</a>;
 export const Card = Object.assign(CardRoot, { Root: CardRoot, Media: CardMedia, Header: CardHeader, Body: CardBody, Content: CardBody, Footer: CardFooter, Actions: CardActions, Link: CardLink });
 export const CardHeaderSlot = CardHeader; export const CardBodySlot = CardBody; export const CardFooterSlot = CardFooter; export const CardMediaSlot = CardMedia; export const CardActionsSlot = CardActions;
-export const OutlinedCard = forwardRef<HTMLElement, CardProps>((p, ref) => <Card ref={ref} variant="outlined" {...p} />);
-export const ElevatedCard = forwardRef<HTMLElement, CardProps>((p, ref) => <Card ref={ref} variant="elevated" {...p} />);
-export const GlassCard = forwardRef<HTMLElement, CardProps>((p, ref) => <Card ref={ref} variant="glass" {...p} />);
-export const InsetCard = forwardRef<HTMLElement, CardProps>((p, ref) => <Card ref={ref} variant="inset" {...p} />);
-export const HorizontalCard = forwardRef<HTMLElement, CardProps>((p, ref) => <Card ref={ref} orientation="horizontal" {...p} />);
-export const InteractiveCard = forwardRef<HTMLElement, CardProps>((p, ref) => <Card ref={ref} interactive {...p} />);
-[OutlinedCard, ElevatedCard, GlassCard, InsetCard, HorizontalCard, InteractiveCard].forEach((c, i) => (c.displayName = ['OutlinedCard', 'ElevatedCard', 'GlassCard', 'InsetCard', 'HorizontalCard', 'InteractiveCard'][i]));
+export const OutlinedCard = forwardRef<HTMLElement, CardProps>(function OutlinedCard(p, ref) { return <Card ref={ref} variant="outlined" {...p} />; });
+export const ElevatedCard = forwardRef<HTMLElement, CardProps>(function ElevatedCard(p, ref) { return <Card ref={ref} variant="elevated" {...p} />; });
+export const GlassCard = forwardRef<HTMLElement, CardProps>(function GlassCard(p, ref) { return <Card ref={ref} variant="glass" {...p} />; });
+export const InsetCard = forwardRef<HTMLElement, CardProps>(function InsetCard(p, ref) { return <Card ref={ref} variant="inset" {...p} />; });
+export const HorizontalCard = forwardRef<HTMLElement, CardProps>(function HorizontalCard(p, ref) { return <Card ref={ref} orientation="horizontal" {...p} />; });
+export const InteractiveCard = forwardRef<HTMLElement, CardProps>(function InteractiveCard(p, ref) { return <Card ref={ref} interactive {...p} />; });
 
 /** Panel: titled region for app layouts (header with actions, scrolling body, optional footer). */
 export function Panel({ title, actions, children, footer, className, headingLevel = 2 }: { title: ReactNode; actions?: ReactNode; children: ReactNode; footer?: ReactNode; className?: string; headingLevel?: 2 | 3 }) {

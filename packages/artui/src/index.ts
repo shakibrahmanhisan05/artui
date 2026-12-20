@@ -11,6 +11,7 @@ export { PERSONALITIES, resolveMotion, springEasing } from './core/motion/tokens
 export { motionLevel, systemPrefersReduced, play, flipFrom } from './core/motion/runtime';
 export * from './core/sound/bus';
 export * from './react/theme';
+export { ThemeRoot, ThemeProvider, type ThemeRootProps } from './react/theme-root';
 export * from './react/hooks';
 export * as glyphs from './react/glyphs';
 export * from './components/layout';
