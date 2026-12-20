@@ -4,6 +4,7 @@ import { configure as aConfigure, subscribe as aSubscribe, getConfig as aGetConf
 import { Home, Sparkles, Settings, Folder, Search, ChartBar, Book, Volume2, VolumeX, Sun, Moon, Monitor } from '@tarunno/articon/react';
 import { PalettesPage, PaletteSelect } from './palettes-page';
 import { DEMOS } from './demos';
+import { DEMO_CODE } from './demo-code';
 import { MANIFEST, type ManifestItem } from './manifest';
 import { TEMPLATE_MODULES } from './templates';
 
@@ -114,7 +115,7 @@ function ComponentPage({ name, theme }: { name: string; theme: A.ThemeConfig }) 
         {PLAYGROUNDS[base] && <section className="g-section"><h2>State playground</h2><Playground name={base} /></section>}
         <A.Tabs value={tab} onValueChange={setTab} className="g-section">
           <A.Tabs.List label="Details"><A.Tabs.Trigger value="usage">Usage</A.Tabs.Trigger><A.Tabs.Trigger value="a11y">Accessibility</A.Tabs.Trigger><A.Tabs.Trigger value="motion">Motion & sound</A.Tabs.Trigger><A.Tabs.Trigger value="tokens">Tokens & theme</A.Tabs.Trigger></A.Tabs.List>
-          <A.Tabs.Panel value="usage"><A.Stack gap={4}><A.CodeBlock language="tsx" code={`import { ${item.name} } from '@tarunno/artui';\n\n${DEMOS[name]?.code ?? (item.kind === 'alias' && DEMOS[base]?.code ? DEMOS[base].code!.split(base).join(item.name) : `<${item.name} />`)}`} />{aliases.length > 0 && <p className="aui-muted">Related catalogue names: {aliases.map((a, i) => <span key={a.name}>{i ? ', ' : ''}<a href={`#/c/${a.name}`}>{a.name}</a></span>)}</p>}<p className="aui-muted">Source: <code>src/components/{item.file ?? '—'}</code></p></A.Stack></A.Tabs.Panel>
+          <A.Tabs.Panel value="usage"><A.Stack gap={4}><A.CodeBlock language="tsx" code={`import { ${item.name} } from '@tarunno/artui';\n\n${DEMO_CODE[name] ?? DEMOS[name]?.code ?? (item.kind === 'alias' && DEMOS[base]?.code ? DEMOS[base].code!.split(base).join(item.name) : `<${item.name} />`)}`} />{aliases.length > 0 && <p className="aui-muted">Related catalogue names: {aliases.map((a, i) => <span key={a.name}>{i ? ', ' : ''}<a href={`#/c/${a.name}`}>{a.name}</a></span>)}</p>}<p className="aui-muted">Source: <code>src/components/{item.file ?? '—'}</code></p></A.Stack></A.Tabs.Panel>
           <A.Tabs.Panel value="a11y"><A.KeyValueList items={[{ label: 'Pattern & semantics', value: fam.pattern }, { label: 'Keyboard', value: fam.keyboard }, { label: 'States', value: <A.Cluster gap={2}>{(fam.states ?? []).map((s: string) => <A.Tag key={s}>{s}</A.Tag>)}</A.Cluster> }, { label: 'Anatomy', value: (fam.anatomy ?? []).join(' · ') }]} /></A.Tabs.Panel>
           <A.Tabs.Panel value="motion"><A.KeyValueList items={[{ label: 'Motion concept', value: fam.motion }, { label: 'Reduced motion', value: fam.reduced }, { label: 'Sound', value: fam.sound }]} /></A.Tabs.Panel>
           <A.Tabs.Panel value="tokens"><TokensPanel theme={theme} /></A.Tabs.Panel>

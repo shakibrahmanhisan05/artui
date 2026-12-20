@@ -30,7 +30,6 @@ const Pair = ({ bn, en }: { bn: React.ReactNode; en: React.ReactNode }) => <S ga
 
 export const DEMOS_BD: Record<string, Demo> = {
   BDPhoneField: {
-    code: `<BDPhoneField locale="bn" required name="phone" onValueChange={(typed, { normalized, valid }) => {}} />`,
     render: () => (
       <W max={420}>
         <Pair
@@ -40,7 +39,6 @@ export const DEMOS_BD: Record<string, Demo> = {
     ),
   },
   BDAddressFields: {
-    code: `<BDAddressFields locale="bn" name="shipping" value={address} onValueChange={setAddress} errors={validateBDAddress(address, { locale: 'bn' })} />`,
     render: () => (
       <W max={640}>
         <Pair
@@ -50,7 +48,6 @@ export const DEMOS_BD: Record<string, Demo> = {
     ),
   },
   DeliveryZonePicker: {
-    code: `<DeliveryZonePicker locale="bn" zones={[{ id: 'in', label: 'ঢাকার ভেতরে', fee: 60, eta: { min: 1, max: 2 } }]} onValueChange={(id, zone) => {}} />`,
     render: () => (
       <W max={560}>
         <Pair bn={<A.DeliveryZonePicker locale="bn" zones={zones} defaultValue="in" />} en={<A.DeliveryZonePicker zones={zonesEn} legend="Delivery area (English)" columns={1} />} />
@@ -58,7 +55,6 @@ export const DEMOS_BD: Record<string, Demo> = {
     ),
   },
   MobileWalletPicker: {
-    code: `<MobileWalletPicker locale="bn" wallets={[{ id: 'a', name: 'Wallet A', number: '01XXXXXXXXX' }]} amount={2120} onValueChange={(id, wallet) => {}} />`,
     render: () => (
       <W max={560}>
         <Pair bn={<A.MobileWalletPicker locale="bn" wallets={wallets} defaultValue="a" amount={2120} />} en={<A.MobileWalletPicker wallets={wallets} legend="Pay with a mobile wallet (English)" />} />
@@ -66,7 +62,6 @@ export const DEMOS_BD: Record<string, Demo> = {
     ),
   },
   CODNotice: {
-    code: `<CODNotice locale="bn" amount={2120} />`,
     render: () => (
       <W max={560}>
         <Pair bn={<A.CODNotice locale="bn" amount={2120} />} en={<A.CODNotice amount={2120} showCall={false} title="Pay at the door">Cash only. Please keep the exact amount ready.</A.CODNotice>} />
@@ -75,7 +70,6 @@ export const DEMOS_BD: Record<string, Demo> = {
   },
   CashOnDeliveryCheckout: {
     wide: true, tall: true,
-    code: `<CashOnDeliveryCheckout locale="bn" items={items} zones={zones} onPlaceOrder={async (order) => { await send(order); }} />`,
     render: () => <CheckoutDemo />,
   },
 };

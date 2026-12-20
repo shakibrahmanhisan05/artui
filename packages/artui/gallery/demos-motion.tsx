@@ -18,15 +18,12 @@ const chips = A.SCENES.map((s) => <A.Badge key={s} variant="outline" tone="neutr
 export const DEMOS_MOTION: Record<string, Demo> = {
   ScenePlaceholder: {
     wide: true,
-    code: `<ScenePlaceholder scene="bd-river" />\n<ScenePlaceholder scene="clinic" ratio="4 / 3" label="A clinic building" />`,
     render: () => <S>{sceneGrid}<p className="aui-muted">Every shape is filled with a theme token: shuffle the palette or switch to dark mode and the scenes follow.</p></S>,
   },
   ScrollReveal: {
-    code: `<ScrollReveal>\n  <FeatureGrid … />\n</ScrollReveal>`,
     render: () => <Box>{tall(6)}<A.ScrollReveal><A.Card><A.Card.Header title="Revealed once" subtitle="Rises in on first view; static under reduced motion" /></A.Card></A.ScrollReveal>{tall(2)}<A.ScrollReveal variant="fade" delay={80}><A.Card><A.Card.Header title="Fade only" subtitle="variant=&quot;fade&quot; with an 80 ms delay" /></A.Card></A.ScrollReveal></Box>,
   },
   NumberTicker: {
-    code: `<NumberTicker value={palettes.length} />  {/* a real value, or nothing */}\n<NumberTicker value={150000} digits="bn" grouping="south-asian" lang="bn" />`,
     render: () => (
       <A.Inline gap={8} wrap>
         <div><div style={{ fontSize: 'var(--aui-fs-3xl)', fontFamily: 'var(--aui-font-display)' }}><A.NumberTicker value={A.PALETTES.length} animateOnMount /></div><p className="aui-muted">palettes in this build</p></div>
@@ -36,16 +33,13 @@ export const DEMOS_MOTION: Record<string, Demo> = {
     ),
   },
   TextReveal: {
-    code: `<TextReveal as="h2">Pick a palette, add components, ship</TextReveal>\n<TextReveal as="p" lang="bn">রং বাছুন, কম্পোনেন্ট বসান, প্রকাশ করুন</TextReveal>`,
     render: () => <S><A.TextReveal as="h2" animateOnMount>Pick a palette, add components, ship</A.TextReveal><A.TextReveal as="p" lang="bn" animateOnMount>রং বাছুন, কম্পোনেন্ট বসান, প্রকাশ করুন</A.TextReveal></S>,
   },
   Marquee: {
     wide: true,
-    code: `<Marquee label="Scenes" items={scenes.map((s) => <Badge>{s}</Badge>)} />`,
     render: () => <A.Marquee label="Scene names" items={chips} />,
   },
   SpotlightCard: {
-    code: `<SpotlightCard as="article">…</SpotlightCard>`,
     render: () => (
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
         {[{ t: 'Palettes', d: 'Every token recolours the card.', i: Palette }, { t: 'Components', d: 'The tint follows a mouse or pen.', i: LayoutGrid }, { t: 'Motion', d: 'No tint on touch screens.', i: Sparkles }].map((c) => (
@@ -56,7 +50,6 @@ export const DEMOS_MOTION: Record<string, Demo> = {
   },
   StickyStorySection: {
     wide: true,
-    code: `<StickyStorySection title="How it works" steps={[{ id: 'pick', title: 'Pick a palette', body: '…', media: <ScenePlaceholder scene="abstract" /> }, …]} />`,
     render: () => (
       <Box h={420}>
         <A.StickyStorySection title="How it works" id="story-demo" steps={[
