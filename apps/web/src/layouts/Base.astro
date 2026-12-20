@@ -4,7 +4,14 @@ import '@fontsource-variable/fraunces/opsz.css';
 import '@fontsource-variable/instrument-sans/wght.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
-import '@tarunno/artui/styles.css';
+// S-38 CSS ≤ 40 KB gzip per page: only the ArtUI style groups the shell uses (the full sheet is ~52 KB).
+// base (root, skip link, container) · controls (Button, SegmentedControl) · nav (SiteHeader, SiteFooter)
+// · feedback (Toast) · overlays (the header's mobile menu dialog). Pages that need more import their group.
+import '@tarunno/artui/styles/base.css';
+import '@tarunno/artui/styles/controls.css';
+import '@tarunno/artui/styles/nav.css';
+import '@tarunno/artui/styles/feedback.css';
+import '@tarunno/artui/styles/overlays.css';
 import '../styles/site.css';
 import Header from '../components/Header.tsx';
 import Footer from '../components/Footer.astro';
