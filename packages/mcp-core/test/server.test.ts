@@ -3,7 +3,7 @@ import path from 'node:path';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { describe, expect, it } from 'vitest';
-import { cacheKey, canonicalJSON, createServer, Registry, TOOLS, type Out } from '../src/index.ts';
+import { cacheKey, canonicalJSON, createServer, MCP_RATE_PER_MIN, Registry, TOOLS, type Out } from '../src/index.ts';
 import { fsSource } from '../src/sources.ts';
 import { contract, OUT } from './contract.ts';
 
@@ -44,6 +44,17 @@ describe('mcp-core extras', () => {
     expect((b.structuredContent as Out).registryVersion).toBe('cached');
     expect(a.structuredContent).not.toEqual(b.structuredContent);
     expect(calls).toEqual(['search_icons', 'search_icons']);
+  });
+
+  it('the Claude Code skill names every tool, in the S-41 order, with the real rate limit', () => {
+    const skill = readFileSync(path.resolve(OUT, '../../../integrations/claude-code/plugins/artui/skills/artui/SKILL.md'), 'utf8');
+    expect(skill).toMatch(/^---\nname: artui\ndescription: .{40,1024}\n---\n/);
+    const named = new Set([...skill.matchAll(/`([a-z]+_[a-z_]+)`/g)].map((m) => m[1]));
+    expect([...named].sort()).toEqual(TOOLS.map((t) => t.name).sort());
+    const at = (name: string) => skill.indexOf(`\`${name}\``);
+    expect(at('design_rules')).toBeLessThan(at('search_icons'));
+    expect(at('search_components')).toBeLessThan(at('get_component'));
+    expect(skill).toContain(`${MCP_RATE_PER_MIN} calls a minute`);
   });
 
   it('Convex mcpStats accepts exactly these tool names (S-39 mcp:{tool}:call)', () => {

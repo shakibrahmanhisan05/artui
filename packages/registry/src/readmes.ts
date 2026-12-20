@@ -4,11 +4,13 @@
 //   …
 //   ```
 //   <!-- /install -->
-// `pnpm --filter registry readmes` rewrites the blocks; `… readmes --check` (and the registry tests) fail on drift.
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+// `pnpm --filter registry readmes` rewrites the blocks and the generated integration files (integrations.ts);
+// `… readmes --check` (and the registry tests) fail on drift.
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { INSTALL, PKG, cliAdd, cliCreate, npmInstall, shadcnAdd } from './install.ts';
+import { GENERATED_FILES } from './integrations.ts';
 
 const sh = (text: string) => ({ lang: 'sh', text });
 export const SNIPPETS: Record<string, { lang: string; text: string }> = {
@@ -32,7 +34,12 @@ export const SNIPPETS: Record<string, { lang: string; text: string }> = {
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 /** Every README that carries install snippets (repo-relative). */
-export const README_FILES = ['packages/mcp-stdio/README.md', 'packages/cli/README.md', 'integrations/claude-code/README.md'];
+export const README_FILES = [
+  'packages/mcp-stdio/README.md',
+  'packages/cli/README.md',
+  'integrations/claude-code/README.md',
+  'integrations/claude-code/plugins/artui/README.md',
+];
 
 const BLOCK = /<!-- install:([A-Za-z0-9]+) -->[\s\S]*?<!-- \/install -->/g;
 
@@ -55,6 +62,15 @@ export function staleReadmes(write = false): string[] {
     if (next === text) continue;
     stale.push(rel);
     if (write) writeFileSync(file, next);
+  }
+  for (const [rel, content] of Object.entries(GENERATED_FILES)) {
+    const file = path.join(ROOT, rel);
+    if (existsSync(file) && readFileSync(file, 'utf8').replace(/\r\n/g, '\n') === content) continue;
+    stale.push(rel);
+    if (write) {
+      mkdirSync(path.dirname(file), { recursive: true });
+      writeFileSync(file, content);
+    }
   }
   return stale;
 }

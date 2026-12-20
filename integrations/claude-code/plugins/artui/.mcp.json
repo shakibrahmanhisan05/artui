@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "artui": {
+      "type": "http",
+      "url": "https://artui.tarunno.tech/mcp"
+    }
+  }
+}

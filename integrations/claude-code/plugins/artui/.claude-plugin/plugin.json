@@ -1,0 +1,23 @@
+{
+  "name": "artui",
+  "description": "ArtUI for Claude Code: the ArtUI MCP server (icons, components, palettes, templates, themes, design rules) and a skill that says when and how to use it.",
+  "author": {
+    "name": "ArtUI authors",
+    "url": "https://artui.tarunno.tech"
+  },
+  "homepage": "https://artui.tarunno.tech/agents",
+  "repository": "https://github.com/shakibrahmanhisan05/artui",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://artui.tarunno.tech/privacy",
+  "keywords": [
+    "artui",
+    "articon",
+    "icons",
+    "react",
+    "components",
+    "palettes",
+    "design-system",
+    "mcp",
+    "bangla"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "artui",
+  "description": "The ArtUI plugin for Claude Code.",
+  "owner": {
+    "name": "ArtUI authors",
+    "url": "https://artui.tarunno.tech"
+  },
+  "plugins": [
+    {
+      "name": "artui",
+      "source": "./integrations/claude-code/plugins/artui",
+      "description": "ArtUI for Claude Code: the ArtUI MCP server (icons, components, palettes, templates, themes, design rules) and a skill that says when and how to use it.",
+      "category": "design",
+      "tags": [
+        "ui",
+        "icons",
+        "components",
+        "design-system",
+        "mcp",
+        "bangla"
+      ],
+      "homepage": "https://artui.tarunno.tech/agents"
+    }
+  ]
+}

@@ -17,7 +17,8 @@
     "./design-rules": "./src/design-rules.ts",
     "./out/*": "./out/*",
     "./readmes": "./src/readmes.ts",
-    "./licences": "./src/licences.ts"
+    "./licences": "./src/licences.ts",
+    "./integrations": "./src/integrations.ts"
   },
   "scripts": {
     "build": "tsx src/build.ts",
