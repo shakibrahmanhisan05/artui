@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import * as A from '../src';
@@ -105,7 +105,9 @@ describe('Fields', () => {
     wrap(<A.Combobox label="City" options={['Lisbon', 'Lima', 'Lagos'].map((c) => ({ value: c, label: c }))} />);
     const input = screen.getByRole('combobox', { name: 'City' });
     await u().type(input, 'Li');
-    expect(screen.getAllByRole('option').map((o) => o.textContent)).toEqual(['Lisbon', 'Lima']);
+    // The popup is positioned (and becomes accessible) on the next animation frame, which a fast runner can
+    // reach after typing has finished: wait for the observable state instead of assuming a frame has passed.
+    await waitFor(() => expect(screen.getAllByRole('option').map((o) => o.textContent)).toEqual(['Lisbon', 'Lima']));
     expect(screen.getByText('2 results available')).toBeTruthy();
   });
   it('Calendar: arrow keys move by day/week, Enter selects', async () => {
