@@ -28,11 +28,11 @@ export function printElement(el: HTMLElement | null) {
   setTimeout(done, 1000);
 }
 /** A paper-like sheet with a Print button. */
-function Sheet({ title, children, className, orientation = 'portrait', actions }: { title: string; children: ReactNode; className?: string; orientation?: 'portrait' | 'landscape'; actions?: ReactNode }) {
+function Sheet({ title, children, className, orientation = 'portrait', actions, printLabel = 'Print' }: { title: string; children: ReactNode; className?: string; orientation?: 'portrait' | 'landscape'; actions?: ReactNode; printLabel?: string }) {
   const ref = useRef<HTMLElement>(null);
   return (
     <div className="aui-docsheet-wrap">
-      <div className="aui-docsheet__actions">{actions}<Button size="sm" variant="outline" tone="neutral" onClick={() => printElement(ref.current)}>Print</Button></div>
+      <div className="aui-docsheet__actions">{actions}<Button size="sm" variant="outline" tone="neutral" onClick={() => printElement(ref.current)}>{printLabel}</Button></div>
       <article ref={ref} className={cx('aui-docsheet', className)} data-orientation={orientation} aria-label={title}>{children}</article>
     </div>
   );
@@ -240,12 +240,12 @@ export function InvoiceBuilder({ value, onValueChange, locale }: { value: Invoic
 
 // ── Certificate ─────────────────────────────────────────────────────────────
 /** Certificate of completion with a verification code (and QR) so anyone can check it is genuine. */
-export interface CertificateLabels { sheet: (title: string) => string; kind: string; certifies: string; completed: string; hours: (h: number) => string; id: string; verify: (url: string) => string }
-const CERT_EN: CertificateLabels = { sheet: (t) => `Certificate: ${t}`, kind: 'Certificate of completion', certifies: 'This certifies that', completed: 'has completed', hours: (h) => `${h} hours`, id: 'ID', verify: (u) => `Verify at ${u}` };
+export interface CertificateLabels { sheet: (title: string) => string; print: string; kind: string; certifies: string; completed: string; hours: (h: number) => string; id: string; verify: (url: string) => string }
+const CERT_EN: CertificateLabels = { sheet: (t) => `Certificate: ${t}`, print: 'Print', kind: 'Certificate of completion', certifies: 'This certifies that', completed: 'has completed', hours: (h) => `${h} hours`, id: 'ID', verify: (u) => `Verify at ${u}` };
 export function CertificatePreview({ recipient, title, issuer, date, credentialId, verifyUrl, signatories = [], hours, locale, labels }: { recipient: string; title: string; issuer: string; date: Date; credentialId: string; verifyUrl?: string; signatories?: { name: string; role: string }[]; hours?: number; locale?: string; /** Replaces the built-in English text (dates follow `locale`). */ labels?: Partial<CertificateLabels> }) {
   const t = { ...CERT_EN, ...labels };
   return (
-    <Sheet title={t.sheet(title)} orientation="landscape" className="aui-cert">
+    <Sheet title={t.sheet(title)} printLabel={t.print} orientation="landscape" className="aui-cert">
       <div className="aui-cert__frame">
         <p className="aui-cert__issuer">{issuer}</p>
         <p className="aui-cert__kind">{t.kind}</p>

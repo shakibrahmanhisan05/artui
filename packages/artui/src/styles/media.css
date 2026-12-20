@@ -96,5 +96,7 @@
   .aui-scene__a2 { fill: var(--aui-c-accent2); } .aui-scene__a2-soft { fill: var(--sc-a2-soft); }
   .aui-scene__s-paper { stroke: var(--sc-paper); } .aui-scene__s-t2 { stroke: var(--sc-t2); } .aui-scene__s-t3 { stroke: var(--sc-t3); } .aui-scene__s-ink { stroke: var(--sc-ink); }
   .aui-scene__s-brand { stroke: var(--aui-c-brand); } .aui-scene__s-brand-soft { stroke: var(--sc-brand-soft); } .aui-scene__s-accent { stroke: var(--aui-c-accent); } .aui-scene__s-a2 { stroke: var(--aui-c-accent2); }
+  /* Inside a sized media box (card media, carousel slide…) the scene fills the box and crops (`fit="cover"`) instead of keeping its own ratio. */
+  .aui-card__media > .aui-scene { height: 100%; }
   @media (forced-colors: active) { .aui-scene { forced-color-adjust: none; } }
 }
