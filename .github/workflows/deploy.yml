@@ -21,7 +21,14 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    # Only a CI run that a push to this repo's main started: `branches: [main]` matches the head *branch
+    # name*, so a fork PR from a branch called main would otherwise get here with the deploy secrets.
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -71,6 +78,10 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Smoke test the live site (vars.SMOKE_URL, e.g. the workers.dev URL until the domain is on)
+        if: steps.has.outputs.cloudflare == 'true' && vars.SMOKE_URL != ''
+        run: sleep 10 && node scripts/smoke.mjs "${{ vars.SMOKE_URL }}"
 
       - name: IndexNow ping
         if: vars.INDEXING == 'on' && hashFiles('scripts/indexnow.mjs') != ''
