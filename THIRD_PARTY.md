@@ -3,12 +3,12 @@
 ArtUI's own code is MIT (see `LICENSE`; `packages/articon/LICENSE` and `packages/artui/LICENSE` keep their own copyright lines). This file lists third-party material the project ships or builds with. Names below are used in plain text only; no endorsement is implied.
 
 ## Fonts (SIL Open Font License 1.1)
-Loaded through `@fontsource/*` packages; each package keeps its OFL notice.
+Loaded through `@fontsource/*` and `@fontsource-variable/*` packages; each package keeps its OFL notice.
 
 | Font | Package | Used for |
 |---|---|---|
-| Fraunces | `@fontsource/fraunces` | Site display headings |
-| Instrument Sans | `@fontsource/instrument-sans` | Site UI and body text |
+| Fraunces | `@fontsource-variable/fraunces` | Site display headings |
+| Instrument Sans | `@fontsource-variable/instrument-sans` | Site UI and body text |
 | IBM Plex Mono | `@fontsource/ibm-plex-mono` | Code |
 | Hind Siliguri | `@fontsource/hind-siliguri` | Bangla UI and body text |
 | Noto Serif Bengali | `@fontsource/noto-serif-bengali` | Bangla headings |

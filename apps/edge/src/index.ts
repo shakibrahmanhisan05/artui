@@ -25,6 +25,26 @@ const rpcError = (status: number, code: number, message: string, extra: Record<s
     headers: { 'content-type': 'application/json', ...CORS, ...extra },
   });
 
+// Reads the body up to `max` bytes (counted as bytes, not UTF-16 units) and stops early when a body
+// without Content-Length runs past it. null = too large.
+async function readCapped(req: Request, max: number): Promise<string | null> {
+  if (!req.body) return '';
+  const reader = req.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > max) { await reader.cancel(); return null; }
+    chunks.push(value);
+  }
+  const buf = new Uint8Array(size);
+  let at = 0;
+  for (const c of chunks) { buf.set(c, at); at += c.byteLength; }
+  return new TextDecoder().decode(buf);
+}
+
 async function handleMcp(req: Request, env: Env): Promise<Response> {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...CORS, 'Access-Control-Max-Age': '86400' } });
   if (req.method !== 'POST') {
@@ -36,16 +56,16 @@ async function handleMcp(req: Request, env: Env): Promise<Response> {
   const declared = Number(req.headers.get('content-length') ?? 0);
   if (declared > MAX_BODY) return rpcError(413, -32600, 'Request body too large (64 KB max).');
 
-  if (env.MCP_RATE_LIMITER) {
-    const ip = req.headers.get('cf-connecting-ip') ?? 'unknown';
-    const { success } = await env.MCP_RATE_LIMITER.limit({ key: ip });
-    if (!success) {
-      return rpcError(429, -32000, `Rate limit reached (${MCP_RATE_PER_MIN} calls/min). Wait a minute, or run the local server: npx -y @tarunno/artui-mcp`, { 'Retry-After': '60' });
-    }
+  // Fail closed: a missing binding is a config error, never a reason to serve without a limit.
+  if (!env.MCP_RATE_LIMITER) return rpcError(500, -32603, 'Internal error; retry later or use the local server.');
+  const ip = req.headers.get('cf-connecting-ip') ?? 'unknown';
+  const { success } = await env.MCP_RATE_LIMITER.limit({ key: ip });
+  if (!success) {
+    return rpcError(429, -32000, `Rate limit reached (${MCP_RATE_PER_MIN} calls/min). Wait a minute, or run the local server: npx -y @tarunno/artui-mcp`, { 'Retry-After': '60' });
   }
 
-  const body = await req.text();
-  if (body.length > MAX_BODY) return rpcError(413, -32600, 'Request body too large (64 KB max).');
+  const body = await readCapped(req, MAX_BODY);
+  if (body === null) return rpcError(413, -32600, 'Request body too large (64 KB max).');
 
   try {
     const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });

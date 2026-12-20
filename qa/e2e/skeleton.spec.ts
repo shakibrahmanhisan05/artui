@@ -72,6 +72,21 @@ test.describe('remote MCP /mcp', () => {
     expect(call.result.structuredContent.results[0].name).toBe('bell');
   });
 
+  test('OPTIONS → 204 with CORS', async ({ request }) => {
+    const r = await request.fetch('/mcp', { method: 'OPTIONS' });
+    expect(r.status()).toBe(204);
+    expect(r.headers()['access-control-allow-origin']).toBe('*');
+    expect(r.headers()['access-control-allow-methods']).toContain('POST');
+  });
+
+  test('a body over 64 KB → 413 / -32600 (counted in bytes)', async ({ request }) => {
+    // 22,000 × "ক" = 66,000 bytes of UTF-8 but only 22,000 UTF-16 units.
+    const big = JSON.stringify(rpc(4, 'tools/call', { name: 'search_icons', arguments: { query: 'ক'.repeat(22_000) } }));
+    const r = await request.post('/mcp', { headers, data: big });
+    expect(r.status()).toBe(413);
+    expect((await r.json()).error.code).toBe(-32600);
+  });
+
   test('invalid arguments → -32602', async ({ request }) => {
     const r = await (await request.post('/mcp', { headers, data: rpc(3, 'tools/call', { name: 'search_icons', arguments: { query: '' } }) })).json();
     expect(r.error).toMatchObject({ code: -32602, message: 'Invalid arguments: query must be 1–80 characters' });

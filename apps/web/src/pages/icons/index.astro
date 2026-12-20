@@ -13,7 +13,7 @@ const n = meta().counts.icons;
       <h1>{t('icons.h1')}</h1>
       <p class="muted">{t('icons.count', { n })}</p>
     </header>
-    <form class="icons-search" role="search" onsubmit="return false">
+    <form class="icons-search" role="search">
       <label for="icon-q">{t('shell.search.button')}</label>
       <input id="icon-q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder={t('icons.search.placeholder')} />
     </form>
@@ -59,6 +59,7 @@ const n = meta().counts.icons;
       if (q) url.searchParams.set('q', raw.trim()); else url.searchParams.delete('q');
       history.replaceState(null, '', url);
     }
+    input.form.addEventListener('submit', (e) => e.preventDefault()); // no inline handler (future CSP)
     input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => apply(input.value), 100); });
     const initial = new URL(location.href).searchParams.get('q');
     if (initial) { input.value = initial; apply(initial); }

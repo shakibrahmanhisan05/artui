@@ -16,7 +16,7 @@ export interface ObjectSchema {
 export function validateArgs(schema: ObjectSchema, input: unknown): { ok: true; value: Record<string, unknown> } | { ok: false; error: string } {
   const args = (input ?? {}) as Record<string, unknown>;
   if (typeof args !== 'object' || Array.isArray(args)) return { ok: false, error: 'arguments must be an object' };
-  for (const k of Object.keys(args)) if (!(k in schema.properties)) return { ok: false, error: `${k} is not allowed` };
+  for (const k of Object.keys(args)) if (!Object.hasOwn(schema.properties, k)) return { ok: false, error: `${k} is not allowed` };
   const out: Record<string, unknown> = {};
   for (const [k, p] of Object.entries(schema.properties)) {
     const v = args[k];
@@ -31,7 +31,7 @@ export function validateArgs(schema: ObjectSchema, input: unknown): { ok: true; 
       if (p.maxLength !== undefined && v.length > p.maxLength) return { ok: false, error: `${k} must be ${p.minLength ?? 0}–${p.maxLength} characters` };
       if (p.enum && !p.enum.includes(v)) return { ok: false, error: `${k} must be one of: ${p.enum.join(', ')}` };
     } else if (p.type === 'integer' || p.type === 'number') {
-      if (typeof v !== 'number' || !Number.isFinite(v) || (p.type === 'integer' && !Number.isInteger(v))) return { ok: false, error: `${k} must be an ${p.type}` };
+      if (typeof v !== 'number' || !Number.isFinite(v) || (p.type === 'integer' && !Number.isInteger(v))) return { ok: false, error: `${k} must be ${p.type === 'integer' ? 'an integer' : 'a number'}` };
       if ((p.minimum !== undefined && v < p.minimum) || (p.maximum !== undefined && v > p.maximum)) return { ok: false, error: `${k} must be between ${p.minimum} and ${p.maximum}` };
     } else if (p.type === 'boolean' && typeof v !== 'boolean') return { ok: false, error: `${k} must be a boolean` };
     out[k] = v;
