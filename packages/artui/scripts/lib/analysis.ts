@@ -236,14 +236,16 @@ export class Analyzer {
       return undefined;
     };
     const fn = findFn(ts.isVariableDeclaration(decl) ? decl.initializer : decl);
-    if (fn && ts.isArrowFunction(fn)) {
-      // (p: Props) => <Base {...p} variant="x" />: the JSX attributes other than the spread are the preset's fixed values
-      const body = ts.isParenthesizedExpression(fn.body) ? fn.body.expression : fn.body;
-      if (ts.isJsxSelfClosingElement(body) || ts.isJsxElement(body)) {
+    if (fn) {
+      // (p: Props) => <Base {...p} variant="x" /> (or the same as `function X(p) { return <Base … />; }`): the JSX attributes other than the spread are the preset's fixed values
+      const only = ts.isBlock(fn.body ?? ({} as ts.Node)) && (fn.body as ts.Block).statements.length === 1 ? (fn.body as ts.Block).statements[0] : undefined;
+      const raw = only && ts.isReturnStatement(only) ? only.expression : fn.body;
+      const body = raw && ts.isParenthesizedExpression(raw) ? raw.expression : raw;
+      if (body && (ts.isJsxSelfClosingElement(body) || ts.isJsxElement(body))) {
         const open = ts.isJsxElement(body) ? body.openingElement : body;
         if (open.attributes.properties.some((a) => ts.isJsxSpreadAttribute(a))) {
           presetBase = open.tagName.getText(sf);
-          for (const a of open.attributes.properties) if (ts.isJsxAttribute(a)) {
+          for (const a of open.attributes.properties) if (ts.isJsxAttribute(a) && !['ref', 'key'].includes(a.name.getText(sf))) {
             const v = a.initializer; fixed[a.name.getText(sf)] = !v ? 'true' : ts.isJsxExpression(v) ? (v.expression?.getText(sf) ?? '') : ts.isStringLiteral(v) ? `'${v.text.replace(/'/g, "\\'")}'` : v.getText(sf);
           }
         }
