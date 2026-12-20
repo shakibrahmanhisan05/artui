@@ -20,9 +20,10 @@ test('/icons lists every icon from the registry and filters by query', async ({ 
   await page.goto('/icons');
   await expect(page.locator('#icon-grid > li')).toHaveCount(meta.counts.icons);
   await page.locator('#icon-q').fill('bell');
-  await expect(page.locator('#icon-grid > li:visible').first()).toBeVisible();
-  expect(await page.locator('#icon-grid > li:visible').count()).toBeLessThan(meta.counts.icons);
+  // The filter runs after a 100 ms debounce; wait for its effects instead of counting at once.
   await expect(page).toHaveURL(/\?q=bell/);
+  await expect.poll(() => page.locator('#icon-grid > li:visible').count()).toBeLessThan(meta.counts.icons);
+  await expect(page.locator('#icon-grid > li:visible').first()).toBeVisible();
   expect(errors).toEqual([]);
 });
 
