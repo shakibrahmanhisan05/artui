@@ -34,6 +34,7 @@ const groupOf = (t) => {
   if (t.file.endsWith('gallery.spec.ts')) return /reduced motion/.test(p) ? 'reduced' : 'gallery';
   if (t.file.endsWith('element.spec.ts')) return /reduced motion/.test(p) ? 'reduced' : 'element';
   if (t.file.endsWith('sound.spec.ts')) return 'sound';
+  if (t.file.endsWith('sheet.spec.ts')) return 'sheet';
   if (t.file.endsWith('ssr.spec.ts')) return 'ssr';
   return 'env';
 };
@@ -43,7 +44,8 @@ const GROUPS = [
   ['reduced', 'Reduced motion (system preference + overrides, icons page, gallery, element)'],
   ['gallery', 'Gallery smoke (597 cells, animates, inspector, no console errors)'],
   ['element', 'Element snippet from a second origin (S-05 HTML copy template)'],
-  ['sound', 'Sound unlock with real user input (8 checks)'],
+  ['sound', 'Sound unlock with real user input (7 checks, keyboard skipped on touch)'],
+  ['sheet', 'Listening sheet (qa/sheets/sound-listening.html): Play sounds only on press, ticks and notes export (desktop)'],
   ['ssr', 'SSR import in plain Node (browser independent)'],
 ];
 const NOT_LAUNCHED = /Failed to launch|missing dependencies|Executable doesn't exist|browserType\.launch: Timeout/i;
