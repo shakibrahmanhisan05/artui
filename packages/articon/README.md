@@ -1,10 +1,13 @@
 # Articon
 
+> **Looking for `articon`?** Articon is the icon set of [ArtUI](https://artui.tarunno.tech) and publishes under the `@tarunno` scope as **`@tarunno/articon`**. The unscoped npm name is not used by this project; install the scoped package below.
+
 597 original icons that move like the things they draw. Every icon is built from named parts with real pivots: a bell swings from its hanger and its clapper lags behind, a trash lid opens on its hinge, a pin drops onto the map and squashes slightly. Motion settles on springs, plays once and stops. Each icon also has a short synthesized sound tied to its motion. Sound stays off until the person using your product turns it on.
 
 - **Coverage:** every one of the 620 names in the 23-category catalogue resolves to a drawn icon (`qa/COVERAGE.md`).
 - **Five variants from one drawing:** `outline`, `solid`, `duotone`, `tonal`, `glass`.
 - **Lucide-compatible names:** canonical names follow Lucide 1.89; 62 legacy and catalogue spellings are aliases.
+- **Searchable in English and Bangla:** every icon carries English tags, Bangla keywords and a one-sentence description, and `searchIcons('টাকা')` works with no extra dependency.
 - **No audio files:** 17 Web Audio voices synthesize every sound in a single shared, lazily created context.
 - **Accessible by default:** follows `prefers-reduced-motion`, keyboard focus gets the same motion as hover, decorative unless labelled, and the icon never takes the hit target.
 
@@ -13,17 +16,19 @@ All artwork, motion and sound synthesis is original. Lucide is used only for nam
 ## Install
 
 ```sh
-npm i articon
+npm i @tarunno/articon
+# or
+pnpm add @tarunno/articon
 ```
 
-React ≥ 18 is an optional peer dependency (only needed for `articon/react`).
+React ≥ 18 is an optional peer dependency (only needed for `@tarunno/articon/react`).
 
 ## Usage
 
 ### React and Next.js
 
 ```tsx
-import { Bell, Trash, type IconHandle } from 'articon/react';
+import { Bell, Trash, type IconHandle } from '@tarunno/articon/react';
 
 // Icon-only control: the button carries the name; the icon is decorative.
 <button aria-label="Notifications">
@@ -40,14 +45,14 @@ await deleteItem();
 ref.current?.play();
 ```
 
-Each icon is its own module, so bundles only include the icons you import (`sideEffects: false`). `articon/react/bell` also works as a direct path.
+Each icon is its own module, so bundles only include the icons you import (`sideEffects: false`). `@tarunno/articon/react/bell` also works as a direct path.
 
 The component modules carry `'use client'`, so they work in the Next.js App Router. On the server they render the final static SVG (deterministic, hydration-safe instance ids via `useId`). Motion and sound attach in the browser after hydration. Nothing touches `window`, `matchMedia` or `AudioContext` during server rendering.
 
 **By name**, for CMS-driven or user-configured icons:
 
 ```tsx
-import { DynamicIcon } from 'articon/react';
+import { DynamicIcon } from '@tarunno/articon/react';
 <DynamicIcon name="alert-triangle" />   // aliases resolve; each icon loads as its own chunk
 ```
 
@@ -71,9 +76,9 @@ The ref exposes `play()` and `element`.
 ### Plain HTML, Vue, Svelte and others
 
 ```ts
-import { mount, defineArticonElement, setSoundEnabled } from 'articon/dom';
-import { loadIcon } from 'articon';
-import bell from 'articon/icons/bell';
+import { mount, defineArticonElement, setSoundEnabled } from '@tarunno/articon/dom';
+import { loadIcon } from '@tarunno/articon';
+import bell from '@tarunno/articon/icons/bell';
 
 const icon = mount(document.querySelector('#slot')!, bell, { variant: 'solid', label: 'Alerts' });
 icon.play();
@@ -81,7 +86,49 @@ icon.play();
 defineArticonElement(loadIcon); // enables <articon-icon name="bell" variant="duotone" animate="hover">
 ```
 
-Static files are under `articon/svg/<variant>/<name>.svg` (2,985 files). They use `currentColor` and need no JavaScript.
+Static files are under `@tarunno/articon/svg/<variant>/<name>.svg` (2,985 files). They use `currentColor` and need no JavaScript.
+
+## Search
+
+`searchIcons` is a tiny scorer (no dependency) over each icon's name, aliases, English tags, Bangla keywords and category. The site, the MCP server and the CLI use the same weights.
+
+```ts
+import { searchIcons, SEARCH_WEIGHTS } from '@tarunno/articon';
+
+searchIcons('notification');            // → [{ name: 'bell', score, match: 'tag' }, …]
+searchIcons('টাকা', { limit: 5 });       // Bangla queries work
+searchIcons('mute', { category: 'communication' });
+```
+
+| Signal | Weight (`SEARCH_WEIGHTS`) |
+|---|---|
+| exact name | 100 |
+| alias exact | 80 |
+| name prefix | 60 |
+| tag exact | 40 |
+| Bangla keyword exact | 40 |
+| token prefix (per query word) | 20 |
+| category | 10 |
+
+Each signal that fires adds its weight once. Queries are normalised with NFKC, lowercased, stripped of Latin diacritics, and Bangla digits become Latin digits in numeric words; simple English plurals fold (`notifications` finds `notification`). Tags and Bangla keywords are written most-defining-first, and an earlier entry scores a fraction of a point more than a later one (less than 1 point in total, so it only separates equal scores). Remaining ties break by name.
+
+To avoid bundling the index, fetch `@tarunno/articon/search-index.json` yourself and call `createIconSearch(index)`. The index file is compact and stays within a 150 KB gzip budget.
+
+## Use with AI agents
+
+Agents can search and install Articon icons without a key:
+
+```sh
+claude mcp add --transport http artui https://artui.tarunno.tech/mcp   # remote MCP server
+npx -y @tarunno/artui-mcp                                               # local stdio server
+```
+
+Setup for other clients, the agent skill and the plain-text catalogue are described at [artui.tarunno.tech/agents](https://artui.tarunno.tech/agents) and [artui.tarunno.tech/llms.txt](https://artui.tarunno.tech/llms.txt). Every icon's record (`tags`, `keywordsBn`, `description`, `motionSummary`) is in `dist-data/registry.json`. Not affiliated with Anthropic, OpenAI, Cursor or any agent vendor.
+
+## Bangladesh pack
+
+Release 1.0.0 adds a Bangladesh pack of original icons in the `bangladesh` category: taka (৳) money icons, a brand-neutral mobile wallet, cash on delivery, rickshaw, CNG auto, river launch, country boat, local bus, Shaheed Minar, four places of worship drawn with equal weight, hilsa and cha. Aliases include `bdt` for the taka sign. The pack is drawn without any payment-brand logos. Bangla search already works for the whole set today.
+<!-- Phase 5: replace this paragraph with the real icon list and counts from dist-data/registry.json once the pack is merged. -->
 
 ## Variants
 
@@ -116,7 +163,7 @@ Line-only glyphs such as arrows and chevrons have no surfaces, so they render th
 Articon follows `prefers-reduced-motion: reduce` and renders the exact static icon. If your product has its own motion setting, override it there:
 
 ```ts
-import { setMotionPreference } from 'articon';
+import { setMotionPreference } from '@tarunno/articon';
 setMotionPreference('system'); // 'reduce' | 'full'
 ```
 
@@ -125,7 +172,7 @@ setMotionPreference('system'); // 'reduce' | 'full'
 Sound is off by default. Turn it on only from an explicit control the person uses, such as a “Sound” switch:
 
 ```ts
-import { setSoundEnabled, setVolume, unlockAudio, configure, subscribe } from 'articon';
+import { setSoundEnabled, setVolume, unlockAudio, configure, subscribe } from '@tarunno/articon';
 
 // inside the switch's click handler (a user gesture)
 setSoundEnabled(true);
@@ -155,14 +202,15 @@ The 17 voices are tick, glass, metal, wood, rubber, paper, air, digital, click, 
 ## Registry, aliases and specs
 
 ```ts
-import { ICONS, CATEGORIES } from 'articon/registry'; // typed metadata, no geometry
-import { resolveName, ALIASES, ICON_NAMES } from 'articon';
+import { ICONS, CATEGORIES } from '@tarunno/articon/registry'; // typed metadata, no geometry
+import { resolveName, ALIASES, ICON_NAMES } from '@tarunno/articon';
 resolveName('alert-triangle'); // → 'triangle-exclamation-point'
 ```
 
 | File | Contents |
 |---|---|
-| `dist-data/registry.json` | Every icon: categories, aliases, family, source, variants, trigger, duration, animated parts, voices, a11y defaults |
+| `dist-data/registry.json` | Every icon: categories, aliases, family, English `tags`, Bangla `keywordsBn`, `description`, `motionSummary`, source, variants, trigger, duration, animated parts, voices, a11y defaults |
+| `dist-data/search-index.json` | The compact search index used by `searchIcons` (also `@tarunno/articon/search-index.json`) |
 | `dist-data/aliases.json` | Legacy and catalogue name → canonical name, with the reason |
 | `dist-data/manifest.json` | Full motion spec per icon (parts, pivots, delays, eased and spring segments, symmetry, reduced-motion behaviour) and sound spec (voice, timbre, envelope, pitch, duration, gain, pan, trigger, throttling) |
 | `docs/icon-specs.md` | The same specs in readable form, grouped by category |
@@ -171,7 +219,7 @@ resolveName('alert-triangle'); // → 'triangle-exclamation-point'
 
 ## Customizing and adding icons
 
-Icons are authored as data in `src/defs/*.ts` with the kit in `src/author/`:
+Icons are authored as data in `src/defs/*.ts` with the kit in `src/author/`. Search keywords live beside them in `src/data/keywords/NN-<category>.json` (English tags, Bangla keywords, a description of at most 140 characters); the build fails if an icon has none:
 
 ```ts
 icon('bell', {
@@ -191,12 +239,17 @@ Drawing grid: 24 × 24, 1.75 stroke, round caps and joins, live area 2–22, con
 
 ## Scripts
 
+Run from the repository root:
+
 ```sh
-npm run build    # compile icons → src/generated, dist/, dist-data/, svg/
-npm run qa       # automated checks → qa/qa-results.json (fails on any error)
-npm test         # vitest: config, audio, motion, SSR, interaction, registry
-npm run sheets   # contact sheets per category (16/24/32 px) → qa/contact-sheets
-npm run gallery  # self-contained gallery → gallery/dist/index.html
+pnpm --filter @tarunno/articon run build          # compile icons → src/generated, dist/, dist-data/, svg/
+pnpm --filter @tarunno/articon run qa             # automated checks, keyword completeness and size budget (fails on any error)
+pnpm --filter @tarunno/articon run test           # vitest: config, audio, motion, SSR, interaction, registry, search, packaging
+pnpm --filter @tarunno/articon run keywords       # keyword tool: todo / check / csv (CSV for skimming → qa/out/keywords-<category>.csv)
+pnpm --filter @tarunno/articon run search:review  # top 5 per fixture query → qa/out/search-review.csv
+pnpm --filter @tarunno/articon run size           # per-icon and bundle sizes → docs/SIZES.md
+pnpm --filter @tarunno/articon run sheets         # contact sheets per category (16/24/32 px) → qa/contact-sheets
+pnpm --filter @tarunno/articon run gallery        # self-contained gallery → gallery/dist/index.html
 ```
 
 ## Platform notes
