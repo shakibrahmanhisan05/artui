@@ -135,7 +135,7 @@
   <div>
     <h3>React and Next.js</h3>
     <p>Import icons one by one so bundles only carry what you use. The static SVG renders on the server; motion and sound attach in the browser.</p>
-    <div class="snip"><pre><code>import { Bell, Trash } from 'articon/react';
+    <div class="snip"><pre><code>import { Bell, Trash } from '@tarunno/articon/react';
 
 &lt;button aria-label="Notifications"&gt;
   &lt;Bell animate="hover" /&gt;
@@ -149,7 +149,7 @@ await deleteItem(); ref.current?.play();</code></pre></div>
   <div>
     <h3>Sound is opt-in</h3>
     <p>Nothing plays until a person turns sound on, and never before they have interacted with the page. Repeated triggers are throttled.</p>
-    <div class="snip"><pre><code>import { setSoundEnabled, setVolume, unlockAudio } from 'articon';
+    <div class="snip"><pre><code>import { setSoundEnabled, setVolume, unlockAudio } from '@tarunno/articon';
 
 // inside the click handler of your “Sound” switch
 setSoundEnabled(true);
@@ -157,7 +157,7 @@ unlockAudio();
 setVolume(0.5);</code></pre></div>
     <h3>Reduced motion</h3>
     <p>Icons follow <code>prefers-reduced-motion</code> and render exactly as drawn. Products can offer their own override.</p>
-    <div class="snip"><pre><code>import { setMotionPreference } from 'articon';
+    <div class="snip"><pre><code>import { setMotionPreference } from '@tarunno/articon';
 setMotionPreference('system'); // or 'reduce' | 'full'</code></pre></div>
   </div>
 </section>

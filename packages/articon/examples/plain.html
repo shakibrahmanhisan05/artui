@@ -6,9 +6,9 @@
   <button type="button" aria-label="Notifications"><articon-icon name="bell" animate="hover"></articon-icon></button>
   <span id="slot"></span>
   <script type="module">
-    import { defineArticonElement, mount, setSoundEnabled, unlockAudio } from 'articon/dom';
-    import { loadIcon } from 'articon';
-    import trash from 'articon/icons/trash';
+    import { defineArticonElement, mount, setSoundEnabled, unlockAudio } from '@tarunno/articon/dom';
+    import { loadIcon } from '@tarunno/articon';
+    import trash from '@tarunno/articon/icons/trash';
 
     defineArticonElement(loadIcon);               // <articon-icon> lazy-loads each icon by name or alias
     const t = mount(document.getElementById('slot'), trash, { variant: 'solid', label: 'Delete' });
