@@ -9,12 +9,12 @@
    "planned": 0
   },
   "byStatus": {
-   "documented": 232,
+   "documented": 237,
    "tested": 0,
-   "implemented": 707,
+   "implemented": 702,
    "planned": 0
   },
-  "generated": "2026-12-20T19:21:48.634Z"
+  "generated": "2026-12-20T23:35:47.435Z"
  },
  "items": [
   {
@@ -29966,11 +29966,11 @@
    "category": "Industry-specific component packs",
    "subcategory": "Education and learning",
    "kind": "component",
-   "status": "implemented",
+   "status": "documented",
    "file": "apps.tsx",
    "family": "industry",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "direct",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "LessonList"
@@ -30045,12 +30045,12 @@
    "category": "Industry-specific component packs",
    "subcategory": "Education and learning",
    "kind": "alias",
-   "status": "implemented",
+   "status": "documented",
    "of": "QuizQuestion",
    "file": "apps.tsx",
    "family": "industry",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "via QuizQuestion",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "QuizQuestion"
@@ -30072,11 +30072,11 @@
    "category": "Industry-specific component packs",
    "subcategory": "Education and learning",
    "kind": "component",
-   "status": "implemented",
+   "status": "documented",
    "file": "apps.tsx",
    "family": "industry",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "direct",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "QuizQuestion"
@@ -30274,11 +30274,11 @@
    "category": "Industry-specific component packs",
    "subcategory": "Education and learning",
    "kind": "component",
-   "status": "implemented",
+   "status": "documented",
    "file": "documents.tsx",
    "family": "industry",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "direct",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "CertificatePreview"
@@ -30300,11 +30300,11 @@
    "category": "Industry-specific component packs",
    "subcategory": "Education and learning",
    "kind": "component",
-   "status": "implemented",
+   "status": "documented",
    "file": "more-domain.tsx",
    "family": "industry",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "direct",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "LearningPath"

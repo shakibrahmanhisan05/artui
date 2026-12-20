@@ -47,7 +47,7 @@ So **${summary.total - summary.byKind.planned} of ${summary.total} names (${pct(
 
 | Check | Items |
 | --- | ---: |
-| Behaviour test, direct (\`tests/components.test.tsx\`, \`tests/components2.test.tsx\`, \`tests/components3.test.tsx\`, \`tests/sound-motion.test.ts\`) | ${by((i) => i.checks?.behaviour === 'direct')} |
+| Behaviour test, direct (renders \`A.<Name>\` in a file under \`tests/\`, e.g. \`tests/components.test.tsx\`, \`tests/bangla.test.tsx\`, \`tests/marketing.test.tsx\`) | ${by((i) => i.checks?.behaviour === 'direct')} |
 | Behaviour test through its base component | ${by((i) => i.checks?.behaviour?.startsWith('via'))} |
 | Server-rendered and hydrated without mismatch (\`tests/ssr.test.tsx\`, via its gallery demo) | ${by((i) => i.checks?.ssr === 'rendered + hydrated')} |
 | axe-core WCAG 2.2 A/AA clean on its gallery page | ${by((i) => i.checks?.axe === 'clean')} |
