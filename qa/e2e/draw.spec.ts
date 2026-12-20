@@ -1,0 +1,113 @@
+// PHASE-8 T6 — S-06 /draw (AC-S06-1, AC-S06-3, AC-S06-4, AC-S06-5) and the draw timings for ⟦MEASURE: draw_latency_p95⟧ /
+// ⟦MEASURE: draw_main_thread⟧ (desktop Chromium here; the S-06 target is a mid-range Android, measured in Chrome QA).
+import { expect, test, type Page } from '@playwright/test';
+import { expectAxeClean, hydrated, watchConsole } from './_helpers.ts';
+
+const FAMILY = /clock|circle|target/;
+const tiles = (page: Page) => page.locator('.draw-grid .draw-tile__name');
+
+/** Draw strokes given in the 480 × 480 sketch space onto the canvas with the mouse. */
+async function draw(page: Page, strokes: [number, number][][]) {
+  const box = (await page.locator('.draw-canvas').boundingBox())!;
+  const at = ([x, y]: [number, number]) => [box.x + (x * box.width) / 480, box.y + (y * box.height) / 480] as const;
+  for (const s of strokes) {
+    await page.mouse.move(...at(s[0]!));
+    await page.mouse.down();
+    for (const p of s.slice(1)) await page.mouse.move(...at(p), { steps: 2 });
+    await page.mouse.up();
+  }
+}
+const circle = (cx: number, cy: number, r: number, n = 36) =>
+  Array.from({ length: n + 1 }, (_, i) => [cx + r * Math.cos((i / n) * 2 * Math.PI), cy + r * Math.sin((i / n) * 2 * Math.PI)] as [number, number]);
+const CIRCLE_LINE: [number, number][][] = [circle(240, 240, 150), [[240, 60], [240, 420]]];
+
+async function open(page: Page) {
+  await page.goto('/draw');
+  await hydrated(page);
+  await expect(page.getByText('Start drawing — your matches will appear here.')).toBeVisible();
+}
+
+test('AC-S06-1: a circle with a vertical line finds the clock / circle / target family in the top 12; live announcement', async ({ page }, info) => {
+  const errors = watchConsole(page);
+  await open(page);
+  await draw(page, CIRCLE_LINE);
+  await expect(tiles(page)).toHaveCount(12);
+  const names = await tiles(page).allInnerTexts();
+  expect(names.some((n) => FAMILY.test(n)), names.join(', ')).toBe(true);
+  await expect(page.locator('.draw-results [aria-live="polite"]')).toHaveText(new RegExp(`^12 matches, top: ${names[0]}$`));
+  await expect(page.locator('.draw-tile__match').first()).toHaveText(/^\d{1,3}% match$/);
+  await expect(page.locator('.draw-tile').first()).toHaveAttribute('href', `/icons/${names[0]}`);
+  const timing = await page.evaluate(() => ({
+    match: performance.getEntriesByName('draw-match').map((e) => e.duration),
+    main: performance.getEntriesByName('draw-main').map((e) => e.duration),
+  }));
+  expect(timing.match.length).toBeGreaterThan(0);
+  const p95 = (xs: number[]) => [...xs].sort((a, b) => a - b)[Math.min(xs.length - 1, Math.floor(0.95 * xs.length))]!;
+  info.annotations.push({ type: 'draw timings', description: `round trip p95 ${p95(timing.match).toFixed(1)} ms over ${timing.match.length}; main thread p95 ${p95(timing.main).toFixed(1)} ms` });
+  console.log(`[${info.project.name}] draw round trip p95 ${p95(timing.match).toFixed(1)} ms (n=${timing.match.length}); main thread per update p95 ${p95(timing.main).toFixed(1)} ms (n=${timing.main.length})`);
+  expect(errors()).toEqual([]);
+});
+
+test('AC-S06-4: drawing sends nothing over the network', async ({ page }) => {
+  await open(page);
+  await page.waitForLoadState('networkidle');
+  const sent: string[] = [];
+  page.on('request', (r) => { if (r.method() !== 'GET' || r.postData() || /stroke|sketch/i.test(r.url())) sent.push(`${r.method()} ${r.url()}`); });
+  await draw(page, CIRCLE_LINE);
+  await expect(tiles(page)).toHaveCount(12);
+  await page.waitForTimeout(500);
+  expect(sent).toEqual([]);
+});
+
+test('AC-S06-5: the text field returns the same icons as the /icons search', async ({ page }) => {
+  await page.goto('/icons');
+  await hydrated(page);
+  await page.getByRole('searchbox').first().fill('bell');
+  await expect(page.locator('.icon-tile__name').first()).toHaveText('bell');
+  const global = (await page.locator('.icon-tile__name').allTextContents()).slice(0, 12); // textContent: off-screen tiles skip rendering
+  await open(page);
+  await page.getByRole('searchbox', { name: 'Searching by text instead?' }).fill('bell');
+  await expect(tiles(page).first()).toHaveText('bell');
+  expect(await tiles(page).allTextContents()).toEqual(global);
+  await expect(page.locator('.draw-tile__bar')).toHaveCount(0); // text results have no similarity bar
+});
+
+test('undo (Ctrl+Z), clear (Shift+Delete) and the buttons', async ({ page }) => {
+  await open(page);
+  const undo = page.getByRole('button', { name: 'Undo' });
+  await expect(undo).toBeDisabled();
+  await draw(page, CIRCLE_LINE);
+  await expect(tiles(page)).toHaveCount(12);
+  await page.locator('body').click({ position: { x: 5, y: 5 } });
+  await page.keyboard.press('Control+z');
+  await expect(tiles(page)).toHaveCount(12); // one stroke (the circle) left: still matching
+  await page.keyboard.press('Shift+Delete');
+  await expect(page.getByText('Start drawing — your matches will appear here.')).toBeVisible();
+  await expect(undo).toBeDisabled();
+  await draw(page, CIRCLE_LINE);
+  await page.getByRole('button', { name: 'Clear' }).click();
+  await expect(tiles(page)).toHaveCount(0);
+});
+
+test('AC-S06-3: after the first visit, drawing works offline', async ({ page, context, browserName }) => {
+  test.skip(browserName !== 'chromium', 'service worker offline emulation is checked in Chromium');
+  await open(page);
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await expect(page.getByText('Ready offline. Drawing works without internet now.')).toBeVisible({ timeout: 15_000 });
+  await context.setOffline(true);
+  await page.reload();
+  await hydrated(page);
+  await draw(page, CIRCLE_LINE);
+  await expect(tiles(page)).toHaveCount(12);
+  await context.setOffline(false);
+});
+
+test('reduced motion: tiles appear without a fade; axe clean with results', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page);
+  await draw(page, CIRCLE_LINE);
+  await expect(tiles(page)).toHaveCount(12);
+  expect(await page.locator('.draw-grid > li').first().evaluate((el) => getComputedStyle(el).animationName)).toBe('none');
+  await expect(page.locator('.draw-canvas')).toHaveAttribute('role', 'img');
+  await expectAxeClean(page);
+});

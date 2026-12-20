@@ -163,4 +163,8 @@ export const pending = {
   'docs.intro': 'How to use ArtUI: icons, components, theming, palettes, templates, the MCP server and the CLI.', // /docs index
   'docs.code.copy': 'Copy', // S-18 "Code blocks with Copy"
   'docs.code.copied': 'Copied',
+  // Phase 8 (S-06): /draw text the spec names without a key ⟦ASK: copy_keys_missing⟧.
+  'draw.live': '{n} matches, top: {name}', // S-06 Accessibility: the live announcement, exact
+  'draw.tools': 'Drawing tools', // toolbar a11y label
+  'draw.stroke.label': 'Stroke width', // the Thin/Bold SegmentedControl's a11y label
 } as const;

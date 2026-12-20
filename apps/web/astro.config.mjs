@@ -5,6 +5,7 @@ import mdx from '@astrojs/mdx';
 import { cpSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { drawServiceWorker } from './src/integrations/draw-sw.mjs';
 
 const REGISTRY_OUT = fileURLToPath(new URL('../../packages/registry/out/', import.meta.url));
 const kebab = (n) => n.replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1-$2').toLowerCase(); // = registry/src/names.ts
@@ -54,7 +55,8 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'never',
   build: { format: 'file' },
-  integrations: [react(), mdx(), registryAssets()],
+  // drawServiceWorker after registryAssets: it checks the draw features copied into dist/data/registry.
+  integrations: [react(), mdx(), registryAssets(), drawServiceWorker({ registryOut: REGISTRY_OUT })],
   // S-18 docs code: Shiki's css-variables theme, mapped to --aui-* tokens in site.css, so code follows all 68 palettes.
   markdown: { shikiConfig: { theme: 'css-variables' } },
   vite: { ssr: { noExternal: ['@tarunno/artui', '@tarunno/articon'] } },

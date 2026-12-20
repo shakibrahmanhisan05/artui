@@ -1,0 +1,24 @@
+---
+// S-06 Draw to find. The island hydrates with client:load (not visible/idle): the canvas is the page, and the first
+// stroke must not be lost. The matcher and the features are loaded by its Web Worker (ADR-06).
+import Base from '../layouts/Base.astro';
+import DrawFind, { type DrawStrings } from '../components/DrawFind.tsx';
+import { t } from '../i18n/index.ts';
+
+const s: DrawStrings = {
+  canvas: t('draw.canvas.label'), tools: t('draw.tools'), undo: t('draw.undo'), clear: t('draw.clear'), stroke: t('draw.stroke.label'),
+  thin: t('draw.stroke.thin'), bold: t('draw.stroke.bold'), text: t('draw.text.label'), title: t('draw.results.title'),
+  match: t('draw.results.match', { pct: '{pct}' }), empty: t('draw.empty'), weak: t('draw.weak'), none: t('draw.none'),
+  request: t('draw.request'), loading: t('draw.loading'), errFeatures: t('draw.error.features'), errWorker: t('draw.error.worker'),
+  offline: t('draw.offline.ready'), live: t('draw.live', { n: '{n}', name: '{name}' }), notifications: t('comp.notifications'),
+};
+---
+<Base title={t('seo.title.page', { title: t('draw.h1') })} description={t('draw.hint')} current="draw">
+  <div class="site-container">
+    <header class="icons-head draw-head">
+      <h1>{t('draw.h1')}</h1>
+      <p class="muted">{t('draw.hint')}</p>
+    </header>
+    <DrawFind client:load s={s} />
+  </div>
+</Base>

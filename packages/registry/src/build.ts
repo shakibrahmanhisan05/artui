@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { categorySlugFromNumber } from './categories.ts';
 import { PKG as PACKAGES, cliAdd, npmInstall, shadcnAdd } from './install.ts';
+import { buildDraw } from './draw-build.ts';
 import { kebab } from './names.ts';
 import {
   ICON_VARIANTS, PALETTE_EXPORTS, PALETTE_ROLES,
@@ -264,6 +265,7 @@ function main() {
     },
   };
   writeJson('meta.json', meta);
+  buildDraw(); // S-35.3: out/draw from out/svg (not part of the registryVersion hash: it is derived from files that are)
   console.log(`registry: ${counts.icons} icons (${counts.iconCategories} categories), ${counts.components} components incl. ${counts.presets} presets (${counts.componentPages} pages, ${counts.aliases} aliases, ${counts.componentCategories} categories), ${counts.palettes} palettes (${counts.paletteGroups} groups), ${counts.templates} templates → ${meta.registryVersion}`);
 }
 

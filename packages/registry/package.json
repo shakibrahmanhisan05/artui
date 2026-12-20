@@ -18,15 +18,18 @@
     "./out/*": "./out/*",
     "./readmes": "./src/readmes.ts",
     "./licences": "./src/licences.ts",
-    "./integrations": "./src/integrations.ts"
+    "./integrations": "./src/integrations.ts",
+    "./draw": "./src/draw.ts"
   },
   "scripts": {
     "build": "tsx src/build.ts",
+    "draw:build": "tsx src/draw-build.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit -p .",
     "readmes": "tsx src/readmes.ts"
   },
   "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
     "@tarunno/artui-palettes": "workspace:*",
     "@types/node": "^26.6.12",
     "tsx": "^4.23.16",
