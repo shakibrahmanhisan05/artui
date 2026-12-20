@@ -127,7 +127,7 @@ describe('template behaviour', () => {
     fireEvent.click(screen.getByRole('radio', { name: /−১/ }));
     fireEvent.click(screen.getByRole('button', { name: 'উত্তর মিলিয়ে দেখুন' }));
     expect(screen.getByText('ঠিক উত্তর!')).toBeTruthy();
-    expect(document.body.textContent).not.toMatch(/Continue here|Check answer|Certificate of completion/);
+    expect(document.body.textContent).not.toMatch(/Continue here|Check answer|Certificate of completion|\bPrint\b/);
   });
 
   it('restaurant: a dish goes through the modifier dialog into the order with its price', () => {

@@ -46,7 +46,7 @@ export default function Healthcare() {
         </section>
         <section id="clinics" data-section="clinics" className="aui-container tpl-hc__pad">
           <A.SectionHeading title="Our clinics" description="Both clinics have step-free access and a hearing loop." />
-          <A.Grid min="300px" gap={5}>
+          <A.Grid min="420px" gap={5}>
             <A.ClinicCard name="Harbor Clinic — Quayside" href="#" address="12 Quay Street (demo address)" openNow hours="Open until 18:00" services={['GP', 'Nurse', 'Vaccines']} nextSlot="Tomorrow 09:30" onBook={() => location.assign('#book')} media={<A.ScenePlaceholder scene="city" ratio="16 / 9" />} />
             <A.ClinicCard name="Harbor Clinic — Hillside" href="#" address="4 Orchard Lane (demo address)" openNow={false} hours="Opens 08:00" services={['GP', 'Children', 'Mental health']} nextSlot="Thu 14:00" onBook={() => location.assign('#book')} media={<A.ScenePlaceholder scene="nature" ratio="16 / 9" />} />
           </A.Grid>

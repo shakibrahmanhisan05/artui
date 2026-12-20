@@ -49,7 +49,7 @@ export const USAGE = {
     iconsUsed: ["award","book-open","calendar-days","clock","graduation-cap","map-pin","phone","users","video"],
   },
   'ngo-donation': {
-    componentsUsed: ["BeneficiaryStory","BenefitList","Button","Card","CompletionBanner","DonationAmountPicker","EmailField","FAQSection","FeatureGrid","Hero","LegalBar","ProgressBar","RecurringDonationControl","ScenePlaceholder","SectionHeading","SiteFooter","SiteHeader","Stack","VolunteerSignup"],
+    componentsUsed: ["BeneficiaryStory","BenefitList","Button","Card","CompletionBanner","DonationAmountPicker","EmailField","FAQSection","FeatureGrid","Hero","LegalBar","ProgressBar","ScenePlaceholder","SectionHeading","SiteFooter","SiteHeader","Stack","VolunteerSignup"],
     iconsUsed: ["book-open","hand-heart","heart","lock","receipt","ship","users"],
   },
   'mobile-app': {

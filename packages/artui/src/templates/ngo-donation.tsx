@@ -45,7 +45,6 @@ export default function NgoDonation() {
               {given
                 ? <A.CompletionBanner title="Thank you" description={`Your ${freq === 'monthly' ? 'monthly' : 'one-off'} gift of ${usd(amount ?? 0)} is a demo: nothing was charged.`} actions={<A.Button variant="outline" tone="neutral" onClick={() => setGiven(false)}>Back</A.Button>} />
                 : <form className="aui-stack" onSubmit={(e) => { e.preventDefault(); if (amount) setGiven(true); }}>
-                    <A.RecurringDonationControl value={freq} onValueChange={setFreq} />
                     <A.DonationAmountPicker amounts={[15, 40, 80, 150]} currency="USD" value={amount} onValueChange={setAmount} frequency={freq} onFrequency={setFreq}
                       impact={(v) => v >= 150 ? 'Could keep a tutor on the boat for a month (example).' : v >= 80 ? 'Could buy a box of new picture books (example).' : v >= 40 ? 'Could fuel the boat for a week of visits (example).' : 'Could buy a solar reading lamp (example).'} />
                     <A.EmailField label="Email for your receipt" autoComplete="email" required />
@@ -75,7 +74,7 @@ export default function NgoDonation() {
         <section id="volunteer" data-section="volunteer" className="aui-container tpl-ngo__pad tpl-ngo__two">
           <A.Stack gap={3}>
             <A.SectionHeading title="Give time instead" description="Sort books, mend covers or help on a boat day." />
-            <A.ScenePlaceholder scene="people" ratio="16 / 9" />
+            <A.ScenePlaceholder scene="workspace" ratio="16 / 9" />
           </A.Stack>
           <A.Card pad="lg">
             <A.VolunteerSignup shifts={[{ value: 'sat-am', label: 'Saturday morning, book sorting', spots: 6 }, { value: 'sun', label: 'Sunday, boat day helper', spots: 2 }, { value: 'wed-pm', label: 'Wednesday evening, mending', spots: 0 }]} skills={['Reading aloud', 'Book repair', 'Boat handling', 'Photography']} onSubmit={() => new Promise<void>((r) => setTimeout(r, 600))} />

@@ -96,9 +96,9 @@ export default function CoachingCentre() {
               explanation="a · b = (২)(১) + (৩)(−১) = ২ − ৩ = −১।"
               labels={{ counter: (n, t) => `প্রশ্ন ${bn(n)} / ${bn(t)}`, check: 'উত্তর মিলিয়ে দেখুন', correct: 'ঠিক উত্তর!', wrong: 'হয়নি, আবার দেখুন', correctAnswer: 'সঠিক উত্তর', yourAnswer: 'আপনার উত্তর' }} />
             <div data-section="certificate">
-              <A.CertificatePreview recipient="তাসনিম রহমান (ডেমো শিক্ষার্থী)" title="উচ্চতর গণিত: ভেক্টর ও ম্যাট্রিক্স" issuer="আলো কোচিং সেন্টার" date={new Date(2026, 11, 15)} credentialId="DEMO-2026-0042" hours={36} locale="bn-BD"
+              <A.CertificatePreview recipient="তাসনিম রহমান" title="উচ্চতর গণিত: ভেক্টর ও ম্যাট্রিক্স" issuer="আলো কোচিং সেন্টার (ডেমো)" date={new Date(2026, 11, 15)} credentialId="DEMO-2026-0042" hours={36} locale="bn-BD"
                 signatories={[{ name: 'নাসরিন আক্তার', role: 'প্রধান শিক্ষক (ডেমো)' }]}
-                labels={{ sheet: (t) => `সনদপত্র: ${t}`, kind: 'কোর্স সমাপনী সনদ', certifies: 'এই মর্মে প্রত্যয়ন করা যাচ্ছে যে', completed: 'সফলভাবে শেষ করেছেন', hours: (h) => `${bn(h)} ঘণ্টা`, id: 'আইডি', verify: (u) => `যাচাই করুন: ${u}` }} />
+                labels={{ sheet: (t) => `সনদপত্র: ${t}`, print: 'প্রিন্ট', kind: 'কোর্স সমাপনী সনদ', certifies: 'এই মর্মে প্রত্যয়ন করা যাচ্ছে যে', completed: 'সফলভাবে শেষ করেছেন', hours: (h) => `${bn(h)} ঘণ্টা`, id: 'আইডি', verify: (u) => `যাচাই করুন: ${u}` }} />
             </div>
           </div>
         </section>
@@ -139,7 +139,7 @@ export default function CoachingCentre() {
 .tpl-cc__pad{padding-block:var(--aui-s-10)}.tpl-cc__pad-sm{padding-block:var(--aui-s-8)}
 .tpl-cc__band{background:var(--aui-c-surface-sunken);padding-block:var(--aui-s-10)}
 .tpl-cc__narrow{max-width:860px}
-.tpl-cc__grid{list-style:none;margin:0;padding:0;display:grid;gap:var(--aui-s-5);grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr))}
+.tpl-cc__grid{list-style:none;margin:0;padding:0;display:grid;gap:var(--aui-s-5);grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
 .tpl-cc__card{height:100%;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
 .tpl-cc__body{display:grid;gap:var(--aui-s-2);align-content:start;justify-items:start;padding:var(--aui-s-5)}
 .tpl-cc__body h3{margin:0;font-size:var(--aui-fs-lg)}.tpl-cc__body p{margin:0;display:flex;align-items:center;gap:var(--aui-s-2)}

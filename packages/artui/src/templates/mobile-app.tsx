@@ -47,7 +47,7 @@ export default function MobileApp() {
       </div>
       <style>{`
 .mob{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;height:100%;min-height:600px;max-width:430px;margin:0 auto;border-inline:var(--aui-bw) solid var(--aui-c-border);background:var(--aui-c-canvas)}
-.mob__scroll{overflow-y:auto;padding:var(--aui-s-4);display:grid;gap:var(--aui-s-4);align-content:start}
+.mob__scroll{overflow-y:auto;padding:var(--aui-s-4);display:grid;gap:var(--aui-s-4);align-content:start;grid-auto-rows:max-content}
 .mob__featured{border:var(--aui-bw) solid var(--aui-c-border);border-radius:var(--aui-r-surface);overflow:hidden;background:var(--aui-c-surface)}
 .mob__featured-body{display:grid;gap:var(--aui-s-2);justify-items:start;padding:var(--aui-s-4)}
 .mob__featured-body h2{margin:0;font-size:var(--aui-fs-xl)}

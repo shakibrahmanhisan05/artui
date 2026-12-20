@@ -13,6 +13,9 @@ const courses = [
   { code: 'CS 512', title: 'Accessible interfaces', school: 'Computing', level: 'Postgraduate', weeks: 12, scene: 'devices' as const },
   { code: 'ENV 420', title: 'Watershed restoration', school: 'Science', level: 'Postgraduate', weeks: 8, scene: 'bd-river' as const },
 ];
+/** Demo events are placed relative to today, at fixed clock times. */
+const at = (days: number, h: number, m = 0) => { const d = new Date(); d.setDate(d.getDate() + days); d.setHours(h, m, 0, 0); return d; };
+
 export default function University() {
   const [level, setLevel] = useState('Undergraduate');
   const [q, setQ] = useState('');
@@ -35,7 +38,7 @@ export default function University() {
           <A.FeatureGrid columns={4} features={[{ icon: FlaskConical, title: 'Research from year one', description: 'Join a lab or archive project in your first term.' }, { icon: Globe, title: 'A term abroad', description: 'Partner universities on four continents.' }, { icon: Library, title: 'Evening and part-time', description: 'Most courses run in the evening too.' }, { icon: HandCoins, title: 'Bursaries', description: 'Help with fees and living costs. Check if you qualify.' }]} />
         </section>
         <div className="aui-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))', gap: 'var(--aui-s-9)', marginBlock: 'var(--aui-s-11)' }}>
-          <section data-section="events"><A.SectionHeading title="This week on campus" as="h2" /><A.AgendaView events={[{ id: '1', title: 'Public lecture: tides and time', start: new Date(new Date().setHours(18, 0)), end: new Date(new Date().setHours(19, 30)), location: 'Harbour Hall' }, { id: '2', title: 'Careers fair', start: new Date(Date.now() + 2 * 864e5), end: new Date(Date.now() + 2 * 864e5 + 4 * 36e5), location: 'Sports centre', tone: 'accent' }]} /></section>
+          <section data-section="events"><A.SectionHeading title="This week on campus" as="h2" /><A.AgendaView events={[{ id: '1', title: 'Public lecture: tides and time', start: at(0, 18), end: at(0, 19, 30), location: 'Harbour Hall' }, { id: '2', title: 'Careers fair', start: at(2, 10), end: at(2, 14), location: 'Sports centre', tone: 'accent' }]} /></section>
           <section data-section="admissions-faq"><A.SectionHeading title="Admissions questions" as="h2" /><A.Accordion type="multiple" items={[{ id: 'a', title: 'What grades do I need?', content: 'Typical offers are listed on each course page; we consider context.' }, { id: 'b', title: 'Can I apply without a portfolio?', content: 'Yes for most courses. Art and design courses ask for one.' }, { id: 'c', title: 'Is there accommodation?', content: 'First-year students are guaranteed a room if they apply by June 30.' }]} /></section>
         </div>
       </main>

@@ -67,7 +67,7 @@ export default function Agency() {
         <section id="team" data-section="team" className="tpl-ag__band">
           <div className="aui-container">
             <A.SectionHeading title="The studio" description="Four people in one room (all fictional, for the demo)." />
-            <A.Grid min="220px" gap={5}>
+            <A.Grid min="260px" gap={5}>
               {team.map((p) => <A.ProfileCard key={p.name} name={p.name} role={p.role} avatar={<A.Avatar name={p.name} size="lg" decorative />} />)}
             </A.Grid>
           </div>
