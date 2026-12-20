@@ -5,9 +5,9 @@ import { loadIcon, type IconDef } from '@tarunno/articon';
 import { Icon, type IconHandle } from '@tarunno/articon/react';
 import { Button, ToastProvider, useToast } from '@tarunno/artui';
 import { copyText } from '../lib/clipboard.ts';
-import { getCount, incrementCount } from '../lib/counter.ts';
+import { getCount, MIN_SHOWN_COUNT, trackEvent } from '../lib/counter.ts';
 
-export interface PreviewStrings { play: string; copy: string; copied: string; copyFail: string; copies: string; unavailable: string }
+export interface PreviewStrings { play: string; copy: string; copied: string; copyFail: string; copies: string; unavailable: string; codeLabel: string }
 interface Props { name: string; svg: string; reactCode: string; s: PreviewStrings }
 
 function Preview({ name, svg, reactCode, s }: Props) {
@@ -34,7 +34,7 @@ function Preview({ name, svg, reactCode, s }: Props) {
     if (!ok) { setFailed(true); toast.toast({ title: s.copyFail, tone: 'danger' }); return; }
     setFailed(false);
     toast.toast({ title: s.copied, tone: 'success', duration: 2500 });
-    try { setCount(await incrementCount(key)); setLive('ok'); } catch { setLive('down'); }
+    try { await trackEvent(key); setCount(await getCount(key)); setLive('ok'); } catch { setLive('down'); }
   };
 
   return (
@@ -46,10 +46,11 @@ function Preview({ name, svg, reactCode, s }: Props) {
         <Button variant="outline" onClick={() => handle.current?.play()} disabled={!def}>{s.play}</Button>
         <Button onClick={onCopy}>{s.copy}</Button>
       </div>
-      <pre className="code-box"><code>{reactCode}</code></pre>
+      {/* Focusable so keyboard users can scroll it sideways at 390 px (WCAG 2.1.1). */}
+      <pre className="code-box" tabIndex={0} aria-label={s.codeLabel}><code>{reactCode}</code></pre>
       {failed && <textarea ref={fallback} className="copy-fallback" readOnly rows={3} value={reactCode} aria-label={s.copy} />}
       <p className="live-count" aria-live="polite">
-        {live === 'ok' && count !== null ? `${count.toLocaleString('en')} ${s.copies}` : live === 'down' ? s.unavailable : ''}
+        {live === 'ok' && count !== null && count >= MIN_SHOWN_COUNT ? `${count.toLocaleString('en')} ${s.copies}` : live === 'down' ? s.unavailable : ''}
       </p>
     </div>
   );

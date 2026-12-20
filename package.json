@@ -11,13 +11,14 @@
   "scripts": {
     "build": "pnpm -r --filter \"./packages/*\" --filter \"./apps/*\" run build",
     "test": "pnpm -r --if-present run test && vitest run",
-    "lint": "pnpm -r --if-present run lint",
+    "lint": "node scripts/lint.mjs && pnpm -r --if-present run lint",
     "typecheck": "pnpm -r --if-present run typecheck && tsc -p convex/tsconfig.json",
     "registry:build": "pnpm --filter registry run build",
     "check:support": "node scripts/check-support.mjs",
     "copy:gen": "node scripts/gen-copy.mjs",
     "copy:check": "node scripts/gen-copy.mjs --check",
-    "test:convex": "vitest run"
+    "test:convex": "vitest run",
+    "budgets": "node scripts/check-budgets.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "3.2.0",
@@ -26,5 +27,8 @@
     "convex-test": "0.0.76",
     "typescript": "7.1.2",
     "vitest": "5.1.2"
+  },
+  "dependencies": {
+    "@convex-dev/rate-limiter": "0.5.0"
   }
 }

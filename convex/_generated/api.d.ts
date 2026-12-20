@@ -6,3 +6,6 @@ import type * as counters from '../counters.js';
 declare const fullApi: ApiFromModules<{ counters: typeof counters }>;
 export declare const api: FilterApi<typeof fullApi, FunctionReference<any, 'public'>>;
 export declare const internal: FilterApi<typeof fullApi, FunctionReference<any, 'internal'>>;
+export declare const components: {
+  rateLimiter: import('@convex-dev/rate-limiter/_generated/component.js').ComponentApi<'rateLimiter'>;
+};

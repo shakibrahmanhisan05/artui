@@ -34,7 +34,14 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build packages
+        # A fake Convex URL so the e2e can mock the counter API with page.route (qa/e2e/counter.spec.ts).
+        # deploy.yml builds again with the real URL.
+        env:
+          PUBLIC_CONVEX_URL: https://convex-mock.invalid
         run: pnpm build
+
+      - name: Budgets (S-38 CSS/JS per page)
+        run: pnpm budgets
 
       - name: Copy check (en/bn tables = specs.md)
         run: pnpm copy:check
@@ -78,6 +85,7 @@ jobs:
         # Starts the Worker locally (wrangler dev: static site + /mcp); no Cloudflare account needed.
         env:
           WRANGLER_SEND_METRICS: 'false'
+          E2E_CONVEX_MOCK: '1'
         run: pnpm --filter web exec playwright test
 
       - name: Upload Playwright report

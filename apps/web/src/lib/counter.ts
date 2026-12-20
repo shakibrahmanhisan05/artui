@@ -21,5 +21,23 @@ async function call<T>(kind: 'query' | 'mutation', path: string, args: Record<st
   }
 }
 
-export const getCount = (key: string) => call<number>('query', 'counters:get', { key });
-export const incrementCount = (key: string) => call<number>('mutation', 'counters:increment', { key });
+// S-30: random per browser, never shown. Falls back to a per-tab key when storage is blocked.
+let memoryKey: string | undefined;
+export function sessionKey(): string {
+  try {
+    let k = localStorage.getItem('artui:sk');
+    if (!k) { k = crypto.randomUUID(); localStorage.setItem('artui:sk', k); }
+    return k;
+  } catch {
+    return (memoryKey ??= crypto.randomUUID());
+  }
+}
+
+// AC-S39-2: per-item counts stay hidden below this.
+export const MIN_SHOWN_COUNT = 10;
+
+export const getCount = (key: string) => call<number>('query', 'counters:item', { key });
+// S-31 `counters.track`. Phase 1 sends each event at once; the queue + 15 s batching + sendBeacon
+// (`artui:q`) arrives with the full counters work (Phase 4, AC-S05-4).
+export const trackEvent = (key: string, n = 1) =>
+  call<{ ok: true }>('mutation', 'counters:track', { sessionKey: sessionKey(), events: [{ key, n }] });
