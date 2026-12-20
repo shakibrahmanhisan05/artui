@@ -14,12 +14,12 @@ const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'qa/sound-measurements.json
 const defs = new Map<string, { sound: SoundEv[] }>(JSON.parse(fs.readFileSync(path.join(ROOT, 'out/gallery-data.json'), 'utf8')).icons.map((i: any) => [i.def.name, i.def]));
 const r1 = (v: number) => Math.round(v * 10) / 10;
 
-const voices = Object.keys(VOICE_INFO).map((v) => ({ name: v, info: VOICE_INFO[v as Voice], events: [{ v, at: 0 }], l: r1(m.voices[v].lufsM), p: r1(m.voices[v].peakDb) }));
+const voices = Object.keys(VOICE_INFO).map((v) => ({ name: v, info: VOICE_INFO[v as Voice], events: [{ v, at: 0 }], l: r1(m.voices[v].lufs100), p: r1(m.voices[v].peakDb) }));
 const icons = m.icons.map((i: any) => ({
   n: i.name,
   v: i.voice,
   ev: defs.get(i.name)!.sound, // shipped events, after trims
-  l: r1(i.after.lufsM),
+  l: r1(i.after.lufs100),
   p: r1(i.after.peakDb),
   s: `${i.events} sound${i.events > 1 ? 's' : ''}, ${i.after.durationMs} ms`,
   ...(i.trimDb ? { q: 'adjusted by the measuring pass' } : {}),

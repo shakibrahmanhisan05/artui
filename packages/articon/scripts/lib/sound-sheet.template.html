@@ -42,7 +42,7 @@
   .sticky { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); padding: .5rem 0; display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; }
   .sticky label { display: inline-flex; gap: .5rem; align-items: center; }
   input[type=range] { width: 11rem; }
-  @media (max-width: 34rem) { .row { grid-template-columns: 1fr; } .row .meta { grid-column: 1; } }
+  @media (max-width: 34rem) { .row { grid-template-columns: 1fr; } .row .meta { grid-column: 1; } .sticky { position: static; } }
   @media (prefers-reduced-motion: no-preference) { .meter span { transition: width .2s; } }
 </style>
 </head>
