@@ -63,16 +63,17 @@ test('AC-S06-4: drawing sends nothing over the network', async ({ page }) => {
 });
 
 test('AC-S06-5: the text field returns the same icons as the /icons search', async ({ page }) => {
-  await page.goto('/icons');
-  await hydrated(page);
-  await page.getByRole('searchbox').first().fill('bell');
-  await expect(page.locator('.icon-tile__name').first()).toHaveText('bell');
-  const global = (await page.locator('.icon-tile__name').allTextContents()).slice(0, 12); // textContent: off-screen tiles skip rendering
   await open(page);
   await page.getByRole('searchbox', { name: 'Searching by text instead?' }).fill('bell');
   await expect(tiles(page).first()).toHaveText('bell');
-  expect(await tiles(page).allTextContents()).toEqual(global);
+  const drawn = await tiles(page).allTextContents();
   await expect(page.locator('.draw-tile__bar')).toHaveCount(0); // text results have no similarity bar
+  await page.goto('/icons');
+  await hydrated(page);
+  await page.getByRole('searchbox').first().fill('bell');
+  // /icons answers from icon names first and adds tag/keyword matches when its search index arrives: poll until the
+  // top 12 settle. textContent, because off-screen tiles skip rendering (innerText is empty there).
+  await expect.poll(async () => (await page.locator('.icon-tile__name').allTextContents()).slice(0, 12), { timeout: 15_000 }).toEqual(drawn);
 });
 
 test('undo (Ctrl+Z), clear (Shift+Delete) and the buttons', async ({ page }) => {
