@@ -1,0 +1,165 @@
+/**
+ * Sound unlock (Phase 10, owner request): after setSoundEnabled(true) and a REAL user press, a sound must
+ * actually play. Rigour notes:
+ *  - Playwright's page.evaluate and locator actions grant user activation, so they are NOT used before the
+ *    input under test. The fixture page wires itself; presses are raw mouse / touch / keyboard events at
+ *    fixed coordinates; state is read only afterwards.
+ *  - We prove, per browser: the shared AudioContext exists, its state is 'running', playSound returned true,
+ *    and signal reaches the output stage (an AnalyserNode tapped on the dynamics compressor sees samples).
+ *    A headless browser has no speakers, so signal at the output stage is the strongest objective evidence.
+ */
+import { test, expect, type Page } from '@playwright/test';
+import { record } from './helpers';
+
+const instrument = () => {
+  const AC: typeof AudioContext | undefined = (window as any).AudioContext || (window as any).webkitAudioContext;
+  const log: any = ((window as any).__aud = { available: !!AC, ctxCreated: 0, states: [] as string[], resumeCalls: 0, oscillators: 0, sources: 0, peak: 0 });
+  if (!AC) return;
+  (window as any).AudioContext = class extends (AC as any) {
+    constructor(...a: any[]) {
+      super(...a);
+      log.ctxCreated++;
+      log.states.push('init:' + (this as any).state);
+      (this as any).addEventListener('statechange', () => log.states.push((this as any).state));
+      const self = this as any;
+      const proto = AC.prototype as any;
+      const co = proto.createOscillator, cb = proto.createBufferSource, cc = proto.createDynamicsCompressor, rs = proto.resume;
+      self.createOscillator = (...x: any[]) => (log.oscillators++, co.apply(self, x));
+      self.createBufferSource = (...x: any[]) => (log.sources++, cb.apply(self, x));
+      self.resume = (...x: any[]) => (log.resumeCalls++, rs.apply(self, x));
+      self.createDynamicsCompressor = (...x: any[]) => {
+        const comp = cc.apply(self, x);
+        const an = self.createAnalyser();
+        an.fftSize = 2048;
+        comp.connect(an);
+        const buf = new Float32Array(an.fftSize);
+        setInterval(() => {
+          an.getFloatTimeDomainData(buf);
+          for (let i = 0; i < buf.length; i++) if (Math.abs(buf[i]) > log.peak) log.peak = Math.abs(buf[i]);
+        }, 8);
+        return comp;
+      };
+    }
+  };
+};
+
+const PAGE = '/qa/out/harness/sound.html';
+const DIRECT = { x: 90, y: 50 };
+const HOST = { x: 90, y: 130 };
+const SWITCH = { x: 90, y: 210 };
+
+async function open(page: Page, query = '') {
+  await page.addInitScript(instrument);
+  await page.goto(PAGE + query, { waitUntil: 'load' });
+  await page.waitForTimeout(150); // no Playwright script call: the fixture wires itself during parse
+}
+const press = (page: Page, p: { x: number; y: number }, touch = false) => (touch ? page.touchscreen.tap(p.x, p.y) : page.mouse.click(p.x, p.y));
+const settle = (page: Page, ms = 700) => page.waitForTimeout(ms);
+const read = (page: Page) => page.evaluate(() => ({ ...(window as any).__aud, state: (window as any).Articon.audioState(), ret: (window as any).__ret, cold: (window as any).__cold }));
+
+test.describe('sound unlock', () => {
+  test('is off by default: no AudioContext and nothing plays, even after a real click', async ({ page, hasTouch }, info) => {
+    await open(page);
+    await press(page, DIRECT, hasTouch);
+    await settle(page, 200);
+    const a = await read(page);
+    record(info, 'sound-default-off', { id: 'default-off', webAudio: a.available, ctxCreated: a.ctxCreated, ret: a.ret.join(',') });
+    expect(a.available, 'Web Audio API available').toBe(true);
+    expect(a.ret).toEqual([false]);
+    expect(a.ctxCreated).toBe(0);
+  });
+
+  test('sound enabled at load (saved preference) but no gesture yet: no context, playSound refused', async ({ page }, info) => {
+    await open(page, '?enabled=1');
+    const a = await read(page);
+    record(info, 'sound-no-gesture', { id: 'no-gesture', hasBeenActiveAtLoad: a.cold.hasBeenActive, playSound: a.cold.playSoundBeforeGesture, ctxCreated: a.ctxCreated });
+    expect(a.cold.hasBeenActive, 'precondition: cold page').not.toBe(true);
+    expect(a.cold.playSoundBeforeGesture).toBe(false);
+    expect(a.ctxCreated).toBe(0);
+  });
+
+  test('saved "sound on" + first real press: context runs, playSound true, signal at the output', async ({ page, hasTouch }, info) => {
+    await open(page, '?enabled=1');
+    await press(page, DIRECT, hasTouch);
+    await settle(page);
+    const first = await read(page);
+    await press(page, DIRECT, hasTouch);
+    await settle(page);
+    const second = await read(page);
+    record(info, 'sound-first-press', {
+      id: 'first-press',
+      firstPress: first.ret[0],
+      secondPress: second.ret[1],
+      ctxCreated: second.ctxCreated,
+      states: second.states.join('>'),
+      resumeCalls: second.resumeCalls,
+      finalState: second.state.state,
+      peakAfterFirst: +first.peak.toFixed(4),
+      peakAfterSecond: +second.peak.toFixed(4),
+    });
+    expect(second.ctxCreated, 'one shared context').toBe(1);
+    expect(second.state.state).toBe('running');
+    expect(first.ret[0], 'FIRST press after enabling must play').toBe(true);
+    expect(second.ret[1]).toBe(true);
+    expect(first.peak, 'signal at the output stage after the first press').toBeGreaterThan(0.001);
+  });
+
+  test('site-style switch: one click turns sound on, the next press plays', async ({ page, hasTouch }, info) => {
+    await open(page);
+    await press(page, SWITCH, hasTouch); // setSoundEnabled(true) runs inside this gesture
+    await settle(page, 400);
+    const afterSwitch = await read(page);
+    await press(page, DIRECT, hasTouch);
+    await settle(page);
+    const a = await read(page);
+    record(info, 'sound-switch-then-press', {
+      id: 'switch',
+      ctxAfterSwitch: afterSwitch.ctxCreated,
+      stateAfterSwitch: afterSwitch.state.state,
+      firstPress: a.ret[0],
+      finalState: a.state.state,
+      peak: +a.peak.toFixed(4),
+    });
+    expect(a.ret[0], 'first icon press after the switch plays').toBe(true);
+    expect(a.state.state).toBe('running');
+    expect(a.peak).toBeGreaterThan(0.001);
+  });
+
+  test('attached icon: a real press on the host button plays through attach() -> play() -> playSound', async ({ page, hasTouch }, info) => {
+    await open(page, '?enabled=1');
+    await press(page, HOST, hasTouch);
+    await settle(page);
+    const a = await read(page);
+    record(info, 'sound-attached-press', { id: 'attached', ctxCreated: a.ctxCreated, finalState: a.state.state, peak: +a.peak.toFixed(4), oscillators: a.oscillators, sources: a.sources });
+    expect(a.state.state).toBe('running');
+    expect(a.oscillators + a.sources, 'voice nodes were built').toBeGreaterThan(0);
+    expect(a.peak).toBeGreaterThan(0.001);
+  });
+
+  test('keyboard: Tab to the icon button then Enter plays', async ({ page, hasTouch }, info) => {
+    test.skip(hasTouch, 'no hardware keyboard on the touch project');
+    await open(page, '?enabled=1');
+    await page.keyboard.press('Tab'); // direct
+    await page.keyboard.press('Tab'); // host (icon button)
+    await page.keyboard.press('Enter');
+    await settle(page);
+    const a = await read(page);
+    await page.keyboard.press('Space');
+    await settle(page);
+    const b = await read(page);
+    record(info, 'sound-keyboard', { id: 'keyboard', afterEnter: +a.peak.toFixed(4), afterSpace: +b.peak.toFixed(4), finalState: b.state.state, states: b.states.join('>') });
+    expect(b.state.state).toBe('running');
+    expect(a.peak, 'Enter produced signal').toBeGreaterThan(0.001);
+  });
+
+  test('turning sound off again silences the next press', async ({ page, hasTouch }, info) => {
+    await open(page, '?enabled=1');
+    await press(page, DIRECT, hasTouch);
+    await settle(page, 300);
+    await page.evaluate(() => (window as any).Articon.setSoundEnabled(false));
+    await press(page, DIRECT, hasTouch);
+    const a = await read(page);
+    record(info, 'sound-off-again', { id: 'off-again', returns: a.ret.join(',') });
+    expect(a.ret[a.ret.length - 1]).toBe(false);
+  });
+});

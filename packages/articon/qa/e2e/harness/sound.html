@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Articon sound-unlock fixture</title>
+<style>
+  html, body { margin: 0; background: #fff; color: #111; font: 14px system-ui, sans-serif; }
+  button { position: absolute; left: 20px; width: 140px; height: 60px; font: inherit; }
+  #direct { top: 20px; }  /* centre (90, 50)  */
+  #host { top: 100px; }   /* centre (90, 130) */
+  #switch { top: 180px; } /* centre (90, 210) */
+</style>
+</head>
+<body>
+<button id="direct" type="button">press (direct)</button>
+<button id="host" type="button" aria-label="Alerts"></button>
+<button id="switch" type="button">Sound off</button>
+<script src="articon.js"></script>
+<script src="data.js"></script>
+<script>
+  // Everything here runs from the page itself, so no Playwright call can grant user activation before the
+  // real input under test. `?enabled=1` mimics a saved "sound on" preference restored at load (no gesture).
+  (function () {
+    var A = window.Articon, def = window.ARTICON_DEFS.filter(function (d) { return d.name === 'bell'; })[0];
+    var enabled = /[?&]enabled=1/.test(location.search);
+    window.__def = def;
+    window.__ret = [];
+    window.__cold = { hasBeenActive: navigator.userActivation ? navigator.userActivation.hasBeenActive : 'no-api' };
+    if (enabled) {
+      A.setSoundEnabled(true);
+      window.__cold.playSoundBeforeGesture = A.playSound(def.sound, {}, 0);
+      window.__cold.audio = A.audioState();
+    }
+    document.getElementById('direct').addEventListener('click', function () { window.__ret.push(A.playSound(def.sound, {}, 0)); });
+    var host = document.getElementById('host');
+    host.innerHTML = A.renderSVG(def, { size: 32, uid: 'snd' });
+    A.attach(host.querySelector('svg'), def, { animate: 'hover' });
+    var sw = document.getElementById('switch');
+    sw.addEventListener('click', function () { A.setSoundEnabled(true); sw.textContent = 'Sound on'; });
+    window.__ready = true;
+  })();
+</script>
+</body>
+</html>
