@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import zlib from 'node:zlib';
 import { ICONS } from '../src/generated/registry';
 import { SEARCH_INDEX } from '../src/generated/search-index';
-import { ICON_NAMES } from '../src/generated/loaders';
+import { ICON_NAMES, ALIASES } from '../src/generated/loaders';
 import { searchIcons, createIconSearch, SEARCH_WEIGHTS } from '../src/index';
 import { normalizeText, tokenize, queryTokens } from '../src/search/normalize';
 import { SEARCH_FIXTURES } from './search-fixtures';
@@ -27,6 +27,46 @@ describe('fixture queries', () => {
       expect(top).toContain(f.expect);
     });
   }
+});
+
+describe('exact name always ranks first (specs S-35.2)', () => {
+  it('every canonical name returns itself at rank 1 with an exactName match', () => {
+    const wrong: string[] = [];
+    for (const n of ICON_NAMES) {
+      const [r] = searchIcons(n, { limit: 1 });
+      if (!r || r.name !== n || r.match !== 'exactName' || r.score < SEARCH_WEIGHTS.exactName) wrong.push(`${n} -> ${r?.name} (${r?.score})`);
+    }
+    expect(wrong).toEqual([]);
+  });
+  it('every alias resolves to its target in the top 3 (rank 1 unless another icon is named like it)', () => {
+    const wrong: string[] = [];
+    for (const [alias, { to }] of Object.entries(ALIASES)) {
+      const top = searchIcons(alias, { limit: 3 }).map((r) => r.name);
+      if (!top.includes(to as never)) wrong.push(`${alias} -> ${to}, got ${top.join(',')}`);
+    }
+    expect(wrong).toEqual([]);
+    expect(Object.keys(ALIASES).length).toBeGreaterThan(40);
+  });
+  it('a plural or singular of a name never outranks the exact name', () => {
+    expect(searchIcons('users', { limit: 2 }).map((r) => r.name)).toEqual(['users', 'user']);
+    expect(searchIcons('user', { limit: 1 })[0].name).toBe('user');
+    expect(searchIcons('key', { limit: 1 })[0].name).toBe('key');
+    expect(searchIcons('trees', { limit: 1 })[0].name).toBe('trees');
+    expect(searchIcons('chevrons-up', { limit: 1 })[0].name).toBe('chevrons-up');
+    // the folded form still finds the icon when no icon carries the typed word
+    expect(searchIcons('buses', { limit: 3 }).map((r) => r.name)).toContain('bus');
+  });
+  it('keeps the tiers ordered: exact name > alias > name prefix > tag > token prefix > category', () => {
+    const score = (q: string, n: string) => searchIcons(q, { limit: 600 }).find((r) => r.name === n)?.score ?? 0;
+    const W = SEARCH_WEIGHTS;
+    expect(score('bell', 'bell')).toBeGreaterThanOrEqual(W.exactName);
+    expect(score('bell', 'bell-ring')).toBeGreaterThanOrEqual(W.namePrefix);
+    expect(score('bell', 'bell-ring')).toBeLessThan(W.aliasExact);
+    expect(score('home', 'house')).toBeGreaterThanOrEqual(W.aliasExact);
+    expect(score('home', 'house')).toBeLessThan(W.exactName);
+    expect(score('notification', 'bell')).toBeGreaterThanOrEqual(W.tag);
+    expect(score('notification', 'bell')).toBeLessThan(W.namePrefix);
+  });
 });
 
 describe('scorer behaviour', () => {

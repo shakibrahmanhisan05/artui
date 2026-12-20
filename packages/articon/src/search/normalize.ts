@@ -33,12 +33,17 @@ export function stem(token: string): string {
 
 const STOP = new Set(['a', 'an', 'the', 'of', 'for', 'to', 'in', 'on', 'and', 'or', 'with', 'icon', 'icons']);
 
-/** Split into words on anything that is not a letter, mark or digit; apply digit mapping and the plural fold. */
-export function tokenize(s: string): string[] {
+/** Words exactly as typed after normalisation and digit mapping (no plural fold). */
+export function tokenizeRaw(s: string): string[] {
   return normalizeText(s)
     .split(/[^\p{L}\p{M}\p{N}]+/u)
     .filter(Boolean)
-    .map((t) => stem(mapDigits(t)));
+    .map(mapDigits);
+}
+
+/** Split into words on anything that is not a letter, mark or digit; apply digit mapping and the plural fold. */
+export function tokenize(s: string): string[] {
+  return tokenizeRaw(s).map(stem);
 }
 
 /** Query words with filler words removed (kept as-is if the query is nothing but filler). */
@@ -46,11 +51,24 @@ export function queryTokens(query: string): string[] {
   return queryWords(query).content;
 }
 
-/** Every query word (`all`) and the same without filler words (`content`; equals `all` if nothing is left). */
-export function queryWords(query: string): { all: string[]; content: string[] } {
-  const all = tokenize(query);
-  const kept = all.filter((t) => !STOP.has(t));
-  return { all, content: kept.length ? kept : all };
+export interface QueryWords {
+  /** Every word, plural-folded. */
+  all: string[];
+  /** The same without filler words (equals `all` if nothing is left), plural-folded. */
+  content: string[];
+  /** `all` as typed (not plural-folded). */
+  allRaw: string[];
+  /** `content` as typed (not plural-folded). */
+  contentRaw: string[];
+}
+
+export function queryWords(query: string): QueryWords {
+  const allRaw = tokenizeRaw(query);
+  const all = allRaw.map(stem);
+  const keep = all.map((t) => !STOP.has(t));
+  const any = keep.some(Boolean);
+  const pick = <T,>(a: T[]) => (any ? a.filter((_, i) => keep[i]) : a);
+  return { all, content: pick(all), allRaw, contentRaw: pick(allRaw) };
 }
 
 export const phrase = (tokens: string[]) => tokens.join(' ');

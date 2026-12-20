@@ -16,7 +16,9 @@ import type { IconSearchResult, SearchIndexData, SearchOptions } from './types';
 
 export { SEARCH_WEIGHTS, SEARCH_TIEBREAK, type SearchWeights, type SearchSignal } from './weights';
 export { CATEGORY_SLUGS, categorySlug, categoryNumber, type CategorySlug } from './categories';
-export { normalizeText, tokenize, queryTokens } from './normalize';
+export { normalizeText, tokenize, tokenizeRaw, queryTokens, queryWords, phrase } from './normalize';
+// Scoring entry points, so the site's cross-type index can reuse the exact semantics.
+export { scoreIcon, prepareIcon, prepareQuery, type PreparedIcon, type PreparedQuery } from './score';
 export type { IconSearchResult, SearchIndexData, SearchIconTuple, SearchOptions } from './types';
 
 export type IconSearch = (query: string, options?: SearchOptions) => IconSearchResult[];
