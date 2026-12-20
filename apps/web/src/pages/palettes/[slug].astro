@@ -71,7 +71,8 @@ const desc = t('seo.desc.palette', { vibe: p.vibe, mode: modeLabel(p.mode), best
           const hex = p.colors[role];
           return (
             <li>
-              <button type="button" class="swatch" data-hex={hex} aria-label={t('pald.copy.hex', { hex })}>
+              <button type="button" class="swatch" data-hex={hex}>
+                <span class="aui-vh">{t('pald.copy.hex', { hex })}: </span>
                 <span class="swatch__chip" style={`background:${hex}`} aria-hidden="true"></span>
                 <span class="swatch__role">{role}</span>
                 <code class="swatch__hex">{hex}</code>

@@ -1,4 +1,5 @@
-// S-16 Theme Lab island (client:load). Controls on the left (a BottomSheet with a 120 px peek at ≤600 px), the preview on
+// S-16 Theme Lab island (client:load). Controls on the left (≤600 px: a BottomSheet opened from "Theme controls"; ArtUI's
+// sheet is modal, so the spec's always-visible 120 px peek would block the page — see OPEN-QUESTIONS lab_peek), the preview on
 // the right: "Component sheet" = the shared demo frame in sheet mode, driven by the full ThemeConfig over postMessage;
 // "This site" = the theme's tokens applied site-wide (kept across pages, cleared by reset). Exports at the bottom.
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -31,7 +32,7 @@ function Lab({ palettes, s }: Props) {
   const [st, setSt] = useState<LabState>(DEFAULTS);
   const [target, setTarget] = useState<'sheet' | 'site'>('sheet');
   const [narrow, setNarrow] = useState(false);
-  const [sheetOpen, setSheetOpen] = useState(true);
+  const [sheetOpen, setSheetOpen] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [dark, setDark] = useState(false);
   const [ready, setReady] = useState(false);
@@ -119,7 +120,7 @@ function Lab({ palettes, s }: Props) {
   return (
     <div className="lab">
       {narrow ? (
-        <BottomSheet title={s.controls} open={sheetOpen} onOpenChange={setSheetOpen} snapPoints={[120, 0.6, 0.92]} defaultSnap={0}
+        <BottomSheet title={s.controls} open={sheetOpen} onOpenChange={setSheetOpen} snapPoints={[0.6, 0.92]} defaultSnap={0}
           trigger={<Button variant="outline" tone="neutral" className="lab-open">{s.controls}</Button>}>
           {controls}
         </BottomSheet>
