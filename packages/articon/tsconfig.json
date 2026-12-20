@@ -17,5 +17,5 @@
     "noUnusedLocals": false,
     "types": []
   },
-  "include": ["src/index.ts", "src/core", "src/react", "src/dom", "src/generated"]
+  "include": ["src/index.ts", "src/core", "src/react", "src/dom", "src/search", "src/generated"]
 }

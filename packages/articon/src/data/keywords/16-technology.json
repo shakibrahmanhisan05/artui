@@ -160,7 +160,7 @@
     "description": "A boxed terminal window with a prompt; use for command lines, consoles and running scripts."
   },
   "terminal": {
-    "tags": ["shell prompt", "console", "cli", "ssh", "unix", "command input", "coding agent", "dev environment", "run commands"],
+    "tags": ["command line", "shell prompt", "console", "cli", "ssh", "unix", "coding agent", "dev environment", "run commands"],
     "keywordsBn": ["টার্মিনাল", "কমান্ড লাইন", "কনসোল", "শেল", "কমান্ড ইনপুট", "এসএসএইচ"],
     "description": "A shell prompt chevron with a text cursor; use for command lines, consoles and CLI tools."
   },

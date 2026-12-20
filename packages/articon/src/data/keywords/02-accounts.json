@@ -60,7 +60,7 @@
     "description": "A key with a square bow; use for security keys, encryption keys and access credentials."
   },
   "lock": {
-    "tags": ["secure", "private", "locked", "password protected", "protected", "privacy", "restricted access", "encrypted"],
+    "tags": ["padlock", "secure", "private", "locked", "password protected", "protected", "privacy", "restricted access"],
     "keywordsBn": ["তালা", "তালাবদ্ধ", "নিরাপত্তা", "লক", "গোপনীয়তা", "সুরক্ষিত"],
     "description": "A closed padlock with a rounded shackle; use for locked, private or protected content."
   },

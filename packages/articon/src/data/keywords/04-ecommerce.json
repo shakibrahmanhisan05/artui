@@ -275,7 +275,7 @@
     "description": "A ticket with notched sides; use for event tickets, passes, coupons and bookings."
   },
   "truck": {
-    "tags": ["delivery truck", "shipping", "courier", "freight", "fast delivery", "lorry", "logistics", "dispatched", "order shipped"],
+    "tags": ["delivery", "delivery truck", "shipping", "courier", "freight", "lorry", "logistics", "dispatched", "order shipped"],
     "keywordsBn": ["ট্রাক", "ডেলিভারি", "পণ্য পরিবহন", "কুরিয়ার", "শিপিং", "মালবাহী গাড়ি"],
     "description": "A delivery truck with a cab and cargo box; use for shipping, courier delivery and logistics."
   },

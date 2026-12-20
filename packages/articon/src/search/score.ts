@@ -1,4 +1,4 @@
-import { phrase, queryTokens, tokenize } from './normalize';
+import { phrase, queryWords, tokenize } from './normalize';
 import type { SearchIconTuple } from './types';
 import { SEARCH_TIEBREAK, SEARCH_WEIGHTS, type SearchSignal } from './weights';
 
@@ -6,6 +6,7 @@ import { SEARCH_TIEBREAK, SEARCH_WEIGHTS, type SearchSignal } from './weights';
 export interface PreparedIcon {
   name: string;
   namePhrase: string;
+  nameWords: string[];
   aliasPhrases: Set<string>;
   tags: string[];
   bn: string[];
@@ -32,6 +33,7 @@ export function prepareIcon(t: SearchIconTuple, categorySlugs: string[]): Prepar
   return {
     name,
     namePhrase: phrase(nameTokens),
+    nameWords: nameTokens,
     aliasPhrases: new Set(aliasTokens.map(phrase)),
     tags: tagTokens.map(phrase),
     bn: bnTokens.map(phrase),
@@ -41,12 +43,15 @@ export function prepareIcon(t: SearchIconTuple, categorySlugs: string[]): Prepar
 }
 
 export interface PreparedQuery {
+  /** Query words without filler words ("the", "icon", ...). */
   tokens: string[];
   phrase: string;
+  /** The phrase with every word kept ("sign in"); tried before the filler-free phrase for exact matches. */
+  fullPhrase: string;
 }
 export const prepareQuery = (query: string): PreparedQuery => {
-  const tokens = queryTokens(query);
-  return { tokens, phrase: phrase(tokens) };
+  const { all, content } = queryWords(query);
+  return { tokens: content, phrase: phrase(content), fullPhrase: phrase(all) };
 };
 
 const MIN_PREFIX = 2;
@@ -61,22 +66,35 @@ export function scoreIcon(q: PreparedQuery, e: PreparedIcon): { score: number; m
   const W = SEARCH_WEIGHTS;
   const hit: Partial<Record<SearchSignal, number>> = {};
 
-  if (e.namePhrase === q.phrase) hit.exactName = W.exactName;
-  else if (q.phrase.length >= MIN_PREFIX && e.namePhrase.startsWith(q.phrase)) hit.namePrefix = W.namePrefix;
-  if (e.aliasPhrases.has(q.phrase)) hit.aliasExact = W.aliasExact;
+  // Exact signals try the full phrase first ("sign in"), then the phrase without filler words ("bell icon" -> "bell").
+  const phrases = q.fullPhrase === q.phrase ? [q.phrase] : [q.fullPhrase, q.phrase];
+  const find = (list: string[]) => {
+    for (const p of phrases) {
+      const i = list.indexOf(p);
+      if (i >= 0) return i;
+    }
+    return -1;
+  };
+  if (phrases.includes(e.namePhrase)) hit.exactName = W.exactName;
+  else if (q.fullPhrase.length >= MIN_PREFIX && e.namePhrase.startsWith(q.fullPhrase)) hit.namePrefix = W.namePrefix;
+  if (phrases.some((p) => e.aliasPhrases.has(p))) hit.aliasExact = W.aliasExact;
 
   const orderBonus = (i: number, n: number) => SEARCH_TIEBREAK.listOrder * (1 - i / n);
-  const ti = e.tags.indexOf(q.phrase);
+  const ti = find(e.tags);
   if (ti >= 0) hit.tag = W.tag + orderBonus(ti, e.tags.length);
-  const bi = e.bn.indexOf(q.phrase);
+  const bi = find(e.bn);
   if (bi >= 0) hit.keywordsBn = W.keywordsBn + orderBonus(bi, e.bn.length);
 
   let tokenHits = 0;
+  let nameHits = 0;
   for (const t of q.tokens) {
     if (t.length < MIN_PREFIX && !e.words.includes(t)) continue;
-    if (e.words.some((w) => w.startsWith(t))) tokenHits++;
+    if (e.words.some((w) => w.startsWith(t))) {
+      tokenHits++;
+      if (e.nameWords.some((w) => w.startsWith(t))) nameHits++;
+    }
   }
-  if (tokenHits) hit.tokenPrefix = tokenHits * W.tokenPrefix;
+  if (tokenHits) hit.tokenPrefix = tokenHits * W.tokenPrefix + Math.min(0.9, nameHits * SEARCH_TIEBREAK.nameWord);
 
   if (e.categoryTerms.has(q.phrase) || q.tokens.some((t) => e.categoryTerms.has(t))) hit.category = W.category;
 

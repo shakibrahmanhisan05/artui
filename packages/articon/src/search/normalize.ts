@@ -43,9 +43,14 @@ export function tokenize(s: string): string[] {
 
 /** Query words with filler words removed (kept as-is if the query is nothing but filler). */
 export function queryTokens(query: string): string[] {
+  return queryWords(query).content;
+}
+
+/** Every query word (`all`) and the same without filler words (`content`; equals `all` if nothing is left). */
+export function queryWords(query: string): { all: string[]; content: string[] } {
   const all = tokenize(query);
   const kept = all.filter((t) => !STOP.has(t));
-  return kept.length ? kept : all;
+  return { all, content: kept.length ? kept : all };
 }
 
 export const phrase = (tokens: string[]) => tokens.join(' ');
