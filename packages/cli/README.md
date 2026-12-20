@@ -12,7 +12,7 @@ npx @tarunno/artui-cli add button
 ```
 <!-- /install -->
 
-This copies the component's source and everything it needs into `src/components/artui`, then prints the import lines. Files you have changed are kept; `--overwrite` replaces them. Aliases work (`add btn` adds Button).
+This copies the component's source and everything it needs into `src/components/artui`, then prints the import lines. Files you have changed are kept; `--overwrite` replaces them. Aliases work (`add Autocomplete` adds Combobox).
 
 | Flag | What it does |
 |---|---|

@@ -1,6 +1,7 @@
 // ADR-01: Astro 6 static output + React islands. No SSR adapter: the Worker in apps/edge serves dist/.
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
+import mdx from '@astrojs/mdx';
 import { cpSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -53,6 +54,8 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'never',
   build: { format: 'file' },
-  integrations: [react(), registryAssets()],
+  integrations: [react(), mdx(), registryAssets()],
+  // S-18 docs code: Shiki's css-variables theme, mapped to --aui-* tokens in site.css, so code follows all 68 palettes.
+  markdown: { shikiConfig: { theme: 'css-variables' } },
   vite: { ssr: { noExternal: ['@tarunno/artui', '@tarunno/articon'] } },
 });

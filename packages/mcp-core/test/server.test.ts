@@ -3,7 +3,7 @@ import path from 'node:path';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { describe, expect, it } from 'vitest';
-import { cacheKey, canonicalJSON, createServer, MCP_RATE_PER_MIN, Registry, TOOLS, type Out } from '../src/index.ts';
+import { cacheKey, canonicalJSON, createServer, MCP_RATE_PER_MIN, Registry, TOOL_EXAMPLES, TOOLS, validateArgs, type Out } from '../src/index.ts';
 import { fsSource } from '../src/sources.ts';
 import { contract, OUT } from './contract.ts';
 
@@ -44,6 +44,18 @@ describe('mcp-core extras', () => {
     expect((b.structuredContent as Out).registryVersion).toBe('cached');
     expect(a.structuredContent).not.toEqual(b.structuredContent);
     expect(calls).toEqual(['search_icons', 'search_icons']);
+  });
+
+  it('every tool has an example call that is valid and answers (templates: once there are any)', async () => {
+    expect(Object.keys(TOOL_EXAMPLES)).toEqual(TOOLS.map((t) => t.name)); // same order: the e2e reads names from here
+    const reg = new Registry(meta, fsSource(OUT));
+    const templates = await reg.templates();
+    for (const tool of TOOLS) {
+      const args = TOOL_EXAMPLES[tool.name]!;
+      expect(validateArgs(tool.inputSchema, args), tool.name).toMatchObject({ ok: true });
+      if (tool.name === 'get_template' && !templates.some((t) => t.slug === args.slug)) continue;
+      await expect(tool.run(args, reg), tool.name).resolves.toHaveProperty('registryVersion', meta.registryVersion);
+    }
   });
 
   it('the Claude Code skill names every tool, in the S-41 order, with the real rate limit', () => {

@@ -49,6 +49,12 @@ jobs:
       - name: Copy check (en/bn tables = specs.md)
         run: pnpm copy:check
 
+      - name: Links (every internal link and #fragment in dist resolves; S-18)
+        run: pnpm links:check
+
+      - name: Docs snippets (every `tsx check` block in /docs compiles; S-18)
+        run: pnpm docs:check
+
       - name: Lint
         run: pnpm lint
 

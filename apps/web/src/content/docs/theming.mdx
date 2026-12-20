@@ -1,0 +1,195 @@
+---
+title: Theming
+description: One ThemeConfig drives every ArtUI component. Learn its fields, style packs, motion personalities, density, sound policies and Bengali typography.
+order: 4
+---
+
+## ThemeConfig
+
+A theme is one typed object. Each field is independent: changing the palette never changes the shape, and changing the style pack never changes colour. Pass it to `ThemeRoot` or `ThemeProvider`.
+
+```tsx check
+import { ThemeRoot, Button, withPalette, type ThemeConfig } from '@tarunno/artui';
+
+const theme: ThemeConfig = withPalette(
+  {
+    name: 'Harbour Bank',
+    mode: 'system',
+    style: 'clinical-trustworthy',
+    shape: { radius: 'soft', border: 'fine' },
+    depth: { material: 'paper', elevation: 'subtle' },
+    typography: { body: 'Literata, serif', base: 17 },
+    density: 'comfortable',
+    motion: { personality: 'calm', intensity: 'subtle', preference: 'auto' },
+    sound: { policy: 'silent' },
+    motif: 'architectural',
+    components: { button: 'soft', input: 'filled' },
+    overrides: { button: { '--aui-btn-weight': '600' } },
+  },
+  'porcelain-cobalt',
+);
+
+export const App = () => (
+  <ThemeRoot theme={theme}>
+    <Button>Open an account</Button>
+  </ThemeRoot>
+);
+```
+
+`withPalette(theme, slug)` applies a curated palette and returns a new theme. Every field is optional.
+
+| Field | Values | What it does |
+|---|---|---|
+| `name` | string | A label for the theme. |
+| `paletteId` | a palette slug | The curated palette the theme came from. `withPalette` sets it. |
+| `mode` | `'light'`, `'dark'`, `'system'` | Colour mode. |
+| `identity` | `brand`, `logoText`, `industry`, `purpose`, `audience`, `tone` | Notes about the product. |
+| `palette` | `{ brand, accent?, canvas?, surface?, text?, muted?, border?, ... }` | Your own palette. Only `brand` is required. |
+| `darkPalette` | the same, partial | A dark-mode palette. Derived when absent. |
+| `colors`, `darkColors` | colour roles | Exact overrides for single roles. |
+| `style` | a style pack | Shape, depth, type, density, motion, motif and recipes. |
+| `shape` | `radius`, `border`, `borderStyle` | Radius is `'none'`, `'sharp'`, `'soft'`, `'round'`, `'pill'` or a number. Border is `'none'`, `'hairline'`, `'fine'` or `'bold'`. |
+| `depth` | `material`, `elevation` | Material is `'flat'`, `'paper'`, `'glass'`, `'soft'`, `'elevated'`, `'outlined'` or `'textured'`. Elevation is `'none'`, `'subtle'`, `'standard'`, `'dramatic'` or `'hard'`. |
+| `typography` | `display`, `body`, `ui`, `code`, `script`, `base`, `scale` and more | Font stacks, sizes, weights, tracking and line height. |
+| `density` | `'compact'`, `'comfortable'`, `'spacious'` | Spacing scale. |
+| `motion` | `personality`, `intensity`, `durationScale`, `preference` | See below. |
+| `sound` | `policy`, `volume` | See below. |
+| `motif` | `'none'`, `'geometric'`, `'organic'`, `'botanical'`, `'architectural'`, `'scientific'`, `'playful'`, `'technical'`, `'heritage'`, `'minimal'`, `'editorial'` | A decorative direction. |
+| `components` | `button`, `card`, `nav`, `input`, `focus`, `header`, `tabs`, `badge` | Per-component recipes. |
+| `overrides` | `{ component: { '--aui-var': 'value' } }` | Per-component CSS variables. |
+
+Every colour pair is checked when the theme resolves. Body text reaches 7:1, other text 4.5:1 on every neutral surface, and controls and focus rings 3:1. Adjustments are listed in `resolveTheme(theme).notes`, and `.contrast` has every check. The [Theme Lab](/theme-lab) shows them live.
+
+## Style packs
+
+A style pack sets shape, depth, typography, density, motion personality, motif and the component recipes. It never sets colour. Set it with `style`.
+
+| Pack | In one line | Density |
+|---|---|---|
+| `clean-minimal` | Restrained borders, quiet surfaces, clear hierarchy. | comfortable |
+| `editorial` | Serif display, ruled lines, spacious reading measure. | spacious |
+| `swiss-modernist` | Strict grid, strong alignment, square geometry. | comfortable |
+| `soft-friendly` | Rounded geometry, warm surfaces, gentle springs. | spacious |
+| `premium-luxury` | Refined hairlines, high-contrast serif, slow motion. | spacious |
+| `neo-brutalist` | Thick borders, hard offset shadows, direct snaps. | comfortable |
+| `glass-layered` | Translucent layers with blur and a contrast-safe fallback. | comfortable |
+| `dark-cinematic` | Deep surfaces, focused highlights, slow reveals. | comfortable |
+| `retro-digital` | Pixel display face, monospaced interface, stepped details. | compact |
+| `organic-botanical` | Leaf-cut corners, soft serif, growing transitions. | spacious |
+| `technical-industrial` | Precise grid, utilitarian controls, monospaced data. | compact |
+| `playful-colorful` | Chunky rounded shapes, lively springs. | comfortable |
+| `academic-institutional` | Formal hierarchy, serif headings, calm transitions. | comfortable |
+| `clinical-trustworthy` | Hyper-legible type, strong state visibility, minimal motion. | spacious |
+| `commerce-conversion` | Product-first clarity, focused primary actions. | comfortable |
+
+Fields you set on the theme win over the pack. `STYLE_PACKS` holds each pack's full profile, and `RECIPES` holds website recipes: a theme plus a layout note for common products.
+
+## Motion
+
+Motion explains change. Nothing moves on its own except progress, streaming and loading indicators, and those stop when they are done.
+
+`motion.personality` is one of eight:
+
+| Personality | Feel |
+|---|---|
+| `calm` | Unhurried, no overshoot, soft decelerations. |
+| `precise` | Short, crisp, critically damped. Nothing wobbles. |
+| `playful` | Visible overshoot on travel and selection, bouncy but brief. |
+| `energetic` | Fast attack, small overshoot, decisive exits. |
+| `luxurious` | Slow, symmetric eases. Opacity leads, distance stays small. |
+| `mechanical` | Snaps between states with a hard ease. No scale, no stagger. |
+| `organic` | Soft springs with gentle overshoot, growing from the origin. |
+| `editorial` | Fade-led, tiny distances. Lines draw rather than objects fly. |
+
+`motion.intensity` is `'subtle'`, `'standard'` or `'expressive'`. It scales travel distance and duration. `durationScale` is clamped, so the tokens stay inside their ranges: press 70–160 ms, micro 100–220, control 160–280, menu 160–300, dialog 200–380 and spatial 250–500. They are exposed as `--aui-d-press`, `--aui-d-micro` and so on. Springs are sampled into a CSS `linear()` easing, so they run without JavaScript.
+
+`motion.preference` is `'auto'`, `'reduced'` or `'none'`. It can only take motion away. If the OS asks for reduced motion, `auto` is reduced, and no product setting can override that. Reduced keeps short fades so state changes stay visible, and `none` removes them too. Components such as `Button` also take their own `motion` prop. Only `transform`, `opacity`, `clip-path` and colour are animated.
+
+## Density
+
+`density` is `'compact'`, `'comfortable'` or `'spacious'`. It scales the spacing tokens `--aui-s-1` to `--aui-s-13`. A pack sets a default, and you can override it on the theme.
+
+## Sound policies
+
+Sound is optional and never the only signal. `sound.policy` decides what a theme allows:
+
+| Policy | What plays |
+|---|---|
+| `silent` | Nothing. |
+| `essential` | Only `success`, `error` and `complete`. |
+| `optional` | Every cue, still subject to the global switch. |
+
+The cues are `tap`, `select`, `toggle-on`, `toggle-off`, `open`, `close`, `navigate`, `success`, `error`, `warning`, `drop`, `complete` and `delete`. All are synthesised, with no audio files. A `data-aui-sound` attribute on an ancestor can change the policy for a subtree, and a component's `sound` prop takes `'off'` or a cue name.
+
+Sound is off until you turn it on from a visible control, and no audio is created before a user gesture. Cues are dropped, never queued, and one event makes one cue.
+
+```tsx check
+import { linkArticon, setSoundEnabled, setSoundVolume, unlockSound } from '@tarunno/artui';
+import * as Articon from '@tarunno/articon/react';
+
+// Call this from the click handler of a visible "Sound" switch.
+export function enableSound() {
+  setSoundEnabled(true);
+  unlockSound();
+  setSoundVolume(0.5);
+  // Keep ArtUI and Articon on one switch. Returns a function that unlinks them.
+  return linkArticon({ configure: Articon.configure, getConfig: Articon.getConfig, subscribe: Articon.subscribe });
+}
+```
+
+## Bengali typography
+
+`typography.script` tunes the theme for a writing system:
+
+| `script` | What it does |
+|---|---|
+| `'latin'` (default) | Nothing changes. |
+| `'auto'` | Keeps your Latin fonts and adds Bengali fonts as fallbacks. Inside `lang="bn"` content, Bengali fonts and line heights apply. For bilingual sites. |
+| `'bengali'` | The Bengali stack comes first, with Bengali line heights everywhere. For Bangla-only apps. |
+
+In Bengali mode, UI and body text use Hind Siliguri, and headings use Noto Serif Bengali, with system Bengali faces as fallbacks. Line height goes up for Bengali text so stacked conjuncts are not clipped. Letter-spacing is forced to normal inside `lang="bn"`, because tracking breaks joined letters. Always set `lang="bn"` on Bangla content.
+
+Fonts are not bundled. Install them from Fontsource (both are under the SIL Open Font License, so keep their licence files). The `bengali-*` files carry a `unicode-range`, so a page with no Bengali text downloads none of them.
+
+```sh
+npm i @fontsource/hind-siliguri @fontsource/noto-serif-bengali
+```
+
+```ts
+import '@fontsource/hind-siliguri/bengali-400.css';
+import '@fontsource/hind-siliguri/bengali-600.css';
+import '@fontsource/noto-serif-bengali/bengali-600.css';
+```
+
+Numbers and money format the Bangladeshi way with hand-written helpers, so server and browser output match:
+
+```tsx check
+import { ThemeRoot, formatBDT, withPalette } from '@tarunno/artui';
+
+const theme = withPalette({ style: 'editorial', typography: { script: 'auto' } }, 'dhaka-rickshaw-art');
+
+export const Price = () => (
+  <ThemeRoot theme={theme}>
+    <p lang="bn">{formatBDT(150000, { digits: 'bn' })}</p>
+  </ThemeRoot>
+);
+```
+
+That renders ৳১,৫০,০০০. `formatNumber`, `parseBanglaDigits` and `toBanglaDigits` are exported too, plus six Bangladesh components: `BDPhoneField`, `BDAddressFields`, `DeliveryZonePicker`, `MobileWalletPicker`, `CODNotice` and `CashOnDeliveryCheckout`. The Bangla strings inside the components are drafts and need a native-speaker proofread before you use them in production.
+
+## Tokens, export and import
+
+Everything is a CSS custom property on the root: `--aui-c-*` for colour roles, `--aui-s-*` for spacing, `--aui-r-*` for radii, `--aui-fs-*`, `--aui-fw-*` and `--aui-font-*` for type, `--aui-d-*` for durations, and `--aui-shadow-*` for elevation.
+
+```tsx check
+import { exportTheme, importTheme, resolveTheme, themeToCSS, validateTheme, withPalette } from '@tarunno/artui';
+
+const theme = withPalette({ style: 'swiss-modernist' }, 'cloud-dancer-persimmon');
+
+export const css = themeToCSS(resolveTheme(theme), ':root'); // static CSS for pages without React
+export const json = exportTheme(theme); // JSON with a $schema marker
+export const imported = importTheme(json); // { ok, errors, warnings, config }
+export const checked = validateTheme(JSON.parse(json));
+```
+
+`artui theme` in the [CLI](/docs/cli) writes the same files for you. The [palettes](/docs/palettes) page covers choosing a palette.

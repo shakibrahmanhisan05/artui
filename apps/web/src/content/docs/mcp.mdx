@@ -1,0 +1,215 @@
+---
+title: MCP server
+description: Connect an AI agent to ArtUI over MCP. Server URL, transport, every tool and its inputs, limits, the local server, and fixes for five common errors.
+order: 7
+---
+
+## Server URL
+
+The ArtUI MCP server gives an AI agent read-only access to Articon icons, ArtUI components, palettes, templates, themes and design rules. It needs no key and no account.
+
+```text
+https://artui.tarunno.tech/mcp
+```
+
+You can also run the same server on your own machine:
+
+```sh
+npx -y @tarunno/artui-mcp
+```
+
+Every tool is read-only. Every result carries the registry version it came from and a link to the item's page on this site.
+
+## Add it to your client
+
+Claude Code, remote server:
+
+```sh
+claude mcp add --transport http artui https://artui.tarunno.tech/mcp
+```
+
+Claude Code, local server:
+
+```sh
+claude mcp add artui -- npx -y @tarunno/artui-mcp
+```
+
+The Claude Code plugin adds the server and a skill that tells the agent the order to call the tools (`design_rules`, then search, then get). Run these in Claude Code, one at a time:
+
+```text
+/plugin marketplace add shakibrahmanhisan05/artui
+/plugin install artui@artui
+```
+
+Cursor, as an MCP server entry:
+
+```json
+{
+  "mcpServers": {
+    "artui": {
+      "url": "https://artui.tarunno.tech/mcp"
+    }
+  }
+}
+```
+
+Codex:
+
+```sh
+codex mcp add artui --url https://artui.tarunno.tech/mcp
+```
+
+The same setting as a config file entry:
+
+```toml
+[mcp_servers.artui]
+url = "https://artui.tarunno.tech/mcp"
+```
+
+Other clients that read a JSON config can use the URL above, or run the local server:
+
+```json
+{
+  "mcpServers": {
+    "artui": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@tarunno/artui-mcp"
+      ]
+    }
+  }
+}
+```
+
+Click-by-click steps for each client are on [/agents](/agents). Product names are trademarks of their owners. ArtUI is not affiliated with Anthropic, OpenAI, Cursor or any agent vendor.
+
+## Transport
+
+The remote server speaks Streamable HTTP, in its stateless form:
+
+- Each `POST` is handled on its own. There are no sessions and no `Mcp-Session-Id` header.
+- Responses are plain JSON, not an event stream.
+- Only `POST` is accepted. A `GET` returns 405 with `Allow: POST`.
+- `OPTIONS` returns 204 with CORS headers that allow any origin, so browser clients can call it.
+
+The local server speaks MCP over stdio. Your client starts it, so you do not keep a terminal open.
+
+Use an MCP client for normal work. To test the remote server by hand, send both content headers:
+
+```sh
+curl -s https://artui.tarunno.tech/mcp \
+  -H 'content-type: application/json' \
+  -H 'accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search_icons","arguments":{"query":"bell","limit":5}}}'
+```
+
+## Tools
+
+| Tool | What it gives the agent |
+|---|---|
+| `design_rules` | Rules to follow before designing a page: colour, type, motion, layout, accessibility and Bangla. Call it first. |
+| `search_icons` | The best-matching Articon icons by name, alias, tag or Bangla keyword. |
+| `get_icon` | One icon as code, with its motion and accessibility facts. |
+| `search_components` | The best-matching ArtUI components and presets. |
+| `get_component` | One component: install line, import, CSS files, props, states, keyboard, ARIA and motion. |
+| `list_palettes` | The curated palettes, with key colours, best use and text contrast. |
+| `get_palette` | One palette in an export format, with contrast and type pairing. |
+| `list_templates` | The starter templates, with style pack, recommended palettes and sections. |
+| `get_template` | The command that creates a project from one template, and what it uses. |
+| `build_theme` | A full theme: ThemeConfig JSON, CSS variables, a Tailwind v4 theme and contrast warnings. |
+
+### Inputs
+
+Every input object is closed: an unknown field is an error. A missing optional field takes its default.
+
+| Tool | Input | Type and values | Default |
+|---|---|---|---|
+| `design_rules` | `topic` | `all`, `color`, `type`, `motion`, `layout`, `accessibility` or `bangla` | `all` |
+| `search_icons` | `query` (required) | string, 1 to 80 characters | none |
+| | `limit` | integer, 1 to 50 | 12 |
+| | `category` | an icon category slug, such as `communication` or `finance` | all |
+| `get_icon` | `name` (required) | string, 1 to 80 characters | none |
+| | `variant` | `outline`, `solid`, `duotone`, `tonal` or `glass` | `outline` |
+| | `format` | `react`, `svg`, `html`, `vue` or `agent` (a ready-made prompt) | `react` |
+| `search_components` | `query` (required) | string, 1 to 80 characters | none |
+| | `limit` | integer, 1 to 50 | 12 |
+| | `category` | a component category slug | all |
+| | `kind` | `component`, `preset` or `any` | `any` |
+| `get_component` | `name` (required) | a name or slug, such as `Button` or `date-picker`. Aliases work. | none |
+| | `format` | `import` (npm) or `source` (adds the source files) | `import` |
+| `list_palettes` | `group` | `top-2026`, `elegant`, `minimal-white`, `vibrant`, `dark-premium`, `industry` or `bangladesh` | all |
+| | `mode` | `light` or `dark` | both |
+| `get_palette` | `slug` (required) | a palette slug, such as `cloud-dancer-persimmon` | none |
+| | `format` | `css`, `tailwind`, `shadcn`, `tokens`, `themeconfig` or `json` | `css` |
+| `list_templates` | `tag` | string, 1 to 40 characters | all |
+| `get_template` | `slug` (required) | a template slug from `list_templates` | none |
+| | `target` | `astro`, `next` or `vite` | `vite` |
+| `build_theme` | `palette` (required) | a palette slug | none |
+| | `stylePack` | one of the style packs in [theming](/docs/theming) | `clean-minimal` |
+| | `motion` | a motion personality | `calm` |
+| | `intensity` | `subtle`, `standard` or `expressive` | `standard` |
+| | `mode` | `light` or `dark` | the palette's own mode |
+| | `density` | `compact`, `comfortable` or `spacious` | `comfortable` |
+
+Example arguments:
+
+```text
+{ "name": "search_icons", "arguments": { "query": "bell", "limit": 5 } }
+{ "name": "get_icon", "arguments": { "name": "bell", "format": "react" } }
+{ "name": "get_palette", "arguments": { "slug": "dhaka-rickshaw-art", "format": "tailwind" } }
+{ "name": "build_theme", "arguments": { "palette": "monsoon-teal-marigold", "stylePack": "editorial", "motion": "calm", "mode": "dark" } }
+{ "name": "design_rules", "arguments": { "topic": "bangla" } }
+```
+
+### Results and errors
+
+A result is JSON text plus the same object as `structuredContent`. Each tool also publishes an output schema. A failure of the tool itself, such as an unknown icon name, comes back as a result with `isError` set and a message that says what to do. Bad arguments are a protocol error with code -32602 and a message like `Invalid arguments: query is required`.
+
+## Limits
+
+| Limit | Value |
+|---|---|
+| Rate, remote server | 60 calls per minute per IP address. Over it, you get HTTP 429 with `Retry-After: 60`. |
+| Request body, remote server | 64 KB. Over it, you get HTTP 413 and code -32600. |
+| `get_icon` code | At most 20 KB. A larger result is an error that links to the icon page. |
+| `get_component` source | At most 200 KB. A larger result is an error that gives the CLI command to use instead. |
+| `design_rules` | The whole list stays under 30 KB. |
+| `search_icons`, `search_components` | `query` 1 to 80 characters, `limit` 1 to 50. |
+| Caching | Remote results are cached for one hour, keyed by tool, arguments and registry version. |
+
+The rate limit belongs to the remote server. The local server does not apply it.
+
+## The local server
+
+`@tarunno/artui-mcp` has the same ten tools and works offline, from a registry snapshot that ships with each version. You need Node 20 or later.
+
+| Flag | What it does |
+|---|---|
+| `--registry` | Takes a value: read another registry, either a site URL such as `https://artui.tarunno.tech` or a folder that holds `meta.json`. |
+| `--version` | Print the package version and the registry version. |
+| `--help` | Show the options. |
+
+Only `get_component` with `format` set to `source` reaches the network, because component source files are not in the package. They are fetched from artui.tarunno.tech when you ask. Offline, that call answers with the CLI command to use. The local server records nothing and sends no usage data. It prints its status to stderr, because stdout carries the MCP messages.
+
+## Troubleshooting
+
+### My own request returns 405, 406 or 415
+
+The remote server accepts `POST` only, with `content-type: application/json` and an `accept` header that lists both `application/json` and `text/event-stream`. A browser address bar sends `GET`, so it gets "Method Not Allowed". Add the server to an MCP client, or copy the `curl` example above.
+
+### Rate limit reached
+
+The message reads `Rate limit reached (60 calls/min). Wait a minute, or run the local server: npx -y @tarunno/artui-mcp`. Wait a minute and try again, or switch your client to the local server, which has no limit.
+
+### Invalid arguments
+
+The error reads `Invalid arguments: <field> <rule>`, for example `query must be 1–80 characters`, `limit must be between 1 and 50`, `format must be one of: react, svg, html, vue, agent` or `foo is not allowed`. Fix the named field. The [inputs table](#inputs) lists every field and its values.
+
+### No icon, component, palette or template with that name
+
+The tool answers with a message such as `No icon named "belll". Try search_icons with "belll". Did you mean: bell?`. Use a name from the suggestions, or call the matching search or list tool first and pass the name it returns.
+
+### Internal error
+
+The message reads `Internal error; retry later or use the local server.` Retry after a moment. If it keeps happening, run `npx -y @tarunno/artui-mcp`, which does not depend on the remote server.

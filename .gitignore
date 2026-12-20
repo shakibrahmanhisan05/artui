@@ -21,3 +21,6 @@ packages/articon/out/
 
 # CLI compile test projects (packages/cli/test/compile.test.ts)
 packages/cli/test/.tmp/
+
+# Docs snippet check output (scripts/check-doc-snippets.mjs)
+apps/web/.snippets/

@@ -15,3 +15,18 @@ describe('README install snippets (AC-S41-1)', () => {
     expect(JSON.parse(atob(config))).toEqual({ url: 'https://artui.tarunno.tech/mcp' });
   });
 });
+
+describe('/agents tabs (AC-S17-2)', () => {
+  it('a client tab is shown only with a non-failing PROGRESS.md §5 verification row; VS Code and Claude Desktop stay hidden', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { AGENT_CLIENTS } = await import('../src/install.ts');
+    const progress = readFileSync(new URL('../../../PROGRESS.md', import.meta.url), 'utf8');
+    for (const c of AGENT_CLIENTS) {
+      if (!c.shown || !c.verifiedAs) continue;
+      const row = progress.split('\n').find((l) => l.includes(`| ${c.verifiedAs}`));
+      expect(row, c.id).toBeDefined();
+      expect(row, c.id).toMatch(/✅|PARTIAL/);
+    }
+    expect(AGENT_CLIENTS.filter((c) => !c.shown).map((c) => c.id)).toEqual(['vscode', 'desktop']);
+  });
+});

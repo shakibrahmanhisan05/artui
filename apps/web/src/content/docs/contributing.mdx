@@ -1,0 +1,136 @@
+---
+title: Contributing
+description: How to work on ArtUI. The repository layout, how to add an icon or a component, the tests to run and how Changesets works.
+order: 9
+---
+
+## Before you start
+
+ArtUI is free and open source under the MIT licence. The code lives in [the GitHub repository](https://github.com/shakibrahmanhisan05/artui). Open an issue before a large change so we can agree on the shape of it first.
+
+The root of the repository also holds the project record: `specs.md` (pages, data, APIs and acceptance criteria), `ADRs.md` (decisions), `design-reference.md` (the design system) and `BRAND-VOICE.md` (all copy, English and Bangla). Read the part that covers your change.
+
+Be kind and assume good faith.
+
+## Repository layout
+
+| Folder | What it holds |
+|---|---|
+| `apps/web` | The Astro site, including these docs in `src/content/docs`. |
+| `apps/edge` | The Cloudflare Worker `artui`: serves the site's static files and the `/mcp` endpoint. |
+| `packages/articon` | `@tarunno/articon`: icon definitions, motion, sound, search. |
+| `packages/artui` | `@tarunno/artui`: components, theme engine, styles. |
+| `packages/palettes` | `@tarunno/artui-palettes`: the palette data and generated exports. |
+| `packages/registry` | The registry build. Its output is the single source of truth for the site, the MCP servers and the CLI. |
+| `packages/mcp-core` | The MCP tool handlers, shared by the Worker and the stdio server. |
+| `packages/mcp-stdio` | `@tarunno/artui-mcp`: the local MCP server. |
+| `packages/cli` | `@tarunno/artui-cli`: the `artui` command. |
+| `integrations/claude-code` | The Claude Code plugin and skill. |
+| `convex` | The Convex schema and functions for dynamic data, such as counters. |
+| `qa` | End-to-end tests and QA scripts. |
+
+Catalogue data is never copied by hand. The site, the MCP servers and the CLI all read the registry output, so a change to an icon, a component or a palette reaches all of them from one build.
+
+## Set up
+
+You need Node 24 (the repository has an `.nvmrc`) and pnpm 10.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm build
+pnpm --filter web dev
+```
+
+| Task | Command |
+|---|---|
+| Build everything | `pnpm build` |
+| Run the site | `pnpm --filter web dev` |
+| Rebuild the registry | `pnpm registry:build` |
+| Lint, typecheck | `pnpm lint`, `pnpm typecheck` |
+| Unit tests | `pnpm test` |
+| Check the site's copy against the spec | `pnpm copy:check` |
+| Check the docs code samples | `pnpm docs:check` |
+| Check internal links (after a site build) | `pnpm links:check` |
+
+## Add an icon
+
+Icons are authored as data in `packages/articon/src/defs/*.ts`, with the drawing kit in `src/author/`. An icon is named parts with real pivots, the tracks that move them, and the sounds tied to the motion:
+
+```ts
+icon('bell', {
+  parts: [p('body', [12, 3.4], { s: BODY, l: HANGER }, [p('clapper', [12, 8], { l: CLAPPER })])],
+  concept: 'Bell body swings from its hanger; the clapper follows with a smaller, delayed arc.',
+  tracks: [t('body', 0, e(110, { r: 14 }), k(210, 11)), t('clapper', 70, e(140, { r: -11 }), k(240, 10))],
+  sound: [snd('metal', 'body:0-20', { f: 1250, d: 420, g: 0.42, pan: [-0.12, 0.12] })],
+});
+```
+
+- `p(id, pivot, { s, l, d, f }, kids)` defines a part. Child parts inherit their parent's motion.
+- `e(ms, pose, ease)` is an eased segment. `k(stiffness, damping, pose)` is a spring.
+- `snd(voice, at, ...)` adds a sound event. `at` can point at a motion beat such as `'body:0'`.
+- The grid is 24 by 24, with a 1.75 stroke, round caps and joins, and a live area from 2 to 22. Moving parts keep a small gap at their joints.
+- Every icon needs search keywords in `src/data/keywords/NN-<category>.json`: English tags, Bangla keywords and a description of at most 140 characters. The build fails without them.
+- Motion plays once, ends on the canonical drawing, and stays within the duration budget. A build check enforces it.
+
+Then run:
+
+```sh
+pnpm --filter @tarunno/articon build
+pnpm --filter @tarunno/articon qa
+pnpm --filter @tarunno/articon test
+```
+
+`qa` runs the automated icon checks, keyword completeness and the size budget, and it fails on any error. Everything in the icon is original: do not copy artwork, motion or sound from another set.
+
+## Add a component
+
+Components live in `packages/artui`.
+
+1. Write the component in the file for its family in `src/components` (for example `buttons.tsx` or `forms.tsx`). It must work without Articon, and take an icon as an `IconSource`.
+2. Style it in the matching file in `src/styles`. Use `--aui-*` tokens only. A lint test fails on any hex, `rgb()`, `hsl()`, `oklch()` or named colour.
+3. If its family needs new behaviour notes (pattern, keyboard, motion, reduced motion, sound), add them to `src/registry/meta.ts`.
+4. Add a demo in `gallery/`, so it has a page and an accessibility check.
+5. Write behaviour tests in `tests/`. Cover the keyboard model and the ARIA state, and check that it renders on the server and hydrates.
+6. Rebuild:
+
+```sh
+pnpm --filter @tarunno/artui run registry
+pnpm --filter @tarunno/artui build
+pnpm --filter @tarunno/artui test
+```
+
+The `registry` script derives each name's kind and status from the real source, and `build` writes the package, the per-component docs JSON and the shadcn registry items. Do not mark anything done by hand.
+
+A component must meet WCAG 2.2 AA: real buttons and links, a visible focus ring, a keyboard path for every pointer interaction, labels on every field, and `prefers-reduced-motion` honoured. Sound stays off by default and is never the only signal.
+
+## Tests
+
+```sh
+pnpm --filter @tarunno/articon test
+pnpm --filter @tarunno/artui test
+pnpm test
+```
+
+Continuous integration installs from the lockfile, builds the packages, then runs the Articon QA, the performance budgets, the copy check, lint, typecheck, the unit tests, the Convex tests, the script tests, a secret scan and the end-to-end tests against the Worker. Run the ones that touch your change before you open a pull request.
+
+Every code sample in these docs that is tagged `tsx check` is compiled with strict TypeScript against the built packages. If you change a package API, run `pnpm docs:check` and fix the docs.
+
+## Changesets
+
+Each change to a published package needs a changeset. The published packages are `@tarunno/articon`, `@tarunno/artui`, `@tarunno/artui-palettes`, `@tarunno/artui-cli` and `@tarunno/artui-mcp`.
+
+```sh
+pnpm changeset
+```
+
+Choose the packages and the bump (patch, minor or major), write one or two plain sentences about what changed for a user, and commit the file in `.changeset/`. A maintainer decides when to release. Changes to the site, the docs or the tests do not need one.
+
+## Rules for every change
+
+- Write commits as Conventional Commits, such as `feat(cli): add a flag` or `fix(articon): correct a pivot`.
+- Do not invent numbers, users, ratings, testimonials, prices or benchmarks. Counts come from the registry.
+- Keep the licence files. The root `LICENSE` keeps both copyright lines, ArtUI authors and Articon contributors. List third-party items in `THIRD_PARTY.md`.
+- Name third-party products in plain text. Use no third-party logos, and never imply endorsement.
+- Do not add a dependency without a one-line reason in the pull request.
+- Never commit secrets. Do not edit `apps/web/src/config/support.ts`: its values belong to the maintainer.
+- Keep user-facing text in the string modules, `apps/web/src/i18n/en.ts` and `bn.ts`. They are generated from the copy tables in `specs.md` with `pnpm copy:gen`.

@@ -55,3 +55,17 @@ export const npmInstall = (pkg: string) => `npm i ${pkg}`;
 
 /** S-32 rate-limit message (exact). */
 export const RATE_LIMIT_MESSAGE = `Rate limit reached (${MCP_RATE_PER_MIN} calls/min). Wait a minute, or run the local server: ${LOCAL_COMMAND}`;
+
+/** /agents client tabs in S-17 order. `id` is the S-39 `install:{client}:install_copy` label. A tab is shown only
+ *  when PROGRESS.md §5 has a verification row for it (AC-S17-2; tested): VS Code (deeplink wrapper unverified) and
+ *  Claude Desktop (no S-41 format) stay hidden, and their users follow "Other clients" (C-11). */
+export const AGENT_CLIENTS = [
+  { id: 'claude-code', tab: 'claudecode', shown: true, verifiedAs: 'S-41 Claude Code' },
+  { id: 'cursor', tab: 'cursor', shown: true, verifiedAs: 'S-41 Cursor' },
+  { id: 'codex', tab: 'codex', shown: true, verifiedAs: 'S-41 Codex' },
+  { id: 'vscode', tab: 'vscode', shown: false, verifiedAs: 'S-41 VS Code' },
+  { id: 'desktop', tab: 'desktop', shown: false, verifiedAs: 'S-41 Claude Desktop' },
+  { id: 'generic', tab: 'other', shown: true, verifiedAs: null },
+  { id: 'local', tab: 'local', shown: true, verifiedAs: null },
+] as const;
+export type AgentClientId = (typeof AGENT_CLIENTS)[number]['id'];

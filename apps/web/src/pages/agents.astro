@@ -1,0 +1,131 @@
+---
+// S-17 Agents: every install string comes from registry/install.ts (AC-S41-1), the tool list and example calls from
+// mcp-core (the same definitions the servers run), the rate from the constant the Worker uses (AC-S17-3).
+import { CodeBlock } from '@tarunno/artui';
+import { TOOL_EXAMPLES } from 'mcp-core/examples';
+import { TOOLS } from 'mcp-core/tools';
+import { AGENT_CLIENTS, INSTALL, MCP_RATE_PER_MIN } from 'registry/install';
+import Base from '../layouts/Base.astro';
+import AgentsInstall, { TrackedCode, type Block, type ClientPanel } from '../components/AgentsInstall.tsx';
+import { t, type Key } from '../i18n/index.ts';
+import { meta } from '../lib/registry.ts';
+
+const registryVersion = meta().registryVersion;
+const terminal = t('agents.code.terminal');
+const sh = (code: string, title = terminal): Block => ({ title, code, language: 'bash' });
+const json = (code: string, title: string): Block => ({ title, code, language: 'json' });
+
+const panelFor: Record<string, Omit<ClientPanel, 'id' | 'label'>> = {
+  'claude-code': {
+    steps: [
+      { text: t('agents.step.run'), blocks: [sh(INSTALL.claudeCode)] },
+      { text: t('agents.step.plugin'), blocks: [] },
+    ],
+  },
+  cursor: {
+    steps: [],
+    cursor: { deeplink: INSTALL.cursorDeeplink, fallback: json(INSTALL.cursorJson, 'mcp.json') },
+  },
+  codex: {
+    steps: [
+      { text: t('agents.step.run'), blocks: [sh(INSTALL.codex)] },
+      { text: t('agents.step.config'), blocks: [{ title: '~/.codex/config.toml', code: INSTALL.codexToml, language: 'toml' }] },
+    ],
+  },
+  generic: {
+    steps: [{ text: t('agents.step.other'), blocks: [json(INSTALL.otherRemoteJson, t('agents.code.remote')), json(INSTALL.otherStdioJson, t('agents.code.stdio'))] }],
+  },
+  local: {
+    steps: [
+      { text: t('agents.step.run'), blocks: [sh(INSTALL.local)] },
+      { text: t('agents.step.local'), blocks: [sh(INSTALL.claudeCodeLocal, 'Claude Code'), sh(INSTALL.codexLocal, 'Codex'), json(INSTALL.otherStdioJson, t('agents.code.stdio'))] },
+    ],
+  },
+};
+const panels: ClientPanel[] = AGENT_CLIENTS.filter((c) => c.shown).map((c) => ({
+  id: c.id,
+  label: t(`agents.tab.${c.tab}` as Key),
+  ...panelFor[c.id]!,
+}));
+const s = {
+  tabs: t('agents.tabs'), check: t('agents.check'), checkPrompt: t('agents.check.prompt'),
+  cursorButton: t('agents.cursor.button'), cursorFallback: t('agents.cursor.fallback'),
+};
+
+const tools = TOOLS.map((tool) => {
+  const props = tool.inputSchema.properties as Record<string, unknown>;
+  const required = new Set(tool.inputSchema.required ?? []);
+  return {
+    name: tool.name,
+    description: tool.description,
+    inputs: Object.keys(props).map((k) => (required.has(k) ? k : `${k}?`)),
+    example: JSON.stringify(TOOL_EXAMPLES[tool.name] ?? {}),
+  };
+});
+const examples = (['agents.ex1', 'agents.ex2', 'agents.ex3', 'agents.ex4', 'agents.ex5'] as const).map((k) => t(k));
+---
+<Base title={t('seo.title.page', { title: t('agents.h1') })} description={t('agents.intro')} current="agents">
+  <div class="site-container agents">
+    <header class="agents-head">
+      <h1>{t('agents.h1')}</h1>
+      <p class="agents-intro">{t('agents.intro')}</p>
+    </header>
+
+    <section class="agents-endpoint" aria-labelledby="endpoint">
+      <h2 id="endpoint">{t('agents.endpoint')}</h2>
+      <TrackedCode client:visible client="generic" block={{ title: 'Streamable HTTP', code: INSTALL.remoteUrl, language: 'text' }} />
+      <p class="muted tabular">{t('agents.endpoint.note', { registryVersion })}</p>
+    </section>
+
+    <section class="agents-block" aria-labelledby="install">
+      <h2 id="install" class="aui-visually-hidden">{t('agents.tabs')}</h2>
+      <AgentsInstall client:visible panels={panels} s={s} />
+    </section>
+
+    <section class="agents-block" aria-labelledby="tools">
+      <h2 id="tools">{t('agents.tools')}</h2>
+      <ul class="agents-tools">
+        {tools.map((tool) => (
+          <li class="agents-tool">
+            <h3><code>{tool.name}</code></h3>
+            <p>{tool.description}</p>
+            <p class="agents-tool__inputs"><span class="muted">{t('agents.tools.inputs')}:</span> {tool.inputs.length ? tool.inputs.map((i, n) => <>{n > 0 && ', '}<code>{i}</code></>) : '—'}</p>
+            <CodeBlock code={tool.example} language="json" title={t('agents.tools.example')} copy={false} />
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="agents-block" aria-labelledby="examples">
+      <h2 id="examples">{t('agents.examples')}</h2>
+      <ul class="agents-examples">
+        {examples.map((e) => <li>{e}</li>)}
+      </ul>
+    </section>
+
+    <section class="agents-block" id="plugin" aria-labelledby="plugin-h">
+      <h2 id="plugin-h">{t('agents.plugin')}</h2>
+      <p>{t('agents.plugin.body')}</p>
+      <TrackedCode client:visible client="claude-code" block={{ title: 'Claude Code', code: INSTALL.claudePlugin.join('\n'), language: 'text' }} />
+    </section>
+
+    <section class="agents-block" aria-labelledby="llms">
+      <h2 id="llms">{t('agents.llms')}</h2>
+      <p>{t('agents.llms.body')}</p>
+      <ul class="agents-links">
+        <li><a class="aui-link" href="/llms.txt">/llms.txt</a></li>
+        <li><a class="aui-link" href="/llms-full.txt">/llms-full.txt</a></li>
+      </ul>
+    </section>
+
+    <section class="agents-block" aria-labelledby="limits">
+      <h2 id="limits">{t('agents.limits')}</h2>
+      <p>{t('agents.limits.body', { perMinute: MCP_RATE_PER_MIN })}</p>
+    </section>
+
+    <footer class="agents-disclaimer muted">
+      <p>{t('common.disclaimer.vendors')}</p>
+      <p>{t('agents.compat')}</p>
+    </footer>
+  </div>
+</Base>
