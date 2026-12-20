@@ -24,8 +24,6 @@ const P = [
 ];
 const re = new RegExp(`(${P.join('|')})`);
 const ALLOW = {
-  'packages/artui/gallery/demos.tsx': [`"${'s' + 'k_'}live_51Hc9x2Lr8Qm4Vt7Kp0Zs"`],
-  'packages/artui/gallery/demos-presets.tsx': [],
 };
 
 let out = '';

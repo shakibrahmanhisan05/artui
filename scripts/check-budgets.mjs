@@ -8,11 +8,9 @@ import { gzipSync } from 'node:zlib';
 
 const DIST = process.argv[2] ?? 'apps/web/dist';
 const LIMIT = { css: 40_000, js: 120_000 };
-// KNOWN OVERAGE (ratchet, not a waiver): icon pages measure 132.5 KB JS on 20 Dec 2026 — React DOM 65.8 KB
-// + ArtUI SiteHeader's shared chunk (fields, menus, core) ~38 KB + IconPreview 20.5 KB. The S-38 limit stays
-// 120 KB and is reported; CI fails only above this ceiling so nothing gets worse while ARTUI trims the header
-// chunk. ⟦ASK: js_budget_icon_pages⟧ in OPEN-QUESTIONS.md. Lower this number as it improves; delete at 120 KB.
-const CEILING = { css: LIMIT.css, js: 133_000 };
+// The S-38 limits are hard: the 133 KB JS ratchet held while ARTUI trimmed SiteHeader's import chain was removed
+// on 20 Dec 2026 (PR #7: icon pages 132.5 -> 106.4 KB). Keep CEILING equal to LIMIT; a new overage needs an ASK.
+const CEILING = { ...LIMIT };
 const gz = new Map();
 const size = (buf) => gzipSync(buf, { level: 9 }).length;
 const fileGz = (url) => {
