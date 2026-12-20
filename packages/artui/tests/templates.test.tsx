@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { renderToString } from 'react-dom/server';
 import * as A from '../src';
@@ -13,7 +13,7 @@ const TAGS = ['business', 'commerce', 'bangladesh', 'education', 'health', 'pers
 const mods = {} as Record<string, TemplateModule>;
 const themeFor = (m: TemplateModule['meta'], mode?: 'light' | 'dark') => A.withPalette({ style: m.stylePack, ...m.theme }, m.recommendedPalettes[0]!, mode ? { mode } : undefined);
 
-beforeEach(async () => { for (const s of TEMPLATE_SLUGS) mods[s] ??= await loadTemplate(s); });
+beforeAll(async () => { for (const s of TEMPLATE_SLUGS) mods[s] = await loadTemplate(s); }, 120_000); // first import transforms all 14 pages
 
 describe('template modules', () => {
   it('has the 14 fixed slugs (PX-052), each with a loader', () => {
