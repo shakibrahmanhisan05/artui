@@ -1,0 +1,42 @@
+{
+  "droplet": {
+    "tags": ["water", "drop", "liquid", "rain", "humidity", "clean water", "hydration", "fluid", "tear"],
+    "keywordsBn": ["পানি", "জল", "ফোঁটা", "বিশুদ্ধ পানি", "পানির ফোঁটা", "তরল"],
+    "description": "A single water drop; use for water, liquids, humidity and clean-water causes."
+  },
+  "droplets": {
+    "tags": ["rain", "water drops", "raindrops", "moisture", "wet", "humidity", "splash", "clean water", "hydrate"],
+    "keywordsBn": ["পানির ফোঁটা", "বৃষ্টি", "জল", "আর্দ্রতা", "বিশুদ্ধ পানি", "বৃষ্টির ফোঁটা"],
+    "description": "Two water drops of different sizes; use for rain, moisture, humidity and water-related causes."
+  },
+  "hand": {
+    "tags": ["palm", "stop", "wave", "hello", "high five", "open hand", "gesture", "greeting", "raise hand", "volunteer"],
+    "keywordsBn": ["হাত", "হাতের তালু", "থামুন", "স্বাগতম", "হাত নাড়া", "স্বেচ্ছাসেবক"],
+    "description": "An open hand with spread fingers; use for stop, greetings, waving and raising a hand to volunteer."
+  },
+  "hand-heart": {
+    "tags": ["donate", "charity", "care", "kindness", "love", "compassion", "give", "volunteer", "support"],
+    "keywordsBn": ["দান", "ভালোবাসা", "দয়া", "সহমর্মিতা", "সেবা", "সহায়তা"],
+    "description": "An open hand lifting a heart; use for donations, charity, care and acts of kindness."
+  },
+  "hand-helping": {
+    "tags": ["help", "support", "assistance", "aid", "volunteer", "give a hand", "community service", "relief", "mutual aid", "lend a hand"],
+    "keywordsBn": ["সাহায্য", "সহায়তা", "সেবা", "স্বেচ্ছাসেবক", "ত্রাণ", "পাশে দাঁড়ানো"],
+    "description": "One hand reaching under another open palm; use for help, support, aid and volunteering."
+  },
+  "leaf": {
+    "tags": ["nature", "plant", "eco", "green", "environment", "sustainability", "organic", "foliage", "recycle", "natural"],
+    "keywordsBn": ["পাতা", "প্রকৃতি", "সবুজ", "পরিবেশ", "গাছ", "জৈব"],
+    "description": "A single leaf on a short stem; use for nature, eco-friendly products, sustainability and organic content."
+  },
+  "sprout": {
+    "tags": ["seedling", "growth", "plant", "new beginning", "grow", "farming", "agriculture", "startup", "reforestation", "seed"],
+    "keywordsBn": ["চারা", "অঙ্কুর", "বৃদ্ধি", "চারাগাছ", "কৃষি", "নতুন শুরু"],
+    "description": "A young sprout with two leaves rising from soil; use for growth, new beginnings, farming and planting."
+  },
+  "tree-deciduous": {
+    "tags": ["tree", "forest", "woods", "nature", "environment", "plant a tree", "oak", "park", "shade", "reforestation"],
+    "keywordsBn": ["গাছ", "বৃক্ষ", "বন", "বৃক্ষরোপণ", "প্রকৃতি", "পরিবেশ"],
+    "description": "A broad leafy tree with a trunk; use for nature, forests, parks and tree-planting causes."
+  }
+}

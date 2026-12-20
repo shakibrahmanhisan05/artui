@@ -1,0 +1,107 @@
+{
+  "apple": {
+    "tags": ["fruit", "red apple", "healthy snack", "orchard", "fresh produce", "nutrition", "vitamin", "diet", "grocery"],
+    "keywordsBn": ["আপেল", "ফল", "স্বাস্থ্যকর খাবার", "ফলমূল", "পুষ্টি", "তাজা ফল"],
+    "description": "A whole apple with a stem and leaf; use for fruit, healthy eating, nutrition and grocery items."
+  },
+  "beef": {
+    "tags": ["steak", "red meat", "meat", "grill", "barbecue", "butcher", "cow meat", "protein", "dinner"],
+    "keywordsBn": ["গরুর মাংস", "মাংস", "গোশত", "স্টেক", "বারবিকিউ", "কষা মাংস"],
+    "description": "A beef steak cut; use for meat, grilling, butcher counters and protein dishes."
+  },
+  "beer": {
+    "tags": ["pint", "lager", "draft beer", "pub", "brewery", "bar", "alcohol drink", "cheers", "happy hour"],
+    "keywordsBn": ["বিয়ার", "মদ", "বিয়ারের মগ", "পানীয়", "বার"],
+    "description": "A beer mug with a handle and foamy head; use for pubs, bars, drinks menus and celebrations."
+  },
+  "cake": {
+    "tags": ["birthday", "dessert", "bakery", "party", "celebration", "sweet", "pastry", "candle", "anniversary"],
+    "keywordsBn": ["কেক", "জন্মদিন", "মিষ্টি", "বেকারি", "উৎসব", "মিষ্টান্ন"],
+    "description": "A frosted cake topped with a candle; use for birthdays, bakeries, desserts and celebrations."
+  },
+  "carrot": {
+    "tags": ["vegetable", "root vegetable", "vegan", "vegetarian", "garden produce", "healthy", "salad ingredient", "farm", "orange veg"],
+    "keywordsBn": ["গাজর", "সবজি", "শাকসবজি", "নিরামিষ", "সালাদ", "তরকারি"],
+    "description": "A carrot with leafy green tops; use for vegetables, vegetarian menus, produce and healthy eating."
+  },
+  "chef-hat": {
+    "tags": ["cook", "chef", "kitchen", "restaurant", "culinary", "cooking class", "recipe", "bakery", "catering"],
+    "keywordsBn": ["শেফ", "বাবুর্চি", "রান্না", "রান্নাঘর", "রেসিপি"],
+    "description": "A tall puffed chef's hat; use for cooking, restaurants, recipes and culinary content."
+  },
+  "coffee": {
+    "tags": ["cafe", "hot drink", "espresso", "latte", "caffeine", "break", "morning brew", "tea", "mug"],
+    "keywordsBn": ["কফি", "চা", "গরম পানীয়", "ক্যাফে", "চায়ের কাপ", "কফির কাপ"],
+    "description": "A hot drink cup with rising steam; use for cafes, hot drinks, breaks and morning routines."
+  },
+  "cookie": {
+    "tags": ["biscuit", "snack", "chocolate chip", "baked", "dessert", "treat", "sweet snack", "bakery", "cookie banner", "consent popup"],
+    "keywordsBn": ["কুকি", "বিস্কুট", "স্ন্যাকস", "কুকিজ", "কুকি সম্মতি"],
+    "description": "A round cookie with chips and a bite missing; use for snacks, bakery items and cookie consent notices."
+  },
+  "cooking-pot": {
+    "tags": ["stew", "curry", "boiling", "saucepan", "cooking", "kitchen", "stock pot", "simmer", "dinner prep"],
+    "keywordsBn": ["হাঁড়ি", "রান্না", "রান্নার পাত্র", "পাতিল", "ডেকচি", "ঝোল"],
+    "description": "A cooking pot with a lid and two handles; use for stews, curries, boiling and home cooking."
+  },
+  "cup-soda": {
+    "tags": ["soft drink", "fizzy drink", "fast food drink", "takeaway cup", "straw", "milkshake", "slush", "beverage", "soda pop"],
+    "keywordsBn": ["কোল্ড ড্রিংকস", "পানীয়", "সফট ড্রিংক", "জুস", "ঠান্ডা পানীয়"],
+    "description": "A lidded takeaway cup with a straw; use for soft drinks, fast food beverages and cold drinks."
+  },
+  "fish": {
+    "tags": ["seafood", "fresh fish", "fishing", "catch", "aquatic", "fillet", "pescatarian", "fish market", "angler"],
+    "keywordsBn": ["মাছ", "ইলিশ", "সামুদ্রিক খাবার", "মাছ ধরা", "মাছের বাজার", "মৎস্য"],
+    "description": "A fish seen from the side with a tail and fin; use for seafood, fishing and aquatic menus."
+  },
+  "glass-water": {
+    "tags": ["drinking water", "hydration", "water glass", "tumbler", "thirst", "clean water", "beverage", "refill"],
+    "keywordsBn": ["পানি", "জল", "গ্লাস", "এক গ্লাস পানি", "পানীয় জল", "পান করা"],
+    "description": "A glass of water; use for drinking water, hydration reminders and beverage menus."
+  },
+  "ice-cream-cone": {
+    "tags": ["gelato", "dessert", "soft serve", "scoop", "frozen treat", "sweet", "summer treat", "dessert parlor"],
+    "keywordsBn": ["আইসক্রিম", "কোন আইসক্রিম", "কুলফি", "ডেজার্ট", "মিষ্টি", "ঠান্ডা মিষ্টি"],
+    "description": "An ice cream scoop on a waffle cone; use for desserts, frozen treats, summer and sweet shops."
+  },
+  "milk": {
+    "tags": ["dairy", "carton", "milk carton", "breakfast", "calcium", "lactose", "grocery", "cream", "beverage"],
+    "keywordsBn": ["দুধ", "দুগ্ধ", "দুধের কার্টন", "দুগ্ধজাত", "ডেইরি", "গরুর দুধ"],
+    "description": "A milk carton with a gabled top; use for dairy products, groceries and breakfast items."
+  },
+  "pizza": {
+    "tags": ["slice", "italian food", "pepperoni", "cheese", "fast food", "takeaway", "delivery", "pizzeria", "lunch"],
+    "keywordsBn": ["পিজা", "পিৎজা", "ফাস্ট ফুড", "পনির", "পিৎজা স্লাইস"],
+    "description": "A pizza slice with toppings; use for fast food, takeaway, delivery menus and Italian dishes."
+  },
+  "salad": {
+    "tags": ["greens", "healthy meal", "vegetarian", "lettuce", "bowl", "diet", "vegan", "side dish", "fresh vegetables"],
+    "keywordsBn": ["সালাদ", "শাকসবজি", "স্বাস্থ্যকর খাবার", "ডায়েট", "সবুজ শাক", "নিরামিষ"],
+    "description": "A bowl of salad with leaves on top; use for healthy meals, vegetarian dishes, diets and side dishes."
+  },
+  "sandwich": {
+    "tags": ["sub", "toasted", "lunch", "snack", "deli", "club sandwich", "packed lunch", "bread", "breakfast", "cafe food"],
+    "keywordsBn": ["স্যান্ডউইচ", "রুটি", "নাস্তা", "দুপুরের খাবার", "টোস্ট", "ফাস্ট ফুড"],
+    "description": "A sandwich with layered fillings between bread slices; use for lunch, snacks, delis and cafe menus."
+  },
+  "soup": {
+    "tags": ["broth", "hot meal", "appetizer", "lentil soup", "noodle soup", "comfort food", "winter meal", "bisque"],
+    "keywordsBn": ["স্যুপ", "সুপ", "ঝোল", "ডাল", "গরম খাবার"],
+    "description": "A steaming bowl of soup; use for hot meals, starters, broth and comfort food."
+  },
+  "utensils": {
+    "tags": ["cutlery", "fork and knife", "restaurant", "dining", "eat", "meal", "menu", "food service", "dine in", "cafeteria"],
+    "keywordsBn": ["কাঁটাচামচ", "চামচ", "খাবার", "রেস্টুরেন্ট", "ডাইনিং", "ভোজন"],
+    "description": "A fork and knife side by side; use for restaurants, dining, meals and food menus."
+  },
+  "utensils-crossed": {
+    "tags": ["crossed cutlery", "crossed fork and knife", "eat out", "restaurant finder", "cooking", "dining hall", "food court", "kitchen", "meal service"],
+    "keywordsBn": ["রেস্টুরেন্ট", "খাবার", "ক্রস করা কাঁটাচামচ", "রান্নাঘর", "খাবারের দোকান", "হোটেল"],
+    "description": "A fork and knife crossed in an X; use for restaurant listings, places to eat and food courts."
+  },
+  "wine": {
+    "tags": ["glass of wine", "red wine", "vineyard", "sommelier", "cheers", "dinner drink", "bar menu", "toast", "alcohol", "winery"],
+    "keywordsBn": ["ওয়াইন", "ওয়াইন গ্লাস", "মদ", "পানীয়", "বার"],
+    "description": "A stemmed wine glass with wine inside; use for bars, dinner menus, toasts and drinks lists."
+  }
+}
