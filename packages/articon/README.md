@@ -138,7 +138,9 @@ Setup for other clients, the agent skill and the plain-text catalogue are descri
 ## Bangla and the Bangladesh pack
 
 Every icon carries Bangla search keywords (`keywordsBn`), so queries such as `ঘণ্টা` (bell) or `টাকা` (money) work today.
-<!-- Phase 5: add the Bangladesh pack here (icon list, aliases, category and counts from dist-data/registry.json) once it is merged. Do not list icons before they exist. -->
+
+The dedicated Bangladesh icon pack is not part of 1.0.0. Nothing in the package is named or counted as part of it yet; when it ships it will be listed here from `dist-data/registry.json`.
+<!-- Phase 5 (skipped by the owner on 20 Dec 2026, to be done later): add the Bangladesh pack here (icon list, aliases, category and counts from dist-data/registry.json) once it is merged. Do not list icons before they exist. -->
 
 ## Variants
 
