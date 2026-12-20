@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { createServer, Registry, SITE, type RegistrySource } from 'mcp-core';
 import { fsSource, urlSource } from 'mcp-core/node';
+import { LOCAL_COMMAND } from 'registry/install';
 import type { RegistryMeta } from 'registry/types';
 import { parseArgs } from './args.ts';
 
@@ -14,7 +15,7 @@ declare const __PKG_VERSION__: string;
 
 const HELP = `artui-mcp: the ArtUI MCP server over stdio
 
-Usage: npx -y @tarunno/artui-mcp [--registry <url|path>]
+Usage: ${LOCAL_COMMAND} [--registry <url|path>]
 
 Options:
   --registry <url|path>  Use another registry: a site URL (like ${SITE}) or a folder with meta.json
