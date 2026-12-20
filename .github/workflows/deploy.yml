@@ -1,5 +1,7 @@
-# ADR-13 deploy.yml: on push to main → build → wrangler deploy (site + /mcp, one Worker) → convex deploy → IndexNow (INDEXING=on only).
-# Steps no-op until the phase that creates their folder (apps/edge, convex: Phase 1).
+# ADR-13 deploy.yml: on main after CI passes → Convex deploy (which runs the site build with PUBLIC_CONVEX_URL
+# set to the production deployment) → wrangler deploy (one Worker: static site + /mcp) → IndexNow (INDEXING=on).
+# Convex goes first so new site code never calls functions that are not deployed yet (deviation from the
+# ADR-13 listing order; noted in PROGRESS.md). Missing secrets skip their step with a warning instead of failing.
 name: deploy
 
 # Runs only after CI passed on main (or by hand).
@@ -19,9 +21,20 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    # Only a CI run that a push to this repo's main started: `branches: [main]` matches the head *branch
+    # name*, so a fork PR from a branch called main would otherwise get here with the deploy secrets.
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
+      INDEXING: ${{ vars.INDEXING || 'off' }}
+      WRANGLER_SEND_METRICS: 'false'
     steps:
       - uses: actions/checkout@v7
         with:
@@ -38,25 +51,37 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
 
-      - name: Build
-        run: pnpm build
+      - name: Which deploy secrets are set
+        id: has
         env:
-          PUBLIC_CONVEX_URL: ${{ vars.PUBLIC_CONVEX_URL }}
-          PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
-          INDEXING: ${{ vars.INDEXING || 'off' }}
+          CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+          CX: ${{ secrets.CONVEX_DEPLOY_KEY != '' }}
+        run: |
+          echo "cloudflare=$CF" >> "$GITHUB_OUTPUT"
+          echo "convex=$CX" >> "$GITHUB_OUTPUT"
+          [ "$CF" = "true" ] || echo "::warning::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID not set: the Worker is not deployed."
+          [ "$CX" = "true" ] || echo "::warning::CONVEX_DEPLOY_KEY not set: Convex is not deployed and live counters stay hidden."
+
+      - name: Deploy Convex, then build with its URL
+        if: steps.has.outputs.convex == 'true'
+        run: pnpm exec convex deploy --cmd "pnpm build" --cmd-url-env-var-name PUBLIC_CONVEX_URL
+        env:
+          CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
+
+      - name: Build (no Convex)
+        if: steps.has.outputs.convex != 'true'
+        run: pnpm build
 
       - name: Deploy Worker "artui" (static site + /mcp)
-        if: hashFiles('apps/edge/wrangler.jsonc') != ''
+        if: steps.has.outputs.cloudflare == 'true'
         run: pnpm --filter edge exec wrangler deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
-      - name: Deploy Convex
-        if: hashFiles('convex/schema.ts') != ''
-        run: pnpm exec convex deploy
-        env:
-          CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
+      - name: Smoke test the live site (vars.SMOKE_URL, e.g. the workers.dev URL until the domain is on)
+        if: steps.has.outputs.cloudflare == 'true' && vars.SMOKE_URL != ''
+        run: sleep 10 && node scripts/smoke.mjs "${{ vars.SMOKE_URL }}"
 
       - name: IndexNow ping
         if: vars.INDEXING == 'on' && hashFiles('scripts/indexnow.mjs') != ''

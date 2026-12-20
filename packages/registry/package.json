@@ -1,0 +1,26 @@
+{
+  "name": "registry",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ArtUI registry build: the single source of truth for the site, MCP servers and CLI (ADR-08, S-34).",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    "./search": "./src/search.ts",
+    "./categories": "./src/categories.ts",
+    "./types": "./src/types.ts",
+    "./out/*": "./out/*"
+  },
+  "scripts": {
+    "build": "tsx src/build.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "devDependencies": {
+    "@tarunno/articon": "workspace:*",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,36 @@
+---
+import SiteFooterIsland from './SiteFooterIsland.tsx';
+import { t } from '../i18n/index.ts';
+import { meta } from '../lib/registry.ts';
+import { REPO_URL } from '../config/site.ts';
+
+const m = meta();
+const groups = [
+  { title: t('shell.footer.library'), links: [
+    { label: t('shell.nav.icons'), href: '/icons' }, { label: t('shell.nav.components'), href: '/components' },
+    { label: t('shell.nav.palettes'), href: '/palettes' }, { label: t('shell.nav.templates'), href: '/templates' },
+    { label: t('shell.nav.draw'), href: '/draw' } ] },
+  { title: t('shell.footer.build'), links: [
+    { label: t('shell.nav.agents'), href: '/agents' }, { label: t('shell.footer.docs'), href: '/docs' },
+    { label: t('shell.footer.cli'), href: '/docs/cli' }, { label: t('shell.footer.changelog'), href: '/changelog' },
+    { label: t('shell.footer.github'), href: REPO_URL, external: true } ] },
+  { title: t('shell.footer.tarunno'), links: [
+    { label: t('shell.footer.hire'), href: '/hire' }, { label: t('shell.footer.about'), href: '/about' },
+    { label: t('shell.footer.support'), href: '/support' }, { label: t('shell.footer.supporters'), href: '/supporters' },
+    { label: t('shell.footer.requests'), href: '/requests' } ] },
+  { title: t('shell.footer.legal'), links: [
+    { label: t('shell.footer.privacy'), href: '/privacy' }, { label: t('shell.footer.licence'), href: '/license' },
+    { label: t('shell.lang.bn'), href: '/bn' } ] },
+];
+const lines = [
+  t('common.made_in_bd'),
+  t('common.disclaimer.vendors'),
+  t('shell.footer.bylin\u0435'),
+  t('shell.footer.version', {
+    registryVersion: m.registryVersion,
+    articonVersion: m.packages['@tarunno/articon'] ?? '',
+    artuiVersion: m.packages['@tarunno/artui'] ?? '',
+  }),
+];
+---
+<SiteFooterIsland client:visible groups={groups} lines={lines} />

@@ -1,0 +1,13 @@
+---
+// Phase 1: minimal home (full S-02 home is Phase 11).
+import Base from '../layouts/Base.astro';
+import { t } from '../i18n/index.ts';
+import { BRAND_NAME } from '../config/site.ts';
+---
+<Base title={BRAND_NAME} current="home">
+  <section class="site-container home-hero">
+    <p class="muted">{t('home.hero.eyebrow')}</p>
+    <h1>{t('home.hero.h1')}</h1>
+    <p><a class="aui-btn" data-variant="solid" data-tone="brand" data-size="lg" href="/icons">{t('home.hero.cta1')}</a></p>
+  </section>
+</Base>
