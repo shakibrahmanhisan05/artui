@@ -1,0 +1,27 @@
+{
+  "alarm-clock": {
+    "tags": ["alarm", "wake up", "reminder", "timer", "morning", "countdown", "snooze", "deadline", "time alert"],
+    "keywordsBn": ["অ্যালার্ম", "অ্যালার্ম ঘড়ি", "ঘুম থেকে ওঠা", "স্মরণ করিয়ে দেওয়া", "সতর্কতা", "ঘড়ি"],
+    "description": "A clock with two bells on top; use for alarms, wake-up calls and time-based reminders."
+  },
+  "mic-vocal": {
+    "tags": ["karaoke", "singing", "microphone", "performance", "live music", "speech", "stage", "podcast", "announcer"],
+    "keywordsBn": ["মাইক্রোফোন", "গান", "কারাওকে", "মঞ্চ", "ঘোষণা", "গায়ক"],
+    "description": "A handheld stage microphone; use for singing, live performances, speeches and announcements."
+  },
+  "party-popper": {
+    "tags": ["celebration", "party", "confetti", "congratulations", "festival", "birthday", "new year", "success", "surprise"],
+    "keywordsBn": ["উৎসব", "পার্টি", "উদযাপন", "অভিনন্দন", "আনন্দ", "জন্মদিন"],
+    "description": "A party popper bursting with confetti; use for celebrations, launches, congratulations and festive events."
+  },
+  "scan-qr-code": {
+    "tags": ["qr scanner", "scan code", "qr reader", "scan to pay", "check in", "ticket scan", "barcode", "pay by qr", "mobile payment"],
+    "keywordsBn": ["কিউআর কোড", "কিউআর স্ক্যান", "স্ক্যান", "কোড স্ক্যান", "চেক ইন"],
+    "description": "A QR code inside viewfinder corners; use for scanning codes, ticket check-in and QR payments."
+  },
+  "ticket-percent": {
+    "tags": ["discount ticket", "coupon", "promo code", "voucher", "offer", "deal", "sale", "event discount", "early bird"],
+    "keywordsBn": ["ডিসকাউন্ট টিকিট", "কুপন", "ছাড়", "ভাউচার", "অফার", "প্রোমো কোড"],
+    "description": "A ticket stub with a percent sign; use for discounted tickets, coupons and promotional offers."
+  }
+}

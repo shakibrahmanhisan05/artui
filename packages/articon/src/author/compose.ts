@@ -29,7 +29,6 @@ export interface Base {
   badgeShift?: string;
   trigger?: 'hover' | 'click';
   family?: string;
-  tags?: string[];
 }
 
 export const NONE: Beat = { concept: '', tracks: [], sound: [] };
@@ -43,7 +42,6 @@ export function plain(name: string, b: Base, extra: Partial<AuthorSpec> = {}) {
     sound: clone(b.act.sound),
     trigger: b.trigger,
     family: b.family,
-    tags: b.tags,
     ...extra,
   });
 }
@@ -84,7 +82,7 @@ function glyphSound(id: string, g: GlyphName, at: number): SoundEv[] {
 const join = (...c: string[]) => c.filter(Boolean).join(' ');
 
 /** Glyph inside the container shape. */
-export function inner(name: string, b: Base, g: GlyphName, o: { slot?: [number, number, number]; delay?: number; concept?: string; tags?: string[] } = {}) {
+export function inner(name: string, b: Base, g: GlyphName, o: { slot?: [number, number, number]; delay?: number; concept?: string } = {}) {
   const [cx, cy, s] = o.slot ?? b.slot ?? [12, 12, 3.6];
   const ack = b.ack ?? NONE;
   const at = o.delay ?? (ack.tracks.length ? 90 : 0);
@@ -107,14 +105,13 @@ export function inner(name: string, b: Base, g: GlyphName, o: { slot?: [number, 
     sound: [...clone(ack.sound), ...glyphSound('g', g, at)],
     trigger: b.trigger,
     family: b.family,
-    tags: o.tags ?? b.tags,
   });
 }
 
 export const BADGE = { cx: 18, cy: 18, s: 2.9, cut: 5.6 };
 
 /** Glyph as a corner badge (bottom-right) with clearance cut. */
-export function corner(name: string, b: Base, g: GlyphName, o: { at?: [number, number]; s?: number; cut?: number; concept?: string; shift?: string | null; tags?: string[] } = {}) {
+export function corner(name: string, b: Base, g: GlyphName, o: { at?: [number, number]; s?: number; cut?: number; concept?: string; shift?: string | null } = {}) {
   const [cx, cy] = o.at ?? [BADGE.cx, BADGE.cy];
   const s = o.s ?? BADGE.s;
   const ack = b.ack ?? NONE;
@@ -128,7 +125,6 @@ export function corner(name: string, b: Base, g: GlyphName, o: { at?: [number, n
     sound: [...clone(ack.sound), ...glyphSound('mod', g, ack.tracks.length ? 90 : 0)],
     trigger: b.trigger,
     family: b.family,
-    tags: o.tags ?? b.tags,
   });
 }
 
@@ -145,12 +141,11 @@ export function dotted(name: string, b: Base, o: { at?: [number, number]; r?: nu
     sound: [...clone(ack.sound), snd('pop', 'dot:0+20', { f: 820, f2: 1300, d: 50, g: 0.35 })],
     trigger: b.trigger,
     family: b.family,
-    tags: b.tags,
   });
 }
 
 /** Disabled state: diagonal slash with a knockout gap; slash draws in, base acknowledges. */
-export function off(name: string, b: Base, o: { concept?: string; voice?: Voice; flip?: boolean; tags?: string[] } = {}) {
+export function off(name: string, b: Base, o: { concept?: string; voice?: Voice; flip?: boolean } = {}) {
   const d = o.flip ? 'M21 3L3 21' : 'M3 3L21 21';
   const ack = b.ack ?? NONE;
   icon(name, {
@@ -161,6 +156,5 @@ export function off(name: string, b: Base, o: { concept?: string; voice?: Voice;
     sound: [...clone(ack.sound), snd(o.voice ?? 'click', 'off:1-30', { f: 1500, g: 0.35 }), snd('rubber', 'off:1', { f: 120, d: 70, g: 0.25 })],
     trigger: b.trigger,
     family: b.family,
-    tags: o.tags ?? b.tags,
   });
 }

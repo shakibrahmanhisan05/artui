@@ -1,7 +1,7 @@
 'use client';
 // Dashboard: hover/focus motion on navigation, and play() as completion feedback after real work finishes.
 import { useRef, useState } from 'react';
-import { LayoutDashboard, ChartLine, Users, Settings, TrendingUp, TrendingDown, Download, Send, RefreshCw, type IconHandle } from 'articon/react';
+import { LayoutDashboard, ChartLine, Users, Settings, TrendingUp, TrendingDown, Download, Send, RefreshCw, type IconHandle } from '@tarunno/articon/react';
 
 export function Dashboard({ exportReport }: { exportReport: () => Promise<void> }) {
   const done = useRef<IconHandle>(null);

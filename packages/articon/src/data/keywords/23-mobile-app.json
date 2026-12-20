@@ -1,0 +1,17 @@
+{
+  "battery": {
+    "tags": ["power", "charge", "battery level", "energy", "low battery", "power level", "percentage", "device power"],
+    "keywordsBn": ["ব্যাটারি", "চার্জ", "বিদ্যুৎ", "শক্তি", "ব্যাটারি লেভেল", "পাওয়ার"],
+    "description": "A battery outline with a charge level inside; use for power level, battery status and energy."
+  },
+  "battery-charging": {
+    "tags": ["charging", "plug in", "power up", "fast charge", "charger", "charge battery", "energy", "lightning bolt"],
+    "keywordsBn": ["চার্জ হচ্ছে", "চার্জিং", "ব্যাটারি চার্জ", "চার্জার", "বিদ্যুৎ", "পাওয়ার"],
+    "description": "A battery with a lightning bolt; use for charging status, plugged-in devices and fast charging."
+  },
+  "bluetooth": {
+    "tags": ["pairing", "connect device", "wireless", "headphones", "speaker", "nearby devices", "short range", "file sharing"],
+    "keywordsBn": ["ব্লুটুথ", "ওয়্যারলেস", "ডিভাইস পেয়ারিং", "সংযোগ", "হেডফোন", "বেতার"],
+    "description": "A Bluetooth rune drawn in one stroke; use for pairing, wireless connections and nearby devices."
+  }
+}

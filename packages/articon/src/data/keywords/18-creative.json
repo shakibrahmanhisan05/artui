@@ -1,0 +1,107 @@
+{
+  "aperture": {
+    "tags": ["camera lens", "iris", "shutter", "f stop", "photography", "exposure", "diaphragm", "lens opening", "blades", "photo settings"],
+    "keywordsBn": ["অ্যাপারচার", "ক্যামেরা লেন্স", "লেন্স", "ফটোগ্রাফি", "এক্সপোজার", "শাটার"],
+    "description": "A circle of overlapping iris blades; use for camera lenses, photography settings and exposure."
+  },
+  "camera-off": {
+    "tags": ["camera disabled", "camera blocked", "no camera", "photo off", "disable camera", "camera access denied", "no photos", "camera unavailable", "covered lens"],
+    "keywordsBn": ["ক্যামেরা বন্ধ", "ক্যামেরা নিষ্ক্রিয়", "ক্যামেরা নেই", "ছবি তোলা নিষেধ", "ক্যামেরা অনুমতি নেই", "ক্যামেরা ব্লক"],
+    "description": "A camera with a diagonal slash; use for disabled cameras, blocked camera access and no-photo areas."
+  },
+  "circle-pause": {
+    "tags": ["paused", "pause playback", "hold", "suspend", "freeze", "media control", "break", "round pause", "temporarily stop"],
+    "keywordsBn": ["বিরতি", "থামানো", "পজ", "প্লেব্যাক বিরতি", "বিরতি দিন", "মিডিয়া নিয়ন্ত্রণ"],
+    "description": "Two vertical bars inside a circle; use for pausing playback, holding or suspending a process."
+  },
+  "circle-play": {
+    "tags": ["start", "resume", "watch", "play video", "start playback", "launch", "run", "round play", "media control", "listen"],
+    "keywordsBn": ["প্লে", "চালু করুন", "চালানো", "ভিডিও চালান", "শুরু করুন", "প্লেব্যাক"],
+    "description": "A right-pointing triangle inside a circle; use for starting video or audio playback and resuming media."
+  },
+  "crop": {
+    "tags": ["trim", "resize", "cut image", "photo editing", "frame", "aspect ratio", "cropping", "trim edges", "image editor", "select area"],
+    "keywordsBn": ["ক্রপ", "ছবি কাটা", "ছাঁটাই", "ছবি সম্পাদনা", "আকার পরিবর্তন", "অ্যাসপেক্ট রেশিও"],
+    "description": "Two overlapping crop guide corners; use for cropping, trimming and resizing images."
+  },
+  "eighth-note": {
+    "tags": ["music", "musical note", "song", "melody", "audio track", "tune", "quaver", "sound", "now playing", "single note"],
+    "keywordsBn": ["গান", "সুর", "সঙ্গীত", "স্বরলিপি", "মিউজিক", "সুরের নোট"],
+    "description": "A single eighth note with a flag; use for music, songs, melodies and audio tracks."
+  },
+  "eighth-notes": {
+    "tags": ["musical notes", "song", "melody", "playlist", "tune", "beamed notes", "quavers", "soundtrack", "audio library", "composition"],
+    "keywordsBn": ["গান", "মিউজিক", "সুর", "সঙ্গীত", "প্লেলিস্ট", "গানের তালিকা"],
+    "description": "Two eighth notes joined by a beam; use for music, playlists, songs and soundtracks."
+  },
+  "film": {
+    "tags": ["movie", "cinema", "reel", "film strip", "footage", "video editing", "motion picture", "filmmaking", "frames", "movies"],
+    "keywordsBn": ["ফিল্ম", "সিনেমা", "চলচ্চিত্র", "ছবি", "ফিল্ম স্ট্রিপ", "ভিডিও এডিটিং"],
+    "description": "A strip of film with sprocket holes and frames; use for movies, cinema, footage and video editing."
+  },
+  "focus": {
+    "tags": ["autofocus", "focus point", "lens focus", "viewfinder", "concentrate", "sharp", "zoom in", "camera focus", "centre target"],
+    "keywordsBn": ["ফোকাস", "অটোফোকাস", "মনোযোগ", "লক্ষ্য", "ক্যামেরা ফোকাস", "কেন্দ্র"],
+    "description": "A viewfinder frame around a central dot; use for camera focus, focus mode and centring attention."
+  },
+  "gallery-vertical": {
+    "tags": ["feed", "scrolling gallery", "stories", "vertical carousel", "photo feed", "swipe up", "photo stream", "image list", "portrait cards"],
+    "keywordsBn": ["গ্যালারি", "ছবির ফিড", "ছবির তালিকা", "ভার্টিকাল গ্যালারি", "স্ক্রল", "ফটো স্ট্রিম"],
+    "description": "Stacked vertical picture cards; use for scrolling galleries, photo feeds and stories-style layouts."
+  },
+  "image-down": {
+    "tags": ["download image", "save picture", "download photo", "export image", "save to device", "get picture", "picture download", "image export"],
+    "keywordsBn": ["ছবি ডাউনলোড", "ছবি সংরক্ষণ", "ছবি নামান", "ফটো ডাউনলোড", "ছবি এক্সপোর্ট", "ডাউনলোড"],
+    "description": "A picture frame with a downward arrow; use for downloading, saving or exporting an image."
+  },
+  "image-minus": {
+    "tags": ["remove image", "delete picture", "remove photo", "detach image", "take away picture", "unattach image", "less images", "discard photo"],
+    "keywordsBn": ["ছবি সরান", "ছবি মুছুন", "ছবি বাদ", "ফটো সরান", "ছবি অপসারণ", "ছবি বিয়োগ"],
+    "description": "A picture frame with a minus sign; use for removing, deleting or detaching an image."
+  },
+  "image-play": {
+    "tags": ["video thumbnail", "animated image", "gif", "slideshow", "video preview", "motion photo", "play preview", "media preview", "clip"],
+    "keywordsBn": ["ভিডিও থাম্বনেইল", "ভিডিও প্রিভিউ", "জিআইএফ", "স্লাইডশো", "চলমান ছবি", "মিডিয়া প্রিভিউ"],
+    "description": "A picture frame with a play triangle; use for video thumbnails, animated images and slideshow previews."
+  },
+  "image-up": {
+    "tags": ["upload image", "upload picture", "upload photo", "send photo", "share image", "change picture", "profile photo upload", "attach photo", "import picture"],
+    "keywordsBn": ["ছবি আপলোড", "ছবি পাঠান", "ফটো আপলোড", "ছবি আপলোড করুন", "ছবি শেয়ার", "আপলোড"],
+    "description": "A picture frame with an upward arrow; use for uploading, sending or sharing an image."
+  },
+  "pause": {
+    "tags": ["paused", "hold", "suspend", "break", "freeze", "media control", "stop temporarily", "wait", "playback control", "double bars"],
+    "keywordsBn": ["বিরতি", "পজ", "থামান", "বিরতি দিন", "প্লেব্যাক বিরতি", "অপেক্ষা"],
+    "description": "Two vertical bars; use for pausing playback, holding a process or showing a paused state."
+  },
+  "play": {
+    "tags": ["start", "resume", "watch", "play video", "start playback", "run", "launch", "media control", "listen", "forward triangle"],
+    "keywordsBn": ["প্লে", "চালু", "চালান", "শুরু", "ভিডিও চালান", "প্লেব্যাক"],
+    "description": "A right-pointing triangle; use for starting or resuming video, audio and other playback."
+  },
+  "videotape": {
+    "tags": ["vhs", "cassette", "tape", "retro video", "recording", "camcorder tape", "analog", "old video", "archive footage", "home video"],
+    "keywordsBn": ["ভিডিও টেপ", "ক্যাসেট", "ভিএইচএস", "পুরনো ভিডিও", "রেকর্ডিং", "ক্যামকর্ডার"],
+    "description": "A video cassette with two tape reels; use for retro video, recordings and archived footage."
+  },
+  "volume": {
+    "tags": ["speaker", "sound", "audio output", "loudspeaker", "volume control", "sound settings", "minimum volume", "audio", "audio level"],
+    "keywordsBn": ["ভলিউম", "স্পিকার", "শব্দ", "সাউন্ড", "অডিও", "শব্দ নিয়ন্ত্রণ"],
+    "description": "A speaker cone without sound waves; use for volume controls, audio output and sound settings."
+  },
+  "volume-1": {
+    "tags": ["low volume", "quiet", "soft sound", "one wave", "volume down", "reduced volume", "lower sound", "audio low", "speaker"],
+    "keywordsBn": ["কম ভলিউম", "শব্দ কম", "ভলিউম কমান", "মৃদু শব্দ", "নিচু আওয়াজ", "স্পিকার"],
+    "description": "A speaker with one sound wave; use for low volume, quiet audio and lowering the sound level."
+  },
+  "volume-2": {
+    "tags": ["high volume", "loud", "sound on", "two waves", "volume up", "audio on", "turn up", "unmute", "full sound", "speaker"],
+    "keywordsBn": ["বেশি ভলিউম", "শব্দ চালু", "ভলিউম বাড়ান", "জোরে শব্দ", "সাউন্ড অন", "স্পিকার"],
+    "description": "A speaker with two sound waves; use for loud or full volume, sound on and raising the sound level."
+  },
+  "volume-x": {
+    "tags": ["mute", "muted", "sound off", "silent", "no sound", "audio off", "silence", "speaker off", "quiet mode", "mute audio"],
+    "keywordsBn": ["মিউট", "শব্দ বন্ধ", "নীরব", "সাউন্ড অফ", "আওয়াজ বন্ধ", "স্পিকার বন্ধ"],
+    "description": "A speaker with an x beside it; use for mute, sound off and silent mode."
+  }
+}

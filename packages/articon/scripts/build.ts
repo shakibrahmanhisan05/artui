@@ -10,6 +10,9 @@ import { compileIcon } from '../src/author/compile';
 import { renderSVG } from '../src/core/render';
 import { VARIANTS, type IconDef, type Seg } from '../src/core/types';
 import { EASE_CSS } from '../src/core/motion';
+import { CATEGORY_SLUGS } from '../src/search/categories';
+import { loadAll, validateFiles, nfkc, type KeywordEntry } from './lib/keywords';
+import zlib from 'node:zlib';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const rel = (...p: string[]) => path.join(ROOT, ...p);
@@ -57,10 +60,11 @@ const display = (s: string) => s.split('-').map((w) => (/^\d/.test(w) ? w : w[0]
 // ── compile ──────────────────────────────────────────────────────────────────
 const authored = [...registry().values()];
 const defs = new Map<string, IconDef>();
-const meta = new Map<string, { family?: string; tags?: string[] }>();
+const meta = new Map<string, { family?: string }>();
 for (const a of authored) {
   defs.set(a.name, compileIcon(a));
-  meta.set(a.name, { family: a.family, tags: a.tags });
+  // Search tags live in src/data/keywords (ENHANCE-ARTICON §2); the authored `tags` hint is not shipped.
+  meta.set(a.name, { family: a.family });
 }
 
 // ── resolve every catalogue name ─────────────────────────────────────────────
@@ -90,6 +94,18 @@ for (const r of cat.rows) {
 const unreached = [...defs.keys()].filter((n) => !catsOf.has(n));
 if (unreached.length) throw new Error('Drawn but not in catalogue: ' + unreached.join(', '));
 const extensionNames = new Set(rows.filter((r) => r.kind === 'extension').map((r) => r.name));
+
+// ── search keywords (tags, Bangla keywords, description) ─────────────────────────────────────────────
+const kwErrors: string[] = [];
+const kwFiles = loadAll(kwErrors);
+const kwCheck = validateFiles(
+  kwFiles,
+  [...defs.keys()].map((n) => ({ name: n, categories: [...(catsOf.get(n) ?? [])].sort((a, b) => a - b), aliases: [...(aliasesOf.get(n) ?? [])] })),
+  { complete: true, globalShare: true },
+);
+kwErrors.push(...kwCheck.errors);
+if (kwErrors.length) throw new Error(`Keyword data is invalid (run: pnpm --filter @tarunno/articon exec tsx scripts/keywords.ts check --complete):\n  ` + kwErrors.slice(0, 30).join('\n  ') + (kwErrors.length > 30 ? `\n  … and ${kwErrors.length - 30} more` : ''));
+const keywords = kwCheck.byName as Map<string, KeywordEntry>;
 
 // Component-name collision check (canonical + alias exports)
 const compNames = new Map<string, string>();
@@ -142,7 +158,10 @@ for (const [name, d] of [...defs.entries()].sort(([a], [b]) => a.localeCompare(b
     categories: cats,
     aliases: als,
     family: m.family ?? null,
-    tags: m.tags ?? [],
+    tags: keywords.get(name)!.tags,
+    keywordsBn: keywords.get(name)!.keywordsBn,
+    description: keywords.get(name)!.description,
+    motionSummary: d.motion.concept,
     source,
     variants: VARIANTS,
     defaultTrigger: d.motion.trigger,
@@ -239,7 +258,7 @@ write(
 write(
   path.join(GEN, 'registry.ts'),
   `// Generated. Typed metadata registry (no geometry — import icons individually).\nimport type { IconName } from './loaders';\n` +
-    `export interface IconRecord { name: IconName; displayName: string; component: string; categories: number[]; aliases: string[]; family: string | null; tags: string[]; source: 'lucide' | 'extension'; variants: readonly ('outline' | 'solid' | 'duotone' | 'tonal' | 'glass')[]; defaultTrigger: 'hover' | 'click'; durationMs: number; animatedParts: string[]; soundVoices: string[]; a11y: { decorativeByDefault: boolean; suggestedLabel: string } }\n` +
+    `export interface IconRecord { name: IconName; displayName: string; component: string; categories: number[]; aliases: string[]; family: string | null; tags: string[]; keywordsBn: string[]; description: string; motionSummary: string; source: 'lucide' | 'extension'; variants: readonly ('outline' | 'solid' | 'duotone' | 'tonal' | 'glass')[]; defaultTrigger: 'hover' | 'click'; durationMs: number; animatedParts: string[]; soundVoices: string[]; a11y: { decorativeByDefault: boolean; suggestedLabel: string } }\n` +
     `export const CATEGORIES = ${JSON.stringify(cat.categories)} as const;\n` +
     `export const ICONS: readonly IconRecord[] = ${JSON.stringify(registryOut)} as any;\n`,
 );
@@ -250,6 +269,19 @@ rm(OUT);
 write(path.join(OUT, 'registry.json'), JSON.stringify({ lucideVersion: cat.lucideVersion, categories: cat.categories, icons: registryOut }, null, 1));
 write(path.join(OUT, 'aliases.json'), JSON.stringify(aliases, null, 1));
 write(path.join(OUT, 'manifest.json'), JSON.stringify(manifest, null, 1));
+
+// Search index (ENHANCE-ARTICON §2.3): compact tuples, normalised by the same code that queries it.
+const searchIndex = {
+  v: 1 as const,
+  categories: [...CATEGORY_SLUGS] as string[],
+  icons: names.map((n) => [n, [...(aliasesOf.get(n) ?? [])].sort(), keywords.get(n)!.tags, keywords.get(n)!.keywordsBn.map(nfkc), [...(catsOf.get(n) ?? [])].sort((a, b) => a - b)]),
+};
+const searchJson = JSON.stringify(searchIndex);
+write(path.join(OUT, 'search-index.json'), searchJson);
+const searchGzip = zlib.gzipSync(searchJson, { level: 9 }).length;
+const SEARCH_BUDGET_GZIP = 150 * 1024;
+if (searchGzip > SEARCH_BUDGET_GZIP) throw new Error(`search-index.json is ${searchGzip} bytes gzip, over the ${SEARCH_BUDGET_GZIP} byte budget`);
+write(path.join(GEN, 'search-index.ts'), `// Generated from src/data/keywords by scripts/build.ts. Same data as dist-data/search-index.json.\nimport type { SearchIndexData } from '../search/types';\nexport const SEARCH_INDEX: SearchIndexData = ${searchJson};\n`);
 const SVG = rel('svg');
 rm(SVG);
 for (const v of VARIANTS) for (const n of names) write(path.join(SVG, v, `${n}.svg`), renderSVG(defs.get(n)!, { variant: v, uid: `ac-${n}` }) + '\n');
@@ -278,4 +310,4 @@ write(rel('catalogue/checklist.csv'), csv.join('\n') + '\n');
 // Gallery data (compact)
 write(rel('out/gallery-data.json'), JSON.stringify({ lucideVersion: cat.lucideVersion, categories: cat.categories.map((c) => ({ ...c })), icons: names.map((n) => ({ def: defs.get(n), meta: registryOut.find((r: any) => r.name === n) })), aliases, catTitle }));
 
-console.log(`icons ${names.length} · catalogue names ${rows.length} · aliases ${Object.keys(aliases).length} · svg files ${names.length * VARIANTS.length}`);
+console.log(`icons ${names.length} · catalogue names ${rows.length} · aliases ${Object.keys(aliases).length} · svg files ${names.length * VARIANTS.length} · search index ${(searchJson.length / 1024).toFixed(1)} KB (${(searchGzip / 1024).toFixed(1)} KB gzip)`);

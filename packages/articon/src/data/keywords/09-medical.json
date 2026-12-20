@@ -1,0 +1,117 @@
+{
+  "ambulance": {
+    "tags": ["emergency", "paramedic", "emergency vehicle", "rescue", "first responder", "medical transport", "siren", "urgent care", "patient transfer"],
+    "keywordsBn": ["অ্যাম্বুলেন্স", "জরুরি", "জরুরি সেবা", "হাসপাতালের গাড়ি", "রোগী পরিবহন", "উদ্ধার"],
+    "description": "An ambulance van with a medical cross; use for emergency services, patient transport and urgent care."
+  },
+  "bandage": {
+    "tags": ["plaster", "first aid", "wound", "injury", "dressing", "cut", "heal", "minor injury"],
+    "keywordsBn": ["ব্যান্ডেজ", "পট্টি", "ক্ষত", "আঘাত", "প্রাথমিক চিকিৎসা", "ফার্স্ট এইড"],
+    "description": "An adhesive bandage strip; use for first aid, minor injuries, wound care and healing."
+  },
+  "bed": {
+    "tags": ["hospital bed", "patient room", "ward", "inpatient", "bed rest", "admitted", "sleep", "accommodation", "bedroom"],
+    "keywordsBn": ["বিছানা", "খাট", "হাসপাতালের বেড", "রোগীর শয্যা", "শয্যা", "ঘুম"],
+    "description": "A single bed with a pillow and mattress; use for hospital wards, bedrooms, sleep and accommodation."
+  },
+  "bone": {
+    "tags": ["skeleton", "orthopedic", "fracture", "x ray", "anatomy", "skeletal", "osteoporosis", "calcium", "dog treat"],
+    "keywordsBn": ["হাড়", "অস্থি", "হাড় ভাঙা", "কঙ্কাল", "অর্থোপেডিক", "এক্স রে"],
+    "description": "A single bone with knobbed ends; use for the skeleton, orthopedics, fractures and anatomy."
+  },
+  "briefcase-medical": {
+    "tags": ["doctor bag", "first aid kit", "medical kit", "house call", "clinic bag", "paramedic kit", "health worker", "emergency kit", "healthcare job"],
+    "keywordsBn": ["ডাক্তারের ব্যাগ", "মেডিকেল কিট", "প্রাথমিক চিকিৎসার বাক্স", "ফার্স্ট এইড কিট", "স্বাস্থ্যকর্মী", "ডাক্তারি ব্যাগ"],
+    "description": "A briefcase marked with a medical cross; use for doctor bags, first aid kits and healthcare work."
+  },
+  "clipboard-plus": {
+    "tags": ["add record", "new patient chart", "intake form", "add entry", "new checklist", "add to report", "new prescription", "registration"],
+    "keywordsBn": ["রেকর্ড যোগ", "নতুন রোগীর ফাইল", "ক্লিপবোর্ডে যোগ", "তালিকা যোগ", "ভর্তি ফর্ম", "নতুন তালিকা"],
+    "description": "A clipboard with a plus sign; use for adding a record, a new patient chart or a checklist item."
+  },
+  "clipboard-pulse": {
+    "tags": ["vitals", "patient chart", "heart rate report", "health record", "ecg report", "medical", "diagnosis", "checkup report", "monitoring"],
+    "keywordsBn": ["রোগীর রিপোর্ট", "স্বাস্থ্য রিপোর্ট", "ভাইটাল", "হার্ট রেট", "ইসিজি", "মেডিকেল রিপোর্ট"],
+    "description": "A clipboard with a heartbeat pulse line; use for patient charts, vitals, health records and checkup reports."
+  },
+  "cross": {
+    "tags": ["medical cross", "first aid", "pharmacy", "clinic", "health", "emergency", "hospital sign", "healthcare", "church"],
+    "keywordsBn": ["ক্রস", "চিকিৎসা", "ফার্স্ট এইড", "ফার্মেসি", "স্বাস্থ্যসেবা", "হাসপাতাল"],
+    "description": "A thick cross shape; use for health services, first aid, pharmacies and clinic signs."
+  },
+  "germ": {
+    "tags": ["bacteria", "microbe", "pathogen", "infection", "contamination", "hygiene", "disinfect", "sanitize", "germs"],
+    "keywordsBn": ["জীবাণু", "ব্যাকটেরিয়া", "সংক্রমণ", "রোগজীবাণু", "জীবাণুমুক্ত", "স্বাস্থ্যবিধি"],
+    "description": "A round microbe with small projections; use for bacteria, infection, hygiene and cleanliness warnings."
+  },
+  "heart-pulse": {
+    "tags": ["heartbeat", "heart rate", "cardiology", "ecg", "cardio", "vitals", "fitness tracker", "health monitor", "pulse rate"],
+    "keywordsBn": ["হৃদস্পন্দন", "হার্ট রেট", "হৃদযন্ত্র", "নাড়ির স্পন্দন", "ইসিজি", "হৃদরোগ"],
+    "description": "A heart with a heartbeat line through it; use for heart rate, cardiology, fitness and health monitoring."
+  },
+  "hospital": {
+    "tags": ["clinic", "medical center", "emergency room", "health facility", "healthcare", "patient care", "infirmary", "er", "nursing home"],
+    "keywordsBn": ["হাসপাতাল", "ক্লিনিক", "স্বাস্থ্যকেন্দ্র", "চিকিৎসাকেন্দ্র", "জরুরি বিভাগ", "ডাক্তারখানা"],
+    "description": "A hospital building with a medical cross; use for clinics, emergency rooms and health facilities."
+  },
+  "person-wheelchair-mobility": {
+    "tags": ["wheelchair", "disability", "mobility aid", "handicap access", "special needs", "wheelchair ramp", "inclusive", "reduced mobility", "disabled parking"],
+    "keywordsBn": ["হুইলচেয়ার", "প্রতিবন্ধী", "প্রতিবন্ধী সুবিধা", "চলাচল সহায়তা", "সুগম্যতা", "বিশেষ চাহিদা"],
+    "description": "A person seated in a wheelchair; use for wheelchair access, disability support and mobility assistance."
+  },
+  "pill": {
+    "tags": ["capsule", "medicine", "medication", "drug", "tablet", "prescription", "pharmacy", "dose", "supplement"],
+    "keywordsBn": ["ওষুধ", "ক্যাপসুল", "বড়ি", "মেডিসিন", "ডোজ"],
+    "description": "A single capsule pill; use for medication, prescriptions, dosage and pharmacy items."
+  },
+  "pill-bottle": {
+    "tags": ["prescription bottle", "medicine bottle", "refill", "pharmacy", "medication container", "supplements", "vitamins", "dosage reminder", "pill organizer"],
+    "keywordsBn": ["ওষুধের বোতল", "প্রেসক্রিপশন", "ওষুধের শিশি", "ভিটামিন", "ফার্মেসি", "রিফিল"],
+    "description": "A pill bottle with a cap and label; use for prescriptions, refills, vitamins and medication storage."
+  },
+  "scan-heart": {
+    "tags": ["heart scan", "cardiac screening", "echocardiogram", "heart checkup", "cardio test", "heart health check", "diagnostic imaging", "stress test", "heart analysis"],
+    "keywordsBn": ["হার্ট স্ক্যান", "হৃদযন্ত্র পরীক্ষা", "হার্ট চেকআপ", "হৃদরোগ পরীক্ষা", "হার্ট স্ক্রিনিং"],
+    "description": "A heart framed by scanner corners; use for cardiac screening, heart checkups and diagnostic imaging."
+  },
+  "shield-plus": {
+    "tags": ["health insurance", "medical coverage", "protection plus", "health protection", "vaccination", "safe care", "add protection", "wellness plan", "insurance"],
+    "keywordsBn": ["স্বাস্থ্যবিমা", "চিকিৎসা সুরক্ষা", "স্বাস্থ্য সুরক্ষা", "বিমা", "টিকা সুরক্ষা", "সুরক্ষা যোগ"],
+    "description": "A shield with a plus sign; use for health insurance, medical protection and added security."
+  },
+  "stethoscope": {
+    "tags": ["doctor", "checkup", "physician", "listening", "auscultation", "cardiology", "clinic visit", "medical exam", "nurse"],
+    "keywordsBn": ["স্টেথোস্কোপ", "ডাক্তার", "চেকআপ", "চিকিৎসক", "শারীরিক পরীক্ষা", "নার্স"],
+    "description": "A stethoscope with a chestpiece and branching tubes; use for doctors, checkups and medical exams."
+  },
+  "syringe": {
+    "tags": ["injection", "vaccine", "vaccination", "shot", "immunization", "needle", "blood draw", "jab", "booster"],
+    "keywordsBn": ["ইনজেকশন", "সিরিঞ্জ", "টিকা", "ভ্যাকসিন", "সুঁই", "টিকাদান"],
+    "description": "A syringe with a plunger and needle; use for injections, vaccines, immunization and blood draws."
+  },
+  "tablets": {
+    "tags": ["pills", "painkillers", "multiple tablets", "drug dosage", "tablet strip", "vitamins", "medicine course", "over the counter", "daily medication"],
+    "keywordsBn": ["ট্যাবলেট", "ওষুধ", "বড়ি", "একাধিক ওষুধ", "ব্যথানাশক", "ভিটামিন"],
+    "description": "Several round tablets scattered together; use for pills, daily medication, supplements and dosage."
+  },
+  "thermometer": {
+    "tags": ["temperature", "fever", "body temperature", "weather", "celsius", "degrees", "heat", "clinical thermometer", "forecast"],
+    "keywordsBn": ["থার্মোমিটার", "তাপমাত্রা", "জ্বর", "তাপমাত্রা মাপা", "শরীরের তাপমাত্রা", "তাপমাত্রা পরিমাপ"],
+    "description": "A thermometer with a bulb and a mercury column; use for temperature readings, fever and weather."
+  },
+  "thermometer-snowflake": {
+    "tags": ["cold", "freezing", "low temperature", "cold weather", "chill", "winter", "frost", "cooling", "cold storage"],
+    "keywordsBn": ["ঠান্ডা", "শীত", "হিমাঙ্ক", "কম তাপমাত্রা", "শীতল", "বরফ"],
+    "description": "A thermometer beside a snowflake; use for cold temperatures, freezing, winter weather and cold storage."
+  },
+  "thermometer-sun": {
+    "tags": ["hot", "high temperature", "heatwave", "warm weather", "summer heat", "high fever", "overheating", "sunny", "heat warning"],
+    "keywordsBn": ["গরম", "উচ্চ তাপমাত্রা", "তাপপ্রবাহ", "গ্রীষ্ম", "রোদ", "অতিরিক্ত গরম"],
+    "description": "A thermometer beside a sun; use for hot weather, high temperatures, heatwaves and overheating."
+  },
+  "virus": {
+    "tags": ["pathogen", "pandemic", "outbreak", "infection", "contagious", "epidemic", "coronavirus", "flu", "viral disease"],
+    "keywordsBn": ["ভাইরাস", "মহামারি", "সংক্রমণ", "ছোঁয়াচে রোগ", "রোগজীবাণু", "ফ্লু"],
+    "description": "A virus particle with spikes around its core; use for infections, outbreaks, pandemics and health alerts."
+  }
+}

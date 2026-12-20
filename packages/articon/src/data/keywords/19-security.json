@@ -1,0 +1,27 @@
+{
+  "file-lock": {
+    "tags": ["locked file", "encrypted file", "private document", "protected file", "confidential", "secure document", "permission", "restricted"],
+    "keywordsBn": ["লক করা ফাইল", "ফাইল সুরক্ষা", "গোপন ফাইল", "এনক্রিপ্টেড ফাইল", "নিরাপদ ফাইল"],
+    "description": "A document page with a padlock; use for locked, encrypted or permission-restricted files."
+  },
+  "folder-lock": {
+    "tags": ["locked folder", "encrypted folder", "private folder", "protected folder", "vault", "secure storage", "restricted access", "confidential"],
+    "keywordsBn": ["লক করা ফোল্ডার", "ফোল্ডার সুরক্ষা", "গোপন ফোল্ডার", "নিরাপদ ফোল্ডার", "ভল্ট"],
+    "description": "A folder with a padlock; use for private, encrypted or access-restricted folders."
+  },
+  "globe-lock": {
+    "tags": ["virtual private network", "secure network", "encrypted connection", "https", "private network", "secure website", "ssl", "safe browsing"],
+    "keywordsBn": ["ভিপিএন", "নিরাপদ নেটওয়ার্ক", "নিরাপদ ওয়েবসাইট", "এনক্রিপ্টেড সংযোগ", "ইন্টারনেট নিরাপত্তা"],
+    "description": "A globe with a padlock; use for VPNs, secure connections and encrypted websites."
+  },
+  "wifi": {
+    "tags": ["wireless", "wi-fi", "internet", "hotspot", "network signal", "connection", "signal strength", "online", "broadband"],
+    "keywordsBn": ["ওয়াইফাই", "ইন্টারনেট", "নেটওয়ার্ক", "ওয়্যারলেস", "হটস্পট", "সংযোগ"],
+    "description": "Three curved signal arcs above a dot; use for Wi-Fi, wireless networks and connection status."
+  },
+  "wifi-off": {
+    "tags": ["no internet", "offline", "disconnected", "wireless off", "no connection", "network down", "signal lost", "disable wi-fi"],
+    "keywordsBn": ["ওয়াইফাই বন্ধ", "ইন্টারনেট নেই", "অফলাইন", "সংযোগ বিচ্ছিন্ন", "নেটওয়ার্ক নেই"],
+    "description": "Wi-Fi arcs crossed by a diagonal slash; use for no connection, offline mode and disabled wireless."
+  }
+}

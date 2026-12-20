@@ -7,7 +7,7 @@ import { loadIcon, resolveName, type IconName } from '../generated/loaders';
 /**
  * <DynamicIcon name="bell" /> — resolve by name (or legacy alias) and lazy-load just that icon.
  * Use for CMS-driven or user-configurable icons. For first-paint/SSR-critical icons prefer the
- * static per-icon import (`import { Bell } from 'articon/react'`), which renders on the server.
+ * static per-icon import (`import { Bell } from '@tarunno/articon/react'`), which renders on the server.
  * Until the icon chunk arrives, an empty, same-size, aria-hidden SVG holds the space (no layout shift).
  */
 export const DynamicIcon = forwardRef<IconHandle, IconProps & { name: IconName | (string & {}) }>(function DynamicIcon({ name, ...props }, ref) {

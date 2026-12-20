@@ -1,0 +1,177 @@
+{
+  "api": {
+    "tags": ["integration", "endpoint", "rest", "web service", "http request", "connector", "developer", "interface", "third party"],
+    "keywordsBn": ["এপিআই", "ইন্টিগ্রেশন", "সংযোগ", "ডেভেলপার", "ওয়েব সার্ভিস", "ইন্টারফেস"],
+    "description": "Two plug halves meeting at a connector; use for APIs, integrations, endpoints and developer settings."
+  },
+  "binary": {
+    "tags": ["bits", "ones and zeros", "machine code", "base 2", "bytes", "encoding", "digital", "computer science", "bit flip"],
+    "keywordsBn": ["বাইনারি", "বিট", "দ্বিমিক সংখ্যা", "ডিজিটাল", "মেশিন কোড", "কম্পিউটার বিজ্ঞান"],
+    "description": "Rows of binary digits; use for binary data, bits and bytes, machine code and low-level computing."
+  },
+  "blocks": {
+    "tags": ["building blocks", "modules", "components", "plugin", "modular", "widgets", "toy bricks", "blockchain", "app builder", "add on"],
+    "keywordsBn": ["ব্লক", "মডিউল", "কম্পোনেন্ট", "প্লাগইন", "বিল্ডিং ব্লক", "ব্লকচেইন"],
+    "description": "Four blocks with one lifted out of place; use for modules, components, plugins and building-block interfaces."
+  },
+  "braces": {
+    "tags": ["curly brackets", "curly braces", "json", "object literal", "code block", "scope", "css rules", "set notation", "template", "syntax"],
+    "keywordsBn": ["কার্লি ব্রেস", "ব্রেস", "জেসন", "কোড ব্লক", "বন্ধনী", "প্রোগ্রামিং"],
+    "description": "A pair of curly braces; use for code blocks, JSON objects, scopes and templates."
+  },
+  "brackets": {
+    "tags": ["square brackets", "array", "index", "list syntax", "subscript", "markup", "code syntax", "optional value", "range"],
+    "keywordsBn": ["বর্গ বন্ধনী", "বন্ধনী", "ব্র্যাকেট", "অ্যারে", "কোড", "প্রোগ্রামিং"],
+    "description": "A pair of square brackets; use for arrays, indexes, code syntax and enclosed content."
+  },
+  "bug": {
+    "tags": ["bug report", "defect", "issue", "glitch", "debugging", "insect", "qa testing", "malfunction", "software error", "report a problem"],
+    "keywordsBn": ["বাগ", "ত্রুটি", "ডিবাগ", "পোকা", "সমস্যা", "সফটওয়্যার ত্রুটি"],
+    "description": "A beetle-like bug with legs and antennae; use for software defects, bug reports and debugging."
+  },
+  "bug-off": {
+    "tags": ["bug free", "no bugs", "debugging off", "disable debug", "ignore errors", "pest control", "issue resolved", "no defects", "dismiss issue"],
+    "keywordsBn": ["বাগ মুক্ত", "ডিবাগ বন্ধ", "ত্রুটিমুক্ত", "বাগ নেই", "বাগ সমাধান"],
+    "description": "A bug with a diagonal slash through it; use for bug-free states, disabled debugging and ignored issues."
+  },
+  "cloud-check": {
+    "tags": ["synced", "backup complete", "upload successful", "saved to cloud", "backed up", "sync done", "connected", "operational", "all good"],
+    "keywordsBn": ["ক্লাউড সিঙ্ক সম্পন্ন", "ব্যাকআপ সম্পন্ন", "সিঙ্ক", "সংরক্ষিত", "ক্লাউডে সংরক্ষিত", "সফল"],
+    "description": "A cloud with a check mark; use for completed sync, successful backup and saved-to-cloud states."
+  },
+  "cloud-cog": {
+    "tags": ["cloud settings", "cloud configuration", "cloud management", "cloud admin", "hosting settings", "devops", "infrastructure", "serverless", "managed service"],
+    "keywordsBn": ["ক্লাউড সেটিংস", "ক্লাউড কনফিগারেশন", "ক্লাউড ব্যবস্থাপনা", "হোস্টিং সেটিংস", "ডেভঅপস", "অবকাঠামো"],
+    "description": "A cloud with a cog at its centre; use for cloud settings, configuration and managed hosting."
+  },
+  "cloud-download": {
+    "tags": ["download from cloud", "restore", "pull", "fetch", "sync down", "retrieve", "save offline", "get file", "import from cloud"],
+    "keywordsBn": ["ক্লাউড থেকে ডাউনলোড", "ডাউনলোড", "পুনরুদ্ধার", "অফলাইনে সংরক্ষণ", "ক্লাউড ডাউনলোড", "সিঙ্ক"],
+    "description": "A cloud with a downward arrow; use for downloading from cloud storage and restoring files."
+  },
+  "cloud-off": {
+    "tags": ["offline", "disconnected", "no cloud", "sync paused", "cloud disabled", "unavailable", "outage", "service down", "no connection", "sync off"],
+    "keywordsBn": ["অফলাইন", "ক্লাউড বন্ধ", "সংযোগ বিচ্ছিন্ন", "সিঙ্ক বন্ধ", "ক্লাউড নেই", "সেবা বন্ধ"],
+    "description": "A cloud with a diagonal slash; use for offline mode, disabled cloud sync and unavailable cloud services."
+  },
+  "cloud-upload": {
+    "tags": ["upload to cloud", "backup", "push", "sync up", "publish", "save to cloud", "send file", "deploy", "export to cloud"],
+    "keywordsBn": ["ক্লাউডে আপলোড", "আপলোড", "ব্যাকআপ", "ক্লাউডে সংরক্ষণ", "সিঙ্ক", "ফাইল পাঠানো"],
+    "description": "A cloud with an upward arrow; use for uploading to cloud storage, backups and syncing files up."
+  },
+  "code": {
+    "tags": ["programming", "source code", "developer", "coding", "script", "syntax", "snippet", "dev tools", "software development", "embed"],
+    "keywordsBn": ["কোড", "প্রোগ্রামিং", "সোর্স কোড", "কোডিং", "ডেভেলপার", "স্ক্রিপ্ট"],
+    "description": "Left and right angle brackets; use for source code, developer tools and code snippets."
+  },
+  "code-xml": {
+    "tags": ["html", "xml", "markup", "closing tag", "view source", "embed code", "web development", "frontend", "template"],
+    "keywordsBn": ["এইচটিএমএল", "এক্সএমএল", "মার্কআপ", "ট্যাগ", "ওয়েব ডেভেলপমেন্ট", "সোর্স দেখুন"],
+    "description": "Angle brackets with a slash between them; use for HTML or XML markup, closing tags and embed code."
+  },
+  "command": {
+    "tags": ["cmd key", "keyboard shortcut", "hotkey", "mac key", "modifier key", "command palette", "key combination", "shortcut", "looped square"],
+    "keywordsBn": ["কমান্ড কী", "শর্টকাট", "কীবোর্ড শর্টকাট", "হটকি", "কমান্ড", "কী সমন্বয়"],
+    "description": "A looped square command key mark; use for keyboard shortcuts, command palettes and Mac modifier keys."
+  },
+  "cpu": {
+    "tags": ["processor", "chip", "microprocessor", "cpu usage", "compute", "processing", "system load", "silicon", "core count"],
+    "keywordsBn": ["সিপিইউ", "প্রসেসর", "চিপ", "মাইক্রোপ্রসেসর", "কম্পিউটিং", "প্রসেসিং"],
+    "description": "A square processor chip with pins on every side; use for CPUs, processing power and system load."
+  },
+  "database-backup": {
+    "tags": ["db backup", "snapshot", "restore point", "data archive", "database snapshot", "export database", "data recovery", "disaster recovery", "replication"],
+    "keywordsBn": ["ডাটাবেস ব্যাকআপ", "ব্যাকআপ", "ডেটা পুনরুদ্ধার", "স্ন্যাপশট", "ডেটা আর্কাইভ", "ডাটাবেস সিঙ্ক"],
+    "description": "A database stack with a circular arrow; use for database backups, snapshots and restore points."
+  },
+  "folder-git": {
+    "tags": ["repository", "git repo", "repo", "source control", "version control", "codebase", "project folder", "clone", "branch folder", "vcs"],
+    "keywordsBn": ["গিট রিপোজিটরি", "রিপোজিটরি", "গিটহাব", "গিটল্যাব", "সোর্স কন্ট্রোল", "প্রজেক্ট ফোল্ডার"],
+    "description": "A folder with a commit node on a line; use for Git repositories, version control and project codebases."
+  },
+  "git-commit-horizontal": {
+    "tags": ["commit", "git history", "version control", "checkpoint", "revision", "save changes", "changelog", "commit node", "snapshot point"],
+    "keywordsBn": ["গিট কমিট", "কমিট", "ভার্সন কন্ট্রোল", "পরিবর্তন সংরক্ষণ", "চেকপয়েন্ট", "চেঞ্জলগ"],
+    "description": "A circle on a horizontal line; use for Git commits, history points and version control checkpoints."
+  },
+  "gpu": {
+    "tags": ["graphics card", "video card", "graphics processor", "rendering", "cooling fan", "gaming pc", "ai hardware", "vram", "pc component"],
+    "keywordsBn": ["জিপিইউ", "গ্রাফিক্স কার্ড", "ভিডিও কার্ড", "গ্রাফিক্স প্রসেসর", "রেন্ডারিং", "কুলিং ফ্যান"],
+    "description": "A graphics card with a cooling fan; use for GPUs, rendering, video processing and AI hardware."
+  },
+  "hard-drive": {
+    "tags": ["hdd", "disk drive", "storage device", "ssd", "external drive", "disk space", "local storage", "data storage", "disk usage"],
+    "keywordsBn": ["হার্ড ড্রাইভ", "হার্ড ডিস্ক", "স্টোরেজ", "ডিস্ক স্পেস", "এসএসডি", "ডেটা সংরক্ষণ"],
+    "description": "A hard disk drive casing with status lights; use for storage devices, disk space and local drives."
+  },
+  "keyboard": {
+    "tags": ["typing", "keys", "input device", "typewriter", "type", "shortcut keys", "qwerty", "keypad", "peripheral", "key press"],
+    "keywordsBn": ["কীবোর্ড", "টাইপিং", "কী", "ইনপুট ডিভাইস", "টাইপ", "বাংলা কীবোর্ড"],
+    "description": "A computer keyboard with rows of keys; use for typing, text input and keyboard settings."
+  },
+  "memory-stick": {
+    "tags": ["ram", "memory module", "dimm", "system memory", "memory usage", "memory upgrade", "ram stick", "ddr", "chip module"],
+    "keywordsBn": ["মেমোরি", "মেমোরি মডিউল", "মেমোরি স্টিক", "কম্পিউটার মেমোরি", "মেমোরি ব্যবহার", "হার্ডওয়্যার আপগ্রেড"],
+    "description": "A memory module with gold contacts; use for RAM, system memory and hardware upgrades."
+  },
+  "mouse": {
+    "tags": ["computer mouse", "click", "pointer device", "scroll wheel", "left click", "pc accessory", "input device", "point and click", "cursor control"],
+    "keywordsBn": ["মাউস", "কম্পিউটার মাউস", "ক্লিক", "স্ক্রল", "কার্সর", "ইনপুট ডিভাইস"],
+    "description": "A computer mouse with a scroll wheel; use for pointing, clicking and input device settings."
+  },
+  "network": {
+    "tags": ["topology", "nodes", "hierarchy", "lan", "tree structure", "org chart", "sitemap", "connected devices", "distributed"],
+    "keywordsBn": ["নেটওয়ার্ক", "নেটওয়ার্ক টপোলজি", "সংযোগ", "লোকাল নেটওয়ার্ক", "সংযুক্ত ডিভাইস", "সাইটম্যাপ"],
+    "description": "One node linked to two child nodes; use for networks, topologies, hierarchies and connected devices."
+  },
+  "network-off": {
+    "tags": ["offline", "disconnected", "no network", "network down", "connection lost", "lan unplugged", "isolated", "network disabled", "unreachable"],
+    "keywordsBn": ["অফলাইন", "নেটওয়ার্ক বন্ধ", "সংযোগ বিচ্ছিন্ন", "নেটওয়ার্ক নেই", "নেটওয়ার্ক সমস্যা", "সংযোগ নেই"],
+    "description": "A node network crossed with a diagonal slash; use for offline status, lost connections and disabled networks."
+  },
+  "parentheses": {
+    "tags": ["round brackets", "function call", "arguments", "grouping", "expression", "math syntax", "precedence", "parens", "tuple"],
+    "keywordsBn": ["প্রথম বন্ধনী", "বন্ধনী", "ফাংশন কল", "প্যারেনথেসিস", "গণিত", "এক্সপ্রেশন"],
+    "description": "A pair of round brackets; use for function calls, grouped expressions and parenthetical text."
+  },
+  "server": {
+    "tags": ["rack server", "hosting", "data center", "backend", "web server", "vps", "infrastructure", "dedicated server", "mainframe"],
+    "keywordsBn": ["সার্ভার", "হোস্টিং", "ডেটা সেন্টার", "ব্যাকএন্ড", "ওয়েব সার্ভার", "ভিপিএস"],
+    "description": "A server unit stacked in a rack with status lights; use for hosting, backends and data centres."
+  },
+  "server-cog": {
+    "tags": ["server settings", "server configuration", "server admin", "sysadmin", "provisioning", "hosting management", "backend settings", "server maintenance"],
+    "keywordsBn": ["সার্ভার সেটিংস", "সার্ভার কনফিগারেশন", "সার্ভার ব্যবস্থাপনা", "সার্ভার অ্যাডমিন", "রক্ষণাবেক্ষণ", "হোস্টিং ব্যবস্থাপনা"],
+    "description": "A server unit with a cog; use for server settings, configuration and hosting administration."
+  },
+  "server-crash": {
+    "tags": ["server down", "outage", "downtime", "500 error", "internal server error", "crashed", "failure", "incident", "fatal error", "service failure"],
+    "keywordsBn": ["সার্ভার ডাউন", "সার্ভার ক্র্যাশ", "ত্রুটি", "সার্ভার ত্রুটি", "সার্ভার বিকল", "সেবা বিঘ্নিত"],
+    "description": "A server unit with a lightning bolt; use for crashes, outages, downtime and server errors."
+  },
+  "server-off": {
+    "tags": ["server offline", "powered off", "shut down", "stopped", "disabled", "inactive", "not running", "maintenance mode", "decommissioned"],
+    "keywordsBn": ["সার্ভার বন্ধ", "সার্ভার অফলাইন", "বন্ধ", "নিষ্ক্রিয় সার্ভার", "পাওয়ার অফ", "রক্ষণাবেক্ষণ মোড"],
+    "description": "A server unit with a diagonal slash; use for offline, stopped or powered-off servers and maintenance mode."
+  },
+  "square-terminal": {
+    "tags": ["command line", "cli", "shell", "console", "command prompt", "terminal window", "run script", "bash", "devtools"],
+    "keywordsBn": ["টার্মিনাল", "কমান্ড লাইন", "কনসোল", "শেল", "কমান্ড প্রম্পট", "সিএলআই"],
+    "description": "A boxed terminal window with a prompt; use for command lines, consoles and running scripts."
+  },
+  "terminal": {
+    "tags": ["command line", "shell prompt", "console", "cli", "ssh", "unix", "coding agent", "dev environment", "run commands"],
+    "keywordsBn": ["টার্মিনাল", "কমান্ড লাইন", "কনসোল", "শেল", "কমান্ড ইনপুট", "এসএসএইচ"],
+    "description": "A shell prompt chevron with a text cursor; use for command lines, consoles and CLI tools."
+  },
+  "webhook": {
+    "tags": ["callback", "event notification", "http callback", "event driven", "trigger", "listener", "integration", "payload", "automation hook"],
+    "keywordsBn": ["ওয়েবহুক", "কলব্যাক", "ইভেন্ট", "ইন্টিগ্রেশন", "ট্রিগার", "স্বয়ংক্রিয়"],
+    "description": "Three linked nodes joined by a looping line; use for webhooks, event callbacks and integrations."
+  },
+  "wrench": {
+    "tags": ["spanner", "repair", "fix", "maintenance", "mechanic", "hardware tool", "tool settings", "utilities", "troubleshoot", "service"],
+    "keywordsBn": ["রেঞ্চ", "স্প্যানার", "মেরামত", "টুলস", "রক্ষণাবেক্ষণ", "সরঞ্জাম"],
+    "description": "An open-ended wrench; use for repairs, maintenance, tools and adjusting settings."
+  }
+}

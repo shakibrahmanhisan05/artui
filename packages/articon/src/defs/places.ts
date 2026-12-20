@@ -36,7 +36,6 @@ const pinAt = (cx: number, tip: number, r = 4.2, tail = 7.4) =>
   `M${cx} ${tip}c-2.4-2.3-${r} -4.8-${r} -${tail}a${r} ${r} 0 1 1 ${2 * r} 0c0 2.6-1.8 5.1-${r} ${tail}z`;
 icon('map-pins', {
   family: 'map-pin',
-  tags: ['locations', 'extension'],
   parts: [
     p('front', [7.4, 21], { s: pinAt(7.4, 21), d: circle(7.4, 13.6, 1.5) }),
     p('back', [16.6, 16.6], { s: pinAt(16.6, 16.6), d: circle(16.6, 9.2, 1.5) }),
@@ -151,8 +150,8 @@ const EARTH: Base = {
   badgeShift: 'translate(-1.4 -1.4)',
 };
 plain('earth', EARTH);
-corner('earth-lock', EARTH, 'lock', { tags: ['vpn', 'secure network'] });
-corner('globe-lock', GLOBE, 'lock', { tags: ['vpn', 'secure network'] });
+corner('earth-lock', EARTH, 'lock');
+corner('globe-lock', GLOBE, 'lock');
 
 // ── delivery ────────────────────────────────────────────────────────────────
 const truckParts = (extra: any[] = []) => [

@@ -1,0 +1,112 @@
+{
+  "atom": {
+    "tags": ["physics", "chemistry", "nucleus", "electron", "molecule", "science", "quantum", "particles"],
+    "keywordsBn": ["পরমাণু", "পদার্থবিজ্ঞান", "রসায়ন", "ইলেকট্রন", "বিজ্ঞান", "নিউক্লিয়াস"],
+    "description": "An atom with a nucleus and electron orbits; use for physics, chemistry, science topics and quantum ideas."
+  },
+  "book-open-check": {
+    "tags": ["lesson complete", "finished reading", "read", "chapter done", "course progress", "completed course", "study done", "homework checked"],
+    "keywordsBn": ["পড়া শেষ", "অধ্যায় সম্পন্ন", "পাঠ সম্পূর্ণ", "কোর্স সম্পন্ন", "পড়া হয়েছে"],
+    "description": "An open book with a check mark; use for finished reading, completed lessons and course progress."
+  },
+  "book-plus": {
+    "tags": ["add book", "new book", "add to library", "add course", "new lesson", "add to reading list", "enroll", "create chapter"],
+    "keywordsBn": ["বই যোগ", "নতুন বই", "পাঠ যোগ", "বই যুক্ত করুন", "লাইব্রেরিতে যোগ"],
+    "description": "A closed book with a plus sign; use for adding a book, a lesson or a title to a library or reading list."
+  },
+  "book-search": {
+    "tags": ["find book", "library search", "search catalogue", "look up reference", "search course", "dictionary lookup", "find lesson", "browse books"],
+    "keywordsBn": ["বই খুঁজুন", "বই অনুসন্ধান", "গ্রন্থ অনুসন্ধান", "লাইব্রেরি সার্চ", "অভিধান খুঁজুন"],
+    "description": "A book with a magnifying glass; use for searching a library catalogue, finding titles and looking up references."
+  },
+  "brain": {
+    "tags": ["mind", "intelligence", "thinking", "neurology", "memory", "psychology", "mental health", "learning", "cognitive"],
+    "keywordsBn": ["মস্তিষ্ক", "মগজ", "বুদ্ধি", "চিন্তা", "স্নায়ু", "মানসিক স্বাস্থ্য"],
+    "description": "A brain with two hemispheres; use for thinking, learning, intelligence and neurology topics."
+  },
+  "certificate": {
+    "tags": ["diploma", "award certificate", "accreditation", "course completion", "qualification", "credential", "degree", "seal of approval"],
+    "keywordsBn": ["সনদ", "সার্টিফিকেট", "সনদপত্র", "প্রশংসাপত্র", "ডিপ্লোমা", "স্বীকৃতি"],
+    "description": "A certificate sheet with a seal and ribbons; use for diplomas, course completion and qualifications."
+  },
+  "dna": {
+    "tags": ["genetics", "double helix", "genome", "biology", "heredity", "gene", "biotechnology", "lab research"],
+    "keywordsBn": ["ডিএনএ", "জিন", "জেনেটিক্স", "জীববিজ্ঞান", "বংশগতি"],
+    "description": "A double helix strand of DNA; use for genetics, biology, heredity and lab research."
+  },
+  "eraser": {
+    "tags": ["rubber", "erase", "rub out", "delete drawing", "clear pen marks", "pencil mistake", "correction", "stationery"],
+    "keywordsBn": ["রাবার", "ইরেজার", "মোছা", "মুছে ফেলুন", "ভুল সংশোধন"],
+    "description": "A block eraser tilted at an angle; use for rubbing out marks, correcting mistakes and clearing a drawing."
+  },
+  "flask-conical": {
+    "tags": ["chemistry", "laboratory", "experiment", "erlenmeyer flask", "chemical", "lab test", "science class", "research", "potion"],
+    "keywordsBn": ["রসায়ন", "ফ্লাস্ক", "গবেষণাগার", "পরীক্ষাগার", "রাসায়নিক"],
+    "description": "A conical laboratory flask holding liquid; use for chemistry, experiments and lab work."
+  },
+  "graduation-cap": {
+    "tags": ["mortarboard", "graduate", "degree", "commencement", "alumni", "scholarship", "academic", "student", "convocation"],
+    "keywordsBn": ["স্নাতক", "গ্র্যাজুয়েশন", "শিক্ষার্থী", "স্নাতক ডিগ্রি", "বিশ্ববিদ্যালয়", "শিক্ষা"],
+    "description": "A mortarboard with a hanging tassel; use for graduation, degrees, courses and academic achievement."
+  },
+  "lectern": {
+    "tags": ["lecture", "pulpit", "speech", "keynote", "speaker stand", "presentation", "address", "conference talk", "sermon"],
+    "keywordsBn": ["বক্তৃতা", "বক্তৃতামঞ্চ", "ভাষণ", "মঞ্চ", "বক্তার ডেস্ক"],
+    "description": "A speaker's lectern with a slanted top on a column; use for lectures, speeches and keynote presentations."
+  },
+  "library": {
+    "tags": ["bookshelf", "books", "reading room", "archive", "catalogue", "public library", "borrow", "study room", "collection"],
+    "keywordsBn": ["লাইব্রেরি", "গ্রন্থাগার", "পাঠাগার", "বইয়ের তাক", "বইপত্র"],
+    "description": "Books standing on a shelf with one leaning; use for libraries, reading collections and archives."
+  },
+  "library-big": {
+    "tags": ["bookcase", "large collection", "stacks", "bookstore", "reference section", "literature", "catalogue shelf", "book collection"],
+    "keywordsBn": ["বইয়ের আলমারি", "বইয়ের তাক", "বিশাল সংগ্রহ", "গ্রন্থসংগ্রহ", "বইয়ের দোকান"],
+    "description": "A bookshelf with a large leaning volume; use for big collections, archives and book catalogues."
+  },
+  "medal": {
+    "tags": ["award", "prize", "winner", "achievement", "ribbon", "honour", "first place", "badge of honor"],
+    "keywordsBn": ["পদক", "পুরস্কার", "বিজয়ী", "সম্মাননা", "অর্জন", "স্বর্ণপদক"],
+    "description": "A round medal hanging from a ribbon; use for awards, prizes, achievements and top results."
+  },
+  "microscope": {
+    "tags": ["lab", "magnify", "biology", "specimen", "slide", "research", "cell study", "pathology", "laboratory"],
+    "keywordsBn": ["অণুবীক্ষণ যন্ত্র", "মাইক্রোস্কোপ", "গবেষণা", "জীববিজ্ঞান", "পরীক্ষাগার", "নমুনা"],
+    "description": "A microscope with an eyepiece and stage; use for lab research, biology, specimens and close examination."
+  },
+  "notebook-tabs": {
+    "tags": ["indexed notebook", "address book", "contacts book", "dividers", "study notes", "journal tabs", "class notes", "organizer", "binder"],
+    "keywordsBn": ["নোটবুক", "খাতা", "ডায়েরি", "নোট", "ট্যাবসহ খাতা", "ঠিকানার বই"],
+    "description": "A notebook with index tabs along its edge; use for study notes, journals and address books."
+  },
+  "pencil-ruler": {
+    "tags": ["drafting", "design tools", "stationery", "geometry", "technical drawing", "sketch and measure", "blueprint", "school supplies", "art class"],
+    "keywordsBn": ["পেন্সিল ও স্কেল", "স্কেল", "জ্যামিতি", "নকশা", "স্টেশনারি", "ড্রাফটিং"],
+    "description": "A pencil crossed with a ruler; use for drafting, geometry, design work and school stationery."
+  },
+  "projector": {
+    "tags": ["slideshow", "presentation", "classroom", "cinema", "beam", "lecture slides", "movie night", "meeting room", "screening"],
+    "keywordsBn": ["প্রজেক্টর", "উপস্থাপনা", "স্লাইড শো", "শ্রেণিকক্ষ", "সিনেমা", "প্রেজেন্টেশন"],
+    "description": "A projector with a lens beaming light forward; use for presentations, slideshows, classrooms and screenings."
+  },
+  "school": {
+    "tags": ["classroom", "elementary school", "campus", "teacher", "pupil", "education building", "bell tower", "kindergarten", "admission"],
+    "keywordsBn": ["স্কুল", "বিদ্যালয়", "পাঠশালা", "শিক্ষা প্রতিষ্ঠান", "বিদ্যাপীঠ", "ভর্তি"],
+    "description": "A school building with a bell tower and flag; use for schools, classrooms, admissions and education sites."
+  },
+  "test-tube": {
+    "tags": ["specimen", "sample", "lab test", "chemistry", "reagent", "experiment", "blood sample", "assay", "pathology test"],
+    "keywordsBn": ["টেস্ট টিউব", "পরীক্ষা", "রসায়ন", "নমুনা", "গবেষণাগার", "রাসায়নিক"],
+    "description": "A single glass test tube partly filled with liquid; use for lab samples, experiments and chemistry tests."
+  },
+  "trophy": {
+    "tags": ["winner", "champion", "cup", "victory", "leaderboard", "tournament", "first prize", "competition", "achievement"],
+    "keywordsBn": ["ট্রফি", "বিজয়", "চ্যাম্পিয়ন", "প্রতিযোগিতা", "কাপ", "পুরস্কার"],
+    "description": "A trophy cup with two handles on a base; use for winners, champions, competitions and top rankings."
+  },
+  "university": {
+    "tags": ["college", "campus", "higher education", "mortarboard building", "faculty", "academy", "tertiary", "undergraduate", "institution"],
+    "keywordsBn": ["বিশ্ববিদ্যালয়", "ইউনিভার্সিটি", "কলেজ", "উচ্চশিক্ষা", "ক্যাম্পাস", "বিদ্যাপীঠ"],
+    "description": "A columned academic building topped with a mortarboard; use for universities, colleges and higher education."
+  }
+}

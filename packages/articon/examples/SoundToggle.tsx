@@ -1,7 +1,7 @@
 'use client';
 // Explicit opt-in sound control. The click itself is the user gesture that unlocks Web Audio.
 import { useEffect, useState } from 'react';
-import { getConfig, setSoundEnabled, setVolume, subscribe, unlockAudio, Volume2, VolumeX } from 'articon/react';
+import { getConfig, setSoundEnabled, setVolume, subscribe, unlockAudio, Volume2, VolumeX } from '@tarunno/articon/react';
 
 export function SoundToggle() {
   const [on, setOn] = useState(getConfig().sound.enabled);

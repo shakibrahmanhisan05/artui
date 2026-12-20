@@ -1,0 +1,152 @@
+{
+  "book": {
+    "tags": ["read", "library", "textbook", "publication", "guide", "manual", "ebook", "chapter"],
+    "keywordsBn": ["বই", "পুস্তক", "গ্রন্থ", "পাঠ্যবই", "লাইব্রেরি", "ইবুক"],
+    "description": "A closed book with a spine and cover; use for reading, guides and documentation."
+  },
+  "book-bookmark": {
+    "tags": ["saved book", "reading list", "bookmarked page", "reference", "reading progress", "library save", "favorite book"],
+    "keywordsBn": ["বুকমার্ক করা বই", "সংরক্ষিত বই", "পড়ার তালিকা", "প্রিয় বই", "রেফারেন্স"],
+    "description": "A book with a bookmark ribbon at its top; use for saved reading, references and reading lists."
+  },
+  "book-text": {
+    "tags": ["article", "documentation", "chapter", "manual", "ebook content", "long read", "user guide", "written content"],
+    "keywordsBn": ["লেখা বই", "নিবন্ধ", "অধ্যায়", "ডকুমেন্টেশন", "ব্যবহার নির্দেশিকা", "গাইড"],
+    "description": "A book whose cover carries lines of text; use for articles, manuals and written documentation."
+  },
+  "bookmark-plus": {
+    "tags": ["add bookmark", "save for later", "save page", "favorite page", "add to reading list", "new bookmark", "collect", "pin link"],
+    "keywordsBn": ["বুকমার্ক যোগ", "পরে দেখুন", "সংরক্ষণ করুন", "প্রিয় তালিকায় যোগ", "বুকমার্ক করুন"],
+    "description": "A ribbon-shaped bookmark with a plus sign; use for saving items and adding bookmarks."
+  },
+  "camera": {
+    "tags": ["photo", "take picture", "snapshot", "photography", "capture", "shoot", "lens", "upload photo"],
+    "keywordsBn": ["ক্যামেরা", "ছবি তোলা", "ফটো", "ছবি", "ফটোগ্রাফি", "স্ন্যাপশট"],
+    "description": "A compact camera with a lens and viewfinder bump; use for taking photos and photo upload."
+  },
+  "clapperboard": {
+    "tags": ["film", "movie", "cinema", "director", "video production", "shoot scene", "action", "film set"],
+    "keywordsBn": ["ক্ল্যাপারবোর্ড", "চলচ্চিত্র", "সিনেমা", "ছবি", "ভিডিও প্রযোজনা", "শুটিং"],
+    "description": "A film clapperboard with a hinged striped arm; use for movies, video production and cinema."
+  },
+  "file": {
+    "tags": ["document", "page", "blank page", "new document", "sheet", "paper", "attachment", "item"],
+    "keywordsBn": ["ফাইল", "নথি", "কাগজ", "ডকুমেন্ট", "পৃষ্ঠা", "সংযুক্তি"],
+    "description": "A page with a folded top corner; use for files, documents and attachments."
+  },
+  "file-check": {
+    "tags": ["approved document", "verified file", "completed form", "document approved", "signed off", "validated", "reviewed", "task done"],
+    "keywordsBn": ["যাচাই করা ফাইল", "অনুমোদিত নথি", "সম্পন্ন", "ফাইল সফল", "নিশ্চিত ডকুমেন্ট"],
+    "description": "A file page with a check mark; use for approved, verified or completed documents."
+  },
+  "file-code": {
+    "tags": ["source file", "script", "code file", "program", "source code", "developer file", "snippet", "markup file"],
+    "keywordsBn": ["কোড ফাইল", "সোর্স কোড", "স্ক্রিপ্ট", "প্রোগ্রাম ফাইল", "কোডিং"],
+    "description": "A file page with angle brackets; use for source code, scripts and developer files."
+  },
+  "file-headphone": {
+    "tags": ["audio file", "sound file", "music track", "podcast episode", "mp3", "recording file", "voice note", "audio attachment"],
+    "keywordsBn": ["অডিও ফাইল", "গানের ফাইল", "শব্দ ফাইল", "পডকাস্ট", "রেকর্ডিং", "ভয়েস নোট"],
+    "description": "A file page with a pair of headphones; use for audio files, music tracks and recordings."
+  },
+  "file-image": {
+    "tags": ["image file", "picture file", "photo attachment", "jpeg", "png", "graphic file", "image upload", "figure"],
+    "keywordsBn": ["ছবির ফাইল", "ইমেজ ফাইল", "ফটো সংযুক্তি", "গ্রাফিক ফাইল", "ছবি আপলোড"],
+    "description": "A file page with a small landscape picture; use for image files, photo attachments and uploads."
+  },
+  "file-minus": {
+    "tags": ["remove file", "delete document", "detach", "remove attachment", "subtract page", "discard file", "unlink file", "deletion"],
+    "keywordsBn": ["ফাইল সরান", "ফাইল মুছুন", "সংযুক্তি সরান", "নথি বাদ", "ফাইল বাতিল"],
+    "description": "A file page with a minus sign; use for removing files, attachments and documents."
+  },
+  "file-pen": {
+    "tags": ["edit document", "rewrite", "sign document", "modify file", "annotate", "draft", "revise", "form editing"],
+    "keywordsBn": ["ফাইল সম্পাদনা", "লেখা সম্পাদনা", "ড্রাফট", "স্বাক্ষর", "নথি সম্পাদনা", "পরিবর্তন"],
+    "description": "A file page with a pen; use for editing, drafting and signing documents."
+  },
+  "file-play": {
+    "tags": ["video file", "movie file", "media file", "clip", "play recording", "film attachment", "mp4", "footage"],
+    "keywordsBn": ["ভিডিও ফাইল", "মুভি ফাইল", "মিডিয়া ফাইল", "ভিডিও ক্লিপ", "ফুটেজ"],
+    "description": "A file page with a play triangle; use for video files, clips and media attachments."
+  },
+  "file-plus": {
+    "tags": ["new file", "create document", "add file", "add document", "new page", "attach file", "create new", "blank document"],
+    "keywordsBn": ["নতুন ফাইল", "ফাইল যোগ", "নতুন নথি", "ডকুমেন্ট তৈরি", "সংযুক্ত করুন"],
+    "description": "A file page with a plus sign; use for creating new files and adding documents."
+  },
+  "file-search": {
+    "tags": ["find file", "search documents", "lookup document", "inspect file", "file finder", "document search", "review resume", "preview file"],
+    "keywordsBn": ["ফাইল খুঁজুন", "নথি অনুসন্ধান", "ডকুমেন্ট খোঁজা", "ফাইল সার্চ", "নথি যাচাই"],
+    "description": "A file page with a magnifying glass; use for searching and inspecting documents."
+  },
+  "file-text": {
+    "tags": ["text file", "article", "report", "notes", "letter", "contract", "plain text", "txt"],
+    "keywordsBn": ["টেক্সট ফাইল", "ডকুমেন্ট", "প্রতিবেদন", "লেখা", "চিঠি", "চুক্তিপত্র"],
+    "description": "A file page with lines of text; use for documents, reports and text files."
+  },
+  "gallery-horizontal": {
+    "tags": ["carousel", "slider", "image slider", "swipe", "slideshow", "horizontal gallery", "banner rotator", "scroll cards"],
+    "keywordsBn": ["ক্যারোসেল", "স্লাইডার", "ছবির গ্যালারি", "স্লাইডশো", "ব্যানার স্লাইড"],
+    "description": "A wide centred card with edges of its neighbours at both sides; use for carousels and horizontal galleries."
+  },
+  "highlighter": {
+    "tags": ["marker", "highlight text", "emphasize", "mark text", "annotate", "text marker", "underline highlight", "study notes"],
+    "keywordsBn": ["হাইলাইটার", "চিহ্নিত করুন", "মার্কার", "গুরুত্ব দিন", "হাইলাইট"],
+    "description": "A highlighter marker with a swiped line beneath its tip; use for emphasising and marking up text."
+  },
+  "image": {
+    "tags": ["picture", "photo", "photograph", "landscape", "thumbnail", "media", "illustration", "upload picture"],
+    "keywordsBn": ["ছবি", "চিত্র", "ফটো", "ইমেজ", "আলোকচিত্র", "থাম্বনেইল"],
+    "description": "A framed picture showing a sun over hills; use for images, photos and media."
+  },
+  "images": {
+    "tags": ["photo album", "gallery", "multiple photos", "picture stack", "photo collection", "media library", "portfolio", "image set"],
+    "keywordsBn": ["ছবির অ্যালবাম", "গ্যালারি", "একাধিক ছবি", "ফটো সংগ্রহ", "মিডিয়া লাইব্রেরি", "ছবিসমূহ"],
+    "description": "A stack of two overlapping framed pictures; use for photo albums, galleries and multiple images."
+  },
+  "letter-h": {
+    "tags": ["headline", "section title", "heading level", "subtitle", "title", "text style", "typography", "header text"],
+    "keywordsBn": ["শিরোনাম", "শিরোনাম স্তর", "হেডিং", "অক্ষর এইচ", "সাবটাইটেল"],
+    "description": "The capital letter H; use for headings, section titles and heading-level text controls."
+  },
+  "newspaper": {
+    "tags": ["news", "press", "article", "headlines", "blog", "daily", "magazine", "publication"],
+    "keywordsBn": ["সংবাদপত্র", "খবর", "পত্রিকা", "সংবাদ", "প্রেস", "দৈনিক", "ব্লগ"],
+    "description": "A folded newspaper with columns of text and a picture block; use for news, press and blog posts."
+  },
+  "notebook-pen": {
+    "tags": ["journal", "writing", "diary", "take notes", "composition book", "memo", "log entry", "draft"],
+    "keywordsBn": ["নোটবুক", "খাতা", "ডায়েরি", "নোট লেখা", "লেখালেখি", "জার্নাল"],
+    "description": "A notebook with a pen writing on it; use for note-taking, journals and writing."
+  },
+  "pen": {
+    "tags": ["write", "sign", "signature", "writing tool", "ballpoint", "ink", "author", "compose"],
+    "keywordsBn": ["কলম", "লিখুন", "সম্পাদনা", "স্বাক্ষর", "কালি", "লেখা"],
+    "description": "A pen angled diagonally with a nib; use for writing, editing and signing."
+  },
+  "pen-line": {
+    "tags": ["write line", "signature line", "text editor", "sign here", "handwriting", "form fill", "ink line", "author byline"],
+    "keywordsBn": ["কলম", "লেখা", "স্বাক্ষর লাইন", "সাইন করুন", "হাতের লেখা", "সম্পাদনা"],
+    "description": "A pen writing above a straight baseline; use for writing, signing and text editing."
+  },
+  "quote": {
+    "tags": ["quotation marks", "speech", "citation", "excerpt", "testimonial", "review", "saying", "inverted commas"],
+    "keywordsBn": ["উদ্ধৃতি", "উক্তি", "উদ্ধৃতি চিহ্ন", "বাণী", "প্রশংসাপত্র"],
+    "description": "A pair of quotation marks; use for quotes, testimonials and citations."
+  },
+  "text-align-start": {
+    "tags": ["align left", "left aligned", "paragraph", "flush left", "left justify", "text layout", "body copy", "alignment"],
+    "keywordsBn": ["বামে সারিবদ্ধ", "বাম প্রান্ত", "লেখা বিন্যাস", "অনুচ্ছেদ", "অ্যালাইনমেন্ট"],
+    "description": "Lines of text flush against the left edge; use for left alignment and paragraph text."
+  },
+  "text-cursor": {
+    "tags": ["caret", "text input", "insertion point", "text field", "edit mode", "type here", "select text", "cursor position"],
+    "keywordsBn": ["টেক্সট কার্সর", "কার্সর", "লেখার জায়গা", "টেক্সট ইনপুট", "ইনপুট ফিল্ড", "সম্পাদনা মোড"],
+    "description": "A vertical text I-beam cursor beside lines of text; use for text inputs, caret position and edit mode."
+  },
+  "text-quote": {
+    "tags": ["quote block", "pull quote", "citation", "excerpt", "quoted text", "indent text", "reply quote", "cited passage"],
+    "keywordsBn": ["উদ্ধৃত লেখা", "উদ্ধৃতি ব্লক", "উদ্ধৃতাংশ", "উক্তি", "উদ্ধৃতি"],
+    "description": "Lines of text beside a quotation rule; use for block quotes, excerpts and cited passages."
+  }
+}

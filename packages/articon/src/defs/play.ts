@@ -217,7 +217,6 @@ icon('binoculars', {
 });
 icon('passport', {
   family: 'travel',
-  tags: ['travel document', 'extension'],
   parts: [p('pp', [12, 21.4], { s: rrect(4.6, 2.6, 14.8, 18.8, 2), d: [circle(12, 10.2, 3.4), 'M12 6.8a5.6 5.6 0 0 1 0 6.8 5.6 5.6 0 0 1 0-6.8', 'M8.6 10.2h6.8', 'M9 17.2h6'] })],
   concept: 'Passport receives an entry stamp: it dips under the stamp and springs back.',
   tracks: [t('pp', 0, e(80, { sy: 0.95, y: 0.4 }, 'in'), k(460, 15))],

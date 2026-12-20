@@ -1,5 +1,5 @@
 {
   "extends": "./tsconfig.json",
-  "compilerOptions": { "noEmit": true, "rootDir": ".", "paths": { "articon/react": ["./src/react/index.ts"], "articon": ["./src/index.ts"] } },
+  "compilerOptions": { "noEmit": true, "rootDir": ".", "paths": { "@tarunno/articon/react": ["./src/react/index.ts"], "@tarunno/articon": ["./src/index.ts"] } },
   "include": ["examples/*.tsx"]
 }

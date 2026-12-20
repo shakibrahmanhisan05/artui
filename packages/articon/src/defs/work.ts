@@ -422,7 +422,7 @@ icon('git-commit-horizontal', {
 plain('folder', FOLDER);
 inner('folder-plus', FOLDER, 'plus');
 inner('folder-check', FOLDER, 'check');
-inner('folder-git', FOLDER, 'commit', { slot: [12, 13.4, 3.4], tags: ['repository', 'github', 'gitlab'] });
+inner('folder-git', FOLDER, 'commit', { slot: [12, 13.4, 3.4] });
 corner('folder-search', FOLDER, 'search');
 corner('folder-lock', FOLDER, 'lock', { s: 3.1 });
 icon('folder-open', {
