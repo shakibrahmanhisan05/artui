@@ -15,6 +15,9 @@ Loaded through `@fontsource/*` and `@fontsource-variable/*` packages; each packa
 
 Development-only fonts (package galleries, not shipped in the npm packages): Archivo, Atkinson Hyperlegible, DM Serif Display, Literata, Nunito, Silkscreen, Syne (ArtUI gallery) and Schibsted Grotesk (Articon gallery), all via `@fontsource/*` under SIL OFL 1.1.
 
+## Data
+- **Bangladesh divisions, districts and upazilas** (`packages/artui/src/components/bd-geo.ts`, used by `BDAddressFields`): generated from [nuhil/bangladesh-geocode](https://github.com/nuhil/bangladesh-geocode) at commit `c4b950b5cd2a65d42d75b12f7fad459e12777df6`. MIT licence, Copyright (c) 2014 Nuhil Mehdy. Names and BBS geocodes only. The full licence text ships with `@tarunno/artui` in `docs/BANGLA.md`.
+
 ## Build-time tools
 - `lucide-static` (ISC) is a devDependency of `packages/articon`, read by its build scripts for icon name and alias mapping (`packages/articon/scripts/build.ts`).
 
