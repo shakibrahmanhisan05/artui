@@ -83,6 +83,12 @@ export class Registry {
     return SAFE.test(slug) ? this.parse<ShadcnItem>(`r/${slug}.json`) : null;
   }
 
+  /** A template exported for one framework (Phase 9 `template:export`, written by registry:build): the files of a
+   *  runnable starter. null when the template or that target doesn't exist. */
+  async templateFiles(slug: string, target: string): Promise<{ files: { path: string; content: string }[] } | null> {
+    return SAFE.test(slug) && SAFE.test(target) ? this.parse(`templates/${slug}/${target}.json`) : null;
+  }
+
   async palette(slug: string): Promise<PaletteDetail | null> {
     if (!SAFE.test(slug)) return null;
     const list = await this.palettes();

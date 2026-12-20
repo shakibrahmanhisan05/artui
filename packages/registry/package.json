@@ -16,7 +16,8 @@
     "./theme-state": "./src/theme-state.ts",
     "./design-rules": "./src/design-rules.ts",
     "./out/*": "./out/*",
-    "./readmes": "./src/readmes.ts"
+    "./readmes": "./src/readmes.ts",
+    "./licences": "./src/licences.ts"
   },
   "scripts": {
     "build": "tsx src/build.ts",

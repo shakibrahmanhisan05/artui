@@ -8,7 +8,8 @@
   "exports": {
     ".": "./src/index.ts",
     "./node": "./src/sources.ts",
-    "./contract": "./test/contract.ts"
+    "./contract": "./test/contract.ts",
+    "./data": "./src/data.ts"
   },
   "scripts": {
     "test": "vitest run",
