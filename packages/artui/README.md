@@ -46,6 +46,13 @@ npm run qa:a11y      # axe-core over every gallery route (needs a local static s
 
 Imports are tree-shakeable (`sideEffects: ["*.css"]`). Styles are in `@layer artui.base, artui.components, artui.recipes`, so your own unlayered CSS always wins. Per-family files live at `@tarunno/artui/styles/*.css` if you want only part of the stylesheet.
 
+## Machine-readable docs and copy-paste source
+
+`pnpm build` also writes, for the website, the MCP server and the CLI:
+
+- `dist/docs/<Name>.json` for every component and preset: props with types, defaults and allowed values read from the TypeScript source, description, anatomy, states, keyboard, ARIA, motion and sound, type-checked usage examples, and the modules and stylesheets it needs. `dist/docs/aliases.json` maps each alias to its target; `dist/docs/index.json` lists everything. Shipped in the package as `@tarunno/artui/docs/*`.
+- `dist/registry/r/<name>.json`: [shadcn registry](https://ui.shadcn.com/docs/registry) items (kebab-case file names), served by the site at `https://artui.tarunno.tech/r/<name>.json` and not part of the npm package. `npx shadcn@latest add https://artui.tarunno.tech/r/button.json` copies the source, the shared core and the stylesheets into `components/artui/`. `qa/registry-install/run.mjs` installs items into clean Vite and Next.js apps and builds them.
+
 ## Docs
 
 - [Theming](docs/THEMING.md): ThemeConfig, derivation, packs, recipes, overrides, SSR
@@ -55,8 +62,7 @@ Imports are tree-shakeable (`sideEffects: ["*.css"]`). Styles are in `@layer art
 - [Articon integration](docs/ARTICON.md): icon slot, who plays which sound, shared settings
 - [Components](docs/COMPONENTS.md): generated reference of every exported name
 - [Coverage](docs/COVERAGE.md): generated status report
-- [Bundle size](docs/BUNDLE_SIZE.md): what an app pays for a few imports (a `Button` with the theme engine is 13.9 KB gzipped; everything is 120 KB)
-- [Plan](docs/PLAN.md): architecture decisions recorded before building
+- [Bundle size](docs/BUNDLE_SIZE.md): what an app pays for a few imports (a `Button` is 3.2 KB gzipped, with ThemeRoot and the theme engine 23.3 KB, a site header with footer and buttons 13.0 KB; everything is 186.0 KB; measured by `scripts/size.mjs`)
 
 ## Credits
 
