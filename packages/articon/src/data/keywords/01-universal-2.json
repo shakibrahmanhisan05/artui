@@ -1,0 +1,257 @@
+{
+  "monitor": {
+    "tags": ["screen", "desktop", "display", "computer", "system theme", "pc", "workstation", "device preview"],
+    "keywordsBn": ["মনিটর", "কম্পিউটার", "পর্দা", "ডেস্কটপ", "স্ক্রিন", "সিস্টেম থিম"],
+    "description": "A desktop display on a stand; use for screens, computers and the system or desktop theme option."
+  },
+  "monitor-cog": {
+    "tags": ["display settings", "system settings", "screen settings", "computer settings", "device configuration", "admin panel", "desktop preferences", "configure screen"],
+    "keywordsBn": ["ডিসপ্লে সেটিংস", "সিস্টেম সেটিংস", "কম্পিউটার সেটিংস", "মনিটর কনফিগার", "পর্দার সেটিংস", "ডেস্কটপ সেটিংস"],
+    "description": "A desktop display with a gear on its screen; use for display, system and computer settings."
+  },
+  "monitor-sun": {
+    "tags": ["brightness", "light mode", "screen brightness", "display brightness", "daylight", "auto brightness", "luminance", "bright screen"],
+    "keywordsBn": ["ব্রাইটনেস", "উজ্জ্বলতা", "লাইট মোড", "স্ক্রিনের উজ্জ্বলতা", "পর্দার আলো", "আলো বাড়ান"],
+    "description": "A desktop display with a sun on its screen; use for screen brightness and light mode settings."
+  },
+  "moon": {
+    "tags": ["dark mode", "night", "night mode", "sleep", "bedtime", "evening", "lunar", "crescent", "do not disturb"],
+    "keywordsBn": ["চাঁদ", "রাত", "ডার্ক মোড", "রাতের মোড", "অর্ধচন্দ্র", "ঘুম"],
+    "description": "A crescent moon; use for dark mode, night settings, sleep and bedtime reminders."
+  },
+  "moon-star": {
+    "tags": ["night sky", "dark theme", "bedtime", "good night", "stars", "midnight", "nighttime mode", "evening", "sleep"],
+    "keywordsBn": ["রাতের আকাশ", "চাঁদ ও তারা", "শুভ রাত্রি", "ডার্ক থিম", "তারা", "মধ্যরাত"],
+    "description": "A crescent moon with a small star; use for night themes, bedtime and evening content."
+  },
+  "move-up-right": {
+    "tags": ["long arrow", "launch", "move to", "diagonal move", "outward", "trajectory", "upper right", "jump to"],
+    "keywordsBn": ["লম্বা তীর", "উপরে ডানে", "কোণাকুণি তীর", "সরানো", "তির্যক তীর"],
+    "description": "A long diagonal arrow pointing to the upper right; use for moving or sending something onward and for upward trends."
+  },
+  "octagon-exclamation-point": {
+    "tags": ["stop sign", "critical error", "danger", "halt", "severe warning", "emergency", "blocking issue", "critical alert", "fatal"],
+    "keywordsBn": ["বিপদ", "থামুন", "জরুরি সতর্কতা", "গুরুতর ত্রুটি", "বিপদ সংকেত", "স্টপ সাইন"],
+    "description": "An eight-sided stop shape with an exclamation mark; use for critical errors, danger and blocking warnings."
+  },
+  "paintbrush": {
+    "tags": ["paint", "artist tool", "fill color", "brush stroke", "renovation", "wall paint", "decorate", "craft"],
+    "keywordsBn": ["তুলি", "রঙের তুলি", "রং করা", "ছবি আঁকা", "পেইন্টব্রাশ", "দেয়াল রং"],
+    "description": "A paintbrush with a ferrule and bristles; use for painting, decorating and picking or applying colour."
+  },
+  "palette": {
+    "tags": ["colors", "color picker", "swatches", "color scheme", "theme colors", "artist palette", "customize appearance"],
+    "keywordsBn": ["রং", "রঙের প্যালেট", "রং বাছাই", "থিম রং", "প্যালেট"],
+    "description": "An artist's palette with paint wells; use for colour pickers, themes and appearance customization."
+  },
+  "panel-bottom": {
+    "tags": ["bottom drawer", "bottom sheet", "footer panel", "console panel", "terminal panel", "layout", "split view", "toggle bottom pane", "horizontal split"],
+    "keywordsBn": ["নিচের প্যানেল", "বটম শিট", "নিচের অংশ", "লেআউট", "কনসোল প্যানেল", "প্যানেল"],
+    "description": "A framed window with a panel highlighted along the bottom edge; use for toggling a bottom drawer or console."
+  },
+  "panel-left": {
+    "tags": ["left sidebar", "navigation panel", "side drawer", "toggle sidebar", "layout", "split view", "left pane", "menu panel", "file tree"],
+    "keywordsBn": ["সাইডবার", "বাম প্যানেল", "পাশের মেনু", "বামের অংশ", "লেআউট", "নেভিগেশন প্যানেল"],
+    "description": "A framed window with a panel along the left edge; use for sidebars, navigation panes and layout toggles."
+  },
+  "panel-left-close": {
+    "tags": ["collapse sidebar", "hide sidebar", "close panel", "hide drawer", "fold navigation", "minimize sidebar", "close left pane", "hide menu"],
+    "keywordsBn": ["সাইডবার বন্ধ", "সাইডবার লুকান", "প্যানেল বন্ধ করুন", "মেনু গুটিয়ে নিন", "বাম প্যানেল বন্ধ"],
+    "description": "A framed window with a left panel and a chevron pointing inward; use for collapsing or hiding a sidebar."
+  },
+  "panel-left-open": {
+    "tags": ["expand sidebar", "show sidebar", "open panel", "reveal drawer", "unfold navigation", "open left pane", "show menu", "slide out"],
+    "keywordsBn": ["সাইডবার খুলুন", "সাইডবার দেখান", "প্যানেল খুলুন", "মেনু প্রসারিত করুন", "বাম প্যানেল খুলুন"],
+    "description": "A framed window with a left panel and a chevron pointing outward; use for expanding or revealing a sidebar."
+  },
+  "panel-right": {
+    "tags": ["right sidebar", "details panel", "inspector", "properties pane", "side drawer", "layout", "split view", "right pane", "toggle sidebar"],
+    "keywordsBn": ["ডান প্যানেল", "ডানের সাইডবার", "বিস্তারিত প্যানেল", "ইনস্পেক্টর", "লেআউট", "পাশের অংশ"],
+    "description": "A framed window with a panel along the right edge; use for detail panes, inspectors and layout toggles."
+  },
+  "panel-top": {
+    "tags": ["top bar", "header panel", "top drawer", "toolbar area", "banner area", "layout", "split view", "top pane", "horizontal split"],
+    "keywordsBn": ["উপরের প্যানেল", "হেডার", "টপ বার", "লেআউট", "ওপরের অংশ", "টুলবার"],
+    "description": "A framed window with a panel along the top edge; use for header areas, toolbars and layout toggles."
+  },
+  "pencil": {
+    "tags": ["edit", "write", "draw", "compose", "modify", "rename", "update", "sketch", "annotate", "change"],
+    "keywordsBn": ["সম্পাদনা", "পেন্সিল", "লেখা", "এডিট", "আঁকা", "পরিবর্তন করুন", "নাম পরিবর্তন"],
+    "description": "A pencil angled with its tip down; use for editing, writing, renaming and sketching."
+  },
+  "pencil-line": {
+    "tags": ["edit text", "write", "signature line", "underline", "compose note", "rename", "draft", "annotate", "fill form"],
+    "keywordsBn": ["লেখা সম্পাদনা", "লেখা", "সই করা", "খসড়া", "নোট লেখা", "নাম পরিবর্তন"],
+    "description": "A pencil writing above a straight line; use for editing text, drafting notes and filling in forms."
+  },
+  "plus": {
+    "tags": ["add", "new", "create", "increase", "more", "zoom in", "insert", "positive", "increment", "append"],
+    "keywordsBn": ["যোগ", "যোগ করুন", "নতুন", "প্লাস", "যোগ চিহ্ন", "তৈরি করুন", "বাড়ান"],
+    "description": "A bold plus sign; use for adding items, creating new entries and increasing quantities."
+  },
+  "printer": {
+    "tags": ["print", "printout", "hard copy", "paper", "output document", "print page", "fax", "office", "receipt print"],
+    "keywordsBn": ["প্রিন্ট", "প্রিন্টার", "ছাপা", "মুদ্রণ", "প্রিন্ট করুন", "কাগজে ছাপুন"],
+    "description": "A desktop printer with a sheet of paper feeding out; use for printing pages, receipts and documents."
+  },
+  "qr-code": {
+    "tags": ["scan code", "barcode", "2d code", "scanner", "payment code", "ticket code", "scan to pay", "matrix code", "quick response"],
+    "keywordsBn": ["কিউআর কোড", "স্ক্যান", "বারকোড", "কোড স্ক্যান", "পেমেন্ট কোড", "টিকিট কোড"],
+    "description": "A square QR pattern with three corner finder squares; use for scanning codes, payments, tickets and links."
+  },
+  "redo-2": {
+    "tags": ["redo", "repeat action", "forward in history", "restore change", "reapply", "step forward", "curved arrow", "redo edit"],
+    "keywordsBn": ["রিডু", "আবার করুন", "পুনরায় করুন", "বাঁকা তীর", "পরের ধাপ"],
+    "description": "A curved arrow looping forward to the right; use for redoing an undone action in editors."
+  },
+  "refresh-cw": {
+    "tags": ["reload", "sync", "update", "refresh page", "renew", "retry", "synchronize", "two arrows"],
+    "keywordsBn": ["রিফ্রেশ", "রিলোড", "আপডেট", "সিঙ্ক", "পুনরায় লোড", "নবায়ন"],
+    "description": "Two curved arrows chasing each other clockwise; use for reloading, syncing and refreshing data."
+  },
+  "rotate-ccw": {
+    "tags": ["reset", "undo", "restore", "counterclockwise", "revert", "anticlockwise", "rewind", "restart", "turn left"],
+    "keywordsBn": ["রিসেট", "বামে ঘোরানো", "পূর্বাবস্থায় ফেরান", "ঘড়ির কাঁটার উল্টো দিকে", "আবার শুরু", "ফিরিয়ে আনুন"],
+    "description": "A circular arrow turning counter-clockwise; use for resetting, reverting and restarting."
+  },
+  "rotate-cw": {
+    "tags": ["rotate right", "clockwise", "turn right", "rotate image", "orientation", "spin", "redo turn", "rotate page"],
+    "keywordsBn": ["ঘোরানো", "ডানে ঘোরানো", "ঘড়ির কাঁটার দিকে", "ছবি ঘোরান", "রোটেট", "অরিয়েন্টেশন"],
+    "description": "A circular arrow turning clockwise; use for rotating images, pages and views to the right."
+  },
+  "save": {
+    "tags": ["save changes", "floppy disk", "store", "write to disk", "keep", "backup", "persist", "ctrl s"],
+    "keywordsBn": ["সংরক্ষণ", "সেভ", "সেভ করুন", "ফ্লপি ডিস্ক", "জমা রাখুন", "পরিবর্তন সংরক্ষণ"],
+    "description": "A floppy disk with a label and shutter; use for saving files, settings and unsaved changes."
+  },
+  "scan": {
+    "tags": ["viewfinder", "scanner", "camera frame", "focus", "capture area", "scan document", "frame corners", "detect"],
+    "keywordsBn": ["স্ক্যান", "স্ক্যানার", "ক্যামেরা ফ্রেম", "ফোকাস", "ডকুমেন্ট স্ক্যান", "শনাক্ত"],
+    "description": "Four corner brackets framing an area; use for scanning, camera viewfinders and capture or focus regions."
+  },
+  "search": {
+    "tags": ["find", "magnifier", "magnifying glass", "lookup", "query", "explore", "look up", "discover", "search bar"],
+    "keywordsBn": ["অনুসন্ধান", "খুঁজুন", "সার্চ", "খোঁজ", "অনুসন্ধান করুন", "ম্যাগনিফাইং গ্লাস"],
+    "description": "A magnifying glass with a round lens and handle; use for search fields, finding items and lookups."
+  },
+  "send": {
+    "tags": ["paper plane", "submit", "deliver", "send message", "post", "dispatch", "email send", "transmit"],
+    "keywordsBn": ["পাঠান", "সেন্ড", "বার্তা পাঠান", "কাগজের বিমান", "জমা দিন", "ইমেইল পাঠান"],
+    "description": "A paper plane pointing up and to the right; use for sending messages and emails or submitting forms."
+  },
+  "settings": {
+    "tags": ["gear", "preferences", "configuration", "options", "cog", "setup", "control panel", "admin", "customize", "tools"],
+    "keywordsBn": ["সেটিংস", "গিয়ার", "কনফিগারেশন", "পছন্দসমূহ", "সেটআপ", "অপশন"],
+    "description": "A toothed gear with a centre hole; use for settings, preferences and configuration screens."
+  },
+  "settings-2": {
+    "tags": ["sliders", "toggles", "preferences", "adjust", "tune", "controls", "fine tune", "customize", "switch settings", "two switches"],
+    "keywordsBn": ["সেটিংস", "অ্যাডজাস্ট", "সুইচ", "স্লাইডার", "নিয়ন্ত্রণ", "সামঞ্জস্য"],
+    "description": "Two horizontal rails with round knobs; use for adjusting preferences, toggles and fine-tuning controls."
+  },
+  "share": {
+    "tags": ["share link", "export", "share file", "forward", "give access", "distribute", "publish", "post to"],
+    "keywordsBn": ["শেয়ার", "শেয়ার করুন", "ভাগ করুন", "লিংক শেয়ার", "পাঠানো", "প্রকাশ করুন"],
+    "description": "An arrow rising out of an open box; use for sharing links and files or exporting content elsewhere."
+  },
+  "share-2": {
+    "tags": ["social share", "network", "connect nodes", "share with others", "distribute", "referral", "invite friends", "three nodes", "spread"],
+    "keywordsBn": ["শেয়ার", "শেয়ার করুন", "সামাজিক শেয়ার", "ছড়িয়ে দিন", "বন্ধুদের পাঠান", "নেটওয়ার্ক"],
+    "description": "Three connected nodes in a branching layout; use for sharing with others, social sharing and referrals."
+  },
+  "shield-check": {
+    "tags": ["protected", "security passed", "safe", "verified secure", "trusted", "antivirus clear", "compliant", "guarded"],
+    "keywordsBn": ["সুরক্ষিত", "নিরাপদ", "সুরক্ষা যাচাই", "বিশ্বস্ত", "অ্যান্টিভাইরাস", "নিরাপত্তা পাস"],
+    "description": "A shield with a check mark; use for protected accounts, passed security checks and trusted status."
+  },
+  "shield-exclamation-point": {
+    "tags": ["security warning", "threat", "risk", "vulnerability", "danger", "unsafe", "security alert", "caution", "breach"],
+    "keywordsBn": ["নিরাপত্তা সতর্কতা", "ঝুঁকি", "হুমকি", "বিপদ", "অনিরাপদ", "দুর্বলতা"],
+    "description": "A shield with an exclamation mark; use for security warnings, risks, threats and vulnerabilities."
+  },
+  "shield-x": {
+    "tags": ["access denied", "unprotected", "protection off", "security failed", "insecure", "rejected", "blocked", "disabled security"],
+    "keywordsBn": ["প্রবেশ নিষেধ", "অরক্ষিত", "সুরক্ষা বন্ধ", "নিরাপত্তা ব্যর্থ", "অনিরাপদ", "প্রত্যাখ্যাত"],
+    "description": "A shield with a cross; use for access denied, disabled protection and failed security checks."
+  },
+  "shrink": {
+    "tags": ["compress", "reduce size", "zoom out", "contract", "make smaller", "exit fullscreen", "arrows inward", "squeeze"],
+    "keywordsBn": ["সংকুচিত করুন", "ছোট করুন", "কমপ্রেস", "আকার কমান", "ভিতরের দিকে তীর"],
+    "description": "Four arrows pointing inward toward the centre; use for shrinking, compressing and exiting an expanded view."
+  },
+  "sliders-horizontal": {
+    "tags": ["adjust", "equalizer", "controls", "mixer", "filter settings", "tune", "parameters", "customize", "knobs", "levels"],
+    "keywordsBn": ["স্লাইডার", "অ্যাডজাস্ট", "ফিল্টার সেটিংস", "নিয়ন্ত্রণ", "ইকুয়ালাইজার", "সমন্বয়"],
+    "description": "Three horizontal tracks with sliding knobs; use for adjusting values, filters, audio levels and parameters."
+  },
+  "sparkles": {
+    "tags": ["magic", "ai generated", "generate", "enhance", "new feature", "glitter", "shine", "highlight"],
+    "keywordsBn": ["জাদু", "এআই", "ঝিকিমিকি", "নতুন ফিচার", "স্পার্কল", "উজ্জ্বল", "তারা"],
+    "description": "A large four-pointed sparkle with smaller sparkles; use for AI features, magic actions and new or highlighted items."
+  },
+  "square-menu": {
+    "tags": ["boxed menu", "list in box", "content list", "outline", "table of contents", "menu button", "square hamburger", "options list", "contents"],
+    "keywordsBn": ["চৌকো মেনু", "মেনু", "সূচিপত্র", "বাক্সে তালিকা", "বিকল্প তালিকা"],
+    "description": "A rounded square containing three horizontal lines; use for a boxed menu, contents list or options toggle."
+  },
+  "square-pen": {
+    "tags": ["write", "compose", "modify", "edit note", "new post", "draft", "update", "rename", "sign"],
+    "keywordsBn": ["সম্পাদনা", "এডিট", "লেখা", "নতুন পোস্ট", "খসড়া", "কলম"],
+    "description": "A pen writing on a square sheet; use for editing content, composing messages and drafting new posts."
+  },
+  "sun": {
+    "tags": ["light mode", "day", "daylight", "brightness", "sunny", "weather", "summer", "morning", "bright", "theme light"],
+    "keywordsBn": ["সূর্য", "দিন", "লাইট মোড", "রোদ", "উজ্জ্বলতা", "সকাল"],
+    "description": "A sun with a round core and short rays; use for light mode, daytime, brightness and sunny weather."
+  },
+  "sun-medium": {
+    "tags": ["medium brightness", "sunshine", "light level", "daytime", "warmth", "sunny", "adjust brightness", "summer"],
+    "keywordsBn": ["মাঝারি উজ্জ্বলতা", "সূর্যালোক", "রোদ", "আলোর মাত্রা", "দিনের আলো", "ব্রাইটনেস"],
+    "description": "A sun with a centre disc and medium-length rays; use for brightness levels, daylight and sunny conditions."
+  },
+  "sun-moon": {
+    "tags": ["theme switch", "day night", "auto theme", "light dark toggle", "appearance", "system mode", "color scheme", "day and night"],
+    "keywordsBn": ["দিন ও রাত", "থিম পরিবর্তন", "লাইট ডার্ক", "সূর্য ও চাঁদ", "অটো থিম", "অ্যাপিয়ারেন্স"],
+    "description": "A sun and a crescent moon together; use for switching between light and dark themes or day and night."
+  },
+  "timer": {
+    "tags": ["stopwatch", "countdown", "time limit", "duration", "lap", "cooking timer", "time trial", "measure time"],
+    "keywordsBn": ["টাইমার", "স্টপওয়াচ", "কাউন্টডাউন", "সময়সীমা", "সময় গণনা", "ঘড়ি"],
+    "description": "A stopwatch with a top button and a sweeping hand; use for timers, countdowns and measuring duration."
+  },
+  "trash": {
+    "tags": ["delete", "bin", "remove", "garbage", "waste", "discard", "recycle bin", "dustbin", "erase", "trash can"],
+    "keywordsBn": ["মুছে ফেলুন", "ডিলিট", "ময়লার ঝুড়ি", "ট্র্যাশ", "ডাস্টবিন", "অপসারণ"],
+    "description": "A trash can with a lid and vertical slats; use for deleting items and moving files to the bin."
+  },
+  "triangle-exclamation-point": {
+    "tags": ["warning", "caution", "hazard", "danger sign", "risk", "attention needed", "warning sign", "problem", "be careful"],
+    "keywordsBn": ["সতর্কতা", "সাবধান", "বিপদ সংকেত", "ঝুঁকি", "সতর্কবার্তা", "ত্রিভুজ সতর্কতা"],
+    "description": "A triangle with an exclamation mark; use for warnings, hazards and cautions before risky actions."
+  },
+  "undo-2": {
+    "tags": ["undo", "revert", "go back", "restore previous", "step back", "take back", "history back", "curved arrow", "reverse change"],
+    "keywordsBn": ["আনডু", "পূর্বাবস্থায় ফেরান", "আগের অবস্থা", "বাঁকা তীর", "পিছনে ফিরুন"],
+    "description": "A curved arrow looping back to the left; use for undoing the last action in editors and forms."
+  },
+  "upload": {
+    "tags": ["send file", "attach file", "import", "add file", "submit file", "put online", "publish", "transfer"],
+    "keywordsBn": ["আপলোড", "আপলোড করুন", "ফাইল পাঠান", "ফাইল সংযুক্ত", "ফাইল যোগ", "ছবি আপলোড"],
+    "description": "An arrow rising out of a tray; use for uploading files, attaching documents and importing content."
+  },
+  "wand": {
+    "tags": ["magic wand", "magic", "auto fix", "transform", "spell", "enchant", "auto enhance", "one click fix", "wizard"],
+    "keywordsBn": ["জাদুর কাঠি", "জাদু", "অটো ফিক্স", "ওয়ান্ড", "রূপান্তর", "এনহ্যান্স"],
+    "description": "A magic wand with a small burst of rays at its tip; use for auto-fix, transform and one-click enhance actions."
+  },
+  "wand-sparkles": {
+    "tags": ["magic wand", "sparkle wand", "ai generate", "enchant", "auto enhance", "effects", "glitter", "magic effect"],
+    "keywordsBn": ["জাদুর কাঠি", "ঝিকিমিকি", "এআই জেনারেট", "ম্যাজিক", "ইফেক্ট", "জাদু"],
+    "description": "A magic wand with sparkles on either side; use for AI generation, effects and magical enhancements."
+  },
+  "x": {
+    "tags": ["close", "cancel", "dismiss", "delete", "remove", "cross", "exit", "clear", "reject", "multiply"],
+    "keywordsBn": ["বন্ধ করুন", "ক্রস", "বাতিল", "সরান", "ক্রস চিহ্ন", "মুছুন"],
+    "description": "Two diagonal strokes crossing; use for closing dialogs, dismissing messages, clearing fields and cancelling."
+  }
+}

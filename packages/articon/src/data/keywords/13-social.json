@@ -1,0 +1,47 @@
+{
+  "flag": {
+    "tags": ["report", "flagged", "mark", "banner", "country", "milestone", "report abuse", "marker"],
+    "keywordsBn": ["পতাকা", "রিপোর্ট", "চিহ্নিত করুন", "নিশান", "ফ্ল্যাগ"],
+    "description": "A flag on a pole with a waving cloth; use for reporting, flagging and marking items."
+  },
+  "flag-triangle-right": {
+    "tags": ["pennant", "waypoint", "goal", "finish", "checkpoint", "milestone marker", "target point", "start marker"],
+    "keywordsBn": ["ত্রিভুজ পতাকা", "নিশান", "লক্ষ্য", "চেকপয়েন্ট", "মাইলফলক"],
+    "description": "A triangular pennant on a pole pointing right; use for goals, checkpoints and milestones."
+  },
+  "hash": {
+    "tags": ["pound sign", "number sign", "trending topic", "topic tag", "channel", "octothorpe", "social tag", "trending"],
+    "keywordsBn": ["হ্যাশট্যাগ", "হ্যাশ", "ট্রেন্ডিং", "বিষয়", "চ্যানেল", "নম্বর চিহ্ন"],
+    "description": "A hash sign made of two vertical and two horizontal strokes; use for hashtags, topics and numbers."
+  },
+  "heart-crack": {
+    "tags": ["heartbreak", "broken heart", "sad", "dislike", "breakup", "unlike", "sorrow", "grief"],
+    "keywordsBn": ["ভাঙা হৃদয়", "হৃদয় ভাঙা", "মনখারাপ", "বিচ্ছেদ", "কষ্ট", "দুঃখ"],
+    "description": "A heart split by a jagged crack; use for heartbreak, sadness and removing a like."
+  },
+  "link": {
+    "tags": ["hyperlink", "url", "chain", "connect", "copy link", "web address", "attach link", "reference"],
+    "keywordsBn": ["লিংক", "সংযোগ", "হাইপারলিংক", "ইউআরএল", "ওয়েব ঠিকানা", "শিকল"],
+    "description": "Two interlocking chain links set on a diagonal; use for hyperlinks, URLs and sharing links."
+  },
+  "link-horizontal": {
+    "tags": ["horizontal chain", "inline link", "short link", "url link", "connect items", "join", "relationship", "paste link"],
+    "keywordsBn": ["লিংক", "অনুভূমিক লিংক", "সংযুক্ত", "লিংক কপি", "শর্ট লিংক", "যুক্ত করুন"],
+    "description": "Two chain links joined side by side on a horizontal bar; use for links, joins and connections."
+  },
+  "thumbs-down": {
+    "tags": ["dislike", "disapprove", "bad", "negative feedback", "downvote", "reject", "unhappy", "poor rating"],
+    "keywordsBn": ["অপছন্দ", "ডাউনভোট", "থাম্বস ডাউন", "নেতিবাচক", "খারাপ"],
+    "description": "A hand with its thumb pointing down; use for dislikes, downvotes and negative feedback."
+  },
+  "thumbs-up": {
+    "tags": ["like", "approve", "good", "positive feedback", "upvote", "agree", "great job", "okay"],
+    "keywordsBn": ["লাইক", "পছন্দ", "থাম্বস আপ", "ভালো", "ভোট", "সমর্থন"],
+    "description": "A hand with its thumb pointing up; use for likes, approval and positive feedback."
+  },
+  "user-round-search": {
+    "tags": ["find friends", "discover people", "profile lookup", "search avatar", "people finder", "explore members", "find people", "who to follow"],
+    "keywordsBn": ["মানুষ খুঁজুন", "বন্ধু খুঁজুন", "প্রোফাইল অনুসন্ধান", "সদস্য খোঁজা", "ব্যবহারকারী খুঁজুন"],
+    "description": "A round-headed person silhouette with a magnifying glass; use for finding friends and profiles."
+  }
+}

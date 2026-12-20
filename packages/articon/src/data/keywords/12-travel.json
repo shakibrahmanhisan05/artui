@@ -1,0 +1,97 @@
+{
+  "backpack": {
+    "tags": ["rucksack", "hiking bag", "daypack", "trekking", "school bag", "knapsack", "camping gear", "backpacker", "student bag"],
+    "keywordsBn": ["ব্যাকপ্যাক", "পিঠের ব্যাগ", "ব্যাগ", "স্কুল ব্যাগ", "ভ্রমণের ব্যাগ", "ট্রেকিং"],
+    "description": "A backpack with a top handle and front pocket; use for hiking, school gear and travel packing."
+  },
+  "binoculars": {
+    "tags": ["sightseeing", "bird watching", "lookout", "explore", "observation", "field glasses", "scout", "stargazing", "zoom view"],
+    "keywordsBn": ["দূরবীন", "বাইনোকুলার", "পর্যবেক্ষণ", "দর্শনীয় স্থান", "অন্বেষণ", "দেখা"],
+    "description": "A pair of binoculars; use for sightseeing, bird watching, exploring and looking ahead."
+  },
+  "briefcase": {
+    "tags": ["work bag", "business", "job", "career", "office bag", "portfolio", "attache case", "employment", "business trip", "workplace"],
+    "keywordsBn": ["ব্রিফকেস", "অফিস ব্যাগ", "চাকরি", "ব্যবসা", "কর্মক্ষেত্র", "ব্যাগ"],
+    "description": "A briefcase with a carry handle and clasp; use for work, business, careers and job-related sections."
+  },
+  "cloud": {
+    "tags": ["weather", "cloudy", "overcast", "sky", "forecast", "cloud storage", "cloud computing", "hosting", "online storage"],
+    "keywordsBn": ["মেঘ", "মেঘলা", "আবহাওয়া", "আকাশ", "ক্লাউড", "ক্লাউড স্টোরেজ"],
+    "description": "A single rounded cloud; use for weather, overcast skies and cloud storage or hosting."
+  },
+  "cloud-sun": {
+    "tags": ["partly cloudy", "weather forecast", "sunny spells", "daytime weather", "mild weather", "sunshine", "fair weather", "clearing up", "outlook"],
+    "keywordsBn": ["আংশিক মেঘলা", "মেঘ ও রোদ", "আবহাওয়া", "আবহাওয়ার পূর্বাভাস", "রোদ", "মেঘ"],
+    "description": "A sun peeking out from behind a cloud; use for partly cloudy weather and forecasts."
+  },
+  "fuel": {
+    "tags": ["petrol", "gas station", "gasoline", "diesel", "petrol pump", "refuel", "filling station", "fuel level", "cng"],
+    "keywordsBn": ["জ্বালানি", "পেট্রোল", "পেট্রোল পাম্প", "ডিজেল", "গ্যাস স্টেশন", "তেল"],
+    "description": "A fuel pump with a display and hose; use for petrol stations, refuelling and fuel levels."
+  },
+  "hotel": {
+    "tags": ["accommodation", "lodging", "booking", "stay", "resort", "motel", "guest house", "reservation", "overnight", "inn"],
+    "keywordsBn": ["হোটেল", "আবাসন", "থাকার জায়গা", "রিসোর্ট", "বুকিং", "গেস্ট হাউস"],
+    "description": "A hotel building with a sign; use for accommodation, lodging and room bookings."
+  },
+  "luggage": {
+    "tags": ["suitcase", "baggage", "trolley bag", "checked bag", "packing", "travel bag", "trip", "holiday", "airport", "cabin bag"],
+    "keywordsBn": ["লাগেজ", "স্যুটকেস", "মালপত্র", "ভ্রমণ", "ট্রলি ব্যাগ", "যাত্রা"],
+    "description": "A wheeled suitcase with a pull handle; use for baggage, packing and travel."
+  },
+  "mountain": {
+    "tags": ["peak", "hill", "hiking", "summit", "climbing", "landscape", "alpine", "adventure", "scenery", "highland"],
+    "keywordsBn": ["পাহাড়", "পর্বত", "চূড়া", "পাহাড়ি এলাকা", "ট্রেকিং", "প্রকৃতি"],
+    "description": "Two mountain peaks against the horizon; use for hiking, landscapes, outdoor trips and summits."
+  },
+  "mountain-snow": {
+    "tags": ["snowcap", "snowy peak", "winter", "alpine", "glacier", "ski resort", "himalaya", "cold region", "high altitude", "frozen"],
+    "keywordsBn": ["তুষারঢাকা পাহাড়", "বরফ", "তুষার", "হিমালয়", "শীত", "পর্বতচূড়া"],
+    "description": "A mountain peak with a snow cap; use for winter trips, high altitude, ski areas and cold regions."
+  },
+  "passport": {
+    "tags": ["travel document", "visa", "immigration", "border", "identity document", "entry stamp", "citizenship", "international", "customs"],
+    "keywordsBn": ["পাসপোর্ট", "ভিসা", "বিদেশ ভ্রমণ", "ইমিগ্রেশন", "সীমান্ত", "ভ্রমণ দলিল"],
+    "description": "A passport booklet with an emblem on its cover; use for travel documents, visas and border checks."
+  },
+  "plane-landing": {
+    "tags": ["arrival", "arrivals", "land", "touch down", "descend", "runway", "flight arrival", "airline", "airport", "aviation"],
+    "keywordsBn": ["বিমান অবতরণ", "অবতরণ", "আগমন", "বিমানবন্দর", "ফ্লাইট", "বিমান"],
+    "description": "An aeroplane descending toward a runway; use for arrivals, landing times and flight arrival status."
+  },
+  "plane-takeoff": {
+    "tags": ["departure", "departures", "take off", "depart", "flight", "fly out", "outbound flight", "airline", "airport", "aviation"],
+    "keywordsBn": ["বিমান উড্ডয়ন", "উড্ডয়ন", "প্রস্থান", "ফ্লাইট", "বিমানবন্দর", "বিমান"],
+    "description": "An aeroplane climbing away from a runway; use for departures, flights and take-off times."
+  },
+  "ship-wheel": {
+    "tags": ["helm", "steering wheel", "nautical", "sailing", "captain", "boat", "navigation", "cruise", "marine", "ferry"],
+    "keywordsBn": ["জাহাজের হাল", "হাল", "নৌযান", "নাবিক", "নৌচালনা", "নৌকা"],
+    "description": "A ship's helm with spokes around a hub; use for sailing, nautical themes, steering and navigation."
+  },
+  "tent": {
+    "tags": ["camping", "campsite", "camp", "outdoors", "shelter", "wilderness", "glamping", "scouts", "bushcraft"],
+    "keywordsBn": ["তাঁবু", "ক্যাম্পিং", "ক্যাম্প", "শিবির", "তাঁবুতে থাকা", "অ্যাডভেঞ্চার"],
+    "description": "A pitched tent with an open door flap; use for camping, campsites and outdoor stays."
+  },
+  "tent-tree": {
+    "tags": ["forest camp", "camping trip", "campground", "woods", "pine tree", "national park", "outdoor stay", "wilderness camp", "nature trip"],
+    "keywordsBn": ["বনে ক্যাম্পিং", "ক্যাম্পিং", "ক্যাম্পসাইট", "জঙ্গল", "বন", "তাঁবু ও গাছ"],
+    "description": "A tent beside a pine tree; use for forest campsites, camping trips and national parks."
+  },
+  "ticket-check": {
+    "tags": ["validated ticket", "booking confirmed", "valid ticket", "verified entry", "boarding pass", "admission", "reservation", "check in", "redeemed"],
+    "keywordsBn": ["টিকিট যাচাই", "টিকিট নিশ্চিত", "বুকিং নিশ্চিত", "বৈধ টিকিট", "টিকিট", "প্রবেশ অনুমোদিত"],
+    "description": "A ticket stub with a check mark; use for confirmed bookings, validated tickets and verified entry."
+  },
+  "train-front": {
+    "tags": ["railway", "rail", "metro", "locomotive", "commuter", "station", "subway", "intercity", "public transport", "transit"],
+    "keywordsBn": ["ট্রেন", "রেল", "রেলগাড়ি", "মেট্রোরেল", "রেলস্টেশন", "যাত্রী"],
+    "description": "The front of a train with two headlights; use for railways, metro, commuting and rail bookings."
+  },
+  "tree-palm": {
+    "tags": ["palm tree", "beach", "tropical", "island", "coconut", "holiday", "vacation", "seaside", "resort"],
+    "keywordsBn": ["নারকেল গাছ", "খেজুর গাছ", "সমুদ্র সৈকত", "ছুটি", "দ্বীপ", "পর্যটন"],
+    "description": "A palm tree with arched fronds; use for beaches, tropical holidays, islands and resorts."
+  }
+}
