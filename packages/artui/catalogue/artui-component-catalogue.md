@@ -464,6 +464,17 @@ Chart animations must be data-faithful. Animation must not change values, hide o
 - `MapEmbed`, `ContactDetails`, `OfficeLocations`.
 - `Disclosure`, `Accordion`, `FAQAccordion`, `CollapsibleSection`.
 
+### 11.1 Marketing motion (v1.1)
+
+Used with restraint on marketing pages. Each has a rest state, an interruption rule and a reduced-motion fallback; `Marquee` is the only loop.
+
+- `ScrollReveal` — one-time entrance on intersection; content is visible in the server render; static under reduced motion.
+- `NumberTicker` — counts once, on view, to the real `value` it is given; renders nothing without one; static under reduced motion.
+- `TextReveal` — word-by-word entrance, split on whitespace only (never inside a Bengali word); plain text at rest.
+- `Marquee` — looping strip that pauses on hover, on focus and with a Pause button; a static wrapping list under reduced motion.
+- `SpotlightCard` — card with a pointer-follow tint for mouse and pen; static on touch and under reduced motion.
+- `StickyStorySection` — scroll-linked steps with a sticky media stage on wide screens; the ordered list is the fallback.
+
 ---
 
 ## 12. Media, gallery, and creative controls
@@ -478,6 +489,10 @@ Chart animations must be data-faithful. Animation must not change values, hide o
 - `CaptionsControl`, `FullscreenControl`, `PictureInPictureControl`.
 - `MediaUploadPreview`, `Cropper`, `ImageEditorToolbar`.
 - `BeforeAfterSlider`, `CompareViewer`, `PanoramaViewer`.
+
+### 12.1 Illustration (v1.1)
+
+- `ScenePlaceholder` — twelve original scene illustrations (still-life, workspace, city, campus, clinic, food, travel, abstract, nature, devices, people, bd-river) drawn in theme tokens, so they recolour with every palette and both modes.
 
 ---
 
