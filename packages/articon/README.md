@@ -87,6 +87,15 @@ icon.play();
 defineArticonElement(loadIcon); // enables <articon-icon name="bell" variant="duotone" animate="hover">
 ```
 
+No bundler? One script tag registers the element and loads each icon on demand:
+
+```html
+<script type="module" src="https://cdn.jsdelivr.net/npm/@tarunno/articon@1/dist/element.js"></script>
+<articon-icon name="bell" variant="outline" animate="hover"></articon-icon>
+```
+
+With a bundler, `import '@tarunno/articon/element'` does the same. In Vue, register it once with `import '@tarunno/articon/element'` and tell Vue's compiler that `articon-icon` is a custom element (`compilerOptions.isCustomElement: (tag) => tag === 'articon-icon'`).
+
 Static files are under `@tarunno/articon/svg/<variant>/<name>.svg` (2,985 files). They use `currentColor` and need no JavaScript. <!-- Phase 5: update the file count. -->
 
 ## Search
