@@ -1,0 +1,87 @@
+{
+  "armchair": {
+    "tags": ["lounge chair", "seat", "furniture", "living room", "recliner", "home decor", "interior", "reading chair", "upholstery"],
+    "keywordsBn": ["আরামকেদারা", "চেয়ার", "আর্মচেয়ার", "সোফা চেয়ার", "আসবাব", "বসার ঘর"],
+    "description": "A cushioned armchair with armrests; use for furniture, lounge areas, living rooms and interiors."
+  },
+  "bath": {
+    "tags": ["bathtub", "bathroom", "tub", "soak", "washroom", "spa", "plumbing", "hot water", "amenity"],
+    "keywordsBn": ["বাথটাব", "স্নান", "বাথরুম", "গোসল", "গোসলখানা", "স্নানঘর"],
+    "description": "A bathtub with a tap; use for bathrooms, bathing, spa amenities and property features."
+  },
+  "bed-double": {
+    "tags": ["double bed", "master bedroom", "two guests", "queen bed", "couple", "hotel room", "sleeping", "bedrooms", "guest room"],
+    "keywordsBn": ["ডাবল বেড", "শোবার ঘর", "বিছানা", "দুই জনের বিছানা", "বেডরুম", "মাস্টার বেডরুম"],
+    "description": "A double bed with two pillows; use for bedrooms, hotel rooms, listings and room capacity."
+  },
+  "building-complex": {
+    "tags": ["apartments", "twin towers", "residential complex", "condominium", "housing estate", "business park", "flats", "office park"],
+    "keywordsBn": ["অ্যাপার্টমেন্ট", "ফ্ল্যাট", "আবাসিক ভবন", "বহুতল ভবন", "আবাসন প্রকল্প"],
+    "description": "Two adjoining buildings of different heights with windows; use for apartments, complexes and office parks."
+  },
+  "car-front": {
+    "tags": ["garage", "parking spot", "driveway", "carport", "auto", "front view", "valet", "vehicle access"],
+    "keywordsBn": ["গ্যারেজ", "পার্কিং", "গাড়ি রাখার জায়গা", "গাড়ি", "কার পার্কিং"],
+    "description": "The front of a car with headlights and wheels; use for garages, parking spaces and vehicle access."
+  },
+  "door-closed": {
+    "tags": ["entrance", "front door", "private room", "entry", "locked room", "apartment unit", "exit", "room access"],
+    "keywordsBn": ["দরজা", "বন্ধ দরজা", "প্রবেশদ্বার", "সদর দরজা", "দরজা বন্ধ", "প্রবেশপথ"],
+    "description": "A closed door in its frame with a handle; use for entrances, private rooms, exits and unit access."
+  },
+  "door-open": {
+    "tags": ["open house", "welcome", "doorway", "entrance open", "access granted", "vacant", "enter", "viewing", "move in"],
+    "keywordsBn": ["খোলা দরজা", "দরজা খোলা", "স্বাগতম", "প্রবেশ", "ওপেন হাউস", "ভিতরে আসুন"],
+    "description": "An open door in its frame; use for welcome, open houses, property viewings and access."
+  },
+  "fence": {
+    "tags": ["boundary", "property line", "garden fence", "picket fence", "yard", "perimeter", "enclosure", "barrier", "land plot"],
+    "keywordsBn": ["বেড়া", "সীমানা", "বাগানের বেড়া", "জমির সীমানা", "ঘেরা এলাকা"],
+    "description": "A row of fence pickets; use for property boundaries, gardens, yards and enclosed land."
+  },
+  "hammer": {
+    "tags": ["construction", "renovation", "repair", "carpentry", "diy", "build", "auction", "handyman", "tool"],
+    "keywordsBn": ["হাতুড়ি", "নির্মাণ", "মেরামত", "সংস্কার", "কাঠমিস্ত্রি", "নীলাম"],
+    "description": "A hammer with a flat head and handle; use for construction, repairs, renovation and DIY tasks."
+  },
+  "house": {
+    "tags": ["residence", "dwelling", "property", "real estate", "main page", "homepage", "household", "cottage", "start page"],
+    "keywordsBn": ["বাড়ি", "ঘর", "হোম", "বাসা", "আবাস", "মূল পাতা"],
+    "description": "A house with a pitched roof and a door; use for homepage links, residences, property and household topics."
+  },
+  "houses": {
+    "tags": ["neighborhood", "housing", "real estate listings", "community", "suburb", "village", "residential area", "properties", "townhouses"],
+    "keywordsBn": ["পাড়া", "আবাসিক এলাকা", "বাড়িঘর", "মহল্লা", "গ্রাম", "বসতি"],
+    "description": "Two houses side by side; use for neighborhoods, housing estates, communities and residential listings."
+  },
+  "lamp": {
+    "tags": ["desk lamp", "lighting", "floor lamp", "reading light", "interior decor", "bedside", "home lighting", "table lamp", "illumination"],
+    "keywordsBn": ["বাতি", "ল্যাম্প", "টেবিল ল্যাম্প", "আলো", "বিছানার পাশের বাতি", "ঘরের আলো"],
+    "description": "A table lamp with a shade on a stem and base; use for lighting, home decor and furniture."
+  },
+  "ruler": {
+    "tags": ["measure", "dimensions", "floor plan", "size", "square footage", "length", "scale", "measurement", "layout"],
+    "keywordsBn": ["স্কেল", "রুলার", "মাপ", "পরিমাপ", "মাপজোখ", "দৈর্ঘ্য"],
+    "description": "A ruler with tick marks along one edge; use for measurements, dimensions, floor plans and sizing."
+  },
+  "shower-head": {
+    "tags": ["shower", "washroom", "water spray", "wash", "plumbing", "bathing", "rainfall shower", "wet room", "hot water", "amenities"],
+    "keywordsBn": ["শাওয়ার", "গোসলখানা", "স্নানঘর", "ওয়াশরুম", "ঝরনা", "বাথরুম"],
+    "description": "A shower head with water droplets below it; use for bathrooms, washrooms, plumbing and amenities."
+  },
+  "sofa": {
+    "tags": ["couch", "living room", "lounge", "settee", "seating", "furniture store", "interior design", "family room", "loveseat"],
+    "keywordsBn": ["সোফা", "কাউচ", "বসার ঘর", "আসবাব", "ড্রয়িং রুম", "বৈঠকখানা"],
+    "description": "A sofa with armrests and cushions; use for living rooms, furniture, lounges and interior design."
+  },
+  "square-letter-p": {
+    "tags": ["parking lot", "car park", "parking sign", "parking space", "park here", "valet", "vehicle bay", "parking available"],
+    "keywordsBn": ["পার্কিং", "গাড়ি পার্কিং", "পার্কিং এলাকা", "গাড়ি রাখার জায়গা", "পার্কিং লট"],
+    "description": "A square sign with the letter P; use for parking areas, car parks and parking availability."
+  },
+  "trees": {
+    "tags": ["forest", "woods", "park", "garden", "greenery", "landscaping", "nature", "orchard", "green space"],
+    "keywordsBn": ["গাছ", "গাছপালা", "বন", "বাগান", "সবুজ", "পার্ক"],
+    "description": "Two trees of different sizes; use for gardens, parks, greenery and landscaping near a property."
+  }
+}

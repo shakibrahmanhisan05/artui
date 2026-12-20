@@ -213,9 +213,9 @@
         <div class="chips">${m.categories.map((c) => `<span class="chip">${esc(catTitle[c].replace(/ —.*$/, ''))}</span>`).join('')}</div>
         ${m.aliases.length ? `<p class="note">Also available as: ${m.aliases.map((a) => `<code>${esc(a)}</code>`).join(', ')}</p>` : ''}
         <h3>Use it</h3>
-        ${snippet(`import { ${comp} } from 'articon/react';\n\n<button aria-label="${esc(m.displayName)}">\n  <${comp} animate="hover" />\n</button>`)}
+        ${snippet(`import { ${comp} } from '@tarunno/articon/react';\n\n<button aria-label="${esc(m.displayName)}">\n  <${comp} animate="hover" />\n</button>`)}
         ${snippet(`<articon-icon name="${d.name}" variant="${state.variant}"></articon-icon>`)}
-        ${snippet(`import ${d.name.replace(/-./g, (x) => x[1].toUpperCase())} from 'articon/svg/${state.variant}/${d.name}.svg';`)}
+        ${snippet(`import ${d.name.replace(/-./g, (x) => x[1].toUpperCase())} from '@tarunno/articon/svg/${state.variant}/${d.name}.svg';`)}
       </div>`;
     insp.hidden = false;
     insp.setAttribute('aria-labelledby', 'inspTitle');

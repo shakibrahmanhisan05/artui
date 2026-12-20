@@ -140,7 +140,6 @@ export interface AuthorSpec {
   trigger?: 'hover' | 'click';
   still?: string;
   family?: string;
-  tags?: string[];
 }
 export interface Authored extends AuthorSpec {
   name: string;

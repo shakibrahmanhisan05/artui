@@ -1,0 +1,212 @@
+{
+  "bell": {
+    "tags": ["notification", "alert", "reminder", "alarm", "announcement", "subscribe", "ding", "updates"],
+    "keywordsBn": ["ঘণ্টা", "নোটিফিকেশন", "বিজ্ঞপ্তি", "সতর্কতা", "অ্যালার্ট"],
+    "description": "A bell with a swinging clapper; use for notifications, alerts and reminders."
+  },
+  "bell-check": {
+    "tags": ["notifications enabled", "reminder set", "subscription confirmed", "alert acknowledged", "all caught up", "alert confirmed", "notification saved"],
+    "keywordsBn": ["নোটিফিকেশন চালু", "বিজ্ঞপ্তি নিশ্চিত", "রিমাইন্ডার সেট", "সাবস্ক্রাইব সফল", "অ্যালার্ট নিশ্চিত"],
+    "description": "A bell with a check mark; use for enabled notifications, set reminders and confirmed subscriptions."
+  },
+  "bell-dot": {
+    "tags": ["unread notification", "new notification", "pending alert", "notification badge", "new activity", "unseen updates", "red dot", "unread count"],
+    "keywordsBn": ["নতুন নোটিফিকেশন", "অপঠিত বিজ্ঞপ্তি", "নতুন বার্তা", "বিজ্ঞপ্তি ব্যাজ", "নতুন আপডেট"],
+    "description": "A bell with a small dot at its top corner; use for unread or new notifications."
+  },
+  "bell-minus": {
+    "tags": ["remove reminder", "unsubscribe", "remove alert", "delete notification", "fewer notifications", "cancel reminder", "reduce alerts"],
+    "keywordsBn": ["রিমাইন্ডার সরান", "আনসাবস্ক্রাইব", "বিজ্ঞপ্তি বাদ", "অ্যালার্ট মুছুন", "নোটিফিকেশন কমান"],
+    "description": "A bell with a minus sign; use for removing reminders, alerts or notification subscriptions."
+  },
+  "bell-off": {
+    "tags": ["mute", "silence", "do not disturb", "notifications off", "disable alerts", "snooze", "quiet mode", "silent"],
+    "keywordsBn": ["নীরব", "নোটিফিকেশন বন্ধ", "মিউট", "বিজ্ঞপ্তি বন্ধ", "বিরক্ত করবেন না"],
+    "description": "A bell crossed by a diagonal slash; use for muted notifications and disabled alerts."
+  },
+  "bell-plus": {
+    "tags": ["add reminder", "new alert", "set alarm", "create notification", "follow updates", "enable alert", "add notification", "subscribe to alerts"],
+    "keywordsBn": ["রিমাইন্ডার যোগ", "নতুন অ্যালার্ট", "সাবস্ক্রাইব", "নোটিফিকেশন যোগ", "অ্যালার্ম সেট"],
+    "description": "A bell with a plus sign; use for adding reminders, alerts or notification subscriptions."
+  },
+  "bell-ring": {
+    "tags": ["ringing", "incoming alert", "attention", "active alert", "notify me", "urgent notification", "call to action", "new alert"],
+    "keywordsBn": ["বাজছে", "ঘণ্টা বাজানো", "নতুন নোটিফিকেশন", "সতর্কবার্তা", "জরুরি বিজ্ঞপ্তি"],
+    "description": "A bell with ring lines on both sides; use for ringing alerts and attention-grabbing notifications."
+  },
+  "globe": {
+    "tags": ["world", "internet", "website", "language", "international", "worldwide", "web", "planet earth", "region"],
+    "keywordsBn": ["বিশ্ব", "পৃথিবী", "ইন্টারনেট", "ওয়েবসাইট", "গ্লোব", "আন্তর্জাতিক", "ভাষা"],
+    "description": "A globe with meridian and latitude lines; use for the web, internet, language and international settings."
+  },
+  "headphones": {
+    "tags": ["audio", "music", "listening", "podcast", "earphones", "sound", "headband", "music player"],
+    "keywordsBn": ["হেডফোন", "গান শোনা", "শব্দ", "অডিও", "পডকাস্ট", "ইয়ারফোন"],
+    "description": "Over-ear headphones with a headband; use for audio, music, podcasts and listening."
+  },
+  "headset": {
+    "tags": ["customer support", "call center", "help desk", "voice chat", "support agent", "gaming chat", "boom microphone", "telemarketing"],
+    "keywordsBn": ["হেডসেট", "গ্রাহক সেবা", "কল সেন্টার", "সহায়তা", "সাপোর্ট", "ভয়েস চ্যাট"],
+    "description": "A headset with a boom microphone; use for customer support, call centers and voice chat."
+  },
+  "inbox": {
+    "tags": ["incoming", "received messages", "mailbox", "in tray", "email inbox", "message tray", "task queue", "unread items"],
+    "keywordsBn": ["ইনবক্স", "প্রাপ্ত বার্তা", "আগত মেইল", "বার্তা বাক্স", "ডাকবাক্স"],
+    "description": "An open tray with a shallow slot; use for inboxes, incoming messages and received items."
+  },
+  "mail": {
+    "tags": ["email", "envelope", "message", "letter", "post", "newsletter", "contact us", "correspondence"],
+    "keywordsBn": ["ইমেইল", "ডাক", "চিঠি", "মেইল", "খাম", "বার্তা"],
+    "description": "A closed envelope with a V-shaped flap; use for email, messages and contact forms."
+  },
+  "mail-check": {
+    "tags": ["email verified", "email delivered", "confirmed email", "read receipt", "subscription confirmed", "email accepted", "message delivered", "email sent"],
+    "keywordsBn": ["ইমেইল যাচাই", "ইমেইল পাঠানো হয়েছে", "পৌঁছেছে", "নিশ্চিত ইমেইল", "ডেলিভারি সফল"],
+    "description": "An envelope with a check mark; use for verified, delivered or confirmed emails."
+  },
+  "mail-exclamation-point": {
+    "tags": ["email error", "spam", "important email", "undeliverable", "bounce", "email alert", "junk", "failed delivery"],
+    "keywordsBn": ["ইমেইল সমস্যা", "স্প্যাম", "জরুরি ইমেইল", "সতর্কতা", "ডেলিভারি ব্যর্থ"],
+    "description": "An envelope with an exclamation mark; use for email errors, spam and important messages."
+  },
+  "mail-open": {
+    "tags": ["read email", "opened message", "letter inside", "invitation", "welcome email", "newsletter preview", "message opened", "read"],
+    "keywordsBn": ["খোলা চিঠি", "পড়া ইমেইল", "খোলা মেইল", "আমন্ত্রণপত্র", "বার্তা খোলা"],
+    "description": "An open envelope with a letter rising from it; use for read emails, invitations and opened messages."
+  },
+  "mail-plus": {
+    "tags": ["new email", "compose", "write email", "add email address", "subscribe newsletter", "create message", "add mailbox"],
+    "keywordsBn": ["নতুন ইমেইল", "ইমেইল লিখুন", "ইমেইল যোগ", "নতুন বার্তা", "নিউজলেটার সাবস্ক্রাইব"],
+    "description": "An envelope with a plus sign; use for composing new emails and adding email addresses."
+  },
+  "mail-question-mark": {
+    "tags": ["unknown sender", "email inquiry", "email help", "unverified email", "email support", "mystery message", "check email", "email query"],
+    "keywordsBn": ["অজানা প্রেরক", "ইমেইল প্রশ্ন", "ইমেইল সহায়তা", "অযাচাইকৃত ইমেইল", "জিজ্ঞাসা"],
+    "description": "An envelope with a question mark; use for unknown senders, email inquiries and email help."
+  },
+  "mail-x": {
+    "tags": ["delete email", "invalid email address", "email rejected", "remove message", "unsubscribed", "close message", "undelivered", "email failed"],
+    "keywordsBn": ["ইমেইল মুছুন", "অবৈধ ইমেইল", "ইমেইল বাতিল", "বার্তা মুছুন", "ব্যর্থ ইমেইল"],
+    "description": "An envelope with an x mark; use for deleted, rejected or invalid emails."
+  },
+  "megaphone": {
+    "tags": ["announcement", "broadcast", "marketing", "campaign", "promote", "loudspeaker", "advertise", "bullhorn"],
+    "keywordsBn": ["মাইক", "ঘোষণা", "প্রচার", "মেগাফোন", "বিজ্ঞাপন", "প্রচারাভিযান"],
+    "description": "A cone-shaped megaphone with sound lines; use for announcements, promotion and campaigns."
+  },
+  "message-circle": {
+    "tags": ["chat", "comment", "conversation", "talk", "speech bubble", "chat bubble", "discussion", "feedback"],
+    "keywordsBn": ["চ্যাট", "মন্তব্য", "বার্তা", "কথোপকথন", "আলোচনা", "মেসেজ"],
+    "description": "A round speech bubble with a small tail; use for chat, comments and conversations."
+  },
+  "message-circle-heart": {
+    "tags": ["love message", "favorite comment", "kind words", "compliment", "appreciation", "supportive message", "romantic chat", "liked chat"],
+    "keywordsBn": ["ভালোবাসার বার্তা", "প্রিয় মন্তব্য", "শুভেচ্ছা", "প্রশংসা", "মেসেজে হার্ট"],
+    "description": "A round speech bubble containing a heart; use for love messages, compliments and appreciation."
+  },
+  "message-square": {
+    "tags": ["text message", "comment", "note", "feedback", "chat box", "post comment", "remark", "dialog"],
+    "keywordsBn": ["মেসেজ", "চ্যাট", "মন্তব্য", "বার্তা", "ফিডব্যাক", "টেক্সট"],
+    "description": "A rounded-square speech bubble; use for messages, comments and feedback."
+  },
+  "message-square-exclamation-point": {
+    "tags": ["important message", "chat alert", "report issue", "message error", "flagged comment", "urgent message", "abuse report", "feedback issue"],
+    "keywordsBn": ["গুরুত্বপূর্ণ বার্তা", "চ্যাট সতর্কতা", "সমস্যা জানান", "জরুরি মেসেজ", "রিপোর্ট"],
+    "description": "A speech bubble with an exclamation mark; use for important messages, chat alerts and issue reports."
+  },
+  "message-square-plus": {
+    "tags": ["new message", "start chat", "add comment", "compose message", "new conversation", "create thread", "write comment", "leave feedback"],
+    "keywordsBn": ["নতুন বার্তা", "নতুন চ্যাট", "মন্তব্য যোগ", "কথোপকথন শুরু", "মেসেজ লিখুন"],
+    "description": "A speech bubble with a plus sign; use for starting chats, new messages and adding comments."
+  },
+  "message-square-reply": {
+    "tags": ["reply", "respond", "answer comment", "reply to message", "quote reply", "respond to chat", "answer", "return message"],
+    "keywordsBn": ["উত্তর দিন", "জবাব", "রিপ্লাই", "মন্তব্যের উত্তর", "প্রত্যুত্তর"],
+    "description": "A speech bubble with a curved back arrow; use for replying to messages and comments."
+  },
+  "message-square-share": {
+    "tags": ["forward message", "share chat", "send comment", "pass along", "forward", "share conversation", "share feedback", "export message"],
+    "keywordsBn": ["বার্তা ফরওয়ার্ড", "শেয়ার", "মেসেজ পাঠান", "ফরওয়ার্ড", "চ্যাট শেয়ার"],
+    "description": "A speech bubble with a forward arrow; use for forwarding and sharing messages."
+  },
+  "message-square-text": {
+    "tags": ["text message", "long comment", "message content", "written feedback", "chat transcript", "post body", "review text", "note text"],
+    "keywordsBn": ["লিখিত বার্তা", "বার্তার লেখা", "টেক্সট মেসেজ", "মন্তব্যের লেখা", "চ্যাট ইতিহাস"],
+    "description": "A speech bubble containing lines of text; use for written messages, comments and chat content."
+  },
+  "messages-circle": {
+    "tags": ["conversations", "group chat", "chat threads", "replies", "discussion", "dialogue", "back and forth", "multiple chats"],
+    "keywordsBn": ["কথোপকথন", "গ্রুপ চ্যাট", "আলোচনা", "চ্যাট", "বার্তাসমূহ"],
+    "description": "Two overlapping round speech bubbles; use for conversations, group chats and replies."
+  },
+  "messages-square": {
+    "tags": ["forum", "discussion board", "comment thread", "community chat", "message list", "conversation", "replies", "support threads"],
+    "keywordsBn": ["ফোরাম", "আলোচনা", "মন্তব্য থ্রেড", "মেসেজ তালিকা", "কথোপকথন", "কমিউনিটি চ্যাট"],
+    "description": "Two overlapping square speech bubbles; use for forums, discussions and message threads."
+  },
+  "mic": {
+    "tags": ["microphone", "record voice", "voice input", "speak", "audio recording", "dictation", "voice message", "voice search"],
+    "keywordsBn": ["মাইক্রোফোন", "মাইক", "ভয়েস", "রেকর্ড", "কথা বলুন", "ভয়েস রেকর্ডিং"],
+    "description": "A microphone capsule on a stand; use for voice input, recording and audio."
+  },
+  "mic-off": {
+    "tags": ["muted", "mute microphone", "microphone off", "silence mic", "voice off", "stop recording", "no audio input", "disable mic"],
+    "keywordsBn": ["মিউট", "মাইক বন্ধ", "মাইক্রোফোন বন্ধ", "নীরব", "কণ্ঠ বন্ধ"],
+    "description": "A microphone crossed by a slash; use for a muted microphone or disabled voice input."
+  },
+  "phone": {
+    "tags": ["call", "telephone", "handset", "contact number", "dial", "ring", "hotline", "helpline"],
+    "keywordsBn": ["ফোন", "টেলিফোন", "কল", "মোবাইল নম্বর", "ফোন নম্বর", "হটলাইন"],
+    "description": "A telephone handset; use for calls, phone numbers and contact details."
+  },
+  "phone-call": {
+    "tags": ["active call", "ongoing call", "calling", "voice call", "dial out", "in call", "phone signal", "make call"],
+    "keywordsBn": ["ফোন কল", "কল চলছে", "ফোন করা", "ভয়েস কল", "কল করুন"],
+    "description": "A telephone handset with sound waves beside it; use for active calls and voice calling."
+  },
+  "phone-incoming": {
+    "tags": ["incoming call", "answer call", "receive call", "inbound call", "call received", "accept call", "call in", "ringing"],
+    "keywordsBn": ["ইনকামিং কল", "আগত কল", "কল আসছে", "কল রিসিভ", "ফোন ধরুন"],
+    "description": "A telephone handset with an arrow pointing toward it; use for incoming and received calls."
+  },
+  "phone-missed": {
+    "tags": ["missed call", "unanswered", "no answer", "call back", "lost call", "call not picked", "unanswered call", "call failed"],
+    "keywordsBn": ["মিসড কল", "মিস কল", "কল মিস", "ফোন ধরা হয়নি", "উত্তর নেই"],
+    "description": "A telephone handset with an x mark and arrow; use for missed and unanswered calls."
+  },
+  "phone-off": {
+    "tags": ["hang up", "end call", "call ended", "disconnected", "phone disabled", "no calls", "do not call", "call blocked"],
+    "keywordsBn": ["কল শেষ", "ফোন বন্ধ", "কল কাটুন", "সংযোগ বিচ্ছিন্ন", "কল ব্লক"],
+    "description": "A telephone handset crossed by a slash; use for ended calls, hang up and disabled phone."
+  },
+  "phone-outgoing": {
+    "tags": ["outgoing call", "dialing", "calling out", "outbound call", "call placed", "call out", "dial", "make a call"],
+    "keywordsBn": ["আউটগোয়িং কল", "বহির্গামী কল", "ফোন করা", "কল করা হচ্ছে", "ডায়াল"],
+    "description": "A telephone handset with an arrow pointing away from it; use for outgoing and dialed calls."
+  },
+  "radio": {
+    "tags": ["broadcast", "transmit", "live", "signal", "wireless", "antenna", "stream", "airwaves"],
+    "keywordsBn": ["বেতার", "সম্প্রচার", "রেডিও", "সিগন্যাল", "লাইভ", "তরঙ্গ"],
+    "description": "A central point with radiating wave arcs on both sides; use for broadcasting, live signals and radio."
+  },
+  "rss": {
+    "tags": ["feed", "subscribe", "blog feed", "syndication", "atom", "news feed", "updates", "podcast feed"],
+    "keywordsBn": ["আরএসএস", "ফিড", "সাবস্ক্রাইব", "নিউজ ফিড", "ব্লগ ফিড"],
+    "description": "A dot with two quarter-circle arcs; use for feeds, subscriptions and syndicated content."
+  },
+  "send-horizontal": {
+    "tags": ["send message", "paper plane", "submit", "post", "deliver", "share", "dispatch", "send reply"],
+    "keywordsBn": ["পাঠান", "সেন্ড", "বার্তা পাঠান", "জমা দিন", "কাগজের বিমান", "প্রেরণ"],
+    "description": "A paper plane pointing right; use for sending messages, submitting and posting."
+  },
+  "video": {
+    "tags": ["video chat", "meeting", "record", "film", "webcam", "conference", "stream", "clip"],
+    "keywordsBn": ["ভিডিও", "ভিডিও কল", "মিটিং", "ক্যামেরা", "রেকর্ডিং", "ভিডিও চ্যাট"],
+    "description": "A video camera body with a side lens; use for video calls, meetings and recordings."
+  },
+  "video-off": {
+    "tags": ["camera off", "stop video", "disable camera", "hide video", "video muted", "no camera", "turn off camera", "stop recording"],
+    "keywordsBn": ["ভিডিও বন্ধ", "ক্যামেরা বন্ধ", "ভিডিও নিষ্ক্রিয়", "ক্যামেরা অফ", "রেকর্ডিং বন্ধ"],
+    "description": "A video camera crossed by a slash; use for turned-off video, hidden camera and stopped streams."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "arrow-left-right": {
+    "tags": ["exchange", "swap", "transfer", "convert", "currency exchange", "bidirectional", "trade", "sync"],
+    "keywordsBn": ["বিনিময়", "লেনদেন", "স্থানান্তর", "আদান প্রদান", "টাকা পাঠানো", "রূপান্তর"],
+    "description": "Two horizontal arrows pointing opposite ways; use for exchange, swaps, transfers and two-way flows."
+  },
+  "file-spreadsheet": {
+    "tags": ["spreadsheet", "table data", "csv", "budget sheet", "ledger", "accounting sheet", "data grid", "rows and columns"],
+    "keywordsBn": ["স্প্রেডশিট", "হিসাব তালিকা", "ছক", "সিএসভি ফাইল", "বাজেট শিট", "ডেটা টেবিল"],
+    "description": "A file page filled with a grid of rows and columns; use for spreadsheets, budgets and tabular data."
+  },
+  "scale": {
+    "tags": ["balance scale", "justice", "fairness", "law", "legal", "court", "weigh up", "compliance"],
+    "keywordsBn": ["দাঁড়িপাল্লা", "ন্যায়বিচার", "আইন", "ভারসাম্য", "বিচার", "তুলাদণ্ড"],
+    "description": "A balance scale with two hanging pans; use for justice, law, fairness and comparing weight."
+  }
+}

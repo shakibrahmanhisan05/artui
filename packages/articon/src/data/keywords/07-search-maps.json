@@ -1,0 +1,147 @@
+{
+  "building": {
+    "tags": ["office tower", "skyscraper", "company", "headquarters", "workplace", "city block", "apartment block", "high rise"],
+    "keywordsBn": ["ভবন", "অট্টালিকা", "দালান", "অফিস", "বিল্ডিং", "কোম্পানি"],
+    "description": "A tall multi-storey building with rows of windows; use for offices, companies and city locations."
+  },
+  "bus": {
+    "tags": ["public transport", "bus stop", "commute", "coach", "transit", "shuttle service", "school run", "intercity"],
+    "keywordsBn": ["বাস", "গণপরিবহন", "বাস স্টপ", "যাতায়াত", "পরিবহন"],
+    "description": "A bus seen from the side with wheels and windows; use for public transport, bus stops and commute routes."
+  },
+  "car": {
+    "tags": ["automobile", "driving", "sedan", "car hire", "ride share", "road trip", "taxi", "driving directions"],
+    "keywordsBn": ["গাড়ি", "কার", "মোটরগাড়ি", "গাড়ি ভাড়া", "যানবাহন", "ড্রাইভ"],
+    "description": "A car seen from the side; use for driving directions, car rental, ride booking and road travel."
+  },
+  "compass": {
+    "tags": ["bearing", "heading", "orientation", "north", "explore", "wayfinding", "cardinal directions", "discover"],
+    "keywordsBn": ["কম্পাস", "দিকনির্ণয়", "দিক", "উত্তর দিক", "দিকনির্দেশ", "নেভিগেশন"],
+    "description": "A round compass with a needle pointing north; use for direction, orientation and exploring a map."
+  },
+  "earth": {
+    "tags": ["world", "planet", "global", "worldwide", "international", "globe", "geography", "language selector"],
+    "keywordsBn": ["পৃথিবী", "বিশ্ব", "ভূগোলক", "বিশ্বব্যাপী", "আন্তর্জাতিক", "গ্লোব"],
+    "description": "A globe showing continents; use for the world, international reach, language and region choice."
+  },
+  "earth-lock": {
+    "tags": ["vpn", "secure network", "encrypted connection", "private browsing", "https", "secure site", "safe internet", "region lock", "geo restriction"],
+    "keywordsBn": ["ভিপিএন", "নিরাপদ নেটওয়ার্ক", "সুরক্ষিত সংযোগ", "তালা সহ পৃথিবী", "নিরাপদ ইন্টারনেট"],
+    "description": "A globe with a padlock; use for secure connections, VPN, encrypted browsing and region locks."
+  },
+  "footprints": {
+    "tags": ["footsteps", "walking", "walk", "trail", "hiking path", "track", "steps taken", "pedestrian", "barefoot"],
+    "keywordsBn": ["পায়ের ছাপ", "পদচিহ্ন", "হাঁটা", "পদক্ষেপ", "পায়ে হাঁটা"],
+    "description": "Two footprints in a walking pattern; use for walking, trails, tracking steps and pedestrian routes."
+  },
+  "locate": {
+    "tags": ["gps", "my location", "current position", "find me", "target", "crosshair", "geolocation", "nearby"],
+    "keywordsBn": ["অবস্থান", "আমার অবস্থান", "লোকেশন", "জিপিএস", "বর্তমান অবস্থান", "অবস্থান খুঁজুন"],
+    "description": "A crosshair ring with ticks pointing inward; use for finding the current location, GPS and recentring a map."
+  },
+  "locate-fixed": {
+    "tags": ["location locked", "gps fix", "position found", "fixed position", "pinned location", "located", "gps active", "location sharing on"],
+    "keywordsBn": ["অবস্থান নির্ধারিত", "স্থির অবস্থান", "জিপিএস সক্রিয়", "অবস্থান পাওয়া গেছে", "লোকেশন চালু"],
+    "description": "A crosshair ring with a solid centre dot; use for a confirmed GPS fix, a located position or location sharing on."
+  },
+  "locate-off": {
+    "tags": ["location disabled", "gps off", "location services off", "location unavailable", "stop tracking", "hide location", "no gps", "privacy"],
+    "keywordsBn": ["লোকেশন বন্ধ", "অবস্থান বন্ধ", "জিপিএস বন্ধ", "অবস্থান অনুপলব্ধ", "ট্র্যাকিং বন্ধ"],
+    "description": "A crosshair ring crossed by a slash; use for location services turned off, GPS unavailable or a hidden position."
+  },
+  "map-minus": {
+    "tags": ["remove map", "zoom out", "delete region", "remove layer", "shrink area", "subtract area"],
+    "keywordsBn": ["মানচিত্র মুছুন", "মানচিত্র বাদ", "জুম আউট", "মানচিত্র সরান", "এলাকা কমান"],
+    "description": "A folded map with a minus sign; use for removing a map, deleting a region or zooming out."
+  },
+  "map-pin-check": {
+    "tags": ["location confirmed", "verified address", "check in", "arrived", "visited place", "address valid", "delivery confirmed", "location saved"],
+    "keywordsBn": ["অবস্থান নিশ্চিত", "ঠিকানা যাচাই", "চেক ইন", "পৌঁছেছে", "সঠিক ঠিকানা"],
+    "description": "A map pin with a check mark; use for confirmed locations, verified addresses and check-ins."
+  },
+  "map-pin-house": {
+    "tags": ["home address", "residence", "delivery address", "my home", "set home", "property location", "household", "home base"],
+    "keywordsBn": ["বাড়ির ঠিকানা", "বাসার ঠিকানা", "বাড়ির অবস্থান", "আবাসস্থল", "হোম লোকেশন"],
+    "description": "A map pin containing a small house; use for a home address, residence or property location."
+  },
+  "map-pin-off": {
+    "tags": ["hide pin", "unpin", "no location set", "location hidden", "pin disabled", "address unknown", "remove marker", "location denied"],
+    "keywordsBn": ["পিন বন্ধ", "অবস্থান লুকান", "অবস্থান নেই", "ঠিকানা অজানা", "পিন সরান"],
+    "description": "A map pin crossed by a slash; use for hidden or disabled locations, missing addresses and removed markers."
+  },
+  "map-pin-plus": {
+    "tags": ["add location", "new pin", "add address", "save place", "drop pin", "add marker", "new place", "add stop"],
+    "keywordsBn": ["অবস্থান যোগ", "নতুন পিন", "ঠিকানা যোগ", "স্থান যোগ", "পিন বসান"],
+    "description": "A map pin with a plus sign; use for adding a location, dropping a new pin or saving a place."
+  },
+  "map-pin-search": {
+    "tags": ["find place", "search address", "locate address", "place lookup", "nearby shops", "find on map", "address search", "points nearby"],
+    "keywordsBn": ["স্থান খুঁজুন", "ঠিকানা অনুসন্ধান", "অবস্থান খুঁজুন", "কাছাকাছি খুঁজুন", "স্থান অনুসন্ধান"],
+    "description": "A map pin with a magnifying glass; use for searching places, looking up addresses and nearby results."
+  },
+  "map-pins": {
+    "tags": ["locations", "multiple locations", "branches", "store locator", "saved places", "points of interest", "several stops", "checkpoints"],
+    "keywordsBn": ["একাধিক অবস্থান", "শাখা", "স্থানসমূহ", "পিনসমূহ", "দর্শনীয় স্থান", "সংরক্ষিত স্থান"],
+    "description": "Two map pins at different spots; use for multiple locations, branches and lists of saved places."
+  },
+  "map-plus": {
+    "tags": ["add map", "new map", "zoom in", "create region", "add layer", "add area", "map editor", "import map"],
+    "keywordsBn": ["মানচিত্র যোগ", "নতুন মানচিত্র", "মানচিত্র যুক্ত করুন", "জুম ইন", "এলাকা যোগ"],
+    "description": "A folded map with a plus sign; use for adding a map, creating a region or adding a map layer."
+  },
+  "navigation-vertical": {
+    "tags": ["gps arrow", "heading up", "direction pointer", "north up", "driving mode", "turn by turn", "current heading", "cursor arrow"],
+    "keywordsBn": ["নেভিগেশন", "দিকনির্দেশ", "পথনির্দেশ", "জিপিএস তীর", "সামনে যান"],
+    "description": "An upward-pointing navigation arrow; use for GPS heading, turn-by-turn directions and the direction of travel."
+  },
+  "person-cycling": {
+    "tags": ["cyclist", "cycling", "bicycle", "bike ride", "bike delivery", "cycle lane", "pedal", "courier", "fitness ride"],
+    "keywordsBn": ["সাইকেল", "সাইক্লিং", "সাইকেল চালক", "বাইসাইকেল", "সাইকেল চালানো", "ডেলিভারি"],
+    "description": "A person riding a bicycle; use for cycling routes, bike lanes, bike delivery and outdoor fitness."
+  },
+  "plane": {
+    "tags": ["flight", "airplane", "airline", "air travel", "aeroplane", "fly", "airport", "boarding", "plane ticket"],
+    "keywordsBn": ["বিমান", "উড়োজাহাজ", "ফ্লাইট", "বিমান ভ্রমণ", "বিমানবন্দর", "এয়ারলাইন"],
+    "description": "An airplane in flight seen from above; use for flights, air travel and airline bookings."
+  },
+  "route-off": {
+    "tags": ["no route", "route unavailable", "directions disabled", "path blocked", "cancel route", "stop navigation", "no path found", "road closed"],
+    "keywordsBn": ["রুট বন্ধ", "পথ নেই", "রুট পাওয়া যায়নি", "নেভিগেশন বন্ধ", "রাস্তা বন্ধ"],
+    "description": "A route line between two points crossed by a slash; use for unavailable routes, closed roads and cancelled directions."
+  },
+  "search-check": {
+    "tags": ["search complete", "result found", "verified search", "match found", "search success", "found it", "valid query", "lookup done"],
+    "keywordsBn": ["অনুসন্ধান সম্পন্ন", "ফলাফল পাওয়া গেছে", "মিল পাওয়া গেছে", "যাচাই", "সঠিক ফলাফল"],
+    "description": "A magnifying glass with a check mark; use for a successful search, a verified result or a found match."
+  },
+  "search-x": {
+    "tags": ["clear search", "no results", "search failed", "not found", "cancel search", "reset query", "close search", "nothing found"],
+    "keywordsBn": ["অনুসন্ধান বাতিল", "কোনো ফলাফল নেই", "খুঁজে পাওয়া যায়নি", "সার্চ মুছুন", "অনুসন্ধান ব্যর্থ"],
+    "description": "A magnifying glass with an X; use for clearing a search, an empty result set or a failed lookup."
+  },
+  "ship": {
+    "tags": ["boat", "cruise", "ferry", "vessel", "sea voyage", "cargo ship", "maritime", "sea freight"],
+    "keywordsBn": ["জাহাজ", "সমুদ্রযাত্রা", "ফেরি", "লঞ্চ", "নৌযান", "সমুদ্রপথ"],
+    "description": "A ship on the water seen from the side; use for sea travel, ferries, cruises and cargo shipping."
+  },
+  "signpost": {
+    "tags": ["road sign", "direction sign", "wayfinding", "crossroads", "guidepost", "fingerpost", "junction", "which way"],
+    "keywordsBn": ["দিকনির্দেশক", "সাইনপোস্ট", "পথনির্দেশ", "রাস্তার চিহ্ন", "মোড়"],
+    "description": "A single signpost with one arrow board on a post; use for directions, wayfinding and road junctions."
+  },
+  "signpost-big": {
+    "tags": ["two way sign", "multiple directions", "choose a path", "fork in the road", "decision point", "direction boards", "crossroad signs", "options"],
+    "keywordsBn": ["দুই দিকের সাইনবোর্ড", "একাধিক দিক", "পথ বাছাই", "সাইনপোস্ট", "পথনির্দেশ"],
+    "description": "A signpost with two arrow boards pointing different ways; use for choosing a path, junctions and wayfinding."
+  },
+  "tram-front": {
+    "tags": ["tram", "streetcar", "light rail", "metro", "subway", "rail transit", "commuter rail", "station"],
+    "keywordsBn": ["ট্রাম", "মেট্রো", "মেট্রোরেল", "ট্রেন", "রেল", "গণপরিবহন"],
+    "description": "The front of a tram or train with windows and headlights; use for rail transit, metro lines and station stops."
+  },
+  "waypoints": {
+    "tags": ["stops along route", "route planner", "multi stop", "itinerary", "way stations", "journey legs", "trip stops", "milestones"],
+    "keywordsBn": ["রুট পরিকল্পনা", "যাত্রাপথ", "একাধিক স্টপ", "পথের ধাপ", "গন্তব্য"],
+    "description": "Linked waypoints along a winding path; use for multi-stop routes, itineraries and journey planning."
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "arrow-down": {
+    "tags": ["down arrow", "scroll down", "go down", "decrease", "lower", "descend", "below", "drop"],
+    "keywordsBn": ["নিচে", "নিচের তীর", "নিচের দিকে", "নিম্নমুখী", "তীর চিহ্ন"],
+    "description": "A downward-pointing arrow; use for scrolling down, decreasing values and moving to the next item below."
+  },
+  "arrow-down-left": {
+    "tags": ["lower left", "southwest", "diagonal arrow", "incoming", "money in", "receive", "decrease", "bottom left"],
+    "keywordsBn": ["নিচে বামে", "বাম নিচের তীর", "কোণাকুণি তীর", "তির্যক তীর"],
+    "description": "A diagonal arrow pointing to the lower left; use for incoming amounts, decreases and southwest direction."
+  },
+  "arrow-left": {
+    "tags": ["back", "previous", "go back", "left arrow", "return", "navigate back", "step back", "prior page"],
+    "keywordsBn": ["বাম", "পিছনে", "ফিরে যান", "আগের পাতা", "বাম তীর", "ব্যাক"],
+    "description": "A left-pointing arrow; use for back navigation, previous pages and returning to the prior screen."
+  },
+  "arrow-right": {
+    "tags": ["next", "forward", "continue", "go", "right arrow", "proceed", "next step", "call to action"],
+    "keywordsBn": ["ডান", "সামনে", "পরবর্তী", "এগিয়ে যান", "ডান তীর", "পরের ধাপ"],
+    "description": "A right-pointing arrow; use for next steps, forward navigation and call-to-action links."
+  },
+  "arrow-up": {
+    "tags": ["up arrow", "scroll up", "go up", "increase", "back to top", "raise", "ascend", "upward"],
+    "keywordsBn": ["উপরে", "উপরের তীর", "উপরের দিকে", "ঊর্ধ্বমুখী", "বৃদ্ধি"],
+    "description": "An upward-pointing arrow; use for scrolling up, increasing values and returning to the top of a page."
+  },
+  "arrow-up-right": {
+    "tags": ["northeast", "top right", "diagonal arrow", "growth", "trending up", "profit", "outgoing", "go to"],
+    "keywordsBn": ["উপরে ডানে", "ডান উপরের তীর", "কোণাকুণি তীর", "তির্যক তীর", "প্রবৃদ্ধি", "লাভ"],
+    "description": "A diagonal arrow pointing to the upper right; use for growth, outgoing amounts and links that lead elsewhere."
+  },
+  "badge-check": {
+    "tags": ["verified", "approved", "certified", "trusted", "verification", "authentic", "confirmed", "official account", "seal of approval"],
+    "keywordsBn": ["যাচাইকৃত", "ভেরিফাইড", "অনুমোদিত", "সত্যায়িত", "টিক চিহ্ন", "নিশ্চিত"],
+    "description": "A scalloped badge with a check mark; use for verified accounts, approvals and certified items."
+  },
+  "badge-exclamation-point": {
+    "tags": ["warning badge", "attention", "needs review", "notice", "caution", "important", "flagged", "problem"],
+    "keywordsBn": ["সতর্কতা", "সতর্কবার্তা", "বিস্ময়বোধক চিহ্ন", "গুরুত্বপূর্ণ", "মনোযোগ দিন", "সমস্যা"],
+    "description": "A scalloped badge with an exclamation mark; use for warnings, flagged items and notices needing attention."
+  },
+  "badge-info": {
+    "tags": ["information badge", "details", "notice", "about", "tooltip", "hint", "more info", "note", "help text"],
+    "keywordsBn": ["তথ্য", "বিস্তারিত", "তথ্য ব্যাজ", "বিবরণ", "নোটিশ", "জানুন"],
+    "description": "A scalloped badge with a lowercase i; use for helpful details, notes and informational labels."
+  },
+  "badge-question-mark": {
+    "tags": ["faq", "need help", "unknown", "support", "query", "ask a question", "unanswered", "clarify"],
+    "keywordsBn": ["প্রশ্ন", "প্রশ্নবোধক চিহ্ন", "সাহায্য", "সহায়তা", "জিজ্ঞাসা", "অজানা"],
+    "description": "A scalloped badge with a question mark; use for help prompts, FAQs and unknown or unconfirmed states."
+  },
+  "ban": {
+    "tags": ["prohibited", "forbidden", "not allowed", "block", "no entry", "restricted", "disabled", "denied", "blocked user"],
+    "keywordsBn": ["নিষিদ্ধ", "নিষেধ", "নিষেধাজ্ঞা", "ব্লক", "অনুমতি নেই", "বন্ধ"],
+    "description": "A circle crossed by a diagonal bar; use for prohibited actions, blocked users and unavailable options."
+  },
+  "brush": {
+    "tags": ["paint", "art tool", "stroke", "drawing", "design", "format painter", "sweep", "creative tool"],
+    "keywordsBn": ["ব্রাশ", "তুলি", "রঙ করা", "আঁকা", "শিল্প", "ডিজাইন"],
+    "description": "A broad flat brush with bristles; use for painting, art tools and applying styles or formatting."
+  },
+  "check": {
+    "tags": ["tick", "done", "success", "confirm", "accept", "correct", "checkmark", "completed", "yes"],
+    "keywordsBn": ["টিক", "টিক চিহ্ন", "সম্পন্ন", "নিশ্চিত", "সঠিক", "ঠিক আছে", "গ্রহণ"],
+    "description": "A single check mark; use for completed tasks, confirmations and selected or accepted options."
+  },
+  "check-check": {
+    "tags": ["read receipt", "delivered", "double tick", "seen", "all done", "message read", "both approved", "double checkmark"],
+    "keywordsBn": ["ডাবল টিক", "দুটি টিক", "পড়া হয়েছে", "পৌঁছেছে", "ডেলিভার্ড", "সব সম্পন্ন"],
+    "description": "Two overlapping check marks; use for read or delivered messages and for fully completed items."
+  },
+  "chevron-down": {
+    "tags": ["dropdown", "caret down", "expand", "accordion", "show more", "select", "disclosure", "open section"],
+    "keywordsBn": ["ড্রপডাউন", "নিচে", "নিচের দিকে", "প্রসারিত করুন", "আরও দেখুন", "নিম্নমুখী তীর"],
+    "description": "A downward-pointing chevron; use for dropdowns, expandable sections and accordions."
+  },
+  "chevron-left": {
+    "tags": ["previous", "back", "caret left", "pagination", "carousel", "step back", "earlier", "prior"],
+    "keywordsBn": ["বাম", "আগের", "পিছনে", "বামে", "আগের পাতা", "বাম তীর"],
+    "description": "A left-pointing chevron; use for previous items, back navigation and carousel or pagination controls."
+  },
+  "chevron-right": {
+    "tags": ["next", "caret right", "forward", "pagination", "carousel", "breadcrumb", "open details", "submenu", "list item arrow"],
+    "keywordsBn": ["ডান", "পরবর্তী", "পরের", "ডানে", "সামনে", "এগিয়ে যান"],
+    "description": "A right-pointing chevron; use for next items, breadcrumbs, submenus and list rows that open details."
+  },
+  "chevron-up": {
+    "tags": ["collapse", "caret up", "hide", "show less", "scroll up", "accordion", "close section", "fold", "up caret"],
+    "keywordsBn": ["উপরে", "গুটিয়ে নিন", "লুকান", "কম দেখুন", "উপরের দিকে", "সংকুচিত করুন"],
+    "description": "An upward-pointing chevron; use for collapsing sections, closing dropdowns and showing less."
+  },
+  "chevrons-down": {
+    "tags": ["scroll down", "double caret down", "expand all", "more below", "jump to bottom", "double down", "swipe down"],
+    "keywordsBn": ["নিচে স্ক্রল", "ডাবল তীর নিচে", "সব প্রসারিত করুন", "শেষে যান", "আরও নিচে"],
+    "description": "Two stacked downward chevrons; use for scroll-down hints, expanding everything and jumping toward the bottom."
+  },
+  "chevrons-left": {
+    "tags": ["rewind", "first page", "double caret left", "collapse sidebar", "skip back", "jump to start", "double back", "fast back"],
+    "keywordsBn": ["ডাবল তীর বামে", "প্রথম পাতা", "শুরুতে যান", "পিছনে যান", "সাইডবার বন্ধ"],
+    "description": "Two stacked left-pointing chevrons; use for jumping to the first page, rewinding and collapsing a sidebar."
+  },
+  "chevrons-right": {
+    "tags": ["fast forward", "last page", "double caret right", "skip ahead", "jump to end", "expand sidebar", "double next", "speed up"],
+    "keywordsBn": ["ডাবল তীর ডানে", "শেষ পাতা", "দ্রুত সামনে", "শেষে যান", "এগিয়ে যান", "সাইডবার খুলুন"],
+    "description": "Two stacked right-pointing chevrons; use for jumping to the last page, skipping ahead and fast-forwarding."
+  },
+  "chevrons-up": {
+    "tags": ["scroll up", "double caret up", "collapse all", "back to top", "jump to top", "more above", "swipe up", "double up"],
+    "keywordsBn": ["ডাবল তীর উপরে", "উপরে স্ক্রল", "সব গুটিয়ে নিন", "শুরুতে যান", "আরও উপরে"],
+    "description": "Two stacked upward chevrons; use for scroll-up hints, collapsing everything and jumping toward the top."
+  },
+  "circle-check": {
+    "tags": ["success", "completed", "approved", "valid", "done", "passed", "confirmed", "task complete", "ok status"],
+    "keywordsBn": ["সফল", "সম্পন্ন", "অনুমোদিত", "সঠিক", "টিক চিহ্ন", "সফলভাবে সম্পন্ন"],
+    "description": "A circle containing a check mark; use for success states, completed steps and approved or valid items."
+  },
+  "circle-check-big": {
+    "tags": ["order confirmed", "payment success", "task done", "confirmation", "validated", "all good", "resolved", "passed"],
+    "keywordsBn": ["অর্ডার নিশ্চিত", "পেমেন্ট সফল", "কাজ সম্পন্ন", "নিশ্চিতকরণ", "সফল", "যাচাই সম্পন্ন"],
+    "description": "A ring with an oversized check mark breaking through it; use for confirmations, finished tasks and successful payments."
+  },
+  "circle-exclamation-point": {
+    "tags": ["warning", "error", "alert message", "attention", "notice", "validation error", "problem", "caution", "important"],
+    "keywordsBn": ["সতর্কতা", "ত্রুটি", "ভুল", "সমস্যা", "বিস্ময়বোধক চিহ্ন", "মনোযোগ দিন"],
+    "description": "A circle with an exclamation mark; use for warnings, form errors and messages that need attention."
+  },
+  "circle-question-mark": {
+    "tags": ["help", "faq", "question", "support", "unknown", "tooltip help", "how to", "guidance", "need assistance"],
+    "keywordsBn": ["সাহায্য", "প্রশ্ন", "সহায়তা", "প্রশ্নবোধক চিহ্ন", "জিজ্ঞাসা", "সচরাচর জিজ্ঞাসিত প্রশ্ন"],
+    "description": "A circle with a question mark; use for help links, FAQs and contextual guidance."
+  },
+  "circle-x": {
+    "tags": ["error", "failed", "cancel", "close", "invalid", "rejected", "remove", "dismiss", "failure"],
+    "keywordsBn": ["ত্রুটি", "ব্যর্থ", "বাতিল", "বন্ধ করুন", "ভুল", "ক্রস চিহ্ন"],
+    "description": "A circle containing a cross; use for errors, failed actions, rejected items and dismiss controls."
+  },
+  "clipboard": {
+    "tags": ["paste", "pasteboard", "notepad", "form", "checklist", "records", "copied text", "tasks"],
+    "keywordsBn": ["ক্লিপবোর্ড", "পেস্ট", "নোটপ্যাড", "ফর্ম", "তালিকা", "কপি করা লেখা"],
+    "description": "A clipboard with a clip at the top; use for pasting, forms, checklists and saved records."
+  },
+  "clipboard-check": {
+    "tags": ["checklist done", "task complete", "approved form", "inspection", "audit passed", "attendance", "order verified", "assignment submitted"],
+    "keywordsBn": ["চেকলিস্ট সম্পন্ন", "কাজ সম্পন্ন", "অনুমোদিত ফর্ম", "পরিদর্শন", "হাজিরা", "যাচাই তালিকা"],
+    "description": "A clipboard with a check mark; use for completed checklists, approved forms and passed inspections."
+  },
+  "clipboard-copy": {
+    "tags": ["copy to clipboard", "copy text", "copy link", "duplicate", "snippet copy", "copied", "paste ready", "save to clipboard"],
+    "keywordsBn": ["কপি করুন", "ক্লিপবোর্ডে কপি", "লিংক কপি", "অনুলিপি", "কপি হয়েছে", "টেক্সট কপি"],
+    "description": "A clipboard with an arrow pointing out of it; use for copying text or links to the clipboard."
+  },
+  "clock": {
+    "tags": ["time", "hour", "recent", "opening hours", "schedule", "history", "watch", "duration"],
+    "keywordsBn": ["ঘড়ি", "সময়", "ঘণ্টা", "সময়সূচি", "সময়সীমা", "সাম্প্রতিক"],
+    "description": "A round clock face with an hour and minute hand; use for time, schedules, opening hours and recent activity."
+  },
+  "contrast": {
+    "tags": ["dark mode", "light and dark", "theme toggle", "accessibility", "brightness", "half filled circle", "display settings", "invert colors", "high contrast"],
+    "keywordsBn": ["কনট্রাস্ট", "ডার্ক মোড", "থিম", "উজ্জ্বলতা", "আলো আঁধার", "রং উল্টানো"],
+    "description": "A circle split into one filled half and one empty half; use for contrast, dark mode and theme settings."
+  },
+  "copy": {
+    "tags": ["duplicate", "clone", "copy paste", "replicate", "clipboard", "two documents", "copy text", "make a copy", "ctrl c"],
+    "keywordsBn": ["কপি", "কপি করুন", "অনুলিপি", "প্রতিলিপি", "ডুপ্লিকেট", "ক্লোন"],
+    "description": "Two overlapping sheets; use for copying content, duplicating items and cloning records."
+  },
+  "download": {
+    "tags": ["save file", "save offline", "fetch", "get file", "install", "save to device", "attachment", "receive"],
+    "keywordsBn": ["ডাউনলোড", "ডাউনলোড করুন", "নামানো", "ফাইল সংরক্ষণ", "অফলাইনে সংরক্ষণ", "ইনস্টল"],
+    "description": "An arrow pointing down into a tray; use for downloading files, saving offline and fetching attachments."
+  },
+  "ellipsis": {
+    "tags": ["more options", "three dots", "overflow menu", "meatball menu", "horizontal dots", "actions", "loading dots", "continue", "truncated text"],
+    "keywordsBn": ["তিন বিন্দু", "আরও অপশন", "আরও", "আরও বিকল্প", "মেনু", "অ্যাকশন"],
+    "description": "Three dots in a horizontal row; use for overflow menus, more options and truncated content."
+  },
+  "ellipsis-vertical": {
+    "tags": ["kebab menu", "three dots", "more options", "overflow menu", "vertical dots", "actions", "row actions", "context menu", "settings menu"],
+    "keywordsBn": ["তিন বিন্দু", "তিন ডট", "উল্লম্ব বিন্দু", "আরও অপশন", "মেনু", "অ্যাকশন মেনু"],
+    "description": "Three dots stacked vertically; use for row actions, context menus and overflow options."
+  },
+  "expand": {
+    "tags": ["fullscreen", "enlarge", "full screen", "grow", "spread out", "enter fullscreen", "bigger view", "four arrows"],
+    "keywordsBn": ["ফুলস্ক্রিন", "বড় করুন", "প্রসারিত", "পূর্ণ পর্দা", "সম্প্রসারণ", "বড় পর্দা"],
+    "description": "Four arrows pointing outward to the corners; use for entering fullscreen and enlarging a view."
+  },
+  "external-link": {
+    "tags": ["open in new tab", "new window", "outbound link", "visit site", "link out", "open externally", "go to website", "leave page", "hyperlink"],
+    "keywordsBn": ["নতুন ট্যাবে খুলুন", "বাইরের লিংক", "লিংক খুলুন", "ওয়েবসাইটে যান", "নতুন উইন্ডো", "এক্সটার্নাল লিংক"],
+    "description": "A box with an arrow leaving its top-right corner; use for links that open in a new tab or another site."
+  },
+  "eye": {
+    "tags": ["view", "visible", "show", "preview", "visibility", "watch", "show password", "reveal", "seen"],
+    "keywordsBn": ["চোখ", "দেখুন", "দৃশ্যমান", "প্রিভিউ", "পাসওয়ার্ড দেখান", "নজর"],
+    "description": "An open eye with a pupil; use for viewing, previews, visibility toggles and showing hidden text."
+  },
+  "eye-closed": {
+    "tags": ["closed eye", "hidden", "privacy", "eyes shut", "sleep", "blink", "private", "conceal", "hide password"],
+    "keywordsBn": ["বন্ধ চোখ", "লুকানো", "গোপন", "গোপনীয়তা", "চোখ বন্ধ", "ঘুম"],
+    "description": "A closed eye shown as a curved lid with lashes; use for hidden content, privacy and sleep or rest states."
+  },
+  "eye-off": {
+    "tags": ["hide", "invisible", "hidden", "not visible", "mask", "hide password", "visibility off", "unwatch", "concealed"],
+    "keywordsBn": ["লুকান", "অদৃশ্য", "লুকানো", "পাসওয়ার্ড লুকান", "দৃশ্যমান নয়", "গোপন করুন"],
+    "description": "An eye crossed by a diagonal slash; use for hiding content, masking passwords and turning visibility off."
+  },
+  "funnel": {
+    "tags": ["filter results", "narrow down", "refine", "sort and filter", "sieve", "conversion funnel", "criteria", "filter by", "search filter"],
+    "keywordsBn": ["ফিল্টার", "ছাঁকনি", "বাছাই", "সংকীর্ণ করুন", "ফলাফল ছাঁকা", "ফানেল"],
+    "description": "A funnel narrowing from a wide top to a spout; use for filtering lists, refining results and conversion funnels."
+  },
+  "hourglass": {
+    "tags": ["waiting", "loading time", "time left", "pending", "sand timer", "countdown", "please wait", "time running out", "processing", "deadline"],
+    "keywordsBn": ["বালুঘড়ি", "অপেক্ষা", "অপেক্ষমাণ", "অপেক্ষা করুন", "সময় শেষ", "প্রক্রিয়াধীন"],
+    "description": "An hourglass with sand in two bulbs; use for waiting states, pending processes and remaining time."
+  },
+  "info": {
+    "tags": ["information", "details", "about", "help text", "note", "tooltip", "hint", "learn more", "notice"],
+    "keywordsBn": ["তথ্য", "বিস্তারিত", "বিবরণ", "জানুন", "নোট", "ইনফো"],
+    "description": "A circle with a lowercase i; use for information, helper text, notes and details about an item."
+  },
+  "list-filter": {
+    "tags": ["filter list", "refine list", "sort and filter", "filter menu", "narrow results", "table filter", "filter options", "criteria", "show only"],
+    "keywordsBn": ["তালিকা ফিল্টার", "ফিল্টার", "তালিকা বাছাই", "ফলাফল সীমিত করুন", "ছাঁকনি", "ফিল্টার অপশন"],
+    "description": "Horizontal list lines that narrow from long to short; use for filtering lists, tables and search results."
+  },
+  "loader": {
+    "tags": ["loading", "spinner", "progress", "busy", "please wait", "processing", "buffering", "spokes", "in progress", "activity indicator"],
+    "keywordsBn": ["লোডিং", "লোড হচ্ছে", "অপেক্ষা করুন", "প্রক্রিয়াধীন", "স্পিনার", "ব্যস্ত"],
+    "description": "A ring of spokes of varying length; use for loading and busy states while content is being fetched."
+  },
+  "loader-circle": {
+    "tags": ["spinner", "loading ring", "circular progress", "busy", "processing", "please wait", "activity indicator", "submit pending", "refreshing"],
+    "keywordsBn": ["লোডিং", "স্পিনার", "অপেক্ষা করুন", "ঘুরছে", "প্রক্রিয়াধীন", "লোড হচ্ছে"],
+    "description": "An open circular ring that rotates; use for loading, saving and processing states in buttons and pages."
+  },
+  "loader-pinwheel": {
+    "tags": ["pinwheel spinner", "spinning wheel", "windmill", "busy cursor", "waiting", "processing", "loading", "rotor"],
+    "keywordsBn": ["লোডিং", "ঘুরন্ত চাকা", "বায়ুকল", "পিনহুইল", "অপেক্ষা করুন", "ঘূর্ণি"],
+    "description": "A pinwheel of three curved blades; use for loading, busy and processing states."
+  },
+  "maximize": {
+    "tags": ["enlarge window", "fullscreen", "full size", "expand window", "grow", "corner brackets", "maximise", "focus view"],
+    "keywordsBn": ["বড় করুন", "ফুলস্ক্রিন", "ম্যাক্সিমাইজ", "উইন্ডো বড় করুন", "পূর্ণ আকার", "সর্বোচ্চ"],
+    "description": "A square frame with its four corners pushed outward; use for maximizing a window or entering a full-size view."
+  },
+  "menu": {
+    "tags": ["hamburger", "navigation menu", "mobile menu", "three lines", "nav drawer", "main menu", "sidebar toggle", "open menu"],
+    "keywordsBn": ["মেনু", "হ্যামবার্গার মেনু", "নেভিগেশন", "তিন দাগ", "তালিকা", "সাইডবার"],
+    "description": "Three horizontal lines stacked; use for opening a navigation menu or drawer, especially on mobile."
+  },
+  "minimize": {
+    "tags": ["shrink window", "exit fullscreen", "restore size", "reduce", "smaller", "collapse view", "inward corners", "minimise", "restore down"],
+    "keywordsBn": ["ছোট করুন", "মিনিমাইজ", "উইন্ডো ছোট করুন", "ফুলস্ক্রিন থেকে বের হন", "সংকুচিত"],
+    "description": "A square frame with its four corners pulled inward; use for minimizing a window or leaving a full-size view."
+  },
+  "minus": {
+    "tags": ["subtract", "decrease", "less", "decrement", "reduce quantity", "negative", "zoom out", "remove item", "collapse"],
+    "keywordsBn": ["বিয়োগ", "বিয়োগ চিহ্ন", "মাইনাস", "কমানো", "ঋণাত্মক", "বাদ দিন"],
+    "description": "A single horizontal line; use for subtracting, decreasing quantities and removing or collapsing items."
+  }
+}

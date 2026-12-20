@@ -1,0 +1,62 @@
+{
+  "audio-lines": {
+    "tags": ["voice", "waveform", "sound wave", "voice assistant", "speech", "audio level", "listening", "voice input", "podcast", "equalizer"],
+    "keywordsBn": ["অডিও", "শব্দতরঙ্গ", "ভয়েস", "কণ্ঠস্বর", "ভয়েস অ্যাসিস্ট্যান্ট", "কথা"],
+    "description": "Vertical bars of varying height forming a sound waveform; use for voice input, audio and speech features."
+  },
+  "bot": {
+    "tags": ["robot", "chatbot", "assistant", "ai agent", "virtual assistant", "automation", "support bot", "auto reply", "machine"],
+    "keywordsBn": ["বট", "রোবট", "চ্যাটবট", "এআই সহকারী", "স্বয়ংক্রিয়", "ভার্চুয়াল সহকারী"],
+    "description": "A friendly robot head with antenna and eyes; use for bots, chat assistants and automated agents."
+  },
+  "brain-circuit": {
+    "tags": ["artificial intelligence", "machine learning", "neural network", "ai model", "deep learning", "smart", "cognitive", "intelligence", "llm", "thinking machine"],
+    "keywordsBn": ["কৃত্রিম বুদ্ধিমত্তা", "এআই", "মেশিন লার্নিং", "নিউরাল নেটওয়ার্ক", "মস্তিষ্ক", "ডিপ লার্নিং"],
+    "description": "A brain with circuit traces ending in pads; use for AI, machine learning and neural networks."
+  },
+  "image-plus": {
+    "tags": ["add image", "insert picture", "upload photo", "attach image", "new photo", "add picture", "gallery add", "import image"],
+    "keywordsBn": ["ছবি যোগ", "ছবি যুক্ত করুন", "নতুন ছবি", "ছবি সংযুক্ত", "ফটো যোগ", "ছবি ঢোকান"],
+    "description": "A picture frame with a plus sign; use for adding, uploading or inserting an image."
+  },
+  "image-sparkles": {
+    "tags": ["generate image", "ai image", "ai art", "image generation", "text to image", "enhance photo", "magic edit", "ai photo", "create picture"],
+    "keywordsBn": ["এআই ছবি", "ছবি তৈরি", "এআই আর্ট", "ছবি উন্নত", "জেনারেটিভ ছবি", "ম্যাজিক এডিট"],
+    "description": "A picture frame with sparkles; use for AI image generation, magic edits and enhanced photos."
+  },
+  "lightbulb": {
+    "tags": ["idea", "tip", "hint", "inspiration", "suggestion", "insight", "brainstorm", "innovation", "bright idea", "creative thinking"],
+    "keywordsBn": ["বাল্ব", "আইডিয়া", "ধারণা", "পরামর্শ", "অনুপ্রেরণা", "উদ্ভাবন"],
+    "description": "A light bulb with a glowing filament; use for ideas, tips, suggestions and inspiration."
+  },
+  "lightbulb-off": {
+    "tags": ["light off", "no idea", "dismiss tip", "hide hint", "turn off light", "disable suggestions", "unlit", "power saving", "lights out"],
+    "keywordsBn": ["বাতি বন্ধ", "আইডিয়া নেই", "টিপস বন্ধ", "আলো নিভানো", "বাল্ব বন্ধ", "পরামর্শ বন্ধ"],
+    "description": "A light bulb with a diagonal slash; use for lights off, disabled suggestions and dismissed tips."
+  },
+  "orbit": {
+    "tags": ["atom", "satellite", "planetary", "electron", "solar system", "revolve", "gravity", "astronomy", "orbital path", "continuous loop"],
+    "keywordsBn": ["কক্ষপথ", "পরিভ্রমণ", "পরমাণু", "গ্রহ", "উপগ্রহ", "সৌরজগৎ"],
+    "description": "A central core with two small moons on a looping orbit; use for atoms, satellites and orbital motion."
+  },
+  "rocket": {
+    "tags": ["launch", "startup", "deploy", "boost", "release", "spaceship", "blast off", "ship it", "go live", "space travel"],
+    "keywordsBn": ["রকেট", "লঞ্চ", "মহাকাশযান", "স্টার্টআপ", "ডিপ্লয়", "গতি বাড়ানো"],
+    "description": "A rocket with fins and exhaust flames; use for launches, deployments, startups and speed boosts."
+  },
+  "scan-search": {
+    "tags": ["scan and find", "inspect", "analyze", "visual search", "detect", "lookup", "image recognition", "document scan", "find in image", "ocr"],
+    "keywordsBn": ["স্ক্যান", "স্ক্যান ও অনুসন্ধান", "বিশ্লেষণ", "শনাক্তকরণ", "ছবি অনুসন্ধান", "পরীক্ষা"],
+    "description": "A scanner frame with a magnifying glass inside; use for scanning, visual search and detecting content."
+  },
+  "zap": {
+    "tags": ["lightning bolt", "electricity", "energy", "instant", "speed", "quick action", "automate", "flash", "power up", "trigger"],
+    "keywordsBn": ["বিদ্যুৎ", "বজ্র", "বিদ্যুৎ চমক", "শক্তি", "দ্রুত", "স্বয়ংক্রিয়"],
+    "description": "A lightning bolt; use for energy, speed, quick actions and automation triggers."
+  },
+  "zap-off": {
+    "tags": ["no power", "power off", "disable automation", "energy saving", "unplugged", "boost off", "lightning off", "fast mode off", "inactive"],
+    "keywordsBn": ["বিদ্যুৎ বন্ধ", "পাওয়ার অফ", "অটোমেশন বন্ধ", "বিদ্যুৎ সাশ্রয়", "শক্তি বন্ধ", "নিষ্ক্রিয়"],
+    "description": "A lightning bolt with a diagonal slash; use for power off, disabled automation and energy saving."
+  }
+}

@@ -1,0 +1,307 @@
+{
+  "badge-dollar-sign": {
+    "tags": ["paid", "price badge", "pricing", "fee", "revenue", "cash value", "currency", "earnings"],
+    "keywordsBn": ["ডলার", "টাকা", "দাম", "মূল্য", "পেইড", "ফি"],
+    "description": "A scalloped seal with a dollar sign; use for prices, paid status, fees and revenue."
+  },
+  "badge-percent": {
+    "tags": ["discount", "sale", "special offer", "promotion", "coupon", "markdown", "percentage off", "deal"],
+    "keywordsBn": ["ছাড়", "ডিসকাউন্ট", "অফার", "সেল", "শতাংশ ছাড়", "মূল্য ছাড়"],
+    "description": "A scalloped seal with a percent sign; use for discounts, sale labels and special offers."
+  },
+  "banknote": {
+    "tags": ["cash", "paper money", "currency", "bill", "cash on delivery", "cash payment", "salary", "money"],
+    "keywordsBn": ["টাকা", "নগদ", "ক্যাশ", "টাকার নোট", "ক্যাশ অন ডেলিভারি", "বেতন"],
+    "description": "A paper banknote with a centre circle; use for cash, currency, cash on delivery and payouts."
+  },
+  "barcode": {
+    "tags": ["product code", "sku", "upc", "inventory code", "stock label", "retail checkout", "price scanner", "item id"],
+    "keywordsBn": ["বারকোড", "পণ্যের কোড", "প্রোডাক্ট কোড", "কোড", "স্ক্যান", "ইনভেন্টরি"],
+    "description": "A row of vertical barcode bars; use for product codes, SKUs, inventory labels and checkout scanning."
+  },
+  "bookmark": {
+    "tags": ["save for later", "saved item", "favorite", "reading list", "wishlist", "bookmarked", "mark page", "saved"],
+    "keywordsBn": ["বুকমার্ক", "সংরক্ষণ", "সেভ করা", "পছন্দের তালিকা", "চিহ্নিত করা"],
+    "description": "A ribbon-style bookmark; use for saving items, reading lists and marking favorites."
+  },
+  "bookmark-check": {
+    "tags": ["saved", "bookmark added", "saved successfully", "item saved", "in reading list", "confirmed save", "marked done"],
+    "keywordsBn": ["বুকমার্ক করা হয়েছে", "সংরক্ষিত", "সেভ হয়েছে", "নিশ্চিত", "সম্পন্ন"],
+    "description": "A bookmark ribbon with a check mark; use to confirm an item is saved or bookmarked."
+  },
+  "box": {
+    "tags": ["cardboard box", "parcel", "carton", "shipping box", "storage box", "packaging", "inventory item", "delivery box"],
+    "keywordsBn": ["বাক্স", "কার্টন", "পার্সেল", "প্যাকেজিং", "সামগ্রী"],
+    "description": "A closed cardboard box with a lid; use for products, parcels, packaging and storage."
+  },
+  "boxes": {
+    "tags": ["stock", "inventory", "stacked cartons", "warehouse stock", "bulk order", "multiple items", "supplies", "pallet"],
+    "keywordsBn": ["মজুত", "স্টক", "ইনভেন্টরি", "বাক্সের স্তূপ", "গুদাম", "পণ্যের মজুত"],
+    "description": "A stack of three boxes; use for inventory, stock levels, bulk orders and warehouse goods."
+  },
+  "calculator": {
+    "tags": ["math", "totals", "price calculator", "accounting", "budget", "bill amount", "arithmetic", "sum up"],
+    "keywordsBn": ["ক্যালকুলেটর", "হিসাব", "গণনা", "হিসাব নিকাশ", "যোগফল"],
+    "description": "A pocket calculator with a display and key grid; use for totals, pricing, budgets and calculations."
+  },
+  "calendar-check": {
+    "tags": ["booked", "scheduled", "appointment confirmed", "delivery date", "date confirmed", "reservation", "availability", "event done"],
+    "keywordsBn": ["বুকিং নিশ্চিত", "নিশ্চিত তারিখ", "অ্যাপয়েন্টমেন্ট", "ডেলিভারির তারিখ", "সম্পন্ন"],
+    "description": "A calendar page with a check mark; use for confirmed bookings, delivery dates and completed dates."
+  },
+  "chart-no-axes-combined": {
+    "tags": ["sales report", "analytics", "revenue growth", "performance", "bars and line", "store stats", "growth", "combo chart"],
+    "keywordsBn": ["বিক্রয় প্রতিবেদন", "অ্যানালিটিক্স", "প্রবৃদ্ধি", "পরিসংখ্যান", "চার্ট", "বিক্রির হিসাব"],
+    "description": "Rising bars with a trend line crossing them; use for sales analytics, growth and performance summaries."
+  },
+  "circle-dollar-sign": {
+    "tags": ["dollar coin", "price", "payment amount", "billing", "revenue", "earnings", "cost", "money"],
+    "keywordsBn": ["ডলার", "টাকা", "দাম", "মূল্য", "বিল", "আয়"],
+    "description": "A circle containing a dollar sign; use for prices, billing, money amounts and earnings."
+  },
+  "clipboard-list": {
+    "tags": ["order list", "checklist", "task list", "packing list", "inventory checklist", "order details", "to do", "form"],
+    "keywordsBn": ["অর্ডারের তালিকা", "চেকলিস্ট", "তালিকা", "ক্লিপবোর্ড", "কাজের তালিকা", "প্যাকিং তালিকা"],
+    "description": "A clipboard with a bulleted list; use for order lists, checklists, packing lists and task records."
+  },
+  "coins": {
+    "tags": ["money", "change", "cash coins", "savings", "currency", "small payment", "reward points", "balance"],
+    "keywordsBn": ["কয়েন", "মুদ্রা", "খুচরা টাকা", "টাকা", "সঞ্চয়", "পয়সা"],
+    "description": "A pair of overlapping coins; use for money, savings, payments and reward points."
+  },
+  "container": {
+    "tags": ["shipping container", "freight", "cargo", "logistics", "bulk shipment", "import export", "sea freight", "intermodal"],
+    "keywordsBn": ["কন্টেইনার", "কার্গো", "আমদানি রপ্তানি", "মালামাল", "পণ্য পরিবহন", "জাহাজে পাঠানো"],
+    "description": "A shipping freight container with ribbed sides; use for cargo, logistics, freight and bulk shipments."
+  },
+  "credit-card": {
+    "tags": ["payment method", "card payment", "checkout", "debit card", "bank card", "billing", "pay online", "atm card"],
+    "keywordsBn": ["ক্রেডিট কার্ড", "কার্ড", "পেমেন্ট", "ডেবিট কার্ড", "ব্যাংক কার্ড", "কার্ডে পরিশোধ"],
+    "description": "A bank card with a magnetic stripe; use for card payments, checkout and billing details."
+  },
+  "credit-card-check": {
+    "tags": ["payment successful", "card verified", "payment approved", "card accepted", "valid card", "paid by card", "transaction complete"],
+    "keywordsBn": ["পেমেন্ট সফল", "কার্ড যাচাইকৃত", "অনুমোদিত", "পরিশোধিত", "লেনদেন সম্পন্ন"],
+    "description": "A bank card with a check mark; use for approved payments, verified cards and completed transactions."
+  },
+  "credit-card-minus": {
+    "tags": ["remove card", "delete payment method", "unlink card", "card removed", "detach card", "deduct", "reduce"],
+    "keywordsBn": ["কার্ড সরান", "পেমেন্ট মেথড মুছুন", "কার্ড বাদ", "কার্ড মুছে ফেলা", "বিয়োগ"],
+    "description": "A bank card with a minus sign; use for removing a saved card or payment method."
+  },
+  "credit-card-plus": {
+    "tags": ["add card", "new payment method", "save card", "link card", "add payment", "register card", "attach card"],
+    "keywordsBn": ["কার্ড যোগ", "নতুন কার্ড", "পেমেন্ট মেথড যোগ", "কার্ড সংযুক্ত", "কার্ড যুক্ত করুন"],
+    "description": "A bank card with a plus sign; use for adding a new card or payment method."
+  },
+  "credit-card-x": {
+    "tags": ["card declined", "payment failed", "invalid card", "card error", "transaction failed", "cancel payment", "rejected card"],
+    "keywordsBn": ["পেমেন্ট ব্যর্থ", "কার্ড বাতিল", "কার্ড গৃহীত হয়নি", "লেনদেন ব্যর্থ", "অকার্যকর কার্ড"],
+    "description": "A bank card with a cross mark; use for declined cards, failed payments and cancelled transactions."
+  },
+  "gem": {
+    "tags": ["jewelry", "diamond", "premium", "luxury", "gemstone", "vip", "precious", "pro plan", "reward"],
+    "keywordsBn": ["হীরা", "রত্ন", "গহনা", "দামি", "প্রিমিয়াম", "মূল্যবান"],
+    "description": "A cut gemstone with facets; use for premium items, jewelry, luxury goods and rewards."
+  },
+  "gift": {
+    "tags": ["present", "gift card", "surprise", "birthday", "voucher", "reward", "free gift", "gift wrap", "referral bonus"],
+    "keywordsBn": ["উপহার", "গিফট", "গিফট কার্ড", "উপহার প্যাকেট", "ভাউচার", "জন্মদিনের উপহার"],
+    "description": "A wrapped gift box with a bow; use for presents, gift cards, rewards and promotions."
+  },
+  "hand-coins": {
+    "tags": ["receive payment", "payout", "tip", "commission", "cashback", "withdrawal", "donation", "earn money"],
+    "keywordsBn": ["অর্থ গ্রহণ", "পেআউট", "বখশিশ", "কমিশন", "ক্যাশব্যাক", "দান"],
+    "description": "An open hand with coins above it; use for payouts, tips, cashback and receiving money."
+  },
+  "heart": {
+    "tags": ["favorite", "like", "wishlist", "love", "save item", "add to favorites", "liked", "affection"],
+    "keywordsBn": ["হৃদয়", "ভালোবাসা", "পছন্দ", "প্রিয়", "উইশলিস্ট", "লাইক"],
+    "description": "A heart outline; use for liking, favoriting and wishlisting products or posts."
+  },
+  "heart-handshake": {
+    "tags": ["partnership", "deal", "agreement", "trust", "support", "charity partner", "collaboration", "community"],
+    "keywordsBn": ["অংশীদারিত্ব", "চুক্তি", "বিশ্বাস", "সহযোগিতা", "হাত মেলানো", "সম্পর্ক"],
+    "description": "A heart containing a handshake; use for partnerships, trust, support and agreements."
+  },
+  "landmark": {
+    "tags": ["bank", "bank transfer", "financial institution", "treasury", "museum", "government", "courthouse", "pillars", "branch"],
+    "keywordsBn": ["ব্যাংক", "ব্যাংক ট্রান্সফার", "অর্থ প্রতিষ্ঠান", "সরকারি ভবন", "স্তম্ভ", "জাদুঘর"],
+    "description": "A classical building with a pediment and columns; use for banks, transfers, government and institutions."
+  },
+  "map": {
+    "tags": ["store locator", "delivery area", "directions", "service area", "folded map", "location", "atlas", "find nearby"],
+    "keywordsBn": ["মানচিত্র", "ম্যাপ", "ঠিকানা খোঁজা", "ডেলিভারি এলাকা", "দিকনির্দেশনা", "এলাকা"],
+    "description": "A folded paper map with panels; use for store locators, delivery areas and directions."
+  },
+  "map-pin": {
+    "tags": ["location", "delivery address", "pin", "shipping address", "place marker", "store location", "geotag", "address"],
+    "keywordsBn": ["অবস্থান", "লোকেশন", "ঠিকানা", "ডেলিভারি ঠিকানা", "মানচিত্রে চিহ্ন", "জায়গা"],
+    "description": "A map marker pin; use for locations, delivery addresses and store places."
+  },
+  "map-pinned": {
+    "tags": ["saved location", "pinned address", "home address", "favorite place", "marked place", "default address", "drop pin", "stored address"],
+    "keywordsBn": ["সংরক্ষিত ঠিকানা", "লোকেশন পিন", "ঠিকানা সংযুক্ত", "বাসার ঠিকানা", "চিহ্নিত স্থান", "ডিফল্ট ঠিকানা"],
+    "description": "A map pin fixed on a base line; use for saved addresses, pinned places and default locations."
+  },
+  "navigation": {
+    "tags": ["gps", "directions", "compass pointer", "heading", "locate me", "current location", "route start", "turn by turn"],
+    "keywordsBn": ["নেভিগেশন", "দিকনির্দেশনা", "জিপিএস", "পথ দেখানো", "আমার অবস্থান", "যাত্রাপথ"],
+    "description": "A pointer arrow aimed at a heading; use for navigation, GPS directions and current location."
+  },
+  "package": {
+    "tags": ["parcel", "shipment", "delivery", "order package", "product", "mail", "consignment", "dispatch"],
+    "keywordsBn": ["প্যাকেজ", "পার্সেল", "পণ্য", "ডেলিভারি", "অর্ডারকৃত পণ্য", "কুরিয়ার"],
+    "description": "A sealed parcel box in perspective; use for shipments, orders, products and deliveries."
+  },
+  "package-check": {
+    "tags": ["delivered", "order received", "delivery confirmed", "shipment complete", "in stock", "package verified", "order fulfilled", "received"],
+    "keywordsBn": ["ডেলিভারি সম্পন্ন", "পণ্য পৌঁছেছে", "অর্ডার সম্পন্ন", "পার্সেল পেয়েছি", "প্রাপ্ত", "স্টকে আছে"],
+    "description": "A parcel with a check mark; use for delivered orders, received shipments and fulfilled items."
+  },
+  "package-minus": {
+    "tags": ["remove item", "take from stock", "decrease quantity", "subtract product", "stock out", "reduce inventory", "unpack"],
+    "keywordsBn": ["পণ্য সরান", "স্টক কমান", "পরিমাণ কমান", "পার্সেল বাদ", "বিয়োগ"],
+    "description": "A parcel with a minus sign; use for removing items from an order or reducing stock."
+  },
+  "package-open": {
+    "tags": ["unboxing", "opened parcel", "contents", "return item", "receive order", "open box", "product inside", "unpack"],
+    "keywordsBn": ["আনবক্সিং", "খোলা প্যাকেজ", "পার্সেল খোলা", "বাক্স খোলা", "ভেতরের পণ্য"],
+    "description": "A parcel box with open flaps; use for unboxing, received orders and package contents."
+  },
+  "package-plus": {
+    "tags": ["add product", "new item", "add to inventory", "restock", "new shipment", "increase quantity", "create package"],
+    "keywordsBn": ["পণ্য যোগ", "নতুন পণ্য", "স্টক যোগ", "প্যাকেজ যোগ", "পরিমাণ বাড়ান"],
+    "description": "A parcel with a plus sign; use for adding a product, restocking or creating a new shipment."
+  },
+  "package-search": {
+    "tags": ["find order", "track parcel", "search inventory", "lookup shipment", "order lookup", "find product", "parcel tracking"],
+    "keywordsBn": ["পার্সেল ট্র্যাক", "অর্ডার খুঁজুন", "পণ্য খুঁজুন", "ট্র্যাকিং", "শিপমেন্ট অনুসন্ধান"],
+    "description": "A parcel with a magnifying glass; use for tracking parcels, finding orders and searching stock."
+  },
+  "package-x": {
+    "tags": ["order cancelled", "failed delivery", "out of stock", "lost parcel", "rejected package", "remove package", "unavailable"],
+    "keywordsBn": ["অর্ডার বাতিল", "ডেলিভারি ব্যর্থ", "স্টক নেই", "পার্সেল বাতিল", "হারানো পার্সেল"],
+    "description": "A parcel with a cross mark; use for cancelled orders, failed deliveries and out-of-stock items."
+  },
+  "percent": {
+    "tags": ["tax", "vat", "interest rate", "discount rate", "ratio", "commission rate", "proportion", "share"],
+    "keywordsBn": ["শতাংশ", "শতকরা", "ভ্যাট", "ট্যাক্স", "সুদের হার", "ছাড়"],
+    "description": "A percent sign; use for discounts, tax or VAT rates, interest and proportions."
+  },
+  "receipt": {
+    "tags": ["invoice", "bill", "proof of purchase", "order receipt", "payment slip", "transaction record", "checkout summary", "tax invoice"],
+    "keywordsBn": ["রসিদ", "ক্যাশ মেমো", "বিল", "ইনভয়েস", "পেমেন্ট স্লিপ", "লেনদেনের রেকর্ড"],
+    "description": "A torn-off paper receipt with a zigzag edge; use for invoices, bills and proof of purchase."
+  },
+  "receipt-indian-rupee": {
+    "tags": ["rupee bill", "indian currency", "inr invoice", "rupee payment", "india billing", "gst invoice", "paid in rupees", "tax bill"],
+    "keywordsBn": ["রুপির রসিদ", "রুপি", "ভারতীয় মুদ্রা", "বিল", "ইনভয়েস", "ক্যাশ মেমো"],
+    "description": "A paper receipt marked with an Indian rupee sign; use for rupee bills, invoices and payments."
+  },
+  "receipt-text": {
+    "tags": ["itemized bill", "line items", "invoice details", "order summary", "purchase record", "statement", "expense", "detailed receipt"],
+    "keywordsBn": ["বিস্তারিত রসিদ", "পণ্যের তালিকাসহ বিল", "অর্ডার সারাংশ", "ইনভয়েস", "ব্যয়ের হিসাব"],
+    "description": "A paper receipt with lines of printed text; use for itemized bills, order summaries and invoices."
+  },
+  "route": {
+    "tags": ["delivery route", "path", "journey", "driving directions", "itinerary", "shipping path", "waypoints", "start to finish"],
+    "keywordsBn": ["রুট", "পথ", "ডেলিভারি রুট", "যাত্রাপথ", "গন্তব্য", "রাস্তা"],
+    "description": "A winding path linking a start point and a destination; use for routes, delivery paths and journeys."
+  },
+  "scan-barcode": {
+    "tags": ["scan product", "barcode reader", "checkout scanner", "inventory scan", "scan sku", "price check", "pos scanner", "scan item"],
+    "keywordsBn": ["বারকোড স্ক্যান", "স্ক্যানার", "পণ্য স্ক্যান", "কোড স্ক্যান", "দাম যাচাই"],
+    "description": "A scanner frame around barcode bars; use for scanning products, checkout and stock counts."
+  },
+  "shirt": {
+    "tags": ["clothing", "apparel", "fashion", "t-shirt", "garment", "clothes", "wardrobe", "menswear", "tee"],
+    "keywordsBn": ["শার্ট", "জামা", "পোশাক", "টি শার্ট", "ফ্যাশন", "কাপড়"],
+    "description": "A short-sleeved shirt; use for clothing, apparel, fashion categories and garments."
+  },
+  "shopping-bag": {
+    "tags": ["shop", "purchase", "retail", "store bag", "carry bag", "checkout", "buy", "fashion store", "tote"],
+    "keywordsBn": ["শপিং ব্যাগ", "কেনাকাটা", "ব্যাগ", "কেনা", "দোকান", "ক্রয়"],
+    "description": "A shopping bag with handles; use for purchases, retail, bag contents and checkout."
+  },
+  "shopping-basket": {
+    "tags": ["grocery", "supermarket", "add to basket", "mini cart", "food shopping", "groceries", "quick buy", "retail"],
+    "keywordsBn": ["ঝুড়ি", "বাজার", "বাজারের ঝুড়ি", "মুদি", "সুপারশপ", "কেনাকাটা"],
+    "description": "A shopping basket with a handle; use for groceries, basket contents and quick purchases."
+  },
+  "shopping-cart": {
+    "tags": ["checkout", "trolley", "buy", "online store", "ecommerce", "purchase", "order", "basket"],
+    "keywordsBn": ["কার্ট", "শপিং কার্ট", "কেনাকাটা", "কেনা", "অনলাইন দোকান", "অর্ডার করুন"],
+    "description": "A wheeled shopping cart with a basket; use for carts, checkout and online purchases."
+  },
+  "shopping-cart-minus": {
+    "tags": ["remove from cart", "delete cart item", "decrease quantity", "take out", "cart item removed", "fewer items", "reduce order"],
+    "keywordsBn": ["কার্ট থেকে সরান", "কার্ট থেকে বাদ", "পরিমাণ কমান", "বিয়োগ", "কার্টের পণ্য মুছুন"],
+    "description": "A shopping cart with a minus sign; use for removing an item from the cart or reducing quantity."
+  },
+  "shopping-cart-plus": {
+    "tags": ["add to cart", "put in cart", "increase quantity", "add item", "buy more", "cart add", "extra item"],
+    "keywordsBn": ["কার্টে যোগ", "কার্টে যোগ করুন", "কার্টে রাখুন", "পরিমাণ বাড়ান", "পণ্য যোগ", "আরও কিনুন"],
+    "description": "A shopping cart with a plus sign; use for adding a product to the cart or increasing quantity."
+  },
+  "star": {
+    "tags": ["rating", "review", "five stars", "top rated", "feedback", "score", "featured", "highlight"],
+    "keywordsBn": ["তারকা", "রেটিং", "রিভিউ", "মূল্যায়ন", "স্টার", "সেরা"],
+    "description": "A five-pointed star; use for ratings, reviews, featured items and favorites."
+  },
+  "star-half": {
+    "tags": ["half rating", "partial rating", "average rating", "rating score", "half filled", "half point", "review score", "rated halfway"],
+    "keywordsBn": ["অর্ধেক তারকা", "অর্ধেক রেটিং", "গড় রেটিং", "আংশিক রেটিং", "আধা তারা"],
+    "description": "A star filled on one half only; use for half ratings, average review scores and partial ratings."
+  },
+  "store": {
+    "tags": ["shop", "storefront", "retail", "marketplace", "seller", "merchant", "vendor", "awning", "boutique"],
+    "keywordsBn": ["দোকান", "স্টোর", "শপ", "বিক্রেতা", "বাজার", "মার্কেটপ্লেস"],
+    "description": "A shop front with a striped awning; use for stores, storefronts, sellers and marketplaces."
+  },
+  "tag": {
+    "tags": ["price tag", "label", "category", "product tag", "discount label", "sku label", "keyword"],
+    "keywordsBn": ["ট্যাগ", "লেবেল", "দামের ট্যাগ", "মূল্যের লেবেল", "ক্যাটাগরি", "চিহ্ন"],
+    "description": "A price tag with a hole for a string; use for labels, categories, prices and product tags."
+  },
+  "tags": {
+    "tags": ["multiple labels", "categories", "product tags", "label list", "keywords", "taxonomy", "price labels", "collections"],
+    "keywordsBn": ["একাধিক ট্যাগ", "ট্যাগসমূহ", "লেবেল", "ক্যাটাগরি", "কীওয়ার্ড", "ট্যাগের তালিকা"],
+    "description": "Two overlapping price tags; use for multiple labels, categories and keywords."
+  },
+  "ticket": {
+    "tags": ["event ticket", "admission", "entry pass", "coupon", "voucher", "booking", "movie", "raffle", "support ticket"],
+    "keywordsBn": ["টিকেট", "টিকিট", "প্রবেশপত্র", "কুপন", "বুকিং", "ভাউচার"],
+    "description": "A ticket with notched sides; use for event tickets, passes, coupons and bookings."
+  },
+  "truck": {
+    "tags": ["delivery", "delivery truck", "shipping", "courier", "freight", "lorry", "logistics", "dispatched", "order shipped"],
+    "keywordsBn": ["ট্রাক", "ডেলিভারি", "পণ্য পরিবহন", "কুরিয়ার", "শিপিং", "মালবাহী গাড়ি"],
+    "description": "A delivery truck with a cab and cargo box; use for shipping, courier delivery and logistics."
+  },
+  "truck-electric": {
+    "tags": ["ev delivery", "electric van", "green shipping", "eco delivery", "charging", "zero emission", "electric vehicle", "clean logistics"],
+    "keywordsBn": ["বৈদ্যুতিক ট্রাক", "ইলেকট্রিক ট্রাক", "পরিবেশবান্ধব ডেলিভারি", "বিদ্যুৎচালিত গাড়ি", "ইভি"],
+    "description": "A delivery truck with a lightning bolt; use for electric vehicles, eco-friendly shipping and green logistics."
+  },
+  "wallet": {
+    "tags": ["money holder", "purse", "digital wallet", "balance", "payment", "funds", "account balance", "pay with wallet", "billfold"],
+    "keywordsBn": ["ওয়ালেট", "মানিব্যাগ", "পার্স", "ব্যালেন্স", "মোবাইল ওয়ালেট"],
+    "description": "A wallet with a clasp flap; use for balances, digital wallets and payment methods."
+  },
+  "wallet-cards": {
+    "tags": ["cards in wallet", "saved cards", "payment cards", "stored cards", "card holder", "loyalty cards", "membership cards", "cardholder"],
+    "keywordsBn": ["কার্ড ওয়ালেট", "সংরক্ষিত কার্ড", "পেমেন্ট কার্ড", "মানিব্যাগের কার্ড", "মেম্বারশিপ কার্ড", "কার্ড হোল্ডার"],
+    "description": "A wallet with cards tucked into its pocket; use for saved cards, payment methods and memberships."
+  },
+  "warehouse": {
+    "tags": ["storage", "depot", "fulfillment", "distribution center", "stockroom", "logistics hub", "inventory storage", "godown"],
+    "keywordsBn": ["গুদাম", "গুদামঘর", "মজুত", "স্টোরেজ", "বিতরণ কেন্দ্র", "ডিপো"],
+    "description": "A warehouse building with a roller door; use for storage, fulfillment and distribution centers."
+  },
+  "watch": {
+    "tags": ["wristwatch", "time", "accessories", "smartwatch", "timepiece", "fashion accessory", "wearable"],
+    "keywordsBn": ["ঘড়ি", "হাতঘড়ি", "স্মার্টওয়াচ", "সময়", "ওয়াচ", "অ্যাক্সেসরিজ"],
+    "description": "A wristwatch with a round face and strap; use for time, accessories and wearables."
+  }
+}

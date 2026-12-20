@@ -195,7 +195,7 @@ const NET: Base = {
   ack: { concept: 'Top node pulses.', tracks: [t('top', 0, e(80, { s: 1.15 }), k(400, 13))], sound: [] },
 };
 plain('network', NET);
-off('network-off', NET, { tags: ['offline', 'extension'] });
+off('network-off', NET);
 icon('webhook', {
   family: 'network',
   parts: [
@@ -210,7 +210,6 @@ icon('webhook', {
 });
 icon('api', {
   family: 'network',
-  tags: ['integration', 'endpoint', 'extension'],
   parts: [
     p('plugL', [7, 12], { s: 'M9.6 8.4H7a3.6 3.6 0 0 0 0 7.2h2.6z', l: 'M2.6 12H3.4' }),
     p('plugR', [17, 12], { s: 'M14.4 8.4H17a3.6 3.6 0 0 1 0 7.2h-2.6z', l: ['M20.6 12h.8', 'M14.4 10.4h-1.6', 'M14.4 13.6h-1.6'] }),

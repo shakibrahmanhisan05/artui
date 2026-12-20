@@ -1,0 +1,202 @@
+{
+  "at-sign": {
+    "tags": ["email address", "mention", "username", "handle", "tag someone", "reply to", "contact email", "domain separator"],
+    "keywordsBn": ["অ্যাট চিহ্ন", "অ্যাট দ্য রেট", "ইমেইল ঠিকানা", "মেনশন", "ইউজারনেম"],
+    "description": "An at sign with a looping tail; use for email addresses, usernames and mentions."
+  },
+  "award": {
+    "tags": ["prize", "medal", "achievement", "winner", "recognition", "reward", "ribbon", "certification", "honor"],
+    "keywordsBn": ["পুরস্কার", "পদক", "সম্মাননা", "অর্জন", "সনদ", "বিজয়ী"],
+    "description": "A round medal hanging from two ribbon tails; use for prizes, achievements and recognition."
+  },
+  "badge": {
+    "tags": ["verified", "scalloped seal", "certified", "stamp", "membership", "status label", "emblem", "rosette"],
+    "keywordsBn": ["ব্যাজ", "প্রতীক", "সিলমোহর", "যাচাইকৃত", "স্বীকৃতি"],
+    "description": "A scalloped seal shape; use for verified marks, status labels and membership badges."
+  },
+  "circle-user": {
+    "tags": ["avatar", "profile picture", "account menu", "my account", "member", "sign in", "user circle", "profile"],
+    "keywordsBn": ["প্রোফাইল", "অ্যাকাউন্ট", "ব্যবহারকারী", "প্রোফাইল ছবি", "অ্যাভাটার"],
+    "description": "A person's head and shoulders inside a circle; use for profile pictures and account menus."
+  },
+  "contact": {
+    "tags": ["address book", "contact card", "contact details", "directory", "business card", "phonebook", "rolodex", "people list"],
+    "keywordsBn": ["যোগাযোগ", "ঠিকানা বই", "ফোনবুক", "কন্টাক্ট", "যোগাযোগের তথ্য"],
+    "description": "An address book card showing a person's silhouette; use for contacts, directories and contact details."
+  },
+  "contact-round": {
+    "tags": ["contact book", "contacts app", "member directory", "contact avatar", "address entry", "phone contacts", "staff directory", "round contact card"],
+    "keywordsBn": ["কন্টাক্ট", "যোগাযোগ তালিকা", "ফোনবুক", "পরিচিতি", "ঠিকানা বই"],
+    "description": "An address book card with a round avatar; use for contact lists, phone contacts and member directories."
+  },
+  "crown": {
+    "tags": ["premium", "royalty", "king", "queen", "vip", "pro plan", "top tier", "owner", "leader"],
+    "keywordsBn": ["মুকুট", "রাজমুকুট", "প্রিমিয়াম", "রাজা", "ভিআইপি"],
+    "description": "A royal crown with three peaks; use for premium plans, owners, leaders and top rankings."
+  },
+  "fingerprint-pattern": {
+    "tags": ["biometric login", "finger scan", "thumbprint", "identity verification", "authentication", "passwordless", "secure unlock", "ridges"],
+    "keywordsBn": ["আঙুলের ছাপ", "ফিঙ্গারপ্রিন্ট", "বায়োমেট্রিক", "পরিচয় যাচাই", "নিরাপত্তা"],
+    "description": "Concentric fingerprint ridges; use for biometric login, identity checks and fingerprint sensors."
+  },
+  "id-card": {
+    "tags": ["identity card", "photo id", "national id", "staff pass", "employee badge", "membership card", "kyc", "identification"],
+    "keywordsBn": ["পরিচয়পত্র", "আইডি কার্ড", "জাতীয় পরিচয়পত্র", "কার্ড", "পরিচিতি"],
+    "description": "An identity card with a photo and text lines; use for ID verification, membership cards and staff passes."
+  },
+  "key": {
+    "tags": ["password", "access key", "credentials", "api key", "license key", "unlock access", "secret", "login credential"],
+    "keywordsBn": ["চাবি", "পাসওয়ার্ড", "অ্যাক্সেস কী", "তালার চাবি", "লগইন তথ্য"],
+    "description": "A classic key with a bow and toothed shaft; use for passwords, access and license keys."
+  },
+  "key-round": {
+    "tags": ["door key", "house key", "room key", "master key", "vault key", "admin access", "secret key", "round key"],
+    "keywordsBn": ["চাবি", "গোল চাবি", "ঘরের চাবি", "তালার চাবি", "পাসওয়ার্ড"],
+    "description": "A key with a round bow; use for door access, passwords and secret keys."
+  },
+  "key-square": {
+    "tags": ["security key", "hardware key", "passkey", "encryption key", "ssh key", "auth key", "square key", "license activation"],
+    "keywordsBn": ["চতুর্ভুজ চাবি", "চাবি", "নিরাপত্তা কী", "পাসকী", "এনক্রিপশন কী"],
+    "description": "A key with a square bow; use for security keys, encryption keys and access credentials."
+  },
+  "lock": {
+    "tags": ["padlock", "secure", "private", "locked", "password protected", "protected", "privacy", "restricted access"],
+    "keywordsBn": ["তালা", "তালাবদ্ধ", "নিরাপত্তা", "লক", "গোপনীয়তা", "সুরক্ষিত"],
+    "description": "A closed padlock with a rounded shackle; use for locked, private or protected content."
+  },
+  "lock-keyhole": {
+    "tags": ["padlock", "keyhole lock", "vault", "safe", "secure login", "encryption", "protected area", "password field"],
+    "keywordsBn": ["তালা", "চাবির ছিদ্র", "তালাবদ্ধ", "নিরাপদ", "পাসওয়ার্ড সুরক্ষা"],
+    "description": "A closed padlock with a keyhole in its body; use for secure areas, passwords and encryption."
+  },
+  "lock-keyhole-open": {
+    "tags": ["unlocked keyhole", "access granted", "decrypted", "open vault", "permission granted", "unsealed", "authorized access", "unlocked"],
+    "keywordsBn": ["খোলা তালা", "আনলক", "তালা খোলা", "অ্যাক্সেস অনুমোদিত", "উন্মুক্ত"],
+    "description": "A padlock with a keyhole and its shackle lifted open; use for unlocked areas and granted access."
+  },
+  "lock-open": {
+    "tags": ["unlocked", "open padlock", "access granted", "decrypt", "public access", "unprotected", "remove protection"],
+    "keywordsBn": ["আনলক", "খোলা তালা", "তালা খোলা", "অরক্ষিত", "উন্মুক্ত"],
+    "description": "A padlock with its shackle swung open; use for unlocked, public or unprotected content."
+  },
+  "log-in": {
+    "tags": ["sign in", "enter account", "authenticate", "member login", "access account", "get started", "arrow into door", "welcome back"],
+    "keywordsBn": ["লগইন", "সাইন ইন", "প্রবেশ", "ভিতরে যান", "অ্যাকাউন্টে ঢুকুন"],
+    "description": "An arrow entering an open doorway; use for signing in and entering an account."
+  },
+  "log-out": {
+    "tags": ["sign out", "logout", "exit account", "end session", "sign off", "leave", "disconnect account", "arrow out of door"],
+    "keywordsBn": ["লগআউট", "সাইন আউট", "বের হন", "প্রস্থান", "সেশন শেষ"],
+    "description": "An arrow leaving an open doorway; use for signing out and ending a session."
+  },
+  "scan-eye": {
+    "tags": ["retina scan", "iris scan", "eye recognition", "biometric eye", "eye identification", "visual inspection", "preview", "observe"],
+    "keywordsBn": ["চোখ স্ক্যান", "আইরিস স্ক্যান", "রেটিনা স্ক্যান", "বায়োমেট্রিক", "চোখের পরিচয়"],
+    "description": "A scan frame with an eye at its centre; use for retina and iris scans and visual checks."
+  },
+  "scan-face": {
+    "tags": ["face recognition", "face unlock", "facial verification", "selfie verification", "face detection", "liveness check", "biometric face", "kyc selfie"],
+    "keywordsBn": ["ফেস স্ক্যান", "মুখ শনাক্তকরণ", "ফেস আনলক", "বায়োমেট্রিক", "সেলফি যাচাই"],
+    "description": "A scan frame around a smiling face; use for face recognition, face unlock and selfie verification."
+  },
+  "shield": {
+    "tags": ["protection", "defense", "guard", "safe", "antivirus", "safety", "privacy shield", "trusted"],
+    "keywordsBn": ["ঢাল", "নিরাপত্তা", "সুরক্ষা", "প্রতিরক্ষা", "শিল্ড"],
+    "description": "A heater-shaped shield; use for security, protection and safe or trusted status."
+  },
+  "shield-ban": {
+    "tags": ["blocked", "forbidden", "prohibited", "banned", "access denied", "threat blocked", "not allowed", "restricted"],
+    "keywordsBn": ["নিষিদ্ধ", "ব্লক", "নিষেধাজ্ঞা", "প্রবেশ নিষেধ", "বন্ধ"],
+    "description": "A shield with a prohibition sign; use for blocked, banned or restricted content."
+  },
+  "shield-off": {
+    "tags": ["protection disabled", "security off", "unprotected", "antivirus off", "firewall off", "turn off protection", "vulnerable", "no protection"],
+    "keywordsBn": ["সুরক্ষা বন্ধ", "নিরাপত্তা বন্ধ", "অরক্ষিত", "শিল্ড বন্ধ", "নিষ্ক্রিয়"],
+    "description": "A shield crossed by a diagonal slash; use for disabled protection or security turned off."
+  },
+  "shield-user": {
+    "tags": ["account security", "identity protection", "user protection", "privacy settings", "secure account", "personal data safety", "admin role", "member safety"],
+    "keywordsBn": ["অ্যাকাউন্ট নিরাপত্তা", "ব্যবহারকারী সুরক্ষা", "গোপনীয়তা", "পরিচয় সুরক্ষা", "ডেটা সুরক্ষা"],
+    "description": "A shield containing a person's silhouette; use for account security, identity protection and privacy."
+  },
+  "user": {
+    "tags": ["person", "profile", "account", "member", "single user", "customer", "avatar", "human"],
+    "keywordsBn": ["ব্যবহারকারী", "প্রোফাইল", "অ্যাকাউন্ট", "ব্যক্তি", "সদস্য", "গ্রাহক"],
+    "description": "A head and shoulders silhouette of one person; use for profiles, accounts and single users."
+  },
+  "user-check": {
+    "tags": ["verified user", "approved user", "identity confirmed", "authorized", "kyc passed", "user approved", "confirmed person", "access approved"],
+    "keywordsBn": ["যাচাইকৃত ব্যবহারকারী", "অনুমোদিত", "ব্যবহারকারী নিশ্চিত", "সম্মতি", "গৃহীত"],
+    "description": "A person silhouette with a check mark; use for verified, approved or confirmed users."
+  },
+  "user-cog": {
+    "tags": ["user settings", "account settings", "manage user", "user preferences", "admin user", "configure account", "profile settings", "user management"],
+    "keywordsBn": ["ব্যবহারকারী সেটিংস", "অ্যাকাউন্ট সেটিংস", "প্রোফাইল সেটিংস", "ব্যবস্থাপনা", "কনফিগার"],
+    "description": "A person silhouette with a small gear; use for account settings and user management."
+  },
+  "user-minus": {
+    "tags": ["remove user", "delete member", "kick member", "unfriend", "remove from team", "revoke access", "deactivate user", "drop contact"],
+    "keywordsBn": ["ব্যবহারকারী সরান", "সদস্য বাদ", "মুছে ফেলুন", "ব্যবহারকারী বাদ দিন", "আনফ্রেন্ড"],
+    "description": "A person silhouette with a minus sign; use for removing a user, member or contact."
+  },
+  "user-pen": {
+    "tags": ["edit profile", "edit user", "update account", "change name", "modify details", "edit member", "rename user", "profile form"],
+    "keywordsBn": ["প্রোফাইল সম্পাদনা", "ব্যবহারকারী সম্পাদনা", "তথ্য পরিবর্তন", "নাম পরিবর্তন", "আপডেট"],
+    "description": "A person silhouette with a pen; use for editing a profile or user details."
+  },
+  "user-plus": {
+    "tags": ["add user", "new member", "invite", "sign up", "register", "create account", "add friend", "add contact"],
+    "keywordsBn": ["ব্যবহারকারী যোগ", "নতুন সদস্য", "আমন্ত্রণ", "নিবন্ধন", "বন্ধু যোগ", "সাইন আপ"],
+    "description": "A person silhouette with a plus sign; use for adding or inviting users and sign-ups."
+  },
+  "user-round": {
+    "tags": ["round avatar", "rounded profile", "my profile", "default avatar", "guest", "customer", "member", "account holder"],
+    "keywordsBn": ["প্রোফাইল", "ব্যবহারকারী", "গোল অ্যাভাটার", "সদস্য", "অতিথি"],
+    "description": "A round-headed person silhouette; use for profiles, avatars and generic users."
+  },
+  "user-round-check": {
+    "tags": ["verified account", "confirmed member", "registered user", "accepted invite", "approved applicant", "active profile", "checked in", "identity verified"],
+    "keywordsBn": ["যাচাইকৃত অ্যাকাউন্ট", "নিশ্চিত সদস্য", "অনুমোদিত", "নিবন্ধিত", "গৃহীত"],
+    "description": "A round-headed person silhouette with a check mark; use for verified accounts and approved members."
+  },
+  "user-round-cog": {
+    "tags": ["profile settings", "account preferences", "manage member", "admin settings", "user role settings", "configure profile", "preferences"],
+    "keywordsBn": ["প্রোফাইল সেটিংস", "পছন্দসমূহ", "সদস্য ব্যবস্থাপনা", "সেটিংস", "কনফিগারেশন"],
+    "description": "A round-headed person silhouette with a small gear; use for profile settings and member management."
+  },
+  "user-round-minus": {
+    "tags": ["remove member", "delete profile", "unfollow", "revoke membership", "leave group", "deactivate account", "remove contact", "kick out"],
+    "keywordsBn": ["সদস্য সরান", "প্রোফাইল মুছুন", "আনফলো", "বাদ দিন", "সদস্যপদ বাতিল"],
+    "description": "A round-headed person silhouette with a minus sign; use for removing members and profiles."
+  },
+  "user-round-plus": {
+    "tags": ["add member", "new profile", "create account", "invite member", "register", "follow", "join", "add to team"],
+    "keywordsBn": ["সদস্য যোগ", "নতুন প্রোফাইল", "অ্যাকাউন্ট তৈরি", "আমন্ত্রণ", "নিবন্ধন", "ফলো"],
+    "description": "A round-headed person silhouette with a plus sign; use for adding members and creating accounts."
+  },
+  "user-round-x": {
+    "tags": ["delete account", "deactivated profile", "rejected member", "removed avatar", "close account", "banned member", "cancel membership", "remove access"],
+    "keywordsBn": ["অ্যাকাউন্ট মুছুন", "নিষ্ক্রিয় অ্যাকাউন্ট", "প্রত্যাখ্যাত", "নিষিদ্ধ", "সদস্যপদ বাতিল"],
+    "description": "A round-headed person silhouette with an x mark; use for deleted, rejected or deactivated accounts."
+  },
+  "user-search": {
+    "tags": ["find user", "lookup member", "candidate search", "user directory", "search accounts", "find person", "locate user", "recruiter search"],
+    "keywordsBn": ["ব্যবহারকারী খুঁজুন", "ব্যক্তি অনুসন্ধান", "সদস্য খোঁজা", "প্রোফাইল খুঁজুন", "কর্মী খোঁজা"],
+    "description": "A person silhouette with a magnifying glass; use for finding users, members and candidates."
+  },
+  "user-x": {
+    "tags": ["block user", "ban user", "suspend account", "reject user", "revoke access", "banned user", "remove person", "blacklist"],
+    "keywordsBn": ["ব্যবহারকারী ব্লক", "নিষিদ্ধ ব্যবহারকারী", "অ্যাকাউন্ট স্থগিত", "মুছে ফেলা", "প্রত্যাখ্যান"],
+    "description": "A person silhouette with an x mark; use for blocking, banning or rejecting a user."
+  },
+  "users": {
+    "tags": ["group", "team", "people", "members", "community", "audience", "staff", "customers"],
+    "keywordsBn": ["দল", "গ্রুপ", "সদস্যরা", "জনগণ", "কমিউনিটি", "ব্যবহারকারীরা"],
+    "description": "Two people silhouettes side by side; use for teams, groups, communities and user lists."
+  },
+  "users-round": {
+    "tags": ["friends", "avatars", "social circle", "team members", "followers", "participants", "attendees", "round group"],
+    "keywordsBn": ["বন্ধুরা", "গোল প্রোফাইল", "দলের সদস্য", "অনুসারী", "অংশগ্রহণকারী", "গ্রুপ"],
+    "description": "Two round-headed people silhouettes side by side; use for friends, followers and group members."
+  }
+}

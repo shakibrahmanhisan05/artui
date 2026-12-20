@@ -1,36 +1,38 @@
 {
   "name": "@tarunno/articon",
   "version": "0.1.0",
-  "description": "Original handcrafted animated icon system: 597 icons, 5 variants, part-based spring motion, opt-in synthesized sound.",
-  "main": "./dist/index.js",
-  "scripts": {
-    "build": "tsx scripts/build.ts && tsc -p tsconfig.json && node scripts/fix-esm.mjs",
-    "qa": "tsx scripts/qa.ts",
-    "test": "vitest run",
-    "sheets": "tsx scripts/sheets.ts && python3 scripts/shoot-sheets.py",
-    "gallery": "tsx scripts/gallery.ts",
-    "docs": "tsx scripts/docs.ts",
-    "all": "npm run build && npm run qa && npm test && npm run docs && npm run sheets && npm run gallery"
+  "description": "Original hand-animated icons: five variants, part-based spring motion, opt-in synthesised sound, and English and Bangla search.",
+  "keywords": [
+    "icons",
+    "animated-icons",
+    "react-icons",
+    "svg-icons",
+    "lucide",
+    "motion",
+    "web-audio",
+    "bangla"
+  ],
+  "author": {
+    "name": "Tarunno",
+    "url": "https://artui.tarunno.tech"
   },
-  "keywords": [],
-  "author": "",
   "license": "MIT",
-  "devDependencies": {
-    "@fontsource/schibsted-grotesk": "^5.3.1",
-    "@types/node": "^26.6.12",
-    "@types/react": "^19.3.3",
-    "@types/react-dom": "^19.3.0",
-    "esbuild": "^0.28.2",
-    "jsdom": "^31.1.0",
-    "lucide-static": "^1.89.0",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2",
-    "vitest": "^5.1.2"
+  "homepage": "https://artui.tarunno.tech/icons",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shakibrahmanhisan05/artui.git",
+    "directory": "packages/articon"
+  },
+  "bugs": {
+    "url": "https://github.com/shakibrahmanhisan05/artui/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   },
   "type": "module",
   "sideEffects": false,
+  "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
@@ -57,6 +59,10 @@
       "types": "./dist/dom/index.d.ts",
       "import": "./dist/dom/index.js"
     },
+    "./search": {
+      "types": "./dist/search/index.d.ts",
+      "import": "./dist/search/index.js"
+    },
     "./registry": {
       "types": "./dist/generated/registry.d.ts",
       "import": "./dist/generated/registry.js"
@@ -64,7 +70,9 @@
     "./svg/*": "./svg/*",
     "./manifest.json": "./dist-data/manifest.json",
     "./registry.json": "./dist-data/registry.json",
-    "./aliases.json": "./dist-data/aliases.json"
+    "./aliases.json": "./dist-data/aliases.json",
+    "./search-index.json": "./dist-data/search-index.json",
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",
@@ -73,6 +81,18 @@
     "README.md",
     "LICENSE"
   ],
+  "scripts": {
+    "build": "tsx scripts/build.ts && tsc -p tsconfig.json && node scripts/fix-esm.mjs",
+    "qa": "tsx scripts/qa.ts && tsx scripts/keywords.ts check --complete && tsx scripts/size.ts --check",
+    "test": "vitest run",
+    "keywords": "tsx scripts/keywords.ts",
+    "size": "tsx scripts/size.ts",
+    "search:review": "tsx scripts/search-review.ts",
+    "sheets": "tsx scripts/sheets.ts && python3 scripts/shoot-sheets.py",
+    "gallery": "tsx scripts/gallery.ts",
+    "docs": "tsx scripts/docs.ts",
+    "all": "npm run build && npm run qa && npm test && npm run docs && npm run sheets && npm run gallery"
+  },
   "peerDependencies": {
     "react": ">=18"
   },
@@ -80,5 +100,19 @@
     "react": {
       "optional": true
     }
+  },
+  "devDependencies": {
+    "@fontsource/schibsted-grotesk": "^5.3.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.1.0",
+    "lucide-static": "^1.89.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   }
 }

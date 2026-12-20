@@ -1,0 +1,317 @@
+{
+  "activity": {
+    "tags": ["pulse", "heartbeat", "activity feed", "live status", "monitoring", "vitals", "health check", "uptime", "signal"],
+    "keywordsBn": ["অ্যাক্টিভিটি", "কার্যকলাপ", "হৃদস্পন্দন", "পালস", "মনিটরিং", "লাইভ স্ট্যাটাস"],
+    "description": "A pulse line with a peak and dip; use for activity feeds, monitoring, heartbeats and live status."
+  },
+  "app-window": {
+    "tags": ["web app", "browser window", "desktop app", "application", "software", "program", "dialog window", "frame"],
+    "keywordsBn": ["অ্যাপ উইন্ডো", "উইন্ডো", "অ্যাপ্লিকেশন", "সফটওয়্যার", "ব্রাউজার উইন্ডো", "প্রোগ্রাম"],
+    "description": "A window frame with a title bar; use for apps, browser windows, dialogs and software."
+  },
+  "app-window-mac": {
+    "tags": ["window controls", "title bar buttons", "native app", "desktop application", "traffic lights", "close minimize maximize", "app frame", "software window"],
+    "keywordsBn": ["অ্যাপ উইন্ডো", "উইন্ডো কন্ট্রোল", "ডেস্কটপ অ্যাপ", "টাইটেল বার", "সফটওয়্যার", "অ্যাপ্লিকেশন"],
+    "description": "A window with three round title-bar buttons; use for desktop apps, window controls and software frames."
+  },
+  "book-open": {
+    "tags": ["documentation", "docs", "guide", "reading", "knowledge base", "manual", "tutorial", "help center", "handbook"],
+    "keywordsBn": ["বই", "খোলা বই", "ডকুমেন্টেশন", "পড়া", "গাইড", "নির্দেশিকা"],
+    "description": "An open book with two facing pages; use for documentation, guides, reading and knowledge bases."
+  },
+  "calendar": {
+    "tags": ["date", "schedule", "planner", "agenda", "appointment", "booking", "day picker", "monthly view", "deadline"],
+    "keywordsBn": ["ক্যালেন্ডার", "তারিখ", "পঞ্জিকা", "সময়সূচি", "অ্যাপয়েন্টমেন্ট", "ডেডলাইন"],
+    "description": "A calendar page with binding rings; use for dates, schedules, appointments and deadlines."
+  },
+  "calendar-clock": {
+    "tags": ["date and time", "time slot", "schedule time", "appointment time", "timed event", "scheduled meeting", "time booking", "slot"],
+    "keywordsBn": ["তারিখ ও সময়", "সময়সূচি", "অ্যাপয়েন্টমেন্টের সময়", "সময় নির্ধারণ", "স্লট", "মিটিং"],
+    "description": "A calendar with a small clock face; use for date and time scheduling, time slots and meetings."
+  },
+  "calendar-days": {
+    "tags": ["month view", "day grid", "monthly planner", "days of month", "date picker", "timetable", "full month", "weekly planner"],
+    "keywordsBn": ["মাসের ক্যালেন্ডার", "তারিখ নির্বাচন", "মাসিক পরিকল্পনা", "রুটিন", "দিনের তালিকা"],
+    "description": "A calendar page filled with a grid of days; use for month views, date pickers and planners."
+  },
+  "calendar-plus": {
+    "tags": ["add event", "new appointment", "schedule event", "create booking", "add date", "new reminder", "book a slot", "set deadline"],
+    "keywordsBn": ["ইভেন্ট যোগ", "নতুন অ্যাপয়েন্টমেন্ট", "তারিখ যোগ", "বুকিং করুন", "সময় নির্ধারণ করুন"],
+    "description": "A calendar with a plus sign; use for adding events, appointments and bookings."
+  },
+  "calendar-x": {
+    "tags": ["cancel event", "cancelled appointment", "remove date", "delete event", "unavailable day", "booking cancelled", "no availability", "missed date"],
+    "keywordsBn": ["ইভেন্ট বাতিল", "অ্যাপয়েন্টমেন্ট বাতিল", "তারিখ মুছুন", "বুকিং বাতিল", "মুছে ফেলা"],
+    "description": "A calendar with a cross mark; use for cancelled events, removed dates and unavailable days."
+  },
+  "chart-area": {
+    "tags": ["area graph", "filled line chart", "traffic over time", "growth over time", "stacked area", "trend volume", "analytics", "cumulative"],
+    "keywordsBn": ["এরিয়া চার্ট", "রেখাচিত্র", "সময়ের সাথে প্রবৃদ্ধি", "ট্রাফিক গ্রাফ", "বিশ্লেষণ"],
+    "description": "A filled area chart under a rising line; use for traffic, growth over time and cumulative totals."
+  },
+  "chart-bar": {
+    "tags": ["bar graph", "comparison", "histogram", "statistics", "metrics", "categories compared", "analytics", "reports"],
+    "keywordsBn": ["বার চার্ট", "দণ্ডচিত্র", "তুলনা", "পরিসংখ্যান", "রিপোর্ট", "গ্রাফ"],
+    "description": "A bar chart with bars of different heights; use for comparing values, statistics and reports."
+  },
+  "chart-line": {
+    "tags": ["line graph", "trend", "time series", "growth", "analytics", "performance over time", "stock price", "metrics"],
+    "keywordsBn": ["লাইন চার্ট", "রেখাচিত্র", "প্রবণতা", "গ্রাফ", "বৃদ্ধির হার", "পরিসংখ্যান"],
+    "description": "A line chart with a jagged trend; use for trends, time series, performance and growth."
+  },
+  "chart-network": {
+    "tags": ["network graph", "relationship map", "connections", "graph view", "node link diagram", "dependencies", "topology", "knowledge graph"],
+    "keywordsBn": ["নেটওয়ার্ক গ্রাফ", "সংযোগ", "সম্পর্ক", "নোড", "নেটওয়ার্ক চার্ট"],
+    "description": "Connected nodes linked by lines on a chart; use for network graphs, relationships and dependencies."
+  },
+  "chart-no-axes-column": {
+    "tags": ["column chart", "vertical bars", "minimal bar chart", "sparkline bars", "stats summary", "ranking", "compact chart", "metrics"],
+    "keywordsBn": ["কলাম চার্ট", "স্তম্ভ চিত্র", "বার গ্রাফ", "পরিসংখ্যান", "সংক্ষিপ্ত চার্ট"],
+    "description": "Vertical columns of varying height without axes; use for compact stats, rankings and summaries."
+  },
+  "chart-no-axes-gantt": {
+    "tags": ["gantt chart", "project timeline", "schedule bars", "roadmap", "task timeline", "project plan", "milestones", "resource planning"],
+    "keywordsBn": ["গ্যান্ট চার্ট", "প্রকল্প সময়রেখা", "কাজের সময়সূচি", "রোডম্যাপ", "প্রজেক্ট প্ল্যান"],
+    "description": "Horizontal bars staggered along a timeline; use for gantt charts, project schedules and roadmaps."
+  },
+  "chart-pie": {
+    "tags": ["pie graph", "share breakdown", "proportions", "market share", "distribution", "percentages", "segments"],
+    "keywordsBn": ["পাই চার্ট", "অংশ", "অনুপাত", "শতকরা হার", "বণ্টন", "বিভাজন"],
+    "description": "A pie chart with one slice pulled out; use for proportions, shares and distribution breakdowns."
+  },
+  "chart-scatter": {
+    "tags": ["scatter plot", "data points", "correlation", "distribution plot", "dot plot", "outliers", "clusters", "regression"],
+    "keywordsBn": ["স্ক্যাটার প্লট", "বিন্দু চিত্র", "ডেটা পয়েন্ট", "সম্পর্ক বিশ্লেষণ", "বিক্ষিপ্ত বিন্দু"],
+    "description": "Dots scattered across a plot; use for scatter plots, correlations, clusters and outliers."
+  },
+  "chart-spline": {
+    "tags": ["smooth curve", "curve graph", "trend curve", "smoothed data", "line fit", "wave data", "forecast", "interpolation"],
+    "keywordsBn": ["বক্ররেখা", "মসৃণ রেখা", "কার্ভ গ্রাফ", "পূর্বাভাস", "প্রবণতা রেখা"],
+    "description": "A smooth curved line on a chart; use for smoothed trends, curve fitting and forecasts."
+  },
+  "circle-gauge": {
+    "tags": ["round dial", "kpi dial", "score ring", "performance score", "level indicator", "circular meter", "speed dial"],
+    "keywordsBn": ["গেজ", "স্পিডোমিটার", "মিটার", "পারফরম্যান্স স্কোর", "মাত্রা সূচক"],
+    "description": "A circular dial with a needle; use for performance scores, speed meters and level indicators."
+  },
+  "clipboard-pen": {
+    "tags": ["sign form", "fill form", "survey", "edit notes", "signature", "report writing", "audit", "inspection"],
+    "keywordsBn": ["ফর্ম পূরণ", "ক্লিপবোর্ড", "স্বাক্ষর", "নোট লেখা", "জরিপ", "প্রতিবেদন লেখা"],
+    "description": "A clipboard with a pen writing on it; use for filling forms, signing, surveys and editing notes."
+  },
+  "columns-2": {
+    "tags": ["two columns", "split view", "side by side", "two panes", "layout split", "comparison view", "vertical split", "column layout"],
+    "keywordsBn": ["দুই কলাম", "কলাম লেআউট", "পাশাপাশি", "বিভক্ত ভিউ", "স্প্লিট স্ক্রিন"],
+    "description": "A box divided into two vertical columns; use for split views, side-by-side layouts and column settings."
+  },
+  "computer": {
+    "tags": ["desktop pc", "workstation", "monitor and keyboard", "office computer", "pc", "device", "hardware", "work setup"],
+    "keywordsBn": ["কম্পিউটার", "ডেস্কটপ", "পিসি", "মনিটর", "অফিসের কম্পিউটার"],
+    "description": "A desktop computer with a screen and keyboard; use for workstations, PCs and desktop devices."
+  },
+  "crosshair": {
+    "tags": ["aim", "precision", "focus point", "sight", "locate", "pinpoint", "scope", "goal lock"],
+    "keywordsBn": ["ক্রসহেয়ার", "নিশানা", "লক্ষ্য", "সঠিক অবস্থান", "লক্ষ্যবস্তু", "ফোকাস"],
+    "description": "A circle with crosshair ticks pointing inward; use for aiming, precision, locating and targeting."
+  },
+  "database": {
+    "tags": ["data storage", "sql", "server data", "records", "db", "backend", "data store", "tables"],
+    "keywordsBn": ["ডাটাবেস", "তথ্যভান্ডার", "ডেটা", "সার্ভার", "সংরক্ষণ", "রেকর্ড"],
+    "description": "A stack of cylinder disks; use for databases, data storage and server records."
+  },
+  "database-zap": {
+    "tags": ["real time data", "fast query", "data cache", "high performance", "live sync", "database power", "instant storage"],
+    "keywordsBn": ["দ্রুত ডাটাবেস", "রিয়েল টাইম ডেটা", "ক্যাশ", "তাৎক্ষণিক ডেটা"],
+    "description": "A database cylinder with a lightning bolt; use for fast queries, real-time data and cache."
+  },
+  "file-chart-column": {
+    "tags": ["bar chart report", "analytics report", "stats document", "export report", "metrics file", "report file", "data summary", "spreadsheet report"],
+    "keywordsBn": ["বার চার্ট রিপোর্ট", "বিশ্লেষণ প্রতিবেদন", "পরিসংখ্যান ফাইল", "রিপোর্ট", "ডেটা সারাংশ"],
+    "description": "A document page containing bar columns; use for analytics reports, statistics and exported summaries."
+  },
+  "file-chart-line": {
+    "tags": ["trend report", "line chart report", "performance report", "growth report", "financial report", "analytics document", "time series report", "export trend"],
+    "keywordsBn": ["ট্রেন্ড রিপোর্ট", "লাইন চার্ট রিপোর্ট", "পারফরম্যান্স রিপোর্ট", "প্রবৃদ্ধির প্রতিবেদন", "বিশ্লেষণ"],
+    "description": "A document page with a trend line chart; use for performance reports, growth reports and analytics exports."
+  },
+  "folder": {
+    "tags": ["directory", "files", "project folder", "storage", "documents", "workspace", "collection", "organize"],
+    "keywordsBn": ["ফোল্ডার", "ডিরেক্টরি", "ফাইল রাখার জায়গা", "প্রজেক্ট", "ডকুমেন্ট"],
+    "description": "A closed file folder; use for directories, project files and organizing documents."
+  },
+  "folder-check": {
+    "tags": ["verified folder", "approved files", "completed project", "reviewed documents", "synced folder", "folder ready", "all files done", "checked"],
+    "keywordsBn": ["ফোল্ডার যাচাই", "অনুমোদিত ফাইল", "সম্পন্ন প্রকল্প", "পর্যালোচিত নথি", "সিঙ্ক সম্পন্ন"],
+    "description": "A folder with a check mark; use for completed, approved or verified folders and files."
+  },
+  "folder-open": {
+    "tags": ["open directory", "browse files", "expanded folder", "view contents", "file browser", "unfolded", "access files", "explorer"],
+    "keywordsBn": ["খোলা ফোল্ডার", "ফাইল দেখুন", "ফোল্ডার খুলুন", "ফাইল ব্রাউজার", "ভেতরের ফাইল"],
+    "description": "An open folder with its flap lifted; use for browsing contents, expanded directories and file explorers."
+  },
+  "folder-plus": {
+    "tags": ["new folder", "create directory", "add folder", "make folder", "new project folder", "add collection"],
+    "keywordsBn": ["নতুন ফোল্ডার", "ফোল্ডার তৈরি", "ফোল্ডার যোগ", "ডিরেক্টরি তৈরি", "ফোল্ডার বানান"],
+    "description": "A folder with a plus sign; use for creating a new folder or adding a directory."
+  },
+  "folder-search": {
+    "tags": ["find files", "search folder", "file search", "look in folder", "locate documents", "browse results", "find directory"],
+    "keywordsBn": ["ফাইল খুঁজুন", "ফোল্ডার অনুসন্ধান", "নথি খোঁজা", "ফাইল সার্চ", "ডিরেক্টরিতে খোঁজা"],
+    "description": "A folder with a magnifying glass; use for searching files, finding documents and browsing directories."
+  },
+  "gauge": {
+    "tags": ["speedometer", "meter reading", "speed test", "capacity", "utilization", "load level", "performance meter", "dashboard metric"],
+    "keywordsBn": ["গেজ", "স্পিডোমিটার", "মিটার", "গতিমাপক", "মাপক যন্ত্র", "পারফরম্যান্স"],
+    "description": "A semicircular dial with a needle; use for speedometers, load levels, capacity and performance."
+  },
+  "git-branch": {
+    "tags": ["branching", "fork", "version control", "feature branch", "split path", "code branch", "source control", "parallel work"],
+    "keywordsBn": ["ব্রাঞ্চ", "শাখা", "ভার্সন কন্ট্রোল", "ফিচার ব্রাঞ্চ", "কোড শাখা"],
+    "description": "A line splitting into a second branch with nodes; use for branching code, version control and parallel work."
+  },
+  "git-merge": {
+    "tags": ["merge branches", "combine changes", "join paths", "integrate code", "merged", "version control", "converge", "resolve and merge"],
+    "keywordsBn": ["মার্জ", "একত্র করা", "শাখা একীভূত", "কোড মার্জ", "পরিবর্তন সংযুক্ত"],
+    "description": "Two lines joining into one with nodes; use for merging branches, combining changes and integration."
+  },
+  "git-pull-request": {
+    "tags": ["code review", "pull request", "proposed changes", "merge request", "review changes", "contribute", "patch", "submit change"],
+    "keywordsBn": ["পুল রিকোয়েস্ট", "কোড রিভিউ", "পরিবর্তনের অনুরোধ", "মার্জ অনুরোধ", "পর্যালোচনা", "অবদান"],
+    "description": "Two nodes linked by a path with an arrow toward the main branch; use for code review and proposed changes."
+  },
+  "grid-2x2": {
+    "tags": ["four tiles", "quad view", "tile layout", "grid view", "2 by 2", "gallery view", "dashboard grid", "squares"],
+    "keywordsBn": ["গ্রিড", "চার ঘর", "টাইল ভিউ", "গ্যালারি ভিউ", "চার ভাগ"],
+    "description": "A square divided into four equal cells; use for grid views, tile layouts and quad splits."
+  },
+  "grid-3x3": {
+    "tags": ["nine cells", "app grid", "3 by 3", "matrix", "menu grid", "launcher", "dense grid", "apps menu"],
+    "keywordsBn": ["নয় ঘর", "গ্রিড", "অ্যাপ মেনু", "ম্যাট্রিক্স", "টাইল গ্রিড"],
+    "description": "A square divided into a three-by-three grid of cells; use for app menus, launchers and dense grids."
+  },
+  "kanban": {
+    "tags": ["task board", "sprint board", "workflow board", "agile", "project management", "cards in columns", "backlog", "status columns", "scrum"],
+    "keywordsBn": ["কানবান", "টাস্ক বোর্ড", "প্রজেক্ট ম্যানেজমেন্ট", "কাজের বোর্ড", "স্প্রিন্ট বোর্ড"],
+    "description": "Three columns holding cards of different lengths; use for task boards, sprints and workflow status."
+  },
+  "laptop": {
+    "tags": ["notebook computer", "portable computer", "work device", "remote work", "developer machine", "personal computer", "mobile workstation"],
+    "keywordsBn": ["ল্যাপটপ", "নোটবুক", "পোর্টেবল কম্পিউটার", "কম্পিউটার", "রিমোট ওয়ার্ক"],
+    "description": "An open laptop with a screen and keyboard base; use for portable computers, remote work and devices."
+  },
+  "layout-dashboard": {
+    "tags": ["admin panel", "analytics dashboard", "overview page", "widgets", "control panel", "home screen", "metrics view", "kpi cards", "console"],
+    "keywordsBn": ["ড্যাশবোর্ড", "অ্যাডমিন প্যানেল", "কন্ট্রোল প্যানেল", "ওভারভিউ", "উইজেট", "হোম স্ক্রিন"],
+    "description": "A layout of uneven rectangular panels; use for dashboards, admin panels and overviews."
+  },
+  "layout-grid": {
+    "tags": ["gallery", "card grid", "tile view", "thumbnails", "grid layout", "product grid", "switch to grid", "four panels"],
+    "keywordsBn": ["গ্রিড ভিউ", "গ্যালারি", "কার্ড গ্রিড", "থাম্বনেইল", "টাইল ভিউ", "গ্রিডে দেখুন"],
+    "description": "Four square tiles arranged in a grid; use for gallery views, card grids and switching to grid view."
+  },
+  "layout-list": {
+    "tags": ["list view", "rows", "stacked rows", "table rows", "switch to list", "detail list", "list layout", "compact list"],
+    "keywordsBn": ["লিস্ট ভিউ", "তালিকা দেখুন", "সারি", "তালিকা ভিউ", "সারিবদ্ধ"],
+    "description": "Two stacked rows each with a block; use for list views, row layouts and switching from grid to list."
+  },
+  "layout-template": {
+    "tags": ["page template", "wireframe", "website layout", "header and panels", "landing page layout", "starter layout", "page builder", "template picker"],
+    "keywordsBn": ["টেমপ্লেট", "লেআউট টেমপ্লেট", "পৃষ্ঠার নকশা", "ওয়্যারফ্রেম", "পেজ বিল্ডার", "ওয়েবসাইট লেআউট"],
+    "description": "A page with a header bar over two panels; use for templates, wireframes and page layouts."
+  },
+  "list": {
+    "tags": ["bullet list", "unordered list", "items", "menu", "outline", "entries", "index", "agenda"],
+    "keywordsBn": ["তালিকা", "লিস্ট", "বুলেট তালিকা", "সূচি", "আইটেম", "ক্রম ছাড়া তালিকা"],
+    "description": "Three bulleted lines of text; use for lists, menus, outlines and item collections."
+  },
+  "list-check": {
+    "tags": ["checklist", "completed items", "done list", "verified items", "tick list", "finished tasks", "approval list", "requirements"],
+    "keywordsBn": ["চেকলিস্ট", "সম্পন্ন তালিকা", "টিক চিহ্ন", "কাজ শেষ", "যাচাই তালিকা"],
+    "description": "A list of lines with check marks; use for checklists, completed tasks and approvals."
+  },
+  "list-ordered": {
+    "tags": ["numbered list", "ranking", "steps", "sequence", "ordered steps", "priority order", "procedure", "top ten"],
+    "keywordsBn": ["ক্রমিক তালিকা", "সংখ্যাযুক্ত তালিকা", "ধাপসমূহ", "ক্রমানুসারে", "অগ্রাধিকার ক্রম"],
+    "description": "A numbered list of lines; use for steps, rankings and ordered sequences."
+  },
+  "list-plus": {
+    "tags": ["add item", "new list entry", "append row", "add to list", "create list item", "add task", "insert row"],
+    "keywordsBn": ["আইটেম যোগ", "তালিকায় যোগ", "নতুন সারি", "নতুন আইটেম", "নতুন এন্ট্রি"],
+    "description": "A list with a plus sign; use for adding an item, a row or an entry to a list."
+  },
+  "list-todo": {
+    "tags": ["to do list", "task list", "pending tasks", "checkbox list", "action items", "tasks", "reminders", "chores"],
+    "keywordsBn": ["করণীয় তালিকা", "কাজের তালিকা", "টুডু", "বাকি কাজ", "টাস্ক"],
+    "description": "A list with a ticked and an empty checkbox; use for to-do lists, tasks and action items."
+  },
+  "monitor-dot": {
+    "tags": ["screen status", "live display", "online screen", "recording screen", "screen sharing", "display indicator", "active screen", "status light"],
+    "keywordsBn": ["মনিটর স্ট্যাটাস", "স্ক্রিন শেয়ার", "অনলাইন স্ক্রিন", "লাইভ ডিসপ্লে", "ডিসপ্লে সূচক"],
+    "description": "A monitor with a status dot; use for screen status, live displays and screen sharing indicators."
+  },
+  "notebook": {
+    "tags": ["notes", "journal", "diary", "spiral notebook", "memo", "log", "writing pad"],
+    "keywordsBn": ["নোটবুক", "খাতা", "নোট", "ডায়েরি", "লেখার খাতা", "জার্নাল"],
+    "description": "A spiral-bound notebook with a cover; use for notes, journals, diaries and memos."
+  },
+  "panels-top-left": {
+    "tags": ["app layout", "sidebar and header", "workspace layout", "editor layout", "admin layout", "navigation frame", "app shell", "panel layout"],
+    "keywordsBn": ["অ্যাপ লেআউট", "সাইডবার", "হেডার প্যানেল", "ওয়ার্কস্পেস", "প্যানেল লেআউট"],
+    "description": "A frame split into a top header and left sidebar; use for app layouts, workspaces and panel settings."
+  },
+  "presentation": {
+    "tags": ["slides", "slide deck", "pitch", "lecture", "board presentation", "webinar", "report meeting", "whiteboard", "training"],
+    "keywordsBn": ["প্রেজেন্টেশন", "স্লাইড", "উপস্থাপনা", "বক্তৃতা", "মিটিং", "প্রশিক্ষণ"],
+    "description": "A presentation board on a stand showing a chart; use for slides, pitches, lectures and meetings."
+  },
+  "rows-2": {
+    "tags": ["two rows", "horizontal split", "stacked panels", "top and bottom", "row layout", "split panes", "stack view", "horizontal divide"],
+    "keywordsBn": ["দুই সারি", "সারি লেআউট", "উপর নিচে", "অনুভূমিক বিভাজন", "স্ট্যাক ভিউ"],
+    "description": "A box divided into two horizontal rows; use for stacked panels, row layouts and horizontal splits."
+  },
+  "sigma": {
+    "tags": ["sum", "total", "summation", "aggregate", "formula", "greek letter", "statistics", "math function"],
+    "keywordsBn": ["সিগমা", "যোগফল", "সমষ্টি", "মোট", "সূত্র", "গ্রিক অক্ষর"],
+    "description": "A Greek capital sigma; use for sums, totals, aggregates and formulas."
+  },
+  "smartphone": {
+    "tags": ["mobile", "phone", "handset", "mobile view", "cell phone", "responsive", "touch device", "app screen"],
+    "keywordsBn": ["স্মার্টফোন", "মোবাইল", "ফোন", "মোবাইল ফোন", "হ্যান্ডসেট"],
+    "description": "An upright smartphone with a home indicator; use for mobile devices, phone views and responsive design."
+  },
+  "table": {
+    "tags": ["spreadsheet", "data grid", "rows and columns", "grid table", "records", "data table", "tabular data", "cells"],
+    "keywordsBn": ["টেবিল", "ছক", "সারণি", "স্প্রেডশিট", "ডেটা টেবিল", "সারি ও কলাম"],
+    "description": "A grid table with a header row; use for spreadsheets, data tables and records."
+  },
+  "table-properties": {
+    "tags": ["column properties", "table settings", "fields schema", "metadata", "database fields", "attributes", "data schema", "table structure"],
+    "keywordsBn": ["টেবিলের বৈশিষ্ট্য", "কলাম সেটিংস", "ফিল্ডসমূহ", "স্কিমা", "টেবিল গঠন"],
+    "description": "A table with a property column on its left; use for table settings, fields and data schemas."
+  },
+  "tablet": {
+    "tags": ["touchscreen", "slate", "tablet device", "portable screen", "handheld", "mobile device", "responsive view"],
+    "keywordsBn": ["ট্যাবলেট", "ট্যাব", "টাচ স্ক্রিন", "পোর্টেবল ডিভাইস", "ডিভাইস"],
+    "description": "A tablet with a rounded screen and a home dot; use for tablets, touch devices and responsive layouts."
+  },
+  "target": {
+    "tags": ["goal", "bullseye", "objective", "kpi", "mission", "dartboard", "focus", "accuracy"],
+    "keywordsBn": ["লক্ষ্য", "টার্গেট", "উদ্দেশ্য", "বুলসআই", "লক্ষ্যবস্তু"],
+    "description": "Concentric rings around a bullseye; use for goals, objectives, targets and KPIs."
+  },
+  "trending-down": {
+    "tags": ["decline", "decrease", "loss", "drop", "downturn", "falling sales", "negative growth", "churn"],
+    "keywordsBn": ["পতন", "হ্রাস", "ক্ষতি", "নিম্নমুখী", "কমে যাওয়া", "মন্দা"],
+    "description": "A line falling to the lower right with an arrowhead; use for declines, losses and falling metrics."
+  },
+  "trending-up": {
+    "tags": ["growth", "increase", "gain", "rising sales", "profit", "upturn", "improvement", "positive trend", "uptrend"],
+    "keywordsBn": ["প্রবৃদ্ধি", "বৃদ্ধি", "উর্ধ্বমুখী", "লাভ", "উন্নতি", "বেড়ে যাওয়া"],
+    "description": "A line rising to the upper right with an arrowhead; use for growth, gains and improving metrics."
+  },
+  "workflow": {
+    "tags": ["automation", "process flow", "pipeline", "steps", "flowchart", "business process", "orchestration", "approval flow"],
+    "keywordsBn": ["ওয়ার্কফ্লো", "প্রক্রিয়া", "কর্মপ্রবাহ", "অটোমেশন", "ধাপের প্রবাহ", "ফ্লোচার্ট"],
+    "description": "Two connected boxes linked by a bent path; use for workflows, automation, pipelines and process steps."
+  }
+}

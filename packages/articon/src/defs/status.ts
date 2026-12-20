@@ -195,7 +195,7 @@ icon('sun-moon', {
 });
 plain('monitor', MONITOR);
 inner('monitor-cog', MONITOR, 'cog', { slot: [12, 10, 3] });
-inner('monitor-sun', MONITOR, 'sun', { slot: [12, 10, 3.6], tags: ['brightness', 'light mode', 'extension'] });
+inner('monitor-sun', MONITOR, 'sun', { slot: [12, 10, 3.6] });
 dotted('monitor-dot', MONITOR, { at: [18.4, 5.6], r: 2.4 });
 icon('palette', {
   family: 'paint',

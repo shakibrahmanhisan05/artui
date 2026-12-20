@@ -1,7 +1,7 @@
 'use client';
 // Mobile bottom navigation: touch has no hover, so tabs animate on press.
 import { useState } from 'react';
-import { House, Search, Plus, Heart, UserRound } from 'articon/react';
+import { House, Search, Plus, Heart, UserRound } from '@tarunno/articon/react';
 
 const TABS = [
   { id: 'home', label: 'Home', Icon: House },

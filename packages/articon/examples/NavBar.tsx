@@ -1,6 +1,6 @@
 'use client';
 // Website navigation bar: icon-only controls carry aria-label; icons beside text are decorative.
-import { BookOpen, Tag, Search, BellDot, ShoppingCart, UserRound } from 'articon/react';
+import { BookOpen, Tag, Search, BellDot, ShoppingCart, UserRound } from '@tarunno/articon/react';
 
 export function NavBar({ cartCount = 2, unread = 3 }: { cartCount?: number; unread?: number }) {
   return (

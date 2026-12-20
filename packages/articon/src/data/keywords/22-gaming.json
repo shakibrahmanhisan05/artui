@@ -1,0 +1,112 @@
+{
+  "chess-bishop": {
+    "tags": ["bishop", "chess piece", "board game", "diagonal move", "strategy game", "tabletop", "chess set", "mitre"],
+    "keywordsBn": ["দাবা", "দাবার গুটি", "দাবার বিশপ", "বোর্ড গেম", "কৌশল খেলা"],
+    "description": "A chess bishop with a pointed mitre; use for chess, board games and strategy content."
+  },
+  "chess-king": {
+    "tags": ["king", "chess piece", "board game", "checkmate", "strategy game", "tabletop", "chess set", "leader", "royalty"],
+    "keywordsBn": ["দাবা", "দাবার গুটি", "দাবার রাজা", "রাজা", "বোর্ড গেম", "কৌশল খেলা"],
+    "description": "A chess king topped with a cross; use for chess, leadership, checkmate and strategy games."
+  },
+  "chess-knight": {
+    "tags": ["knight", "horse", "chess piece", "board game", "strategy game", "tabletop", "chess set", "l shape"],
+    "keywordsBn": ["দাবা", "দাবার গুটি", "দাবার ঘোড়া", "ঘোড়া", "বোর্ড গেম", "কৌশল খেলা"],
+    "description": "A chess knight shaped like a horse head; use for chess, board games and tactical strategy."
+  },
+  "chess-pawn": {
+    "tags": ["pawn", "chess piece", "board game", "strategy game", "tabletop", "chess set", "first move", "beginner", "small piece"],
+    "keywordsBn": ["দাবা", "দাবার গুটি", "দাবার বোড়ে", "বোড়ে", "বোর্ড গেম", "কৌশল খেলা"],
+    "description": "A chess pawn with a round head; use for chess, board games and the first move of a strategy."
+  },
+  "chess-queen": {
+    "tags": ["queen", "chess piece", "board game", "strategy game", "tabletop", "chess set", "royalty", "powerful piece"],
+    "keywordsBn": ["দাবা", "দাবার গুটি", "দাবার মন্ত্রী", "রানি", "বোর্ড গেম", "কৌশল খেলা"],
+    "description": "A chess queen with a crown of points; use for chess, board games, royalty and strategy."
+  },
+  "chess-rook": {
+    "tags": ["rook", "castle", "chess piece", "board game", "strategy game", "tabletop", "chess set", "tower", "straight move"],
+    "keywordsBn": ["দাবা", "দাবার গুটি", "দাবার নৌকা", "নৌকা", "বোর্ড গেম", "কৌশল খেলা"],
+    "description": "A chess rook shaped like a battlement tower; use for chess, board games and strategy."
+  },
+  "dice-1": {
+    "tags": ["one", "die", "random", "board game", "luck", "tabletop", "roll", "number one", "single pip"],
+    "keywordsBn": ["পাশা", "ডাইস", "লুডু", "এক", "ভাগ্য", "এলোমেলো"],
+    "description": "A die showing one pip; use for games of chance, randomness and board games."
+  },
+  "dice-2": {
+    "tags": ["two", "die", "random", "board game", "luck", "tabletop", "roll", "number two", "pair"],
+    "keywordsBn": ["পাশা", "ডাইস", "লুডু", "দুই", "ভাগ্য", "এলোমেলো"],
+    "description": "A die showing two pips; use for games of chance, randomness and board games."
+  },
+  "dice-3": {
+    "tags": ["three", "die", "random", "board game", "luck", "tabletop", "roll", "number three", "diagonal pips"],
+    "keywordsBn": ["পাশা", "ডাইস", "লুডু", "তিন", "ভাগ্য", "এলোমেলো"],
+    "description": "A die showing three pips; use for games of chance, randomness and board games."
+  },
+  "dice-4": {
+    "tags": ["four", "die", "random", "board game", "luck", "tabletop", "roll", "number four", "square pips"],
+    "keywordsBn": ["পাশা", "ডাইস", "লুডু", "চার", "ভাগ্য", "এলোমেলো"],
+    "description": "A die showing four pips; use for games of chance, randomness and board games."
+  },
+  "dice-5": {
+    "tags": ["five", "die", "random", "board game", "luck", "tabletop", "roll", "number five", "quincunx"],
+    "keywordsBn": ["পাশা", "ডাইস", "লুডু", "পাঁচ", "ভাগ্য", "এলোমেলো"],
+    "description": "A die showing five pips; use for games of chance, randomness and board games."
+  },
+  "dice-6": {
+    "tags": ["six", "die", "random", "board game", "luck", "tabletop", "roll", "highest roll", "number six"],
+    "keywordsBn": ["পাশা", "ডাইস", "লুডু", "ছয়", "ছক্কা", "ভাগ্য"],
+    "description": "A die showing six pips; use for games of chance, randomness and board games."
+  },
+  "dices": {
+    "tags": ["pair of dice", "dice roll", "random", "board game", "luck", "tabletop", "casino", "chance", "shuffle"],
+    "keywordsBn": ["পাশা", "ডাইস", "দুই পাশা", "লুডু", "ভাগ্য", "ক্যাসিনো"],
+    "description": "Two dice side by side; use for dice rolls, games of chance, randomness and board games."
+  },
+  "flame": {
+    "tags": ["fire", "hot", "trending", "popular", "burn", "heat", "streak", "campfire", "bonfire"],
+    "keywordsBn": ["আগুন", "শিখা", "আগুনের শিখা", "গরম", "জনপ্রিয়", "অগ্নি"],
+    "description": "A single flame with a teardrop tip; use for fire, heat, trending content and hot streaks."
+  },
+  "gamepad": {
+    "tags": ["game controller", "controller", "video game", "console", "gaming", "joypad", "play", "esports", "arcade"],
+    "keywordsBn": ["গেম", "গেমপ্যাড", "কন্ট্রোলার", "ভিডিও গেম", "খেলা", "কনসোল"],
+    "description": "A game controller with a d-pad and face buttons; use for gaming, consoles and play modes."
+  },
+  "gamepad-2": {
+    "tags": ["joypad", "console controller", "wireless controller", "game controller", "gaming", "video game", "play", "handheld"],
+    "keywordsBn": ["গেম কন্ট্রোলার", "গেমপ্যাড", "জয়প্যাড", "ভিডিও গেম", "কনসোল", "খেলা"],
+    "description": "A twin-grip game controller with two sticks and buttons; use for console gaming and play settings."
+  },
+  "gamepad-directional": {
+    "tags": ["d-pad", "directional pad", "navigation pad", "arrow keys", "retro controller", "game controller", "cross pad", "direction control"],
+    "keywordsBn": ["ডি প্যাড", "দিকনির্দেশ বোতাম", "রেট্রো গেম", "গেম কন্ট্রোলার", "খেলা"],
+    "description": "A game controller centred on a directional pad; use for retro gaming, movement controls and navigation keys."
+  },
+  "ghost": {
+    "tags": ["spooky", "halloween", "phantom", "spirit", "boo", "haunted", "enemy character", "invisible", "arcade"],
+    "keywordsBn": ["ভূত", "প্রেত", "ভুতুড়ে", "হ্যালোইন", "আত্মা", "অদৃশ্য"],
+    "description": "A rounded ghost with a wavy hem and two eyes; use for spooky themes, Halloween, enemies and invisibility."
+  },
+  "joystick": {
+    "tags": ["arcade stick", "joypad", "control stick", "flight stick", "retro gaming", "game controller", "steering", "arcade", "analog stick"],
+    "keywordsBn": ["জয়স্টিক", "গেম কন্ট্রোলার", "আর্কেড", "কন্ট্রোল স্টিক", "গেম", "নিয়ন্ত্রণ"],
+    "description": "A joystick with a ball top on a base; use for arcade games, retro gaming and directional controls."
+  },
+  "podium": {
+    "tags": ["winners", "ranking", "leaderboard", "first place", "top three", "award ceremony", "medal", "competition", "champion", "results"],
+    "keywordsBn": ["বিজয়ী", "লিডারবোর্ড", "প্রথম স্থান", "চ্যাম্পিয়ন", "প্রতিযোগিতা", "পুরস্কার বিতরণী"],
+    "description": "A three-step winners' podium; use for rankings, leaderboards, competitions and top-three results."
+  },
+  "skull": {
+    "tags": ["danger", "death", "poison", "pirate", "halloween", "game over", "toxic", "bones", "skeleton", "hazard"],
+    "keywordsBn": ["খুলি", "মাথার খুলি", "মৃত্যু", "বিপদ", "বিষ", "কঙ্কাল"],
+    "description": "A skull with eye sockets and teeth; use for danger, poison, game over and Halloween themes."
+  },
+  "swords": {
+    "tags": ["crossed swords", "battle", "fight", "combat", "pvp", "duel", "war", "medieval", "attack", "versus"],
+    "keywordsBn": ["তলোয়ার", "যুদ্ধ", "লড়াই", "দ্বন্দ্ব", "অস্ত্র", "তরবারি"],
+    "description": "Two crossed swords; use for battles, versus modes, combat games and competitive challenges."
+  }
+}

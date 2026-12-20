@@ -1,0 +1,22 @@
+{
+  "briefcase-business": {
+    "tags": ["work", "job", "career", "employment", "office bag", "corporate", "portfolio", "professional"],
+    "keywordsBn": ["ব্যাগ", "চাকরি", "ক্যারিয়ার", "ব্যবসা", "অফিস", "পেশা"],
+    "description": "A briefcase with a carrying handle and a horizontal clasp band; use for jobs, careers and business."
+  },
+  "clock-3": {
+    "tags": ["time", "schedule", "working hours", "shift time", "time tracking", "three o clock", "quarter past", "hours"],
+    "keywordsBn": ["ঘড়ি", "তিনটা", "সময়", "কর্মঘণ্টা", "সময়সূচি", "সময় ট্র্যাকিং"],
+    "description": "A clock face with its hands set to three o'clock; use for time, working hours and schedules."
+  },
+  "file-user": {
+    "tags": ["resume", "cv", "curriculum vitae", "personnel file", "applicant record", "employee record", "candidate profile", "hr file"],
+    "keywordsBn": ["জীবনবৃত্তান্ত", "সিভি", "কর্মী নথি", "আবেদনকারীর ফাইল", "প্রার্থীর প্রোফাইল", "ব্যক্তিগত নথি"],
+    "description": "A file page with a person's silhouette; use for resumes, CVs and employee or applicant records."
+  },
+  "handshake": {
+    "tags": ["deal", "agreement", "partnership", "welcome", "onboarding", "contract signed", "hire", "collaboration"],
+    "keywordsBn": ["করমর্দন", "চুক্তি", "অংশীদারিত্ব", "সমঝোতা", "সহযোগিতা", "হ্যান্ডশেক"],
+    "description": "Two hands clasped in a handshake; use for deals, agreements, partnerships and hiring."
+  }
+}
