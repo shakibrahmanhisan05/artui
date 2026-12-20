@@ -6,33 +6,39 @@ const MOCK = 'https://convex-mock.invalid';
 
 test.skip(!process.env.E2E_CONVEX_MOCK, 'build was not made with the Convex mock URL');
 
-test('the count stays hidden below 10, and Copy tracks then shows the new total', async ({ page }) => {
+test('the count stays hidden below 10; Copy shows the new total and the batch reaches POST /track (AC-S05-4)', async ({ page }) => {
   let total = 9;
-  const calls: { path: string; args: Record<string, unknown> }[] = [];
+  const reads: string[] = [];
+  const beacons: { sessionKey: string; events: { key: string; n: number }[] }[] = [];
   await page.route(`${MOCK}/api/*`, async (route) => {
     const body = route.request().postDataJSON() as { path: string; args: Record<string, unknown> };
-    calls.push(body);
-    if (body.path === 'counters:track') {
-      total += 1;
-      return route.fulfill({ json: { status: 'success', value: { ok: true } } });
-    }
+    reads.push(body.path);
     if (body.path === 'counters:item') return route.fulfill({ json: { status: 'success', value: total } });
     return route.fulfill({ json: { status: 'error', errorMessage: `unexpected ${body.path}` } });
+  });
+  await page.route(`${MOCK}/track`, async (route) => {
+    beacons.push(JSON.parse(route.request().postData() ?? '{}'));
+    total += 1;
+    return route.fulfill({ status: 204 });
   });
   await page.addInitScript(() => {
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async () => {} } });
   });
+  await page.clock.install();
   await page.goto('/icons/bell');
   await page.waitForSelector('astro-island:not([ssr]) .icon-stage', { state: 'attached' });
   const live = page.locator('.live-count');
-  await expect.poll(() => calls.filter((c) => c.path === 'counters:item').length).toBeGreaterThan(0);
+  await expect.poll(() => reads.filter((p) => p === 'counters:item').length).toBeGreaterThan(0);
   await expect(live).toHaveText(''); // 9 → hidden (AC-S39-2)
 
-  await page.getByRole('button', { name: /^Copy/ }).click();
-  await expect(live).toHaveText('10 copies');
-  const track = calls.find((c) => c.path === 'counters:track');
-  expect(track?.args.events).toEqual([{ key: 'icon:bell:copy', n: 1 }]);
-  expect(String(track?.args.sessionKey)).toMatch(/^[A-Za-z0-9-]{16,64}$/);
+  await page.getByTestId('icon-copy').click();
+  await expect(live).toHaveText('10 copies'); // shown at once; the event waits in the S-31 queue
+  await page.clock.fastForward(16_000); // the 15 s flush (AC-S05-4: counted within 30 s)
+  await expect.poll(() => beacons.length).toBe(1);
+  expect(beacons[0]!.events).toEqual([{ key: 'icon:bell:copy', n: 1 }]);
+  expect(beacons[0]!.sessionKey).toMatch(/^[A-Za-z0-9-]{16,64}$/);
+  await expect(live).toHaveText('10 copies'); // re-read after the flush: the server total agrees
+  expect(await page.evaluate(() => localStorage.getItem('artui:q'))).toBe('[]');
 });
 
 test('Convex down → the "resting" line, page still works', async ({ page }) => {

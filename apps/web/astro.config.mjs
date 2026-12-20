@@ -10,7 +10,8 @@ const kebab = (n) => n.replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/([A-Z]+)(
 
 // S-34 / Phase 7 T3: serve the shadcn items at /r/{slug}.json and write _redirects (Workers static assets):
 // 274 component aliases → their target page, PascalCase and kebab-case (PX-016, AC-S08-3), and /r/{PascalName}.json → /r/{slug}.json
-// (PX-059: /r accepts either form). Workers allow 2,000 static redirects; the build fails before that.
+// (PX-059: /r accepts either form), plus the 62 legacy icon names → /icons/{name}. Workers allow 2,000 static redirects;
+// the build fails before that.
 function registryAssets() {
   return {
     name: 'artui-registry-assets',
@@ -18,6 +19,8 @@ function registryAssets() {
       'astro:build:done': ({ dir }) => {
         const out = fileURLToPath(dir);
         cpSync(path.join(REGISTRY_OUT, 'r'), path.join(out, 'r'), { recursive: true });
+        // S-34: out/svg/{name}-{variant}.svg at /data/registry/svg (icon JSON-LD contentUrl, SEO-PLAN §3).
+        cpSync(path.join(REGISTRY_OUT, 'svg'), path.join(out, 'data/registry/svg'), { recursive: true });
         const read = (rel) => JSON.parse(readFileSync(path.join(REGISTRY_OUT, rel), 'utf8'));
         const aliases = read('components/aliases.json');
         const pages = read('components/index.json');
@@ -29,6 +32,8 @@ function registryAssets() {
         for (const name of [...pages.map((p) => p.name), ...Object.keys(aliases)]) {
           if (kebab(name) !== name) lines.push(`/r/${name}.json /r/${kebab(name)}.json 301`);
         }
+        // S-05 / AC-S05-3: legacy icon names (Articon aliases, carried on each registry record) → the canonical icon page.
+        for (const rec of read('icons/index.json')) for (const alias of rec.aliases) lines.push(`/icons/${alias} /icons/${rec.name} 301`);
         const count = lines.length - 1;
         if (count > 2000) throw new Error(`_redirects has ${count} rules; Workers static assets allow 2,000`);
         writeFileSync(path.join(out, '_redirects'), lines.join('\n') + '\n');

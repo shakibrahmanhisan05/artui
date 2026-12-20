@@ -4,7 +4,9 @@ import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { createIconSearch, searchIcons as articonSearch } from '@tarunno/articon/search';
 import { searchIcons } from '../src/search.ts';
+import { SEARCH_FIXTURES } from '../../articon/tests/search-fixtures.ts';
 import { kebab } from '../src/names.ts';
 import type { IconRecord, RegistryMeta } from '../src/types.ts';
 
@@ -44,6 +46,19 @@ describe('registry build', () => {
     const inCat = searchIcons('bell', icons, { category: 'communication', limit: 50 });
     expect(inCat.every((h) => h.record.categories.includes('communication' as IconRecord['categories'][number]))).toBe(true);
     expect(searchIcons('bell', icons, { limit: 99 }).length).toBeLessThanOrEqual(50);
+  });
+  // Phase 4 T1 / AC-S35-2 (icon part): the shared scorer, Articon's `searchIcons` and the lazily fetched index the
+  // site uses (`createIconSearch` over `@tarunno/articon/search-index.json`) agree on the top 5 of all 40 fixtures.
+  it('shared scorer = Articon searchIcons = site index on the 40 fixture queries (top 5)', () => {
+    const icons = JSON.parse(readFileSync(path.join(OUT, 'icons/index.json'), 'utf8')) as IconRecord[];
+    const siteSearch = createIconSearch(JSON.parse(readFileSync(path.resolve(PKG, '../articon/dist-data/search-index.json'), 'utf8')));
+    expect(SEARCH_FIXTURES).toHaveLength(40);
+    for (const f of SEARCH_FIXTURES) {
+      const shared = searchIcons(f.query, icons, { limit: 5 }).map((h) => h.record.name);
+      expect(shared, f.query).toEqual(articonSearch(f.query, { limit: 5 }).map((h) => h.name));
+      expect(shared, f.query).toEqual(siteSearch(f.query, { limit: 5 }).map((h) => h.name));
+      expect(shared, f.query).toContain(f.expect);
+    }
   });
 });
 

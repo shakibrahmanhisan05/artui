@@ -1,50 +1,149 @@
 ---
-// S-05 Phase 1 minimum (only /icons/bell must be polished): preview, Play, Copy React, live copy count.
+// S-05 Icon detail: breadcrumbs; preview + controls + Copy tabs (IconWorkbench, client:idle) with the static facts
+// (H1, description, tag chips, Bangla keywords) server-rendered inside it; then Motion and sound, Accessibility,
+// Related icons (8), Used in templates (hidden when none) and the Variants strip. JSON-LD per SEO-PLAN §3.
 import Base from '../../layouts/Base.astro';
-import IconPreview from '../../components/IconPreview.tsx';
+import IconWorkbench from '../../components/IconWorkbench.tsx';
 import { t } from '../../i18n/index.ts';
-import { BRAND_NAME, INSTALL } from '../../config/site.ts';
-import { icons, icon } from '../../lib/registry.ts';
+import { INSTALL, REPO_URL } from '../../config/site.ts';
+import { icons, icon, meta } from '../../lib/registry.ts';
+import { allIconCategories, relatedIcons } from '../../lib/icon-catalog.ts';
+import { SITE, VARIANTS, type IconVariant } from '../../lib/icon-code.ts';
 
 export function getStaticPaths() {
   return icons().map((i) => ({ params: { name: i.name } }));
 }
 const { name } = Astro.params as { name: string };
 const rec = icon(name);
-const variant = 'outline';
-const size = 32;
-// S-05 copy template (React), exact.
-const reactCode = `import { ${rec.component} } from '@tarunno/articon/react';\n\n<${rec.component} variant="${variant}" size={${size}} animate="hover" />`;
-const strings = {
-  play: t('icon.play'),
-  copy: `${t('icon.copy.button')} ${t('icon.copy.react')}`,
-  copied: t('common.copy.done'),
-  copyFail: t('common.copy.fail'),
-  copies: t('home.live.copies'),
-  unavailable: t('common.live.unavailable'),
-  codeLabel: t('icon.copy.react'),
+const version = meta().packages['@tarunno/articon'] ?? '0.1.0';
+const cats = allIconCategories();
+const cat = cats.find((c) => c.slug === rec.categories[0]);
+const related = relatedIcons(rec);
+const variantName = (v: IconVariant) => t(`icons.variant.${v}`);
+const trigger = rec.defaultTrigger === 'click' ? t('icons.animate.click') : t('icons.animate.hover');
+
+const s = {
+  play: t('icon.play'), soundPreview: t('icon.sound.preview'), soundHint: t('icon.sound.preview.hint'), preview: t('icon.preview'),
+  variant: t('icons.variant'),
+  variants: Object.fromEntries(VARIANTS.map((v) => [v, variantName(v)])) as Record<IconVariant, string>,
+  size: t('icons.size'), stroke: t('icons.stroke'), strokeNa: t('icons.stroke.na'),
+  colour: t('icons.colour'), colourTheme: t('icons.colour.theme'), colourCustom: t('icons.colour.custom'), colourPick: t('icons.colour.pick'),
+  formats: t('icon.copy.formats'),
+  tabs: { react: t('icon.copy.react'), jsx: t('icon.copy.jsx'), svg: t('icon.copy.svg'), html: t('icon.copy.html'), vue: t('icon.copy.vue'), agent: t('icon.copy.agent') },
+  copy: t('icon.copy.button'), copied: t('common.copy.done'), copyFail: t('common.copy.fail'), vueNote: t('icon.copy.vue.note'),
+  download: t('icon.download.svg'), downloadFail: t('icon.download.fail'), copies: t('icon.copies'), unavailable: t('common.live.unavailable'),
 };
+const facts = {
+  name: rec.name, displayName: rec.displayName, component: rec.component, durationMs: rec.durationMs,
+  animatedParts: rec.animatedParts, suggestedLabel: rec.a11y.suggestedLabel,
+};
+
 const title = t('seo.title.icon', { displayName: rec.displayName });
-const description = (rec.description || rec.motionSummary).slice(0, 155);
+const description = rec.description ? t('seo.desc.icon', { description: rec.description }) : rec.motionSummary;
+const metaDescription = description.length <= 155 ? description : rec.description.slice(0, 155);
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ImageObject', name: `${rec.displayName} animated icon`, description: rec.description,
+      contentUrl: `${SITE}/data/registry/svg/${rec.name}-outline.svg`,
+      license: `${SITE}/license`, acquireLicensePage: `${SITE}/license`,
+      creator: { '@type': 'Organization', name: 'Tarunno', url: 'https://tarunno.tech' },
+      creditText: 'Articon icons by ArtUI',
+    },
+    {
+      '@type': 'SoftwareSourceCode', name: `${rec.component} (Articon)`, programmingLanguage: 'TypeScript',
+      runtimePlatform: 'React', codeRepository: REPO_URL, license: `${SITE}/license`,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: t('shell.nav.icons'), item: `${SITE}/icons` },
+        ...(cat ? [{ '@type': 'ListItem', position: 2, name: cat.title, item: `${SITE}/icons/category/${cat.slug}` }] : []),
+        { '@type': 'ListItem', position: cat ? 3 : 2, name: rec.displayName },
+      ],
+    },
+  ],
+};
 ---
-<Base title={title} description={description} current="icons">
+<Base title={title} description={metaDescription} current="icons">
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} slot="head" />
   <div class="site-container">
-    <nav class="crumbs" aria-label={t("shell.breadcrumb")}>
+    <nav class="crumbs" aria-label={t('shell.breadcrumb')}>
       <ol>
-        <li><a href="/">{BRAND_NAME}</a></li>
         <li><a href="/icons">{t('shell.nav.icons')}</a></li>
+        {cat && <li><a href={`/icons/category/${cat.slug}`}>{cat.title}</a></li>}
         <li aria-current="page">{rec.displayName}</li>
       </ol>
     </nav>
-    <div class="icon-detail">
-      <div class="icon-detail__info">
-        <h1>{rec.displayName}</h1>
-        {rec.description && <p>{rec.description}</p>}
-        <p class="muted"><code>{INSTALL.articon}</code></p>
-      </div>
-      <div class="icon-detail__preview">
-        <IconPreview client:idle name={rec.name} svg={rec.svg.outline} reactCode={reactCode} s={strings} />
-      </div>
-    </div>
+    <IconWorkbench client:idle name={rec.name} facts={facts} version={version} svgs={rec.svg} s={s}>
+      <h1>{rec.displayName}</h1>
+      {rec.description && <p class="icon-desc">{rec.description}</p>}
+      {rec.tags.length > 0 && (
+        <ul class="icon-tags" role="list" aria-label={t('icon.tags')}>
+          {rec.tags.map((tag) => <li><a class="aui-tag" href={`/icons?q=${encodeURIComponent(tag)}`}>{tag}</a></li>)}
+        </ul>
+      )}
+      {rec.keywordsBn.length > 0 && <p class="muted icon-bn">{t('icon.bn.keywords', { keywordsBn: '' })}<span lang="bn">{rec.keywordsBn.join(', ')}</span></p>}
+      <p class="icon-install"><span class="muted">{t('icon.install')}</span> <code>{INSTALL.articon}</code></p>
+    </IconWorkbench>
+
+    <section class="icon-section" aria-labelledby="h-motion">
+      <h2 id="h-motion">{t('icon.motion.title')}</h2>
+      <p class="muted">{rec.motionSummary}</p>
+      <table class="icon-spec">
+        <tbody>
+          <tr><th scope="row">{t('icon.motion.trigger')}</th><td>{trigger}</td></tr>
+          <tr><th scope="row">{t('icon.motion.duration')}</th><td class="tabular">{rec.durationMs} ms</td></tr>
+          <tr><th scope="row">{t('icon.motion.parts')}</th><td>{rec.animatedParts.join(', ')}</td></tr>
+          <tr><th scope="row">{t('icon.motion.voice')}</th><td>{rec.soundVoices.join(', ')}</td></tr>
+          <tr><th scope="row">{t('icon.motion.reduced')}</th><td>{t('icon.motion.reduced.value')}</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="icon-section" aria-labelledby="h-a11y">
+      <h2 id="h-a11y">{t('icon.a11y.title')}</h2>
+      <p>{t('icon.a11y.body', { suggestedLabel: rec.a11y.suggestedLabel })}</p>
+    </section>
+
+    <section class="icon-section" aria-labelledby="h-variants">
+      <h2 id="h-variants">{t('icon.variants')}</h2>
+      <ul class="icon-variants" role="list">
+        {VARIANTS.map((v) => (
+          <li>
+            <a class="icon-tile" href={`/icons/${rec.name}?variant=${v}`}>
+              <span class="icon-variants__svg" set:html={rec.svg[v]} />
+              <span>{variantName(v)}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    {related.length > 0 && (
+      <section class="icon-section" aria-labelledby="h-related">
+        <h2 id="h-related">{t('icon.related')}</h2>
+        <ul class="icon-grid icon-grid--related" role="list">
+          {related.map((r) => (
+            <li class="icon-cell">
+              <a class="icon-tile" href={`/icons/${r.name}`}>
+                <svg class="icon-tile__glyph" width="32" height="32" aria-hidden="true" focusable="false"><use href={`/sprites/outline.svg#${r.name}`} /></svg>
+                <span class="icon-tile__name">{r.name}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {rec.usedInTemplates.length > 0 && (
+      <section class="icon-section" aria-labelledby="h-usedin">
+        <h2 id="h-usedin">{t('icon.usedin')}</h2>
+        <ul class="icon-usedin" role="list">
+          {rec.usedInTemplates.map((slug) => <li><a href={`/templates/${slug}`}>{slug}</a></li>)}
+        </ul>
+      </section>
+    )}
   </div>
 </Base>

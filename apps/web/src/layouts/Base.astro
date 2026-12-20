@@ -33,7 +33,10 @@ const items = [
 ];
 const strings = {
   brandBy: t('shell.brand.by'), cta: t('shell.cta.agent'), bangla: t('shell.lang.bn'),
+  display: t('shell.display.title'), sound: t('shell.display.sound'), soundHint: t('shell.display.sound.hint'), volume: t('shell.display.volume'),
+  motion: t('shell.display.motion'), motionAuto: t('shell.display.motion.auto'), motionReduce: t('shell.display.motion.reduce'),
   theme: t('shell.display.theme'), light: t('shell.display.theme.light'), dark: t('shell.display.theme.dark'), system: t('shell.display.theme.system'),
+  lowData: t('shell.display.lowdata'), lowDataHint: t('shell.display.lowdata.hint'), themeReset: t('lab.site.reset'),
 };
 ---
 <!doctype html>
@@ -52,7 +55,10 @@ const strings = {
         var p = JSON.parse(localStorage.getItem('artui:prefs') || '{}');
         if (p.theme && p.theme.mode) document.documentElement.dataset.mode = p.theme.mode;
         if (p.motion === 'reduce') document.documentElement.dataset.motion = 'reduce';
-        if (p.lowData === true) document.documentElement.dataset.lowdata = 'true';
+        // S-00 low-data: on by default on /bn* and with Save-Data unless the visitor turned it off (lib/prefs.ts lowDataOn).
+        var bn = location.pathname === '/bn' || location.pathname.indexOf('/bn/') === 0;
+        var sd = navigator.connection && navigator.connection.saveData === true;
+        if (p.lowData === true || (p.lowData !== false && (bn || sd))) document.documentElement.dataset.lowdata = 'true';
         // "Try on this site" / Theme Lab "This site" (S-10, S-16): the chosen palette's CSS, stored by lib/site-palette.ts.
         var c = localStorage.getItem('artui:theme-css');
         if (c && p.theme && p.theme.palette) {
@@ -65,6 +71,7 @@ const strings = {
       } catch (e) {}
     </script>
     <style is:inline set:html={theme.css}></style>
+    <slot name="head" />
   </head>
   <body>
     <a class="aui-skip" href="#main">{t('common.skip')}</a>
