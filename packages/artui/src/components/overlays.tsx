@@ -78,11 +78,13 @@ export function Popover({ trigger, children, open, defaultOpen = false, onOpenCh
   useLayer(o, (r) => { setO(false); if (r === 'escape') anchor.current?.focus(); }, [panel, anchor]);
   useEffect(() => {
     if (!o) return;
-    requestAnimationFrame(() => {
+    // Cancelled on close: Escape within the first frame must not let the closing panel steal focus back from the trigger.
+    const raf = requestAnimationFrame(() => {
       const p = panel.current; if (!p) return;
       const first = initialFocus === 'first' ? (p.querySelector<HTMLElement>('[data-autofocus]') ?? focusables(p)[0]) : null;
       (first ?? p).focus({ preventScroll: true });
     });
+    return () => cancelAnimationFrame(raf);
   }, [o, initialFocus]);
   const tp = trigger.props as any;
   return (
