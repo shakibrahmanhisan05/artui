@@ -1,6 +1,6 @@
 // S-31 counters (Phase 1 subset): `counters.track` (batched events, rate-limited) and `counters.item`.
-// `counters.totals` + the 10-minute `counters.rollup` cron and the `POST /track` beacon action come with
-// the full S-31 phase; until then `item` sums the shards directly.
+// The `POST /track` beacon action is in http.ts (Phase 4). `counters.totals` + the 10-minute `counters.rollup` cron
+// come with the full S-31 phase; until then `item` sums the shards directly.
 import { MINUTE, RateLimiter } from '@convex-dev/rate-limiter';
 import { ConvexError, v } from 'convex/values';
 import { components } from './_generated/api';

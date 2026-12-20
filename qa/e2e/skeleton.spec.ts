@@ -15,15 +15,14 @@ function watchConsole(page: Page) {
   return errors;
 }
 
-test('/icons lists every icon from the registry and filters by query', async ({ page }) => {
+test('/icons shows the registry count and filters by query (full S-03 checks: icons.spec.ts)', async ({ page }) => {
   const errors = watchConsole(page);
   await page.goto('/icons');
-  await expect(page.locator('#icon-grid > li')).toHaveCount(meta.counts.icons);
-  await page.locator('#icon-q').fill('bell');
-  // The filter runs after a 100 ms debounce; wait for its effects instead of counting at once.
+  await expect(page.getByTestId('icons-count')).toContainText(String(meta.counts.icons));
+  await page.waitForFunction(() => !document.querySelector('astro-island[ssr]:not([client="visible"])'));
+  await page.getByRole('searchbox').fill('bell');
   await expect(page).toHaveURL(/\?q=bell/);
-  await expect.poll(() => page.locator('#icon-grid > li:visible').count()).toBeLessThan(meta.counts.icons);
-  await expect(page.locator('#icon-grid > li:visible').first()).toBeVisible();
+  await expect(page.locator('.icon-tile__name').first()).toHaveText('bell');
   expect(errors).toEqual([]);
 });
 

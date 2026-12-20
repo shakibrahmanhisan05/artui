@@ -102,4 +102,47 @@ export const pending = {
   'seo.desc.component': '{description} Accessible, themeable, with copy-paste source and shadcn install.', // S-36 table
   'seo.desc.compcat': '{count} accessible {category} for React, themed by one config. Copy, install or use via MCP.', // S-36 table
   'seo.desc.palette': '{vibe}. {mode} palette for {bestFor}. Contrast {ratio}:1. Copy as CSS, Tailwind or JSON.', // S-36 table
+  // Phase 4 (S-03…S-05): UI text the specs name without a copy-table key ⟦ASK: copy_keys_missing⟧.
+  'icons.categories': 'Categories', // S-03 rail label
+  'icons.variant.outline': 'Outline', // S-03 Variant SegmentedControl options (Articon variant names)
+  'icons.variant.solid': 'Solid',
+  'icons.variant.duotone': 'Duotone',
+  'icons.variant.tonal': 'Tonal',
+  'icons.variant.glass': 'Glass',
+  'icons.colour.custom': 'Custom', // S-03 "Colour picker: Theme / custom hex"
+  'icons.colour.pick': 'Custom colour',
+  'icon.copy.formats': 'Code formats', // S-05 Copy tabs label
+  'icon.copy.vue.note': "Register the element once with import '@tarunno/articon/element', and tell Vue that articon-icon is a custom element.", // S-05 "a one-line note"
+  'icon.copies': '{n} copies', // live copy count (S-39)
+  'icon.preview': 'Preview', // S-05 controls group label
+  'icon.tags': 'Tags',
+  // S-04 H1/intro need a short category name; Articon's titles are sentences ⟦ASK: icon_category_names⟧.
+  'iconcat.name.universal': 'Universal',
+  'iconcat.name.accounts': 'Accounts & profiles',
+  'iconcat.name.communication': 'Communication',
+  'iconcat.name.ecommerce': 'E-commerce',
+  'iconcat.name.saas-dashboards': 'SaaS & dashboard',
+  'iconcat.name.content-cms': 'Content & CMS',
+  'iconcat.name.search-maps': 'Search & maps',
+  'iconcat.name.education': 'Education',
+  'iconcat.name.medical': 'Medical',
+  'iconcat.name.food': 'Food & restaurant',
+  'iconcat.name.real-estate': 'Real estate',
+  'iconcat.name.travel': 'Travel',
+  'iconcat.name.social': 'Social',
+  'iconcat.name.jobs-hr': 'Jobs & HR',
+  'iconcat.name.finance': 'Finance',
+  'iconcat.name.technology': 'Technology',
+  'iconcat.name.ai-automation': 'AI & automation',
+  'iconcat.name.creative': 'Creative',
+  'iconcat.name.security': 'Security',
+  'iconcat.name.events': 'Events',
+  'iconcat.name.charity': 'Charity',
+  'iconcat.name.gaming': 'Gaming',
+  'iconcat.name.mobile-app': 'Mobile app',
+  'iconcat.name.bangladesh': 'Bangladesh & South Asia', // specs.md S-00 counts line
+  'iconcat.empty': 'No icons in this category yet.', // S-04 empty state for `bangladesh` until the BD pack lands ⟦ASK: bd_category_empty⟧
+  'seo.title.iconcat': '{category} icons — free animated SVG · ArtUI', // S-36 table
+  'seo.desc.iconcat': '{count} free animated {category} icons for React and HTML, with SVG downloads and agent-ready code.', // S-36 table
+  'seo.desc.icon': '{description} Free SVG, React and agent-ready code in 5 variants.', // S-36 table
 } as const;
