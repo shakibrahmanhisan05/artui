@@ -3,7 +3,7 @@
 // Registry files are read from the site's own static assets (/data/registry/*, /r/*) through the ASSETS binding,
 // so the Worker and the site always serve the same registry version (the version-drift rule).
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
-import { createServer, MCP_RATE_PER_MIN, Registry, sitePath, type Out, type ResultCache } from 'mcp-core';
+import { createServer, RATE_LIMIT_MESSAGE, Registry, sitePath, type Out, type ResultCache } from 'mcp-core';
 import meta from 'registry/out/meta.json';
 import type { RegistryMeta } from 'registry/types';
 
@@ -123,7 +123,7 @@ export async function handleMcp(req: Request, env: Env, ctx: ExecutionContext): 
   const ip = req.headers.get('cf-connecting-ip') ?? 'unknown';
   const { success } = await env.MCP_RATE_LIMITER.limit({ key: ip });
   if (!success) {
-    return rpcError(429, -32000, `Rate limit reached (${MCP_RATE_PER_MIN} calls/min). Wait a minute, or run the local server: npx -y @tarunno/artui-mcp`, { 'Retry-After': '60' });
+    return rpcError(429, -32000, RATE_LIMIT_MESSAGE, { 'Retry-After': '60' });
   }
 
   const body = await readCapped(req, MAX_BODY);

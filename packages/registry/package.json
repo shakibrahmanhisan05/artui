@@ -15,12 +15,14 @@
     "./theme": "./src/theme.ts",
     "./theme-state": "./src/theme-state.ts",
     "./design-rules": "./src/design-rules.ts",
-    "./out/*": "./out/*"
+    "./out/*": "./out/*",
+    "./readmes": "./src/readmes.ts"
   },
   "scripts": {
     "build": "tsx src/build.ts",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit -p ."
+    "typecheck": "tsc --noEmit -p .",
+    "readmes": "tsx src/readmes.ts"
   },
   "devDependencies": {
     "@tarunno/artui-palettes": "workspace:*",

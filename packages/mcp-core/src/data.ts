@@ -7,7 +7,7 @@ import type {
 
 import { kebab } from 'registry/names';
 
-export { SITE, MCP_RATE_PER_MIN } from 'registry/install';
+export { SITE, MCP_RATE_PER_MIN, RATE_LIMIT_MESSAGE } from 'registry/install';
 
 export interface RegistrySource {
   /** Text of one registry file, e.g. "icons/index.json" or "r/button.json"; null when it doesn't exist. */

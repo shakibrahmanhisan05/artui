@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Client } from '@modelcontextprotocol/sdk/client/index.js';
-import { describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it } from 'vitest';
 import { designRules } from 'registry/design-rules';
 import { reactCode } from 'registry/icon-code';
 import { searchIcons } from 'registry/search';
@@ -30,9 +30,15 @@ type Sc = Record<string, unknown>;
 const sc = (r: unknown) => (r as { structuredContent: Sc }).structuredContent;
 const text = (r: unknown) => (r as { content: { text: string }[] }).content[0]!.text;
 
-export function contract(label: string, connect: () => Promise<Client>) {
+export interface ContractOptions {
+  /** false for the npm package's own snapshot, which leaves the r/ source files out (they come from the site). */
+  source?: boolean;
+}
+
+export function contract(label: string, connect: () => Promise<Client>, { source = true }: ContractOptions = {}) {
   describe(`S-32 contract: ${label}`, () => {
     let client: Client;
+    afterAll(async () => { await client?.close(); });
     const call = async (name: string, args: Record<string, unknown> = {}) => {
       client ??= await connect();
       return client.callTool({ name, arguments: args });
@@ -86,9 +92,11 @@ export function contract(label: string, connect: () => Promise<Client>) {
       const g = sc(await call('get_component', { name: 'button' }));
       expect(g).toMatchObject({ name: 'Button', install: 'npm i @tarunno/artui', import: "import { Button } from '@tarunno/artui';" });
       expect((g.props as unknown[]).length).toBeGreaterThan(0);
-      const src = sc(await call('get_component', { name: 'Button', format: 'source' }));
-      expect((src.files as { content: string }[])[0]!.content.length).toBeGreaterThan(100);
-      expect(src.dependencies).toContain('artui-core');
+      if (source) {
+        const src = sc(await call('get_component', { name: 'Button', format: 'source' }));
+        expect((src.files as { content: string }[])[0]!.content.length).toBeGreaterThan(100);
+        expect(src.dependencies).toContain('artui-core');
+      }
       const miss = await call('get_component', { name: 'Buton' });
       expect(miss.isError).toBe(true);
       expect(text(miss)).toContain('Did you mean: Button');

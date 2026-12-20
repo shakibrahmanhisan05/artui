@@ -2,7 +2,7 @@
 // go out as text JSON + structuredContent. Every result carries registryVersion and per-item site URLs.
 import { ICON_CATEGORY_SLUGS } from 'registry/categories';
 import { RULE_TOPICS, designRules, type RuleTopic } from 'registry/design-rules';
-import { agentPrompt, htmlCode, jsxCode, reactCode, vueCode, VARIANTS, type IconVariant } from 'registry/icon-code';
+import { agentPrompt, htmlCode, reactCode, vueCode, VARIANTS, type IconVariant } from 'registry/icon-code';
 import { PKG, cliAdd, cliCreate, npmInstall } from 'registry/install';
 import componentCategories from 'registry/out/components/categories.json';
 import paletteGroups from 'registry/out/palettes/groups.json';
@@ -44,7 +44,7 @@ const result = (properties: Record<string, unknown>, required?: string[]) =>
 const COMPONENT_CATEGORY_SLUGS = (componentCategories as { slug: string }[]).map((c) => c.slug);
 const PALETTE_GROUP_SLUGS = (paletteGroups as { slug: string }[]).map((g) => g.slug);
 const PALETTE_FORMATS = ['css', 'tailwind', 'shadcn', 'tokens', 'themeconfig', 'json'] as const;
-const ICON_FORMATS = ['react', 'svg', 'html', 'vue', 'agent', 'jsx'] as const;
+const ICON_FORMATS = ['react', 'svg', 'html', 'vue', 'agent'] as const;
 /** S-32 code cap for get_icon, and get_component's source cap. */
 export const ICON_CODE_MAX = 20 * 1024;
 export const SOURCE_MAX = 200 * 1024;
@@ -81,7 +81,7 @@ const getIconTool: ToolDef = {
   name: 'get_icon',
   title: 'Get an Articon icon',
   description:
-    'Code for one Articon icon in a variant and format (React, SVG, HTML custom element, Vue, JSX or an agent prompt), with its motion and accessibility facts.',
+    'Code for one Articon icon in a variant and format (React, SVG, HTML custom element, Vue or an agent prompt), with its motion and accessibility facts.',
   inputSchema: {
     type: 'object',
     properties: {
@@ -110,7 +110,6 @@ const getIconTool: ToolDef = {
     const code =
       format === 'react' ? reactCode(icon.component, variant, 32)
       : format === 'svg' ? svg
-      : format === 'jsx' ? jsxCode(svg)
       : format === 'html' ? htmlCode(icon.name, variant, reg.meta.packages[PKG.articon] ?? 'latest')
       : format === 'vue' ? vueCode(icon.name, variant)
       : agentPrompt({ name: icon.name, displayName: icon.displayName, component: icon.component, durationMs: icon.durationMs, animatedParts: icon.animatedParts, suggestedLabel: icon.a11y.suggestedLabel }, variant);
@@ -193,7 +192,8 @@ const getComponentTool: ToolDef = {
       url: `${SITE}/components/${c.slug}`,
     };
     if (args.format !== 'source') return base;
-    const item = await reg.shadcnItem(c.slug);
+    // The npm stdio package leaves r/ out and fetches it from the site; offline that read fails.
+    const item = await reg.shadcnItem(c.slug).catch(() => null);
     if (!item) throw new ToolError(`Source for "${c.name}" isn't available here; use the CLI: ${cliAdd(c.slug)}`);
     const files = item.files.map((f) => ({ path: f.path, content: f.content }));
     if (byteLength(JSON.stringify(files)) > SOURCE_MAX) throw new ToolError(`Too large; use the CLI: ${cliAdd(c.name)}`);
