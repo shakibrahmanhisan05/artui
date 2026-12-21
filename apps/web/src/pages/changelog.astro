@@ -1,0 +1,29 @@
+---
+// S-26 /changelog: one timeline, grouped by date.
+import Base from '../layouts/Base.astro';
+import ProsePage from '../components/site/ProsePage.astro';
+import { changes, inline } from '../lib/changelog.ts';
+import { t } from '../i18n/index.ts';
+
+const all = changes(t('log.site'));
+const days = [...new Set(all.map((c) => c.date))].map((date) => ({ date, entries: all.filter((c) => c.date === date) }));
+const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<Base title={t('seo.title.page', { title: t('log.h1') })} description={t('log.intro')}>
+  <link slot="head" rel="alternate" type="application/rss+xml" title={t('log.h1')} href="/changelog.xml" />
+  <ProsePage h1={t('log.h1')} intro={t('log.intro')}>
+    <p><a href="/changelog.xml">{t('log.rss')}</a></p>
+    {days.map(({ date, entries }) => (
+      <section class="log-day">
+        <h2><time datetime={date}>{fmt.format(new Date(date))}</time></h2>
+        {entries.map((c) => (
+          <article class="log-entry">
+            <h3><span class="aui-badge" data-tone="neutral">{c.pkg}</span>{c.version && <span class="log-entry__v">{c.version}</span>}</h3>
+            <ul>{c.items.map((i) => <li set:html={inline(i)} />)}</ul>
+            {c.href && <p><a href={c.href}>{t(c.more ? 'log.more' : 'log.release', { n: c.more })}</a></p>}
+          </article>
+        ))}
+      </section>
+    ))}
+  </ProsePage>
+</Base>

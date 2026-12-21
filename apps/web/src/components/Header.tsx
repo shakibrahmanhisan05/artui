@@ -8,6 +8,7 @@ import { readPrefs, writePrefs, applyMode, lowDataOn, PREFS_EVENT, type Mode } f
 import { resetSitePalette } from '../lib/site-palette.ts';
 import { DEFAULT_VOLUME, followDisplay } from '../lib/display.ts';
 import { BRAND_NAME } from '../config/site.ts';
+import { SEARCH_EVENT } from '../lib/search-event.ts';
 import type { SearchStrings } from './SearchDialog.tsx';
 
 const SearchDialog = lazy(() => import('./SearchDialog.tsx'));
@@ -16,6 +17,7 @@ export interface HeaderStrings {
   brandBy: string; cta: string; other: { label: string; href: string; lang: string }; menu: string; nav: string;
   display: string; sound: string; soundHint: string; volume: string; motion: string; motionAuto: string; motionReduce: string;
   theme: string; light: string; dark: string; system: string; lowData: string; lowDataHint: string; themeReset: string;
+  more: { more: string; menu: string; current: string };
   searchButton: string; search: SearchStrings;
 }
 
@@ -40,7 +42,6 @@ function DisplayControls({ s, st, set, reset }: { s: HeaderStrings; st: State; s
 }
 
 /** Search (S-01): click, ⌘K / Ctrl K or `/` anywhere outside a field; the 404 page opens it with words filled in. */
-export const SEARCH_EVENT = 'artui:search';
 const typing = (el: EventTarget | null) => el instanceof HTMLElement && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
 
 function Search({ s }: { s: HeaderStrings }) {
@@ -61,7 +62,7 @@ function Search({ s }: { s: HeaderStrings }) {
         show();
       }
     };
-    const onEvent = (e: Event) => show((e as CustomEvent<string>).detail);
+    const onEvent = (e: Event) => { e.preventDefault(); show((e as CustomEvent<string>).detail); }; // preventDefault = "answered"
     window.addEventListener('keydown', onKey);
     window.addEventListener(SEARCH_EVENT, onEvent);
     setKeys(/Mac|iP(hone|ad|od)/.test(navigator.platform) ? '⌘K' : 'Ctrl K');
@@ -69,7 +70,7 @@ function Search({ s }: { s: HeaderStrings }) {
   }, []);
   return (
     <>
-      <Button variant="ghost" tone="neutral" size="sm" className="site-search" data-keep="" aria-label={s.searchButton} aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K /"
+      <Button variant="ghost" tone="neutral" size="sm" className="site-search" data-keep="" aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K /"
         icon={<svg width="18" height="18" aria-hidden="true" focusable="false"><use href="/sprites/outline.svg#search" /></svg>}
         onClick={() => { setQuery(''); setLoaded(true); setOpen(true); }}>
         <span className="site-search__label">{s.searchButton}</span>
@@ -124,6 +125,7 @@ export default function Header({ items, s }: { items: NavItem[]; s: HeaderString
       items={items}
       label={s.nav}
       menuLabel={s.menu}
+      moreLabels={s.more}
       actions={<><Search s={s} />{display}{lang}<Button href="/agents" size="sm">{s.cta}</Button></>}
       menuFooter={
         <div style={{ display: 'grid', gap: 'var(--aui-s-4)' }}>
@@ -133,7 +135,7 @@ export default function Header({ items, s }: { items: NavItem[]; s: HeaderString
           <Button href="/agents" fullWidth>{s.cta}</Button>
         </div>
       }
-      maxWidth="1200px"
+      maxWidth="1264px" // 1200 px of content plus its own side padding, so the brand lines up with the page
     />
   );
 }

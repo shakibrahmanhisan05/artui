@@ -39,4 +39,11 @@ export const pendingBn: Partial<Record<keyof typeof pending, string>> = {
   'support.crypto.copy.address': 'ঠিকানা কপি করুন',
   'support.crypto.copy.memo': 'মেমো / ট্যাগ কপি করুন',
   'support.other.contribute': 'আইকন বা সংশোধন দিয়ে অবদান রাখুন',
+  'shell.more': 'আরও',
+  'shell.more.menu': 'আরও পাতা',
+  'shell.current': 'এই পাতা',
+  'legal.privacy.what': 'কী',
+  'legal.privacy.why': 'কেন',
+  'legal.privacy.keep': 'কত দিন',
+  'err.home': 'হোম',
 };

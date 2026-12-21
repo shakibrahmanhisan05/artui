@@ -16,11 +16,26 @@ async function supportInBangladesh(req: Request, env: Env): Promise<Response> {
   return new Response(out.body, { status: out.status, headers: h });
 }
 
+/** S-29: the page a visitor gets when the Worker itself fails. /mcp answers its own errors in JSON (S-32). */
+async function errorPage(req: Request, env: Env): Promise<Response> {
+  const page = await env.ASSETS.fetch(new Request(new URL('/500', req.url))).catch(() => null);
+  const ok = page?.ok && page.body;
+  return new Response(ok ? page.body : 'Something broke on our side. Try again in a minute.', {
+    status: 500,
+    headers: { 'content-type': ok ? 'text/html; charset=utf-8' : 'text/plain; charset=utf-8', 'cache-control': 'no-store' },
+  });
+}
+
 export default {
   async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const { pathname } = new URL(req.url);
     if (pathname === '/mcp' || pathname.startsWith('/mcp/')) return handleMcp(req, env, ctx);
-    if (pathname === '/support' && req.headers.get('cf-ipcountry') === 'BD') return supportInBangladesh(req, env);
-    return env.ASSETS.fetch(req);
+    try {
+      if (pathname === '/support' && req.headers.get('cf-ipcountry') === 'BD') return await supportInBangladesh(req, env);
+      return await env.ASSETS.fetch(req);
+    } catch (e) {
+      console.error('page failed:', pathname, e instanceof Error ? e.message : String(e));
+      return errorPage(req, env);
+    }
   },
 } satisfies ExportedHandler<Env>;

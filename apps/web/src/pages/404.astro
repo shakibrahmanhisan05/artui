@@ -1,18 +1,5 @@
 ---
-// S-29 minimum (search box arrives with the global search, Phase 4+).
-import Base from '../layouts/Base.astro';
-import { t } from '../i18n/index.ts';
-import { BRAND_NAME } from '../config/site.ts';
+// S-29 /404: served by the assets binding with status 404 (AC-S29-2).
+import ErrorPage from '../components/site/ErrorPage.astro';
 ---
-<Base title={t('err.404.h1')}>
-  <section class="site-container section">
-    <h1>{t('err.404.h1')}</h1>
-    <p>{t('err.404.body')}</p>
-    <ul>
-      <li><a href="/icons">{t('shell.nav.icons')}</a></li>
-      <li><a href="/components">{t('shell.nav.components')}</a></li>
-      <li><a href="/palettes">{t('shell.nav.palettes')}</a></li>
-      <li><a href="/">{BRAND_NAME}</a></li>
-    </ul>
-  </section>
-</Base>
+<ErrorPage kind="404" />

@@ -20,7 +20,9 @@
   ],
   // S-32 usage counts go to Convex POST /mcp-stats (public origin; the shared secret is a Worker secret, never here).
   "vars": { "CONVEX_SITE_URL": "https://descriptive-cricket-245.eu-west-1.convex.site" },
-  "observability": { "enabled": true }
+  // Errors and console output are logged, requests are not: Cloudflare's invocation logs can keep a visitor's IP address
+  // (cf-connecting-ip), and /privacy says we don't store it.
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } }
   // Custom domain (T9): once tarunno.tech is Active on Cloudflare, add
   //   "routes": [{ "pattern": "artui.tarunno.tech", "custom_domain": true }]
   // (Hisan approves attaching it).

@@ -23,7 +23,8 @@
     "budgets": "node scripts/check-budgets.mjs",
     "docs:check": "node scripts/check-doc-snippets.mjs",
     "links:check": "node scripts/check-links.mjs",
-    "css:check": "node scripts/check-css-layers.mjs"
+    "css:check": "node scripts/check-css-layers.mjs",
+    "version-packages": "changeset version && node scripts/date-changelogs.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

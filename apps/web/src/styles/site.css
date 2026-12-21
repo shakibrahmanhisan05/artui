@@ -55,13 +55,17 @@
   .site-brand { display: inline-flex; align-items: baseline; gap: var(--aui-s-2); color: var(--aui-c-text); text-decoration: none; }
   .site-brand__word { font-family: var(--aui-font-display); font-size: 22px; font-weight: 600; }
   .site-brand__by { font-family: var(--aui-font-ui); font-size: 12px; color: var(--aui-c-text-muted); }
+  .aui-footer .aui-container { max-width: 1264px; } /* the same left edge as the header and .site-container */
   .site-lang { font-family: system-ui, sans-serif; color: var(--aui-c-text); text-decoration: none; padding-inline: var(--aui-s-2); }
   .site-lang:hover { text-decoration: underline; text-underline-offset: 0.2em; } /* never pulls a Bengali web font on Latin pages */
   /* ≤480 px the header bar only fits brand + menu; the Display controls and বাংলা link live in the menu footer too. */
   @media (max-width: 480px) { .aui-header__end > :is(.site-display, .site-lang) { display: none; } }
   /* Search button (S-01): icon only until the header has room for the word and the ⌘K hint. */
   .site-search__keys { margin-inline-start: var(--aui-s-3); }
-  @media (max-width: 1279px) { .site-search :is(.site-search__label, .site-search__keys) { display: none; } }
+  @media (max-width: 1279px) {
+    .site-search__keys { display: none; }
+    .site-search__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* still the button's name */
+  }
   .search-swatch { display: inline-flex; width: 18px; height: 18px; border-radius: var(--aui-r-xs); overflow: hidden; box-shadow: 0 0 0 1px var(--aui-c-border); }
   .search-swatch > span { flex: 1; }
   .search-loading { display: grid; gap: var(--aui-s-4); }
@@ -460,11 +464,42 @@
   .docs-content h2 { font-size: 28px; line-height: 34px; margin-block: var(--aui-s-8) var(--aui-s-3); scroll-margin-top: 88px; }
   .docs-content h3 { font-size: 20px; line-height: 28px; margin-block: var(--aui-s-6) var(--aui-s-2); scroll-margin-top: 88px; }
   .docs-content p, .docs-content li { max-width: 70ch; }
+  .docs-content > * + :is(p, ul, ol, table, .stored, .docs-code) { margin-top: var(--aui-s-6); }
+  .docs-content li + li { margin-top: var(--aui-s-3); }
+  .docs-content > :is(h1, h2, h3) + * { margin-top: 0; }
   .docs-content :not(pre) > code { font-size: 0.9em; padding: 0.1em 0.3em; border-radius: 4px; background: var(--aui-c-surface-sunken); overflow-wrap: anywhere; }
   .docs-content a { color: var(--aui-c-brand-ink); text-underline-offset: 0.2em; }
   .docs-content table { width: 100%; border-collapse: collapse; font-size: var(--aui-fs-sm); display: block; overflow-x: auto; }
   .docs-content th, .docs-content td { text-align: start; vertical-align: top; padding: var(--aui-s-2) var(--aui-s-3); border-bottom: var(--aui-bw) solid var(--aui-c-border); }
   .docs-content th { color: var(--aui-c-text-muted); font-weight: 600; }
+  /* 404, 500 and offline (S-29) */
+  .err[hidden], .err [hidden] { display: none; }
+  .err:lang(bn) { font-family: system-ui, sans-serif; }
+  .err:lang(bn) h1 { font-family: inherit; }
+  .err__search { display: flex; gap: var(--aui-s-4); max-width: 520px; }
+  .err__input { flex: 1; min-width: 0; min-height: 44px; padding: 0 var(--aui-s-5); border: var(--aui-bw) solid var(--aui-c-border-strong); border-radius: var(--aui-r-control); background: var(--aui-c-surface); color: var(--aui-c-text); font: inherit; }
+  .err__search .aui-btn { min-height: 44px; }
+  .page .err__label { font: 600 var(--aui-fs-sm) / 1.4 var(--aui-font-ui); color: var(--aui-c-text-muted); margin: 0 0 var(--aui-s-3); }
+  .err__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--aui-s-2); font-size: var(--aui-fs-lg); }
+  .err__list a, .err__links a { display: inline-flex; align-items: center; min-height: 32px; }
+  .err__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--aui-s-4) var(--aui-s-7); }
+  /* Text pages (S-26, S-27): docs prose without the side columns. */
+  .prose-page { padding-block: var(--aui-s-9) var(--aui-s-12); }
+  .prose-page .docs-content > :is(h1, .docs-lede) { max-width: none; }
+  .prose-page__date { margin-top: var(--aui-s-9); font-size: var(--aui-fs-sm); }
+  .license-text { margin: 0; padding: var(--aui-s-6); border: var(--aui-bw) solid var(--aui-c-border); border-radius: var(--aui-r-md); background: var(--aui-c-surface); font: 400 var(--aui-fs-sm) / 1.65 var(--aui-font-code); white-space: pre-wrap; }
+  .log-day + .log-day { margin-top: var(--aui-s-11); }
+  .log-entry + .log-entry { margin-top: var(--aui-s-8); }
+  .docs-content .log-entry h3 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--aui-s-4); margin-block: 0 var(--aui-s-3); font: 600 var(--aui-fs-md, 16px) / 1.4 var(--aui-font-ui); }
+  .log-entry__v { font-family: var(--aui-font-code); font-weight: 500; }
+  .log-entry ul { margin-block: 0; }
+  .stored { display: grid; gap: var(--aui-s-6); }
+  .stored > section { padding-top: var(--aui-s-5); border-top: var(--aui-bw) solid var(--aui-c-border); }
+  .docs-content .stored h3 { margin-block: 0 var(--aui-s-3); }
+  .stored dl { margin: 0; display: grid; gap: var(--aui-s-2); }
+  .stored dl > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: var(--aui-s-5); }
+  .stored dt { color: var(--aui-c-text-muted); }
+  .stored dd { margin: 0; }
   .docs-lede { font-size: var(--aui-fs-lg, 1.125rem); color: var(--aui-c-text-muted); margin-top: 0; }
   .docs-code { position: relative; margin-block: var(--aui-s-4); }
   .docs-code pre { margin: 0; padding: var(--aui-s-4) var(--aui-s-5); padding-inline-end: 84px; border: var(--aui-bw) solid var(--aui-c-border); border-radius: var(--aui-r-md); overflow-x: auto; font: 400 var(--aui-fs-sm) / 1.65 var(--aui-font-code); scrollbar-width: thin; }

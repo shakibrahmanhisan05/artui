@@ -1,17 +1,11 @@
 ---
 // Site shell (S-01 minimum): skip link, header island, footer, theme tokens, noindex while INDEXING=off.
 // Pages use Base.astro (English) or BaseBn.astro (Bangla); those two add only their language's fonts (ADR-17).
-// S-38 CSS ≤ 40 KB gzip per page: only the ArtUI style groups the shell uses (the full sheet is ~52 KB).
-// base (root, skip link, container) · controls (Button, SegmentedControl) · nav (SiteHeader, SiteFooter)
-// · feedback (Toast) · overlays (the header's mobile menu dialog). Pages that need more import their group.
-import '@tarunno/artui/styles/base.css';
-import '@tarunno/artui/styles/controls.css';
-import '@tarunno/artui/styles/nav.css';
-import '@tarunno/artui/styles/feedback.css';
-import '@tarunno/artui/styles/overlays.css';
+// The ArtUI styles come from styles/shell.css, imported by those two.
 import '../styles/site.css';
 import Header from '../components/Header.tsx';
 import Footer from '../components/Footer.astro';
+import Offline from '../components/site/Offline.astro';
 import { siteThemeCSS } from '../theme/site-theme.ts';
 import { t, type Key, type Lang } from '../i18n/index.ts';
 import { SITE_URL } from '../config/site.ts';
@@ -48,6 +42,7 @@ const strings = {
   motion: tl('shell.display.motion'), motionAuto: tl('shell.display.motion.auto'), motionReduce: tl('shell.display.motion.reduce'),
   theme: tl('shell.display.theme'), light: tl('shell.display.theme.light'), dark: tl('shell.display.theme.dark'), system: tl('shell.display.theme.system'),
   lowData: tl('shell.display.lowdata'), lowDataHint: tl('shell.display.lowdata.hint'), themeReset: tl('lab.site.reset'),
+  more: { more: tl('shell.more'), menu: tl('shell.more.menu'), current: tl('shell.current') },
   searchButton: tl('shell.search.button'),
   search: {
     title: tl('shell.search.button'), placeholder: tl('shell.search.placeholder'), empty: tl('shell.search.empty'), draw: tl('shell.search.empty.draw'),
@@ -100,5 +95,6 @@ const strings = {
       <slot />
     </main>
     <Footer lang={lang} />
+    <Offline />
   </body>
 </html>

@@ -1,0 +1,20 @@
+---
+// Registers /sw.js (S-29, S-06) once the page is idle, and hands it the page it didn't see load: a service worker only
+// sees requests from the next page on.
+---
+<script>
+  const start = async () => {
+    try {
+      const had = navigator.serviceWorker.controller;
+      await navigator.serviceWorker.register('/sw.js');
+      if (had) return;
+      const reg = await navigator.serviceWorker.ready;
+      const urls = performance.getEntriesByType('resource').map((r) => r.name).filter((u) => u.startsWith(location.origin));
+      reg.active?.postMessage({ type: 'page', path: location.pathname, urls });
+    } catch { /* offline pages are a bonus */ }
+  };
+  if (import.meta.env.PROD && 'serviceWorker' in navigator && !/^\/admin(\/|$)/.test(location.pathname)) {
+    if ('requestIdleCallback' in window) requestIdleCallback(() => void start(), { timeout: 5000 });
+    else setTimeout(() => void start(), 2000);
+  }
+</script>

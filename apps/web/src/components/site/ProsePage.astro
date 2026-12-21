@@ -1,0 +1,15 @@
+---
+// Text pages (S-26, S-27): one column of docs-style prose under the page title.
+import { t, toBnDigits, type Lang } from '../../i18n/index.ts';
+interface Props { h1: string; intro?: string; updated?: string; lang?: Lang }
+const { h1, intro, updated, lang = 'en' } = Astro.props;
+const day = updated && new Intl.DateTimeFormat(lang === 'bn' ? 'bn-BD' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(updated));
+---
+<div class="site-container prose-page">
+  <article class="docs-content">
+    <h1>{h1}</h1>
+    {intro && <p class="docs-lede">{intro}</p>}
+    <slot />
+    {updated && <p class="muted prose-page__date"><time datetime={updated}>{t('legal.updated', { date: lang === 'bn' ? toBnDigits(day!) : day! }, lang)}</time></p>}
+  </article>
+</div>

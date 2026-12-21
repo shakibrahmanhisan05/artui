@@ -196,4 +196,29 @@ export const pending = {
   'hire.faq.title': 'Questions', // heading over the FAQ
   'req.tabs': 'Sort requests', // a11y label of Top · New · Done
   'req.exists': 'We already have something similar: {title}. Take a look?', // S-24 hint when the match is a shipped icon or component
+  // Phase 11 (S-01, S-26, S-27): text the specs name or describe without a key ⟦ASK: copy_keys_missing⟧.
+  'shell.more': 'More', // the header menu that takes links that don't fit
+  'shell.more.menu': 'More pages',
+  'shell.current': 'Current page',
+  'legal.about.intro': 'Who makes ArtUI, why it is free, and how it is made.',
+  'legal.privacy.what': 'What',
+  'legal.privacy.why': 'Why',
+  'legal.privacy.keep': 'How long',
+  'legal.license.intro': 'Everything in ArtUI is free to use, change and sell with, in personal and paid work. No attribution required, appreciated.',
+  'legal.license.icons': 'Icons (Articon), with their SVGs, motion and sounds: MIT.',
+  'legal.license.components': 'Components, templates, the command line tool and the MCP server: MIT.',
+  'legal.license.palettes': 'Palettes: MIT.', // interim ⟦ASK: palettes_licence⟧
+  'legal.license.fonts': 'The fonts this site uses belong to their makers and are under the SIL Open Font License.',
+  'legal.license.mit': 'The MIT licence',
+  'legal.license.third': 'Other people’s work we use',
+  'legal.license.marks': 'Trademarks',
+  'legal.license.pay': 'bKash and Binance are trademarks of their owners; we only name them to show how to pay.', // S-27, exact
+  'legal.license.repo': 'This licence file on GitHub',
+  'log.h1': 'Changelog', // S-26, exact (the H1 and intro stand in the page spec, without keys)
+  'log.intro': 'What changed in ArtUI, Articon and the palettes, newest first.',
+  'log.site': 'Site', // the chip of apps/web/CHANGELOG.md entries
+  'log.release': 'Release on GitHub',
+  'log.more': '{n} more changes on GitHub',
+  'log.rss': 'Follow with RSS',
+  'err.home': 'Home', // S-29 links
 } as const;

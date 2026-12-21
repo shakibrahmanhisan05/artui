@@ -3,7 +3,7 @@
 // older requests are dropped. The text field runs the same search as /icons (Articon's searchIcons, AC-S06-5).
 // Sketches stay in the browser: nothing here sends strokes anywhere (AC-S06-4). The opt-in "Send sketch" needs
 // Turnstile and sketches.submit (Phase 11) and is added with them ⟦ASK: draw_share_phase⟧.
-// Offline: /sw.js (scope /draw, written at build by integrations/draw-sw.mjs) keeps the page, its scripts and the
+// Offline: /sw.js (written at build by integrations/service-worker.mjs) keeps the page, its scripts and the
 // features; this island registers it and hands it the fonts and other files the page loaded.
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { Button, SearchField, SegmentedControl, ToastProvider, cue, useToast } from '@tarunno/artui';
@@ -178,10 +178,9 @@ function Draw({ s }: { s: DrawStrings }) {
       toast({ title: s.offline, tone: 'success' });
     };
     navigator.serviceWorker.addEventListener('message', onMessage);
-    navigator.serviceWorker.register('/sw.js', { scope: '/draw' }).catch(() => { /* offline drawing is a bonus */ });
     void navigator.serviceWorker.ready.then((reg) => {
       const urls = performance.getEntriesByType('resource').map((r) => r.name).filter((u) => u.startsWith(location.origin));
-      reg.active?.postMessage({ type: 'cache', urls });
+      reg.active?.postMessage({ type: 'draw', urls }); // the Shell registers the worker
     });
     return () => navigator.serviceWorker.removeEventListener('message', onMessage);
   }, []);

@@ -1,11 +1,11 @@
-// S-30 retention, daily at 03:00 Asia/Dhaka. /privacy states these periods: change both together.
+// S-30 retention, daily at 03:00 Asia/Dhaka. The periods live in keep.ts, which /privacy prints too.
 import { v } from 'convex/values';
 import { internal } from './_generated/api';
 import type { Id } from './_generated/dataModel';
 import { internalMutation } from './_generated/server';
 import { DAY_MS, dayOf } from './counters';
+import { KEEP_DAYS } from './keep';
 
-export const KEEP_DAYS = { leads: 365, rejected: 30, abuseLog: 30, counterShards: 60 } as const;
 const BATCH = 200;
 type Deletable = Id<'leads'> | Id<'requests'> | Id<'requestVotes'> | Id<'supporters'> | Id<'abuseLog'> | Id<'counterShards'>;
 

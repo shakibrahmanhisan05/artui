@@ -1,0 +1,108 @@
+// S-26 changelog, S-27 legal pages, S-29 404 / 500 / offline.
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { expect, test } from '@playwright/test';
+import { mockConvex } from './_convex.ts';
+import { DIST, expectAxeClean, hydrated, ROOT, watchConsole } from './_helpers.ts';
+
+test.beforeEach(async ({ page }) => { await mockConvex(page); });
+
+test('AC-S27-1: both privacy pages have a row for every Convex table', async ({ request }) => {
+  const schema = readFileSync(path.join(ROOT, 'convex/schema.ts'), 'utf8');
+  const tables = [...schema.matchAll(/^\s+(\w+): defineTable/gm)].map((m) => m[1]!).sort();
+  expect(tables.length).toBeGreaterThan(4);
+  for (const url of ['/privacy', '/bn/privacy']) {
+    const html = await (await request.get(url)).text();
+    expect([...html.matchAll(/data-table="(\w+)"/g)].map((m) => m[1]!).sort(), url).toEqual(tables);
+  }
+});
+
+test('AC-S27-2: the licence page keeps both copyright lines', async ({ page }) => {
+  await page.goto('/license');
+  for (const line of ['Copyright (c) 2026 Articon contributors', 'Copyright (c) 2026 The ArtUI authors']) await expect(page.locator('.license-text')).toContainText(line);
+  await expect(page.getByText(/bKash and Binance are trademarks of their owners/)).toBeVisible();
+});
+
+test('S-26: the changelog is grouped by day, newest first, and has a feed', async ({ page, request }) => {
+  await page.goto('/changelog');
+  const days = await page.locator('.log-day time').evaluateAll((els) => els.map((e) => e.getAttribute('datetime')!));
+  expect(days.length).toBeGreaterThan(0);
+  expect(days).toEqual([...new Set(days)].sort().reverse());
+  const feed = await request.get('/changelog.xml');
+  expect(feed.headers()['content-type']).toMatch(/xml/);
+  expect((await feed.text()).match(/<item>/g)!.length).toBe(await page.locator('.log-entry').count());
+});
+
+for (const url of ['/about', '/privacy', '/bn/privacy', '/license', '/changelog', '/nothing-here', '/offline', '/500']) {
+  test(`${url}: axe clean, no console errors, no sideways scroll`, async ({ page }) => {
+    const errors = watchConsole(page);
+    await page.goto(url);
+    await hydrated(page);
+    await expect(page.locator('h1:visible')).toHaveCount(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    await expectAxeClean(page);
+    expect(errors().filter((e) => !/404/.test(e))).toEqual([]);
+  });
+}
+
+test('AC-S29-1 / AC-S29-2: /icons/belll is a 404 that suggests bell; its search opens with the word', async ({ page }) => {
+  const res = await page.goto('/icons/belll');
+  expect(res!.status()).toBe(404);
+  await expect(page.locator('h1:visible')).toHaveText("This page doesn't exist");
+  const suggested = page.locator('[data-err-suggest]:visible a');
+  await expect(suggested).toHaveCount(3);
+  await expect(suggested.first()).toHaveAttribute('href', '/icons/bell');
+  await hydrated(page);
+  await expect(page.locator('.err__input:visible')).toHaveValue('belll');
+  await page.locator('.err__search:visible button').click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole('combobox')).toHaveValue('belll');
+});
+
+test('404 for a component name typed the React way, and in Bangla under /bn', async ({ page }) => {
+  expect((await page.goto('/components/DatePickr'))!.status()).toBe(404);
+  await expect(page.locator('[data-err-suggest]:visible a').first()).toHaveAttribute('href', '/components/date-picker');
+  expect((await page.goto('/bn/nei'))!.status()).toBe(404);
+  await expect(page.locator('h1:visible')).toHaveText('এই পাতাটি নেই');
+  await expect(page.locator('[data-err-suggest]:visible')).toHaveCount(0);
+});
+
+test('S-29 offline: visited pages still open, others show the offline page with the last five and Draw', async ({ page, context, browserName }) => {
+  test.skip(browserName !== 'chromium', 'service worker offline emulation is checked in Chromium');
+  test.setTimeout(60_000);
+  const cached = () => page.evaluate(async () => {
+    const out: Record<string, string[]> = {};
+    for (const k of await caches.keys()) out[k.split('-')[1]!] = (await (await caches.open(k)).keys()).map((r) => new URL(r.url).pathname);
+    return out;
+  });
+  await page.goto('/about');
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await expect.poll(async () => (await cached()).pages).toEqual(['/about']); // the page the worker didn't see load
+  for (const url of ['/privacy', '/license', '/changelog', '/icons/bell', '/palettes']) {
+    await page.goto(url);
+    await expect.poll(async () => (await cached()).pages?.at(-1)).toBe(url);
+  }
+  expect((await cached()).pages).toEqual(['/privacy', '/license', '/changelog', '/icons/bell', '/palettes']); // five, oldest dropped
+  await page.goto('/draw');
+  await expect.poll(async () => (await cached()).draw?.includes('/data/registry/draw/features.bin.gz'), { timeout: 20_000 }).toBe(true);
+
+  await context.setOffline(true);
+  await page.goto('/icons/bell');
+  await expect(page.locator('h1')).toContainText(/bell/i);
+  await page.goto('/support');
+  await expect(page.locator('h1:visible')).toHaveText("You're offline");
+  const links = page.locator('[data-err-saved]:visible a');
+  await expect(links).toHaveCount(6);
+  expect(await links.evaluateAll((els) => els.map((a) => a.getAttribute('href')))).toEqual(['/draw', '/palettes', '/icons/bell', '/changelog', '/license', '/privacy']);
+  await expect(links.nth(5)).toHaveText('Privacy');
+  expect(await page.evaluate(() => getComputedStyle(document.querySelector('.site-container')!).paddingLeft)).not.toBe('0px'); // styled
+  await context.setOffline(false);
+});
+
+test('the service worker leaves /admin and the demo frames alone', () => {
+  const sw = readFileSync(path.join(DIST, 'sw.js'), 'utf8');
+  const never = new RegExp(/const NEVER = \/(.+)\/;/.exec(sw)![1]!);
+  for (const p of ['/admin', '/frame/component', '/mcp', '/offline']) expect(never.test(p), p).toBe(true);
+  for (const p of ['/', '/icons', '/administrator', '/bn/support']) expect(never.test(p), p).toBe(false);
+});

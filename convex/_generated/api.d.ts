@@ -10,6 +10,7 @@ import type * as leads from '../leads.js';
 import type * as limits from '../limits.js';
 import type * as mcpStats from '../mcpStats.js';
 import type * as requests from '../requests.js';
+import type * as keep from '../keep.js';
 import type * as retention from '../retention.js';
 import type * as sketches from '../sketches.js';
 import type * as supporters from '../supporters.js';
@@ -24,6 +25,7 @@ declare const fullApi: ApiFromModules<{
   limits: typeof limits;
   mcpStats: typeof mcpStats;
   requests: typeof requests;
+  keep: typeof keep;
   retention: typeof retention;
   sketches: typeof sketches;
   supporters: typeof supporters;
