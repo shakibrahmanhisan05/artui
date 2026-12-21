@@ -4,7 +4,7 @@
  * database browser, attendance grid, kanban parts, and analytics compositions.
  */
 import { useMemo, useRef, useState, type ReactNode } from 'react';
-import { cx, useControllable, useWidth } from '../react/hooks';
+import { cx, inlineKey, useControllable, useWidth } from '../react/hooks';
 import { useAnnounce, useCue } from '../react/theme';
 import * as G from '../react/glyphs';
 import { Button, IconButton } from './buttons';
@@ -138,7 +138,8 @@ export function EditableTable<T extends Record<string, any>>({ columns, rows, on
       return;
     }
     const m: Record<string, [number, number]> = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
-    if (m[e.key]) { e.preventDefault(); focus(Math.max(0, Math.min(rows.length - 1, cur.r + m[e.key][0])), Math.max(0, Math.min(cols - 1, cur.c + m[e.key][1]))); return; }
+    const mk = inlineKey(e);
+    if (m[mk]) { e.preventDefault(); focus(Math.max(0, Math.min(rows.length - 1, cur.r + m[mk][0])), Math.max(0, Math.min(cols - 1, cur.c + m[mk][1]))); return; }
     if (e.key === 'Home') { e.preventDefault(); focus(e.ctrlKey ? 0 : cur.r, 0); return; }
     if (e.key === 'End') { e.preventDefault(); focus(e.ctrlKey ? rows.length - 1 : cur.r, cols - 1); return; }
     const col = columns[cur.c];
@@ -434,7 +435,8 @@ export function AttendanceGrid({ people, sessions, value, onValueChange, caption
         <table ref={ref} role="grid" className="aui-table aui-attend__grid" aria-describedby="aui-attend-help"
           onKeyDown={(e) => {
             const m: Record<string, [number, number]> = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
-            if (m[e.key]) { e.preventDefault(); return focus(Math.max(0, Math.min(people.length - 1, cur.r + m[e.key][0])), Math.max(0, Math.min(sessions.length - 1, cur.c + m[e.key][1]))); }
+            const mk = inlineKey(e);
+            if (m[mk]) { e.preventDefault(); return focus(Math.max(0, Math.min(people.length - 1, cur.r + m[mk][0])), Math.max(0, Math.min(sessions.length - 1, cur.c + m[mk][1]))); }
             const k = MARKS.find((x) => x.short === e.key.toUpperCase());
             if (k) { e.preventDefault(); set(cur.r, cur.c, k.v, e); }
             else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); set(cur.r, cur.c, cycle(value[key(people[cur.r].id, sessions[cur.c].id)] ?? null), e); }

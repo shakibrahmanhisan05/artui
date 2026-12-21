@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { cx, useControllable } from '../react/hooks';
+import { cx, inlineKey, useControllable } from '../react/hooks';
 import { renderIcon, useAnnounce, useCue, type IconSource } from '../react/theme';
 import * as G from '../react/glyphs';
 import { Button, CopyButton, IconButton, ToggleButton, type ButtonProps } from './buttons';
@@ -263,7 +263,7 @@ export function EmojiPicker({ onPick, label = 'Add reaction' }: { onPick: (emoji
     <Popover label={label} placement="top-start" trigger={<IconButton label={label} icon={<span aria-hidden="true">☺︎</span>} size="xs" variant="ghost" />}>
       {(close) => <div className="aui-emoji">
         <TextField label="Search emoji" hideLabel placeholder="Search" size="sm" value={q} onChange={(e) => { setQ(e.target.value); setA(0); }} role="combobox" aria-controls={id} aria-activedescendant={list[a] ? `${id}-${a}` : undefined} aria-expanded="true"
-          onKeyDown={(e) => { const d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols }[e.key as 'ArrowRight']; if (d) { e.preventDefault(); setA(Math.max(0, Math.min(list.length - 1, a + d))); } if (e.key === 'Enter' && list[a]) { e.preventDefault(); onPick(list[a].e, list[a].n); close(); } }} />
+          onKeyDown={(e) => { const d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols }[inlineKey(e) as 'ArrowRight']; if (d) { e.preventDefault(); setA(Math.max(0, Math.min(list.length - 1, a + d))); } if (e.key === 'Enter' && list[a]) { e.preventDefault(); onPick(list[a].e, list[a].n); close(); } }} />
         <div id={id} role="listbox" aria-label="Emoji" className="aui-emoji__grid" style={{ ['--cols' as any]: cols }}>{list.map((x, i) => <div key={x.n} id={`${id}-${i}`} role="option" aria-selected={i === a} aria-label={x.n} className="aui-emoji__cell" onPointerMove={() => setA(i)} onClick={() => { onPick(x.e, x.n); close(); }}>{x.e}</div>)}{!list.length && <p className="aui-muted">No emoji found</p>}</div>
       </div>}
     </Popover>
@@ -654,7 +654,7 @@ export const BeneficiaryPicker = Select;
 export function SeatMap({ rows, selected, onToggle, max = 6 }: { rows: { id: string; seats: { id: string; status: 'available' | 'taken' | 'accessible'; price?: string }[] }[]; selected: string[]; onToggle: (id: string) => void; max?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   return (
-    <div ref={ref} className="aui-seatmap" role="grid" aria-label={`Seats, ${selected.length} of ${max} selected`} onKeyDown={(e) => { const cur = document.activeElement as HTMLElement; const r = Number(cur.dataset.r), c = Number(cur.dataset.c); const d = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowDown: [1, 0], ArrowUp: [-1, 0] }[e.key as 'ArrowRight']; if (!d) return; e.preventDefault(); ref.current?.querySelector<HTMLElement>(`[data-r="${r + d[0]}"][data-c="${c + d[1]}"]`)?.focus(); }}>
+    <div ref={ref} className="aui-seatmap" role="grid" aria-label={`Seats, ${selected.length} of ${max} selected`} onKeyDown={(e) => { const cur = document.activeElement as HTMLElement; const r = Number(cur.dataset.r), c = Number(cur.dataset.c); const d = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowDown: [1, 0], ArrowUp: [-1, 0] }[inlineKey(e) as 'ArrowRight']; if (!d) return; e.preventDefault(); ref.current?.querySelector<HTMLElement>(`[data-r="${r + d[0]}"][data-c="${c + d[1]}"]`)?.focus(); }}>
       <div className="aui-seatmap__stage" aria-hidden="true">Stage</div>
       {rows.map((row, ri) => <div key={row.id} role="row" className="aui-seatmap__row"><span role="rowheader" className="aui-seatmap__label">{row.id}</span>{row.seats.map((s, ci) => { const sel = selected.includes(s.id); return <span key={s.id} role="gridcell"><button type="button" data-r={ri} data-c={ci} tabIndex={ri === 0 && ci === 0 ? 0 : -1} className="aui-seat" data-status={s.status} aria-pressed={sel} disabled={s.status === 'taken' || (!sel && selected.length >= max)} aria-label={`Row ${row.id} seat ${ci + 1}, ${s.status === 'taken' ? 'taken' : s.status === 'accessible' ? 'wheelchair accessible' : 'available'}${s.price ? `, ${s.price}` : ''}`} onClick={() => onToggle(s.id)}>{ci + 1}</button></span>; })}</div>)}
       <ul className="aui-seatmap__legend" aria-hidden="true"><li><span className="aui-seat" data-status="available" />Available</li><li><span className="aui-seat" aria-pressed="true" />Selected</li><li><span className="aui-seat" data-status="taken" />Taken</li><li><span className="aui-seat" data-status="accessible" />Accessible</li></ul>

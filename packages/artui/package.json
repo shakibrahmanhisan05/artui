@@ -78,6 +78,7 @@
     "template:export": "tsx scripts/templates.ts export",
     "typecheck": "tsc --noEmit -p . && tsc --noEmit -p gallery && tsc --noEmit -p scripts",
     "test": "vitest run",
+    "e2e": "playwright test",
     "qa:smoke": "python3 qa/smoke.py",
     "qa:a11y": "python3 qa/a11y.py",
     "qa:shots": "python3 qa/shots.py"

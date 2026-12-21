@@ -129,7 +129,7 @@ export function CodeBlock({ code, language = 'text', title, lineNumbers, highlig
   return (
     <figure className="aui-code" data-wrap={wrap || undefined}>
       {(title || copy) && <figcaption className="aui-code__bar"><span className="aui-code__title">{title ?? language}</span>{copy && <CopyButton value={code} size="xs" iconOnly={false} label="Copy code" />}</figcaption>}
-      <pre tabIndex={0} role="region" aria-label={`${language} code`} className="aui-code__pre" style={{ maxHeight }} data-lines={lineNumbers || undefined}>
+      <pre dir="ltr" tabIndex={0} role="region" aria-label={`${language} code`} className="aui-code__pre" style={{ maxHeight }} data-lines={lineNumbers || undefined}>
         {lineNumbers || highlightLines.length ? (
           <code>{lines.map((l, i) => <span key={i} className="aui-code__line" data-hl={highlightLines.includes(i + 1) || undefined}>{lineNumbers && <span className="aui-code__ln" aria-hidden="true">{i + 1}</span>}{language === 'text' ? l : highlight(l)}{'\n'}</span>)}</code>
         ) : <code>{hl ?? code}</code>}

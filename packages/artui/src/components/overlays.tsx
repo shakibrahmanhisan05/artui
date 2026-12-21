@@ -1,7 +1,7 @@
 'use client';
 import { cloneElement, createContext, forwardRef, isValidElement, useCallback, useContext, useEffect, useId, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type ReactElement, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { cx, fixedOrigin, focusables, revealNearest, useAnchor, useControllable, useFocusScope, useIsoLayout, useLayer, useMounted, usePresence, useRoving, type Placement } from '../react/hooks';
+import { cx, fixedOrigin, focusables, inlineKey, isRtl, revealNearest, useAnchor, useControllable, useFocusScope, useIsoLayout, useLayer, useMounted, usePresence, useRoving, type Placement } from '../react/hooks';
 import { renderIcon, useCue, useTheme, type IconSource } from '../react/theme';
 import * as G from '../react/glyphs';
 import { CloseButton } from './buttons';
@@ -142,8 +142,8 @@ function MenuList({ items, onClose, label, labelledBy, id, focusFirst = 'first',
       onKeyDown={(e) => {
         const cur = document.activeElement as HTMLElement;
         const i = Number(cur?.dataset.index);
-        if (e.key === 'ArrowRight' && items[i]?.type === 'submenu') { e.preventDefault(); setSub(i); return; }
-        if ((e.key === 'ArrowLeft' || e.key === 'Escape') && onEscapeLeft) { e.preventDefault(); e.stopPropagation(); onEscapeLeft(); return; }
+        if (inlineKey(e) === 'ArrowRight' && items[i]?.type === 'submenu') { e.preventDefault(); setSub(i); return; }
+        if ((inlineKey(e) === 'ArrowLeft' || e.key === 'Escape') && onEscapeLeft) { e.preventDefault(); e.stopPropagation(); onEscapeLeft(); return; }
         if (e.key === 'Tab') { onClose(false); return; }
         onKey(e);
       }}>
@@ -174,7 +174,12 @@ function MenuList({ items, onClose, label, labelledBy, id, focusFirst = 'first',
 function SubMenu({ items, onClose, onBack }: { items: MenuItem[]; parentIndex: number; onClose: (f: boolean) => void; onBack: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
   const [side, setSide] = useState<'right' | 'left'>('right');
-  useLayoutEffect(() => { const r = ref.current?.getBoundingClientRect(); if (r && r.right > window.innerWidth - 8) setSide('left'); }, []);
+  // Opens towards the end of the line (left in right-to-left), and to the other side when there is more room there.
+  useLayoutEffect(() => {
+    const el = ref.current, p = el?.offsetParent?.getBoundingClientRect(); if (!el || !p) return;
+    const w = el.offsetWidth + 8, roomR = window.innerWidth - p.right, roomL = p.left;
+    setSide(isRtl(el) ? (w > roomL && roomR > roomL ? 'right' : 'left') : (w > roomR && roomL > roomR ? 'left' : 'right'));
+  }, []);
   return <div onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()} className="aui-submenu" data-side={side}><MenuList listRef={ref} items={items} onClose={onClose} onEscapeLeft={onBack} /></div>;
 }
 
@@ -246,14 +251,16 @@ export function ContextMenu({ items, children, label = 'Context menu' }: { items
 export interface DialogProps {
   open?: boolean; defaultOpen?: boolean; onOpenChange?: (o: boolean) => void; title: ReactNode; description?: ReactNode; children?: ReactNode; footer?: ReactNode;
   size?: 'sm' | 'md' | 'lg' | 'xl' | 'full'; role?: 'dialog' | 'alertdialog'; dismissible?: boolean; hideTitle?: boolean; className?: string; initialFocus?: React.RefObject<HTMLElement | null>;
-  variant?: 'center' | 'drawer' | 'sheet' | 'fullscreen'; side?: 'left' | 'right' | 'top' | 'bottom'; closeLabel?: string; hideClose?: boolean; trigger?: ReactElement<any>; bodyClassName?: string; header?: ReactNode;
+  variant?: 'center' | 'drawer' | 'sheet' | 'fullscreen';
+  /** Drawer edge. `end` (default) and `start` follow the reading direction, so a right-to-left page gets its drawer on the left; `left` and `right` stay put. */
+  side?: 'start' | 'end' | 'left' | 'right' | 'top' | 'bottom'; closeLabel?: string; hideClose?: boolean; trigger?: ReactElement<any>; bodyClassName?: string; header?: ReactNode;
 }
 /**
  * Modal dialog built on native <dialog>.showModal(): top layer, inert page, Escape → cancel. Focus moves in
  * at once (no waiting for animation) and returns to the invoker on close. Enter/exit motion is CSS
  * (@starting-style + allow-discrete), with exit shorter than entry; reduced motion leaves a fade.
  */
-export const Dialog = forwardRef<HTMLDialogElement, DialogProps>(function Dialog({ open, defaultOpen = false, onOpenChange, title, description, children, footer, size = 'md', role = 'dialog', dismissible = role !== 'alertdialog', hideTitle, className, initialFocus, variant = 'center', side = 'right', closeLabel = 'Close', hideClose, trigger, bodyClassName, header }, ref) {
+export const Dialog = forwardRef<HTMLDialogElement, DialogProps>(function Dialog({ open, defaultOpen = false, onOpenChange, title, description, children, footer, size = 'md', role = 'dialog', dismissible = role !== 'alertdialog', hideTitle, className, initialFocus, variant = 'center', side = 'end', closeLabel = 'Close', hideClose, trigger, bodyClassName, header }, ref) {
   const [o, setO] = useControllable(open, defaultOpen, onOpenChange);
   const dlg = useRef<HTMLDialogElement>(null);
   useImperativeHandle(ref, () => dlg.current!);
@@ -337,7 +344,7 @@ export function ConfirmDialog({ confirmLabel = 'Confirm', cancelLabel = 'Cancel'
 }
 export const AlertDialog = (p: React.ComponentProps<typeof ConfirmDialog>) => <ConfirmDialog tone="danger" {...p} />;
 
-export const Drawer = forwardRef<HTMLDialogElement, Omit<DialogProps, 'variant'>>(function Drawer({ side = 'right', size = 'md', ...p }, ref) {
+export const Drawer = forwardRef<HTMLDialogElement, Omit<DialogProps, 'variant'>>(function Drawer({ side = 'end', size = 'md', ...p }, ref) {
   return <Dialog ref={ref} variant="drawer" side={side} size={size} {...p} />;
 });
 export const RightDrawer = (p: Omit<DialogProps, 'variant' | 'side'>) => <Drawer side="right" {...p} />;
@@ -483,8 +490,8 @@ export function Lightbox({ items, index, onIndexChange, open, onOpenChange, titl
   return (
     <Dialog open={o} onOpenChange={setO} title={title} hideTitle variant="fullscreen" className="aui-lightbox">
       <div className="aui-lightbox__stage" tabIndex={0} role="region" aria-roledescription="carousel" aria-label={title}
-        onKeyDown={(e) => { if (e.key === 'ArrowRight') go(1); else if (e.key === 'ArrowLeft') go(-1); else if (e.key === 'Home') setI(0); else if (e.key === 'End') setI(items.length - 1); }}
-        onPointerDown={(e) => { sx.current = e.clientX; }} onPointerUp={(e) => { if (sx.current !== null) { const d = e.clientX - sx.current; if (Math.abs(d) > 50) go(d < 0 ? 1 : -1); } sx.current = null; }}>
+        onKeyDown={(e) => { const k = inlineKey(e); if (k === 'ArrowRight') go(1); else if (k === 'ArrowLeft') go(-1); else if (e.key === 'Home') setI(0); else if (e.key === 'End') setI(items.length - 1); }}
+        onPointerDown={(e) => { sx.current = e.clientX; }} onPointerUp={(e) => { if (sx.current !== null) { const d = e.clientX - sx.current; if (Math.abs(d) > 50) go((d < 0) !== isRtl(e.currentTarget) ? 1 : -1); } sx.current = null; }}>
         <figure key={i} className="aui-lightbox__figure" aria-roledescription="slide" aria-label={`${i + 1} of ${items.length}`}>
           {it?.render ? it.render() : <img src={it?.src} alt={it?.alt} draggable={false} />}
           {it?.caption && <figcaption>{it.caption}</figcaption>}

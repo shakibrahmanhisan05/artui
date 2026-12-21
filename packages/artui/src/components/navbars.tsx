@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { cx, useControllable, useIsoLayout } from '../react/hooks';
+import { cx, inlineKey, useControllable, useIsoLayout } from '../react/hooks';
 import { renderIcon, useAnnounce, useCue, type IconSource } from '../react/theme';
 import * as G from '../react/glyphs';
 import { Button, CloseButton, IconButton } from './buttons';
@@ -114,7 +114,7 @@ export interface SiteHeaderProps {
   overlay?: 'dark' | 'light';
   floating?: boolean; secondaryItems?: NavItem[]; label?: string; className?: string;
   /** Content placed below the main row (category bar, search row). */
-  below?: ReactNode; menuSide?: 'left' | 'right'; menuFooter?: ReactNode; menuLabel?: string; search?: ReactNode; maxWidth?: string;
+  below?: ReactNode; /** Edge the mobile menu opens from: `end` (default) and `start` follow the reading direction. */ menuSide?: 'start' | 'end' | 'left' | 'right'; menuFooter?: ReactNode; menuLabel?: string; search?: ReactNode; maxWidth?: string;
   /** Words of the "More" menu that takes the links that don't fit, for other languages. */
   moreLabels?: NavMoreLabels;
 }
@@ -123,7 +123,7 @@ export interface SiteHeaderProps {
  * Scroll states change only when the threshold is crossed; hide-on-scroll never hides while focus or a
  * menu is inside the header. Below the container breakpoint the nav moves into a drawer.
  */
-export function SiteHeader({ brand, items = [], actions, mobileActions, layout = 'standard', position = 'sticky', appearance = 'recipe', overlay = 'dark', floating, secondaryItems, label = 'Main', className, below, menuSide = 'right', menuFooter, menuLabel = 'Menu', search, maxWidth, moreLabels }: SiteHeaderProps) {
+export function SiteHeader({ brand, items = [], actions, mobileActions, layout = 'standard', position = 'sticky', appearance = 'recipe', overlay = 'dark', floating, secondaryItems, label = 'Main', className, below, menuSide = 'end', menuFooter, menuLabel = 'Menu', search, maxWidth, moreLabels }: SiteHeaderProps) {
   const ref = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -299,7 +299,7 @@ export function MobileTabBar({ tabs, value, onValueChange, label = 'Views' }: { 
   return (
     <div className="aui-bottomnav" data-position="static" data-variant="bar">
       <div ref={ref} role="tablist" aria-label={label} className="aui-bottomnav__tabs" style={{ ['--n' as any]: tabs.length }}
-        onKeyDown={(e) => { const i = tabs.findIndex((t) => t.value === v); const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; setV(n.value); ref.current?.querySelector<HTMLElement>(`[data-value="${n.value}"]`)?.focus(); } }}>
+        onKeyDown={(e) => { const i = tabs.findIndex((t) => t.value === v); const k = inlineKey(e), d = k === 'ArrowRight' ? 1 : k === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; setV(n.value); ref.current?.querySelector<HTMLElement>(`[data-value="${n.value}"]`)?.focus(); } }}>
         <span className="aui-indicator aui-bottomnav__ind" aria-hidden="true" />
         {tabs.map((t) => <button key={t.value} type="button" role="tab" data-value={t.value} aria-selected={v === t.value} tabIndex={v === t.value ? 0 : -1} className="aui-navlink" data-layout="stack" onClick={(e) => { if (v !== t.value) { setV(t.value); cue('select', e); } }}>
           {renderIcon(t.icon, { size: 22, className: 'aui-navlink__icon' })}<span className="aui-navlink__label">{t.label}</span>{t.badge != null && <span className="aui-badge aui-navbadge" data-size="sm" data-tone="danger" data-variant="solid">{t.badge}</span>}
@@ -332,7 +332,7 @@ export function MobileActionDock({ actions, label = 'Quick actions', position = 
   const ref = useRef<HTMLDivElement>(null);
   return (
     <div ref={ref} role="toolbar" aria-label={label} className="aui-dock" data-position={position}
-      onKeyDown={(e) => { const l = Array.from(ref.current!.querySelectorAll<HTMLElement>('button')); const i = l.indexOf(document.activeElement as HTMLElement); const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d && i >= 0) { e.preventDefault(); l[(i + d + l.length) % l.length].focus(); } }}>
+      onKeyDown={(e) => { const l = Array.from(ref.current!.querySelectorAll<HTMLElement>('button')); const i = l.indexOf(document.activeElement as HTMLElement); const k = inlineKey(e), d = k === 'ArrowRight' ? 1 : k === 'ArrowLeft' ? -1 : 0; if (d && i >= 0) { e.preventDefault(); l[(i + d + l.length) % l.length].focus(); } }}>
       {actions.map((a, i) => <IconButton key={a.label} label={a.label} icon={a.icon} variant={a.primary ? 'solid' : 'ghost'} tone={a.primary ? 'brand' : 'neutral'} shape="round" tabIndex={i === 0 ? 0 : -1} onClick={a.onSelect} />)}
     </div>
   );
@@ -363,7 +363,7 @@ export const SafeAreaInset = SafeAreaBar;
 export function BottomSheetNavigation({ items, open, onOpenChange, title = 'More' }: { items: NavItem[]; open: boolean; onOpenChange: (o: boolean) => void; title?: string }) {
   return <Drawer open={open} onOpenChange={onOpenChange} side="bottom" title={title} className="aui-sheetnav"><NestedNav items={items} label={title} onNavigate={() => onOpenChange(false)} /></Drawer>;
 }
-export const MobileNavigationDrawer = ({ items, open, onOpenChange, brand }: { items: NavItem[]; open: boolean; onOpenChange: (o: boolean) => void; brand?: ReactNode }) => <Drawer open={open} onOpenChange={onOpenChange} side="left" size="sm" title="Navigation" header={brand}><NestedNav items={items} onNavigate={() => onOpenChange(false)} /></Drawer>;
+export const MobileNavigationDrawer = ({ items, open, onOpenChange, brand }: { items: NavItem[]; open: boolean; onOpenChange: (o: boolean) => void; brand?: ReactNode }) => <Drawer open={open} onOpenChange={onOpenChange} side="start" size="sm" title="Navigation" header={brand}><NestedNav items={items} onNavigate={() => onOpenChange(false)} /></Drawer>;
 
 // ── Footers ────────────────────────────────────────────────────────────────
 export interface FooterGroup { title: string; links: { label: string; href: string; external?: boolean }[] }
@@ -375,7 +375,7 @@ export function FooterLinkGroup({ group, collapsible = true }: { group: FooterGr
     <nav aria-labelledby={id + 'h'} className="aui-footgroup" data-collapsible={collapsible || undefined}>
       <h2 id={id + 'h'} className="aui-footgroup__title"><span className="aui-footgroup__static">{group.title}</span>
         {collapsible && <button type="button" className="aui-footgroup__toggle" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>{group.title}<G.ChevronDown size={16} /></button>}</h2>
-      <ul id={id} data-open={open || undefined}>{group.links.map((l) => <li key={l.label}><a href={l.href} target={l.external ? '_blank' : undefined} rel={l.external ? 'noreferrer' : undefined}>{l.label}{l.external && <G.External size={12} aria-label="(opens in a new tab)" />}</a></li>)}</ul>
+      <ul id={id} data-open={open || undefined}>{group.links.map((l) => <li key={l.label}><a href={l.href} target={l.external ? '_blank' : undefined} rel={l.external ? 'noreferrer' : undefined}>{l.label}{l.external && <><G.External size={12} /><span className="aui-vh"> (opens in a new tab)</span></>}</a></li>)}</ul>
     </nav>
   );
 }
@@ -411,7 +411,7 @@ export function FooterNewsletter({ title = 'Get the newsletter', description, on
 export const NewsletterBlock = FooterNewsletter;
 /** Social profile links. Visible text names (icons optional, decorative) — no platform logos are bundled. */
 export function SocialLinks({ links, label = 'Social', iconOnly }: { links: { label: string; href: string; icon?: IconSource }[]; label?: string; iconOnly?: boolean }) {
-  return <ul className="aui-social" aria-label={label}>{links.map((l) => <li key={l.label}><a href={l.href} target="_blank" rel="noreferrer me" aria-label={iconOnly ? `${l.label} (opens in a new tab)` : undefined}>{renderIcon(l.icon, { size: 18 })}{!iconOnly && <span>{l.label}</span>}</a></li>)}</ul>;
+  return <ul className="aui-social" aria-label={label}>{links.map((l) => <li key={l.label}><a href={l.href} target="_blank" rel="noreferrer me" aria-label={iconOnly ? `${l.label} (opens in a new tab)` : undefined}>{renderIcon(l.icon, { size: 18 })}{!iconOnly && <><span>{l.label}</span><span className="aui-vh"> (opens in a new tab)</span></>}</a></li>)}</ul>;
 }
 /** `label` names the links list for screen readers and `formatNumber` prints the year (e.g. Bangla digits on a Bangla page). */
 export function LegalBar({ owner, year = new Date().getFullYear(), links = [], end, label = 'Legal', formatNumber = String }: { owner: string; year?: number; links?: { label: string; href: string }[]; end?: ReactNode; label?: string; formatNumber?: (n: number) => string }) {

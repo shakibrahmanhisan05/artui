@@ -147,6 +147,13 @@ describe('Navigation', () => {
     expect(screen.getByRole('button', { name: 'Page 1' })).toHaveAttribute('aria-current', 'page');
     expect(screen.getByRole('button', { name: 'Previous page' })).toBeDisabled();
     expect(A.pageRange(5, 10)).toEqual([1, 'gap', 4, 5, 6, 'gap', 10]);
+    // the same number of slots on every page, and a gap always stands for two or more pages
+    for (let p = 1; p <= 10; p++) expect(A.pageRange(p, 10)).toHaveLength(7);
+    expect(A.pageRange(1, 10)).toEqual([1, 2, 3, 4, 5, 'gap', 10]);
+    expect(A.pageRange(10, 10)).toEqual([1, 'gap', 6, 7, 8, 9, 10]);
+    expect(A.pageRange(1, 5)).toEqual([1, 2, 3, 4, 5]);
+    expect(A.pageRange(1, 7)).toEqual([1, 2, 3, 4, 5, 6, 7]);
+    expect(A.pageRange(1, 0)).toEqual([1]);
   });
   it('Pagination with links keeps a disabled edge a link, with its label', () => {
     wrap(<A.Pagination count={3} page={3} hrefFor={(p) => `?p=${p}`} />);

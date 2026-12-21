@@ -4,7 +4,7 @@
  * 2-D reorderable grid, mention input, sticker picker, date-time and time-range fields, input adornments.
  */
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
-import { revealNearest, useControllable } from '../react/hooks';
+import { inlineKey, revealNearest, useControllable } from '../react/hooks';
 import { useAnnounce, useCue, renderIcon, type IconSource } from '../react/theme';
 import * as G from '../react/glyphs';
 import { Button, IconButton } from './buttons';
@@ -162,7 +162,7 @@ export function IconPicker({ label = 'Icon', icons, value, defaultValue = null, 
       <div ref={grid} role="radiogroup" aria-label={label} className="aui-iconpicker__grid" style={{ ['--cols' as any]: columns }}
         onKeyDown={(e) => {
           const i = names.indexOf((document.activeElement as HTMLElement)?.dataset.name ?? '');
-          const d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: columns, ArrowUp: -columns, Home: -i, End: names.length - 1 - i }[e.key];
+          const d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: columns, ArrowUp: -columns, Home: -i, End: names.length - 1 - i }[inlineKey(e)];
           if (d === undefined || i < 0) return;
           e.preventDefault(); const n = Math.max(0, Math.min(names.length - 1, i + d)); setV(names[n]); focusAt(n);
         }}>
@@ -219,8 +219,8 @@ export function Cascader({ label, options, value, defaultValue = null, onValueCh
                   onKeyDown={(e) => {
                     const i = Math.max(0, active);
                     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const n = list[(i + (e.key === 'ArrowDown' ? (active < 0 ? 0 : 1) : -1) + list.length) % list.length]; setTrail([...trail.slice(0, c), n]); revealNearest(wrap.current?.querySelector(`#cas-${c}-${CSS.escape(n.value)}`), 'y'); }
-                    else if (e.key === 'ArrowRight' || e.key === 'Enter') { e.preventDefault(); if (active >= 0) choose(list[active], c, e, close); }
-                    else if (e.key === 'ArrowLeft' && c > 0) { e.preventDefault(); setCol(c - 1); focusCol(c - 1); }
+                    else if (inlineKey(e) === 'ArrowRight' || e.key === 'Enter') { e.preventDefault(); if (active >= 0) choose(list[active], c, e, close); }
+                    else if (inlineKey(e) === 'ArrowLeft' && c > 0) { e.preventDefault(); setCol(c - 1); focusCol(c - 1); }
                   }}>
                   {list.map((o) => (
                     <li key={o.value} id={`cas-${c}-${o.value}`} role="option" aria-selected={trail[c]?.value === o.value} aria-disabled={o.disabled || undefined} className="aui-cascader__opt" onClick={(e) => choose(o, c, e, close)}>
@@ -501,7 +501,7 @@ export function ReorderableGrid<T>({ items, getId, getLabel, render, onReorder, 
             onKeyDown={(e) => {
               if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (up) { setLifted(null); announce(`${getLabel(it)} dropped at ${pos(i)}`); cue('drop', e); } else { setLifted({ id, from: i }); announce(`${getLabel(it)} picked up at ${pos(i)}`); cue('select', e); } return; }
               if (e.key === 'Escape' && up && lifted) { e.preventDefault(); moveTo(i, lifted.from); setLifted(null); announce(`Move cancelled. ${getLabel(it)} back at ${pos(lifted.from)}`); focus(id); return; }
-              const d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: columns, ArrowUp: -columns }[e.key];
+              const d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: columns, ArrowUp: -columns }[inlineKey(e)];
               if (d === undefined) return;
               e.preventDefault();
               const to = Math.max(0, Math.min(items.length - 1, i + d));
@@ -580,7 +580,7 @@ export function StickerPicker({ onPick, packs = ARTUI_STICKERS, label = 'Sticker
   return (
     <div className="aui-stickers" role="group" aria-label={label}>
       <SegmentedControl label="Sticker pack" size="sm" value={pack} onValueChange={setPack} options={packs.map((p) => ({ value: p.pack, label: p.pack }))} />
-      <div className="aui-stickers__grid" onKeyDown={(e) => { const b = Array.from(e.currentTarget.querySelectorAll<HTMLElement>('button')); const i = b.indexOf(document.activeElement as HTMLElement); const d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 3, ArrowUp: -3 }[e.key]; if (d && i >= 0) { e.preventDefault(); b[Math.max(0, Math.min(b.length - 1, i + d))].focus(); } }}>
+      <div className="aui-stickers__grid" onKeyDown={(e) => { const b = Array.from(e.currentTarget.querySelectorAll<HTMLElement>('button')); const i = b.indexOf(document.activeElement as HTMLElement); const d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 3, ArrowUp: -3 }[inlineKey(e)]; if (d && i >= 0) { e.preventDefault(); b[Math.max(0, Math.min(b.length - 1, i + d))].focus(); } }}>
         {list.map((s) => <button key={s.id} type="button" className="aui-stickers__btn" aria-label={`Send “${s.label}” sticker`} onClick={(e) => { onPick(s); cue('select', e); }}>{s.art}</button>)}
       </div>
     </div>

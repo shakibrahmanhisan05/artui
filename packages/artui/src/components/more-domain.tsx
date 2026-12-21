@@ -4,7 +4,7 @@
  * HR, hospitality, nonprofit, sports and games, plus touch-target and horizontal-scroller utilities.
  */
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { cx, useControllable, useWidth } from '../react/hooks';
+import { cx, inlineKey, isRtl, useControllable, useDir, useWidth } from '../react/hooks';
 import { useAnnounce, useCue, renderIcon, type IconSource } from '../react/theme';
 import * as G from '../react/glyphs';
 import { Button, IconButton, CopyButton } from './buttons';
@@ -322,7 +322,7 @@ export function RequestBuilder({ onSend, defaultUrl = 'https://api.example.com/v
         {!res && st !== 'error' && <p className="aui-muted">Send the request to see the response here.</p>}
         {res && <>
           <div className="aui-reqb__status"><StatusBadge status={res.status < 300 ? 'success' : res.status < 400 ? 'info' : res.status < 500 ? 'warning' : 'error'}>{res.status} {res.statusText}</StatusBadge><span className="aui-muted aui-num">{res.ms} ms · {new Blob([res.body]).size.toLocaleString()} B</span><CopyButton value={res.body} label="Copy body" /></div>
-          {parsed !== null ? <JsonViewer value={parsed} label="Response body" defaultDepth={2} /> : <pre className="aui-code__pre" tabIndex={0}>{res.body}</pre>}
+          {parsed !== null ? <JsonViewer value={parsed} label="Response body" defaultDepth={2} /> : <pre className="aui-code__pre" dir="ltr" tabIndex={0}>{res.body}</pre>}
           <details className="aui-reqb__headers"><summary>Response headers ({Object.keys(res.headers).length})</summary><dl className="aui-kv">{Object.entries(res.headers).map(([k, v]) => <div key={k}><dt className="aui-num">{k}</dt><dd className="aui-num">{v}</dd></div>)}</dl></details>
         </>}
       </section>
@@ -395,7 +395,7 @@ export function ConfigEditor({ label = 'Configuration', value, savedValue, onVal
         <Button size="sm" variant="ghost" tone="neutral" disabled={!dirty} onClick={() => onValueChange(savedValue)}>Revert</Button>
         <Button size="sm" disabled={!dirty || !!err} loading={busy} onClick={async () => { setBusy(true); try { await onSave(value); announce('Saved'); } finally { setBusy(false); } }}>Save</Button>
       </div>
-      <div className="aui-cfg__editor" style={{ height }} data-invalid={err ? '' : undefined}>
+      <div className="aui-cfg__editor" dir="ltr" style={{ height }} data-invalid={err ? '' : undefined}>
         <ol className="aui-cfg__gutter aui-num" aria-hidden="true">{Array.from({ length: lines }, (_, i) => <li key={i}>{i + 1}</li>)}</ol>
         <div className="aui-cfg__area">
           <pre ref={pre} className="aui-cfg__hl" aria-hidden="true"><code>{language === 'text' ? value : highlight(value)}{'\n'}</code></pre>
@@ -703,13 +703,15 @@ export function HorizontalScroller({ children, label, itemWidth = '240px' }: { c
   const ref = useRef<HTMLDivElement>(null);
   const w = useWidth(ref);
   const [edge, setEdge] = useState({ start: true, end: false });
-  const sync = () => { const el = ref.current; if (el) setEdge({ start: el.scrollLeft <= 2, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 2 }); };
+  // Right-to-left scrolls towards negative scrollLeft; start/end and the buttons follow the reading direction.
+  const dir = useDir(ref);
+  const sync = () => { const el = ref.current; if (el) { const s = Math.abs(el.scrollLeft); setEdge({ start: s <= 2, end: s + el.clientWidth >= el.scrollWidth - 2 }); } };
   useEffect(sync, [w]);
-  const by = (d: number) => ref.current?.scrollBy({ left: d * (ref.current.clientWidth * 0.8), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  const by = (d: number) => ref.current?.scrollBy({ left: d * (isRtl(ref.current) ? -1 : 1) * (ref.current.clientWidth * 0.8), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   return (
     <section className="aui-hscroll" aria-label={label}>
-      <div className="aui-hscroll__nav"><IconButton label="Scroll left" icon={<G.ChevronLeft />} size="sm" variant="outline" tone="neutral" disabled={edge.start} onClick={() => by(-1)} /><IconButton label="Scroll right" icon={<G.ChevronRight />} size="sm" variant="outline" tone="neutral" disabled={edge.end} onClick={() => by(1)} /></div>
-      <div ref={ref} className="aui-hscroll__track" style={{ ['--w' as any]: itemWidth }} tabIndex={0} role="group" aria-label={`${label}, scrollable`} onScroll={sync} onKeyDown={(e) => { if (e.key === 'ArrowRight') { e.preventDefault(); by(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); by(-1); } }} data-fade-start={!edge.start || undefined} data-fade-end={!edge.end || undefined}>{children}</div>
+      <div className="aui-hscroll__nav"><IconButton label={dir === 'rtl' ? 'Scroll right' : 'Scroll left'} icon={<G.ChevronLeft />} size="sm" variant="outline" tone="neutral" disabled={edge.start} onClick={() => by(-1)} /><IconButton label={dir === 'rtl' ? 'Scroll left' : 'Scroll right'} icon={<G.ChevronRight />} size="sm" variant="outline" tone="neutral" disabled={edge.end} onClick={() => by(1)} /></div>
+      <div ref={ref} className="aui-hscroll__track" style={{ ['--w' as any]: itemWidth }} tabIndex={0} role="group" aria-label={`${label}, scrollable`} onScroll={sync} onKeyDown={(e) => { const k = inlineKey(e); if (k === 'ArrowRight') { e.preventDefault(); by(1); } else if (k === 'ArrowLeft') { e.preventDefault(); by(-1); } }} data-fade-start={!edge.start || undefined} data-fade-end={!edge.end || undefined}>{children}</div>
     </section>
   );
 }

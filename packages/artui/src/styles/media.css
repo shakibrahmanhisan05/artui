@@ -3,13 +3,13 @@
   .aui-avatar { position: relative; display: inline-grid; place-items: center; flex: none; border-radius: 50%; background: color-mix(in oklab, var(--av) 28%, var(--aui-c-surface)); color: var(--aui-c-text); font: var(--aui-fw-strong) 1em / 1 var(--aui-font-ui); user-select: none; overflow: visible; }
   .aui-avatar[data-shape='square'] { border-radius: var(--aui-r-md); }
   .aui-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
-  .aui-avatar__status { position: absolute; right: -1px; bottom: -1px; width: 30%; height: 30%; min-width: 8px; min-height: 8px; border-radius: 50%; border: 2px solid var(--aui-c-surface); background: var(--aui-c-text-subtle); }
+  .aui-avatar__status { position: absolute; inset-inline-end: -1px; bottom: -1px; width: 30%; height: 30%; min-width: 8px; min-height: 8px; border-radius: 50%; border: 2px solid var(--aui-c-surface); background: var(--aui-c-text-subtle); }
   .aui-avatar__status[data-status='online'] { background: var(--aui-c-success); } .aui-avatar__status[data-status='away'] { background: var(--aui-c-warning); } .aui-avatar__status[data-status='busy'] { background: var(--aui-c-danger); }
   .aui-presence { display: inline-flex; align-items: center; gap: 6px; font: var(--aui-fw-ui) var(--aui-fs-ui-sm) / 1 var(--aui-font-ui); color: var(--aui-c-text-muted); text-transform: capitalize; }
   .aui-presence .aui-avatar__status { width: 9px; height: 9px; border: 0; }
   .aui-avatargroup { display: inline-flex; align-items: center; }
   .aui-avatargroup > .aui-avatar { box-shadow: 0 0 0 2px var(--aui-c-surface); }
-  .aui-avatargroup > .aui-avatar + .aui-avatar { margin-left: -5px; }
+  .aui-avatargroup > .aui-avatar + .aui-avatar { margin-inline-start: -5px; }
   .aui-avatar--more { width: 32px; height: 32px; background: var(--aui-c-surface-sunken); color: var(--aui-c-text-muted); font-size: 12px; }
   .aui-placeholder { display: block; width: 100%; height: 100%; }
   .aui-image { position: relative; display: block; overflow: hidden; background: var(--aui-c-surface-sunken); }
@@ -29,7 +29,7 @@
   .aui-carousel__slide { scroll-snap-align: start; min-width: 0; }
   .aui-carousel__btn { all: unset; box-sizing: border-box; display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: var(--aui-r-round); border: var(--aui-bw) solid var(--aui-c-border-strong); background: var(--aui-c-surface); color: var(--aui-c-text); cursor: pointer; font: var(--aui-fw-strong) var(--aui-fs-ui-sm) / 1 var(--aui-font-ui); transition: background-color var(--aui-d-micro) var(--aui-ease); }
   .aui-carousel__btn:hover:not(:disabled) { background: var(--aui-c-hover); } .aui-carousel__btn:focus-visible { outline: 2px solid var(--aui-c-focus-ring); outline-offset: 2px; } .aui-carousel__btn:disabled { opacity: 0.35; cursor: not-allowed; }
-  .aui-carousel__dots { order: 2; display: flex; gap: 0; align-items: center; margin-right: auto; position: absolute; left: -8px; bottom: 2px; }
+  .aui-carousel__dots { order: 2; display: flex; gap: 0; align-items: center; margin-inline-end: auto; position: absolute; inset-inline-start: -8px; bottom: 2px; }
   /* Each dot is a 24px target; the visible pill is drawn inside it. */
   .aui-carousel__dots button { all: unset; box-sizing: border-box; display: grid; place-items: center; min-width: 24px; height: 24px; cursor: pointer; border-radius: var(--aui-r-sm); }
   .aui-carousel__dots button::before { content: ''; width: 8px; height: 8px; border-radius: 4px; background: var(--aui-c-border-strong); transition: width var(--aui-d-control) var(--aui-ease), background-color var(--aui-d-micro) var(--aui-ease); }

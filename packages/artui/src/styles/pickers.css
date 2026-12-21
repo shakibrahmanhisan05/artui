@@ -1,7 +1,7 @@
 /* Select, combobox, listbox, calendar, slots, files, sortable. */
 @layer artui.components {
-  .aui-select__btn { display: flex; align-items: center; gap: var(--aui-s-2); text-align: left; cursor: pointer; padding-right: 28px; }
-  .aui-select { padding-right: 0; }
+  .aui-select__btn { display: flex; align-items: center; gap: var(--aui-s-2); text-align: start; cursor: pointer; padding-inline-end: 28px; }
+  .aui-select { padding-inline-end: 0; }
   .aui-select__value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .aui-select__placeholder { color: var(--aui-c-text-muted); }
   .aui-select-pop { padding: var(--aui-s-2); }
@@ -20,7 +20,7 @@
   .aui-combo { flex-wrap: wrap; row-gap: 4px; padding-block: 3px; }
   .aui-combo .aui-input__control { flex: 1 1 80px; }
   .aui-tokens { display: contents; list-style: none; }
-  .aui-tokens .aui-chip { min-height: 26px; font-size: var(--aui-fs-ui-sm); padding-left: 10px; }
+  .aui-tokens .aui-chip { min-height: 26px; font-size: var(--aui-fs-ui-sm); padding-inline-start: 10px; }
 
   .aui-cal { position: relative; display: inline-block; }
   .aui-cal__nav { position: absolute; inset: 0 0 auto; display: flex; justify-content: space-between; pointer-events: none; }
@@ -39,10 +39,10 @@
   .aui-cal__day[data-today] { font-weight: var(--aui-fw-strong); color: var(--aui-c-brand-ink); }
   .aui-cal__day[data-in-range] { background: var(--aui-c-brand-subtle); color: var(--aui-c-brand-subtle-fg); border-radius: 0; }
   .aui-cal__day[data-selected] { background: var(--aui-c-brand); color: var(--aui-c-brand-fg); font-weight: var(--aui-fw-strong); }
-  .aui-cal__day[data-range-start]:not([data-range-end]) { border-radius: var(--aui-r-control) 0 0 var(--aui-r-control); }
-  .aui-cal__day[data-range-end]:not([data-range-start]) { border-radius: 0 var(--aui-r-control) var(--aui-r-control) 0; }
+  .aui-cal__day[data-range-start]:not([data-range-end]) { border-start-start-radius: var(--aui-r-control); border-start-end-radius: 0; border-end-end-radius: 0; border-end-start-radius: var(--aui-r-control); }
+  .aui-cal__day[data-range-end]:not([data-range-start]) { border-start-start-radius: 0; border-start-end-radius: var(--aui-r-control); border-end-end-radius: var(--aui-r-control); border-end-start-radius: 0; }
   .aui-cal__day:disabled { color: var(--aui-c-text-subtle); text-decoration: line-through; cursor: not-allowed; }
-  .aui-cal__mark { position: absolute; top: 3px; right: 3px; }
+  .aui-cal__mark { position: absolute; top: 3px; inset-inline-end: 3px; }
   .aui-datepop { padding: var(--aui-s-4); }
   .aui-rangepop { display: grid; gap: var(--aui-s-4); }
   .aui-rangepop__foot { display: flex; align-items: center; gap: var(--aui-s-2); border-top: var(--aui-bw) solid var(--aui-c-divider); padding-top: var(--aui-s-3); }
@@ -60,7 +60,7 @@
 
   .aui-dropzone { display: flex; flex-direction: column; gap: var(--aui-s-3); }
   .aui-dropzone__btn { all: unset; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: var(--aui-s-2); width: 100%; padding: var(--aui-s-8) var(--aui-s-6); border: 2px dashed var(--aui-c-border-strong); border-radius: var(--aui-r-surface); background: var(--aui-c-surface); text-align: center; cursor: pointer; transition: border-color var(--aui-d-micro) var(--aui-ease), background-color var(--aui-d-micro) var(--aui-ease); }
-  .aui-dropzone[data-compact] .aui-dropzone__btn { flex-direction: row; padding: var(--aui-s-4); text-align: left; }
+  .aui-dropzone[data-compact] .aui-dropzone__btn { flex-direction: row; padding: var(--aui-s-4); text-align: start; }
   .aui-dropzone__btn:hover { border-color: var(--aui-c-brand-mark); }
   .aui-dropzone__btn:focus-visible { outline: 2px solid var(--aui-c-focus-ring); outline-offset: 2px; }
   .aui-dropzone[data-drag] .aui-dropzone__btn { border-color: var(--aui-c-brand-mark); border-style: solid; background: var(--aui-c-brand-subtle); }

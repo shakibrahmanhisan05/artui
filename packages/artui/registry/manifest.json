@@ -9,12 +9,12 @@
    "planned": 0
   },
   "byStatus": {
-   "documented": 237,
+   "documented": 280,
    "tested": 0,
-   "implemented": 702,
+   "implemented": 659,
    "planned": 0
   },
-  "generated": "2026-12-20T23:35:47.435Z"
+  "generated": "2026-12-21T21:09:47.449Z"
  },
  "items": [
   {
@@ -1948,7 +1948,7 @@
    "file": "navparts.tsx",
    "family": "nav",
    "checks": {
-    "behaviour": "via Sidebar",
+    "behaviour": "direct",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "CollapsibleSidebar"
@@ -2153,11 +2153,11 @@
    "category": "Bars, headers, navigation, and menus",
    "subcategory": "Side navigation and rails",
    "kind": "component",
-   "status": "implemented",
+   "status": "documented",
    "file": "navparts.tsx",
    "family": "nav",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "direct",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "SidebarGroup"
@@ -2194,11 +2194,11 @@
    "category": "Bars, headers, navigation, and menus",
    "subcategory": "Side navigation and rails",
    "kind": "component",
-   "status": "implemented",
+   "status": "documented",
    "file": "navparts.tsx",
    "family": "nav",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "direct",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "SidebarItem"
@@ -3209,11 +3209,11 @@
    "category": "Bars, headers, navigation, and menus",
    "subcategory": "Navigation subcomponents and patterns",
    "kind": "component",
-   "status": "implemented",
+   "status": "documented",
    "file": "navparts.tsx",
    "family": "nav",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "direct",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "MegaMenu"
@@ -3250,12 +3250,12 @@
    "category": "Bars, headers, navigation, and menus",
    "subcategory": "Navigation subcomponents and patterns",
    "kind": "alias",
-   "status": "implemented",
+   "status": "documented",
    "of": "MegaMenu",
    "file": "navparts.tsx",
    "family": "nav",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "via MegaMenu",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "MegaMenu"
@@ -4208,11 +4208,11 @@
    "category": "Bars, headers, navigation, and menus",
    "subcategory": "Footer systems",
    "kind": "component",
-   "status": "implemented",
+   "status": "documented",
    "file": "navbars.tsx",
    "family": "nav",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "direct",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "SiteFooter"
@@ -4249,12 +4249,12 @@
    "category": "Bars, headers, navigation, and menus",
    "subcategory": "Footer systems",
    "kind": "preset",
-   "status": "implemented",
+   "status": "documented",
    "of": "SiteFooter",
    "file": "navbars.tsx",
    "family": "nav",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "via SiteFooter",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "MinimalFooter"
@@ -4291,12 +4291,12 @@
    "category": "Bars, headers, navigation, and menus",
    "subcategory": "Footer systems",
    "kind": "preset",
-   "status": "implemented",
+   "status": "documented",
    "of": "SiteFooter",
    "file": "navbars.tsx",
    "family": "nav",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "via SiteFooter",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "MegaFooter"
@@ -4333,12 +4333,12 @@
    "category": "Bars, headers, navigation, and menus",
    "subcategory": "Footer systems",
    "kind": "preset",
-   "status": "implemented",
+   "status": "documented",
    "of": "SiteFooter",
    "file": "navbars.tsx",
    "family": "nav",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "via SiteFooter",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "CommerceFooter"
@@ -4375,12 +4375,12 @@
    "category": "Bars, headers, navigation, and menus",
    "subcategory": "Footer systems",
    "kind": "preset",
-   "status": "implemented",
+   "status": "documented",
    "of": "SiteFooter",
    "file": "navbars.tsx",
    "family": "nav",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "via SiteFooter",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "AppFooter"
@@ -5448,11 +5448,11 @@
    "category": "Buttons, actions, and action groups",
    "subcategory": "Button family",
    "kind": "component",
-   "status": "implemented",
+   "status": "documented",
    "file": "buttons.tsx",
    "family": "button",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "direct",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "CopyButton"
@@ -5764,11 +5764,11 @@
    "category": "Buttons, actions, and action groups",
    "subcategory": "Button family",
    "kind": "component",
-   "status": "implemented",
+   "status": "documented",
    "file": "buttons.tsx",
    "family": "button",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "direct",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "CloseButton"
@@ -5925,11 +5925,11 @@
    "category": "Form fields and input controls",
    "subcategory": "Text and numeric fields",
    "kind": "component",
-   "status": "implemented",
+   "status": "documented",
    "file": "forms.tsx",
    "family": "field",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "direct",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "Textarea"
@@ -5966,12 +5966,12 @@
    "category": "Form fields and input controls",
    "subcategory": "Text and numeric fields",
    "kind": "preset",
-   "status": "implemented",
+   "status": "documented",
    "of": "Textarea",
    "file": "forms.tsx",
    "family": "field",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "via Textarea",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "AutoGrowingTextarea"
@@ -7234,11 +7234,11 @@
    "category": "Form fields and input controls",
    "subcategory": "Selection controls",
    "kind": "component",
-   "status": "implemented",
+   "status": "documented",
    "file": "forms.tsx",
    "family": "choice",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "direct",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "Radio"
@@ -8370,11 +8370,11 @@
    "category": "Form fields and input controls",
    "subcategory": "Selection controls",
    "kind": "component",
-   "status": "implemented",
+   "status": "documented",
    "file": "extras.tsx",
    "family": "field",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "direct",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "ThemePicker"
@@ -10707,7 +10707,7 @@
    "checks": {
     "behaviour": "direct",
     "ssr": "rendered + hydrated",
-    "axe": "not run",
+    "axe": "clean",
     "demo": "BDPhoneField"
    },
    "pattern": "Native <input type=\"tel\"> in a FormField; label, hint and error linked by id; aria-invalid after the field is left; lang on the root; a hidden input carries the normalised 11-digit number",
@@ -10743,7 +10743,7 @@
    "checks": {
     "behaviour": "direct",
     "ssr": "rendered + hydrated",
-    "axe": "not run",
+    "axe": "clean",
     "demo": "BDAddressFields"
    },
    "pattern": "fieldset + legend with three native <select>s (division, district, upazila) and a text input; each linked to its label and error; a dependent select is disabled until its parent is chosen",
@@ -10992,11 +10992,11 @@
    "name": "ProductCard",
    "category": "Cards, surfaces, and content containers",
    "kind": "component",
-   "status": "implemented",
+   "status": "documented",
    "file": "commerce.tsx",
    "family": "surface",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "direct",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "ProductCard"
@@ -11028,12 +11028,12 @@
    "name": "ProductMiniCard",
    "category": "Cards, surfaces, and content containers",
    "kind": "alias",
-   "status": "implemented",
+   "status": "documented",
    "of": "ProductCard",
    "file": "commerce.tsx",
    "family": "surface",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "via ProductCard",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "ProductCard"
@@ -11579,11 +11579,11 @@
    "name": "PricingCard",
    "category": "Cards, surfaces, and content containers",
    "kind": "component",
-   "status": "implemented",
+   "status": "documented",
    "file": "surfaces.tsx",
    "family": "surface",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "direct",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "PricingCard"
@@ -11615,12 +11615,12 @@
    "name": "PlanCard",
    "category": "Cards, surfaces, and content containers",
    "kind": "alias",
-   "status": "implemented",
+   "status": "documented",
    "of": "PricingCard",
    "file": "surfaces.tsx",
    "family": "surface",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "via PricingCard",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "PricingCard"
@@ -11652,12 +11652,12 @@
    "name": "SubscriptionCard",
    "category": "Cards, surfaces, and content containers",
    "kind": "alias",
-   "status": "implemented",
+   "status": "documented",
    "of": "PricingCard",
    "file": "surfaces.tsx",
    "family": "surface",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "via PricingCard",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "PricingCard"
@@ -15142,7 +15142,7 @@
    "file": "overlays.tsx",
    "family": "overlay",
    "checks": {
-    "behaviour": "via ConfirmDialog",
+    "behaviour": "direct",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "AlertDialog"
@@ -15363,11 +15363,11 @@
    "name": "BottomSheet",
    "category": "Overlays, dialogs, menus, and anchored surfaces",
    "kind": "component",
-   "status": "implemented",
+   "status": "documented",
    "file": "overlays.tsx",
    "family": "overlay",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "direct",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "BottomSheet"
@@ -15400,12 +15400,12 @@
    "name": "PeekSheet",
    "category": "Overlays, dialogs, menus, and anchored surfaces",
    "kind": "preset",
-   "status": "implemented",
+   "status": "documented",
    "of": "BottomSheet",
    "file": "overlays.tsx",
    "family": "overlay",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "via BottomSheet",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "PeekSheet"
@@ -15438,12 +15438,12 @@
    "name": "DraggableSheet",
    "category": "Overlays, dialogs, menus, and anchored surfaces",
    "kind": "alias",
-   "status": "implemented",
+   "status": "documented",
    "of": "BottomSheet",
    "file": "overlays.tsx",
    "family": "overlay",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "via BottomSheet",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "BottomSheet"
@@ -15550,11 +15550,11 @@
    "name": "Lightbox",
    "category": "Overlays, dialogs, menus, and anchored surfaces",
    "kind": "component",
-   "status": "implemented",
+   "status": "documented",
    "file": "overlays.tsx",
    "family": "overlay",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "direct",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "Lightbox"
@@ -15587,12 +15587,12 @@
    "name": "ImageViewer",
    "category": "Overlays, dialogs, menus, and anchored surfaces",
    "kind": "alias",
-   "status": "implemented",
+   "status": "documented",
    "of": "Lightbox",
    "file": "overlays.tsx",
    "family": "overlay",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "via Lightbox",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "Lightbox"
@@ -15886,11 +15886,11 @@
    "name": "CartDrawer",
    "category": "Overlays, dialogs, menus, and anchored surfaces",
    "kind": "component",
-   "status": "implemented",
+   "status": "documented",
    "file": "commerce.tsx",
    "family": "overlay",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "direct",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "CartDrawer"
@@ -19788,11 +19788,11 @@
    "name": "Hero",
    "category": "Content, editorial, and documentation components",
    "kind": "component",
-   "status": "implemented",
+   "status": "documented",
    "file": "content.tsx",
    "family": "content",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "direct",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "Hero"
@@ -19819,12 +19819,12 @@
    "name": "SplitHero",
    "category": "Content, editorial, and documentation components",
    "kind": "preset",
-   "status": "implemented",
+   "status": "documented",
    "of": "Hero",
    "file": "content.tsx",
    "family": "content",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "via Hero",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "SplitHero"
@@ -19851,12 +19851,12 @@
    "name": "CenteredHero",
    "category": "Content, editorial, and documentation components",
    "kind": "preset",
-   "status": "implemented",
+   "status": "documented",
    "of": "Hero",
    "file": "content.tsx",
    "family": "content",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "via Hero",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "CenteredHero"
@@ -19883,12 +19883,12 @@
    "name": "VideoHero",
    "category": "Content, editorial, and documentation components",
    "kind": "preset",
-   "status": "implemented",
+   "status": "documented",
    "of": "Hero",
    "file": "content.tsx",
    "family": "content",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "via Hero",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "VideoHero"
@@ -19915,12 +19915,12 @@
    "name": "ProductHero",
    "category": "Content, editorial, and documentation components",
    "kind": "preset",
-   "status": "implemented",
+   "status": "documented",
    "of": "Hero",
    "file": "content.tsx",
    "family": "content",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "via Hero",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "ProductHero"
@@ -19947,12 +19947,12 @@
    "name": "EditorialHero",
    "category": "Content, editorial, and documentation components",
    "kind": "preset",
-   "status": "implemented",
+   "status": "documented",
    "of": "Hero",
    "file": "content.tsx",
    "family": "content",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "via Hero",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "EditorialHero"
@@ -20477,11 +20477,11 @@
    "name": "CodeBlock",
    "category": "Content, editorial, and documentation components",
    "kind": "component",
-   "status": "implemented",
+   "status": "documented",
    "file": "content.tsx",
    "family": "content",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "direct",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "CodeBlock"
@@ -20539,12 +20539,12 @@
    "name": "CodeCopyButton",
    "category": "Content, editorial, and documentation components",
    "kind": "preset",
-   "status": "implemented",
+   "status": "documented",
    "of": "CopyButton",
    "file": "content.tsx",
    "family": "content",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "via CopyButton",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "CodeCopyButton"
@@ -20571,12 +20571,12 @@
    "name": "CodeLineNumbers",
    "category": "Content, editorial, and documentation components",
    "kind": "alias",
-   "status": "implemented",
+   "status": "documented",
    "of": "CodeBlock",
    "file": "content.tsx",
    "family": "content",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "via CodeBlock",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "CodeBlock"
@@ -21619,7 +21619,7 @@
    "checks": {
     "behaviour": "direct",
     "ssr": "rendered + hydrated",
-    "axe": "not run",
+    "axe": "clean",
     "demo": "ScrollReveal"
    },
    "pattern": "Wrapper element; visible in the server render; after mount, only a block that starts below the fold is hidden, then revealed once by an IntersectionObserver that disconnects",
@@ -21647,7 +21647,7 @@
    "checks": {
     "behaviour": "direct",
     "ssr": "rendered + hydrated",
-    "axe": "not run",
+    "axe": "clean",
     "demo": "NumberTicker"
    },
    "pattern": "The final value is in the server render and in a visually hidden span from the start; the moving digits are aria-hidden over a hidden ghost of the final value, so width never jumps",
@@ -21678,7 +21678,7 @@
    "checks": {
     "behaviour": "direct",
     "ssr": "rendered + hydrated",
-    "axe": "not run",
+    "axe": "clean",
     "demo": "TextReveal"
    },
    "pattern": "Heading or paragraph whose rest state is one plain text node; while words move, the full text is in a visually hidden span and the word spans are aria-hidden; split on whitespace only",
@@ -21708,7 +21708,7 @@
    "checks": {
     "behaviour": "direct",
     "ssr": "rendered + hydrated",
-    "axe": "not run",
+    "axe": "clean",
     "demo": "Marquee"
    },
    "pattern": "<section> labelled by `label`; a real list plus an aria-hidden, inert copy for the seamless loop; a visible Pause/Play toggle button (aria-pressed) satisfies WCAG 2.2.2",
@@ -21741,7 +21741,7 @@
    "checks": {
     "behaviour": "direct",
     "ssr": "rendered + hydrated",
-    "axe": "not run",
+    "axe": "clean",
     "demo": "SpotlightCard"
    },
    "pattern": "Plain container (div/article/li); the tint is a ::before layer under the content and carries no meaning",
@@ -21772,7 +21772,7 @@
    "checks": {
     "behaviour": "direct",
     "ssr": "rendered + hydrated",
-    "axe": "not run",
+    "axe": "clean",
     "demo": "StickyStorySection"
    },
    "pattern": "<section> labelled by its h2 (or `label`); an <ol> of steps (h3 + body + inline media) is the content and the fallback; on wide screens with full motion an aria-hidden, inert sticky stage repeats the media of the step in view",
@@ -21966,12 +21966,12 @@
    "name": "ImageGallery",
    "category": "Media, gallery, and creative controls",
    "kind": "alias",
-   "status": "implemented",
+   "status": "documented",
    "of": "MasonryGallery",
    "file": "media.tsx",
    "family": "media",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "via MasonryGallery",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "MasonryGallery"
@@ -22000,11 +22000,11 @@
    "name": "MasonryGallery",
    "category": "Media, gallery, and creative controls",
    "kind": "component",
-   "status": "implemented",
+   "status": "documented",
    "file": "media.tsx",
    "family": "media",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "direct",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "MasonryGallery"
@@ -23044,7 +23044,7 @@
    "checks": {
     "behaviour": "direct",
     "ssr": "rendered + hydrated",
-    "axe": "not run",
+    "axe": "clean",
     "demo": "ScenePlaceholder"
    },
    "pattern": "Inline <svg>; decorative (aria-hidden) unless a label is given, then role=\"img\" with that name; every fill is a theme-token class, no literal colours",
@@ -23135,11 +23135,11 @@
    "name": "ProductVariantPicker",
    "category": "E-commerce, checkout, and marketplace components",
    "kind": "component",
-   "status": "implemented",
+   "status": "documented",
    "file": "commerce.tsx",
    "family": "commerce",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "direct",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "ProductVariantPicker"
@@ -24666,7 +24666,7 @@
    "checks": {
     "behaviour": "direct",
     "ssr": "rendered + hydrated",
-    "axe": "not run",
+    "axe": "clean",
     "demo": "DeliveryZonePicker"
    },
    "pattern": "Native radio group in a fieldset/legend, drawn as cards; the fee is announced as \"Delivery fee: …\"",
@@ -24704,7 +24704,7 @@
    "checks": {
     "behaviour": "direct",
     "ssr": "rendered + hydrated",
-    "axe": "not run",
+    "axe": "clean",
     "demo": "MobileWalletPicker"
    },
    "pattern": "Radio card group for the wallet; the how-to-pay panel (ordered steps, number, amount) follows it and its arrival is announced politely; the transaction ID is a labelled text field",
@@ -24741,7 +24741,7 @@
    "checks": {
     "behaviour": "direct",
     "ssr": "rendered + hydrated",
-    "axe": "not run",
+    "axe": "clean",
     "demo": "CODNotice"
    },
    "pattern": "<aside role=\"note\"> labelled by its title; static content, not a live region",
@@ -24770,7 +24770,7 @@
    "checks": {
     "behaviour": "direct",
     "ssr": "rendered + hydrated",
-    "axe": "not run",
+    "axe": "clean",
     "demo": "CashOnDeliveryCheckout"
    },
    "pattern": "Section with an ordered step list (aria-current=\"step\"); every step has a heading that takes focus when the step changes; errors are announced and focus moves to the first invalid field; the result is announced in role=\"status\"",
@@ -28341,12 +28341,12 @@
    "name": "GeneratedCodeCard",
    "category": "AI product and agent interface components",
    "kind": "alias",
-   "status": "implemented",
+   "status": "documented",
    "of": "CodeBlock",
    "file": "content.tsx",
    "family": "content",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "via CodeBlock",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "CodeBlock"
@@ -29100,12 +29100,12 @@
    "name": "CodeSnippet",
    "category": "Developer tools, API platforms, and technical dashboards",
    "kind": "alias",
-   "status": "implemented",
+   "status": "documented",
    "of": "CodeBlock",
    "file": "content.tsx",
    "family": "content",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "via CodeBlock",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "CodeBlock"
@@ -29164,12 +29164,12 @@
    "name": "CopyCodeButton",
    "category": "Developer tools, API platforms, and technical dashboards",
    "kind": "alias",
-   "status": "implemented",
+   "status": "documented",
    "of": "CopyButton",
    "file": "content.tsx",
    "family": "dev",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "via CopyButton",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "CopyButton"
@@ -32588,7 +32588,7 @@
    "file": "navbars.tsx",
    "family": "nav",
    "checks": {
-    "behaviour": "via Drawer",
+    "behaviour": "direct",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "MobileNavigationDrawer"
@@ -32624,12 +32624,12 @@
    "name": "MobileBottomSheet",
    "category": "Mobile-first and responsive patterns",
    "kind": "alias",
-   "status": "implemented",
+   "status": "documented",
    "of": "BottomSheet",
    "file": "overlays.tsx",
    "family": "nav",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "via BottomSheet",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "BottomSheet"
@@ -32747,12 +32747,12 @@
    "name": "MobileCartSheet",
    "category": "Mobile-first and responsive patterns",
    "kind": "alias",
-   "status": "implemented",
+   "status": "documented",
    "of": "CartDrawer",
    "file": "commerce.tsx",
    "family": "nav",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "via CartDrawer",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "CartDrawer"
