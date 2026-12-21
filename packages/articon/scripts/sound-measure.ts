@@ -118,7 +118,7 @@ async function main() {
 
     const data = {
       generated: new Date().toISOString().slice(0, 10),
-      method: { browser: version, sampleRate: 48000, volume: VOLUME, spatial: SPATIAL, outlierLU: OUTLIER_LU, settleLU: SETTLE_LU, minGroup: MIN_GROUP },
+      method: { browser: `Chromium ${version}`, sampleRate: 48000, volume: VOLUME, spatial: SPATIAL, outlierLU: OUTLIER_LU, settleLU: SETTLE_LU, minGroup: MIN_GROUP },
       voices: Object.fromEntries(VOICE_NAMES.map((v) => [v, voices.get('voice:' + v)])),
       icons: base.map((d) => ({ name: d.name, voice: voice.get(d.name), events: d.sound.length, before: before.get(d.name), after: after.get(d.name), trimDb: trims[d.name] ?? 0, clamped: clamped.has(d.name) })),
       medians: { before: Object.fromEntries(med), after: Object.fromEntries(finalMed) },
@@ -198,7 +198,7 @@ function markdown(d: any, n: number): string {
   P();
   P('Shipped values (after trims). Peak dBFS, LUFS-100, LUFS-M (400 ms), LUFS-A, duration ms, centroid Hz, trim dB.');
   P();
-  P('| Icon | Voice | Events | Peak | LUFS-M | LUFS-A | Dur | Centroid | Trim |');
+  P('| Icon | Voice | Events | Peak | LUFS-100 | LUFS-M | LUFS-A | Dur | Centroid | Trim |');
   P('|---|---|---|---|---|---|---|---|---|---|');
   for (const i of icons) P(`| ${i.name} | ${i.voice} | ${i.events} | ${f(i.after.peakDb)} | ${f(i.after.lufs100)} | ${f(i.after.lufsM)} | ${f(i.after.lufsA)} | ${i.after.durationMs} | ${i.after.centroidHz} | ${i.trimDb ? (i.trimDb > 0 ? '+' : '') + i.trimDb.toFixed(1) : ''} |`);
   return L.join('\n') + '\n';

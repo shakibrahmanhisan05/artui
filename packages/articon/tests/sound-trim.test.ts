@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import { applyTrim, GAIN_CAP, loadTrims } from '../src/author/soundTrim';
 import type { SoundEv } from '../src/core/types';
 
@@ -35,5 +36,41 @@ describe('per-icon sound trims', () => {
       expect(names.has(n), `${n} is not an icon`).toBe(true);
       expect(Math.abs(db)).toBeLessThanOrEqual(12);
     }
+  });
+});
+
+describe('loadTrims', () => {
+  const tmp = (content: string) => { const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'trim-')), 'sound-trim.json'); fs.writeFileSync(f, content); return f; };
+  it('a missing file means no trims', () => {
+    expect(loadTrims(path.join(os.tmpdir(), 'does-not-exist-' + Date.now(), 'sound-trim.json'))).toEqual({});
+  });
+  it('malformed JSON throws instead of silently shipping untrimmed sounds', () => {
+    expect(() => loadTrims(tmp('{ "bell": 3,'))).toThrow();
+  });
+  it('wrong shapes throw', () => {
+    expect(() => loadTrims(tmp('[1,2]'))).toThrow(/expected an object/);
+    expect(() => loadTrims(tmp('{"bell":"loud"}'))).toThrow(/expected an object/);
+    expect(() => loadTrims(tmp('null'))).toThrow(/expected an object/);
+  });
+  it('reads a valid file', () => {
+    expect(loadTrims(tmp('{"bell":-3.5}'))).toEqual({ bell: -3.5 });
+  });
+});
+
+describe('qa/sound-measurements.md', () => {
+  const md = path.resolve(import.meta.dirname, '../qa/sound-measurements.md');
+  it('every table has the same number of cells in its header, divider and rows (GitHub drops it otherwise)', () => {
+    const lines = fs.readFileSync(md, 'utf8').split('\n');
+    let tables = 0;
+    for (let i = 0; i < lines.length; i++) {
+      if (!lines[i].startsWith('|') || (i > 0 && lines[i - 1].startsWith('|'))) continue; // only at the start of a table
+      tables++;
+      const n = lines[i].split('|').length;
+      for (let j = i; j < lines.length && lines[j].startsWith('|'); j++) expect(lines[j].split('|').length, `line ${j + 1}: ${lines[j].slice(0, 60)}`).toBe(n);
+    }
+    expect(tables).toBeGreaterThanOrEqual(3);
+  });
+  it('names the engine next to the version', () => {
+    expect(fs.readFileSync(md, 'utf8')).toMatch(/headless Chromium \d+\.\d+/);
   });
 });

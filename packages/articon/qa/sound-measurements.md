@@ -1,10 +1,10 @@
 # Articon sound measurements
 
-Generated 2026-12-20. Script: `pnpm --filter @tarunno/articon exec tsx scripts/sound-measure.ts`. Nothing in this file says a sound is good: that needs Hisan's listening pass (`qa/sheets/sound-listening.html`).
+Generated 2026-12-21. Script: `pnpm --filter @tarunno/articon exec tsx scripts/sound-measure.ts`. Nothing in this file says a sound is good: that needs Hisan's listening pass (`qa/sheets/sound-listening.html`).
 
 ## Method
 
-- Every icon's sound events (and one canonical event per voice) are rendered through an OfflineAudioContext in headless 161.0.8219.4, using the shipped graph (`createChain` and `scheduleEvents` in `src/core/audio.ts`): per-event bus, stereo pan, master gain, compressor. 48 kHz, stereo, library defaults (volume 0.6, spatial on), first sound of a burst (no density falloff), master gain at its steady state. Noise voices are seeded so every run measures the same samples.
+- Every icon's sound events (and one canonical event per voice) are rendered through an OfflineAudioContext in headless Chromium 161.0.8219.4, using the shipped graph (`createChain` and `scheduleEvents` in `src/core/audio.ts`): per-event bus, stereo pan, master gain, compressor. 48 kHz, stereo, library defaults (volume 0.6, spatial on), first sound of a burst (no density falloff), master gain at its steady state. Noise voices are seeded so every run measures the same samples.
 - Peak: sample peak over both channels, dBFS. Loudness: ITU-R BS.1770-4 K-weighting, both channels summed, maximum over sliding windows. "LUFS-100" uses 100 ms windows and is the number used to find outliers and trim: a 400 ms window averages a 10 ms click with 390 ms of silence, so clicks read far quieter than tones that are heard as similarly loud. "LUFS-M" is the standard momentary measure (400 ms windows), reported for reference. The real short-term window (3 s) is mostly silence for a sound under 600 ms, so it is not used. "LUFS-A" is the same loudness over the audible span only. Duration: first to last sample above -60 dBFS. Centroid: spectral centroid of the audible span.
 - Voice of an icon = the voice with the largest total relative gain among its events. Outlier = more than 3 LU from the median LUFS-100 of its voice. Voices with fewer than 5 icons are measured but not normalised (a median of so few means nothing).
 - Outliers get a per-icon trim in `src/data/sound-trim.json`, applied at build time on top of the authored gains (capped at gain 0.6). Each trim is re-measured until the icon is within 1 LU of its voice median.
@@ -297,7 +297,7 @@ Generated 2026-12-20. Script: `pnpm --filter @tarunno/articon exec tsx scripts/s
 
 Shipped values (after trims). Peak dBFS, LUFS-100, LUFS-M (400 ms), LUFS-A, duration ms, centroid Hz, trim dB.
 
-| Icon | Voice | Events | Peak | LUFS-M | LUFS-A | Dur | Centroid | Trim |
+| Icon | Voice | Events | Peak | LUFS-100 | LUFS-M | LUFS-A | Dur | Centroid | Trim |
 |---|---|---|---|---|---|---|---|---|---|
 | bell | metal | 1 | -17.9 | -26.3 | -32.2 | -30.6 | 278 | 1659 | -9.9 |
 | bell-dot | pop | 2 | -20.9 | -31.0 | -36.1 | -32.0 | 156 | 1214 | -6.6 |
