@@ -61,6 +61,7 @@ export default defineSchema({
     status: supporterStatus,
     month: v.string(), // "2026-12"
     createdAt: v.number(),
+    reviewedAt: v.optional(v.number()),
   }).index('by_status_created', ['status', 'createdAt']),
 
   leads: defineTable({

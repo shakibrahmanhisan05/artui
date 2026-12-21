@@ -1,6 +1,6 @@
 // S-30 retention, daily at 03:00 Asia/Dhaka. The periods live in keep.ts, which /privacy prints too.
 import { v } from 'convex/values';
-import { internal } from './_generated/api';
+import { components, internal } from './_generated/api';
 import type { Id } from './_generated/dataModel';
 import { internalMutation } from './_generated/server';
 import { DAY_MS, dayOf } from './counters';
@@ -24,10 +24,15 @@ export const run = internalMutation({
 
     await drop(await ctx.db.query('leads').withIndex('by_created', (q) => q.lt('createdAt', before(KEEP_DAYS.leads))).take(BATCH));
     await drop(await ctx.db.query('abuseLog').withIndex('by_created', (q) => q.lt('createdAt', before(KEEP_DAYS.abuseLog))).take(BATCH));
-    await drop(await ctx.db.query('supporters').withIndex('by_status_created', (q) => q.eq('status', 'rejected').lt('createdAt', before(KEEP_DAYS.rejected))).take(BATCH));
+    // The rate limiter's own table keeps one row per browser and action. The longest limit is a day, so older rows do nothing.
+    await ctx.runMutation(components.rateLimiter.lib.clearAll, { before: before(KEEP_DAYS.rateLimits) });
+
+    // Rejected entries go 30 days after the review, not after they were sent.
+    const past = <T extends { createdAt: number; reviewedAt?: number }>(rows: T[]) => rows.filter((r) => (r.reviewedAt ?? r.createdAt) < before(KEEP_DAYS.rejected));
+    await drop(past(await ctx.db.query('supporters').withIndex('by_status_created', (q) => q.eq('status', 'rejected').lt('createdAt', before(KEEP_DAYS.rejected))).take(BATCH)));
 
     // A rejected request goes with its votes; votes first, so a full batch never leaves votes without their request.
-    const rejected = await ctx.db.query('requests').withIndex('by_status_created', (q) => q.eq('status', 'rejected').lt('createdAt', before(KEEP_DAYS.rejected))).take(20);
+    const rejected = past(await ctx.db.query('requests').withIndex('by_status_created', (q) => q.eq('status', 'rejected').lt('createdAt', before(KEEP_DAYS.rejected))).take(BATCH)).slice(0, 20);
     if (rejected.length === 20) more = true;
     for (const r of rejected) {
       const votes = await ctx.db.query('requestVotes').withIndex('by_request_session', (q) => q.eq('requestId', r._id)).take(BATCH);

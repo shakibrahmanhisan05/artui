@@ -11,7 +11,7 @@ const handlers = (): Handlers => ({
   'admin:health': guard({ now: NOW, sketches: 3, sketchesMore: false, refused24h: { lead: 2 }, email: true, turnstile: true, mcpStats: false }),
   'admin:listPending': guard({
     requests: [{ ...REQUESTS[0], id: 'p1', title: 'Tea stall', status: 'pending', votes: 0 }, { ...REQUESTS[1], id: 'p2' }],
-    supporters: [{ id: 's1', displayName: 'Test Supporter One', link: 'https://www.example.com/', message: 'A test message.', channel: 'bkash', proofHint: 'ends in 12', month: '2026-12', createdAt: NOW }],
+    supporters: [{ id: 's1', displayName: 'Test Supporter One', link: 'https://www.example.com/', message: 'A test message.', channel: 'bkash', proofHint: 'ends in 12', status: 'pending', month: '2026-12', createdAt: NOW }],
   }),
   'admin:listLeads': guard([{ id: 'l1', name: 'Test Person', email: 'test.person@example.com', need: 'site', budget: 'bdt2', timeline: 'asap', country: 'BD', message: 'First line.\nSecond line.', lang: 'en', status: 'new', createdAt: NOW, emailed: false }]),
   'admin:topCounters': guard({ items: [{ key: 'icon:bell:copy', count: 14 }], partial: false }),
@@ -47,7 +47,7 @@ test('a wrong token is refused; the right one stays in this tab and never reache
   expect(await page.evaluate(() => JSON.stringify(sessionStorage))).not.toContain(TOKEN);
 });
 
-test('requests: approve keeps the row, reject and done remove it; the outcome is announced', async ({ page }) => {
+test('requests: approve and done keep the row, so it can still be taken down; reject removes it; the outcome is announced', async ({ page }) => {
   const errors = watchConsole(page);
   const calls = await open(page);
   await row(page, 'Tea stall').getByRole('button', { name: /^Approve/ }).click();
@@ -57,10 +57,12 @@ test('requests: approve keeps the row, reject and done remove it; the outcome is
   const dialog = page.getByRole('dialog');
   await dialog.getByLabel('Link (optional)').fill('/icons/cup');
   await dialog.getByRole('button', { name: 'Mark done' }).click();
+  await expect(row(page, 'Tea stall').getByRole('button')).toHaveText(['Take down: Tea stall']);
+  await row(page, 'Tea stall').getByRole('button').click();
   await expect(row(page, 'Tea stall')).toHaveCount(0);
-  await row(page, 'Seat map').getByRole('button', { name: /^Reject/ }).click();
+  await row(page, 'Seat map').getByRole('button', { name: /^Take down/ }).click();
   await expect(page.getByText('Nothing waiting.')).toBeVisible();
-  expect(calls.filter((c) => c.path === 'admin:reviewRequest').map(({ args }) => [args.requestId, args.status, args.doneUrl])).toEqual([['p1', 'approved', undefined], ['p1', 'done', '/icons/cup'], ['p2', 'rejected', undefined]]);
+  expect(calls.filter((c) => c.path === 'admin:reviewRequest').map(({ args }) => [args.requestId, args.status, args.doneUrl])).toEqual([['p1', 'approved', undefined], ['p1', 'done', '/icons/cup'], ['p1', 'rejected', undefined], ['p2', 'rejected', undefined]]);
   expect(errors()).toEqual([]);
 });
 
@@ -89,8 +91,11 @@ test('supporters, sketches, counters and health', async ({ page }) => {
   await page.getByRole('tab', { name: 'Supporters' }).click();
   await expect(page.getByText('Payment hint: ends in 12')).toBeVisible();
   await row(page, 'Test Supporter One').getByRole('button', { name: /^Approve/ }).click();
+  await expect(row(page, 'Test Supporter One').getByText('On the wall', { exact: true })).toBeVisible();
+  await expect(page.getByText('Payment hint: ends in 12')).toHaveCount(0);
+  await row(page, 'Test Supporter One').getByRole('button', { name: /^Take down/ }).click();
   await expect(page.getByText('Nothing waiting.')).toBeVisible();
-  expect(calls.find((c) => c.path === 'admin:reviewSupporter')!.args).toMatchObject({ supporterId: 's1', status: 'approved' });
+  expect(calls.filter((c) => c.path === 'admin:reviewSupporter').map((c) => c.args.status)).toEqual(['approved', 'rejected']);
   await page.getByRole('tab', { name: 'Sketches' }).click();
   await expect(page.getByText('3 sketches stored.')).toBeVisible();
   await page.getByRole('button', { name: 'Delete all sketches' }).click();
