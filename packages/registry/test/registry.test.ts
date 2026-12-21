@@ -1,6 +1,6 @@
 // AC-S34-2/3 (icons part): counts come from the data; same input → same registryVersion; scorer puts exact names first.
 import { execFileSync } from 'node:child_process';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -134,5 +134,41 @@ describe('components and palettes', () => {
       for (const [k, v] of Object.entries(want)) if (Math.abs(v - p.contrast[k]!) > 0.05) off.push(`${p.slug}.${k}: data ${p.contrast[k]} vs ${v.toFixed(2)}`);
     }
     expect(off).toEqual([]);
+  });
+});
+
+// S-13/S-34 (C-09): the registry lists exactly the templates ArtUI marks qa "pass" (Hisan's review on top of the
+// checks), each with its starters and screenshots, and nothing for the rest. With none approved (the state until the
+// review), the list is empty, the count is 0 and no starter or template search entry is written.
+describe('templates', () => {
+  const ARTUI_TPL = path.resolve(PKG, '../artui/dist/templates');
+  const read = <T,>(rel: string): T => JSON.parse(readFileSync(path.join(OUT, rel), 'utf8')) as T;
+  type T = { slug: string; qa: string; targets: string[]; screenshots: { desktop: string; phone: string } };
+  const src = JSON.parse(readFileSync(path.join(ARTUI_TPL, 'index.json'), 'utf8')) as T[];
+  const passed = src.filter((t) => t.qa === 'pass').map((t) => t.slug);
+
+  it('lists only templates with qa "pass", and the count matches', () => {
+    const list = read<T[]>('templates/index.json');
+    expect(list.map((t) => t.slug)).toEqual(passed);
+    expect(meta().counts.templates).toBe(passed.length);
+  });
+
+  it('writes starters and screenshots for listed templates only, equal to ArtUI\'s', () => {
+    const list = read<T[]>('templates/index.json');
+    const dirs = readdirSync(path.join(OUT, 'templates'), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name);
+    expect(dirs.sort()).toEqual([...passed].sort());
+    for (const t of list) {
+      for (const target of t.targets) {
+        expect(read(`templates/${t.slug}/${target}.json`)).toEqual(JSON.parse(readFileSync(path.join(ARTUI_TPL, t.slug, `${target}.json`), 'utf8')));
+      }
+      for (const k of ['desktop', 'phone'] as const) expect(t.screenshots[k]).toBe(`shots/${t.slug}-${k}.png`);
+    }
+    const shots = (existsSync(path.join(OUT, 'shots')) ? readdirSync(path.join(OUT, 'shots')) : []).filter((f) => /-(desktop|phone)\.png$/.test(f));
+    expect(shots.sort()).toEqual(passed.flatMap((s) => [`${s}-desktop.png`, `${s}-phone.png`]).sort());
+  });
+
+  it('search has a template entry for each listed template and no other', () => {
+    const { docs } = read<{ docs: { t: string; id: string }[] }>('search/all.json');
+    expect(docs.filter((d) => d.t === 't').map((d) => d.id).sort()).toEqual([...passed].sort());
   });
 });
