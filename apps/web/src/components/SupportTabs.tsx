@@ -20,6 +20,7 @@ export interface SupportStrings {
   tabs: string; notifications: string; copyDone: string; copyFail: string;
   tab: Record<Channel, { long: string; short: string }>;
   card: { body: string; button: string; note: string; monthly: string; refund: string; pending: string };
+  gift: string;
   crypto: { payId: string; payIdHint: string; check: string; fees: string; pending: string; copyAddress: string; copyPayId: string; copyMemo: string };
   bkash: { title: string; steps: string[]; copy: string; scam: string; personal: string; pending: string; presets: { label: string; amount: string }[] };
 }
@@ -82,7 +83,7 @@ function CardPanel({ data, s }: { data: SupportData; s: SupportStrings['card'] }
   );
 }
 
-function CryptoPanel({ data, s }: { data: SupportData; s: SupportStrings['crypto'] }) {
+function CryptoPanel({ data, s, gift }: { data: SupportData; s: SupportStrings['crypto']; gift: string }) {
   if (!data.payId && !data.coins.length) return <p className="support-pending">{s.pending}</p>;
   return (
     <div className="support-panel">
@@ -109,11 +110,12 @@ function CryptoPanel({ data, s }: { data: SupportData; s: SupportStrings['crypto
         </section>
       ))}
       <p className="muted">{s.fees}</p>
+      <p className="muted">{gift}</p>
     </div>
   );
 }
 
-function BkashPanel({ data, s }: { data: SupportData; s: SupportStrings['bkash'] }) {
+function BkashPanel({ data, s, gift }: { data: SupportData; s: SupportStrings['bkash']; gift: string }) {
   const { copy } = useCopy();
   return (
     <div className="support-panel">
@@ -129,7 +131,7 @@ function BkashPanel({ data, s }: { data: SupportData; s: SupportStrings['bkash']
         </>
       ) : <p className="support-pending">{s.pending}</p>}
       <Alert tone="warning">{s.scam}</Alert>
-      {data.bkash && <p className="muted">{s.personal}</p>}
+      {data.bkash && <><p className="muted">{s.personal}</p><p className="muted">{gift}</p></>}
     </div>
   );
 }
@@ -140,7 +142,7 @@ function Panels({ data, s, start }: { data: SupportData; s: SupportStrings; star
   useIsoLayout(() => { if (document.documentElement.dataset.country === 'BD') setTab('bkash'); }, []);
   useEffect(() => followDisplay(), []);
   const channels: Channel[] = ['card', 'crypto', 'bkash'];
-  const panel = { card: <CardPanel data={data} s={s.card} />, crypto: <CryptoPanel data={data} s={s.crypto} />, bkash: <BkashPanel data={data} s={s.bkash} /> };
+  const panel = { card: <CardPanel data={data} s={s.card} />, crypto: <CryptoPanel data={data} s={s.crypto} gift={s.gift} />, bkash: <BkashPanel data={data} s={s.bkash} gift={s.gift} /> };
   return (
     <Tabs value={tab} onValueChange={(v) => setTab(v as Channel)} variant="pill" className="support-tabs">
       <Tabs.List label={s.tabs} fill>

@@ -48,7 +48,7 @@ const hasPack = iconCategories().some((c) => c.slug === 'bangladesh'); // the Ba
 const bdIcons = hasPack ? icons().filter((i) => i.category === 'bangladesh').slice(0, 8).map((i) => i.name) : ['store', 'truck', 'map-pin-house', 'phone', 'banknote', 'receipt', 'graduation-cap', 'fish'];
 const words = (name: string) => name.replace(/-/g, ' ');
 ---
-<Base title={t('seo.title.home')} description={realCounts(t('seo.desc.home'))} current="home" pair={{ en: '/', bn: '/bn' }}>
+<Base title={realCounts(t('seo.title.home'))} description={realCounts(t('seo.desc.home'))} current="home" pair={{ en: '/', bn: '/bn' }}>
   <Fragment slot="head"><style is:inline set:html={bandCSS('.home-bd')}></style></Fragment>
 
   <section class="site-container home-hero">
@@ -65,7 +65,7 @@ const words = (name: string) => name.replace(/-/g, ' ');
       <div class="home-field" role="toolbar" aria-label={t('home.hero.icons')}>
         {FIELD.map((name, i) => <a href={`/icons/${name}`} data-icon={name} aria-label={words(name)} tabindex={i ? -1 : 0} set:html={iconSvg(name, 32)} />)}
       </div>
-      <div class="home-palette" data-palettes={JSON.stringify(names)}>
+      <div class="home-palette" data-palettes={JSON.stringify(names)} data-offline={t('common.offline.banner')}>
         <span class="home-swatch" aria-hidden="true">{['canvas', 'surface', 'brand', 'accent'].map((c) => <span style={`background:var(--aui-c-${c})`} />)}</span>
         <span class="home-palette__name">
           <a class="home-chip home-chip--light" href={`/palettes/${SITE_PALETTE.light}`}>{names[SITE_PALETTE.light]}</a>

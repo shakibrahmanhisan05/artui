@@ -7,17 +7,29 @@ import { join } from 'node:path';
 const ROOT = 'apps/web/src';
 const HEX = /#[0-9a-fA-F]{3,8}\b/g;
 const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
+const SPACED = /letter-spacing\s*:(?!\s*(?:0(?:px|em|rem)?\s*(?:[;}!]|$)|normal\b))/;
 const bad = [];
+const spaced = [];
 for (const file of walk(ROOT)) {
   let css = '';
   if (file.endsWith('.css')) css = readFileSync(file, 'utf8');
   else if (file.endsWith('.astro')) css = [...readFileSync(file, 'utf8').matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n');
   else continue;
   css = css.replace(/\/\*[\s\S]*?\*\//g, '');
-  for (const [i, line] of css.split('\n').entries()) if (HEX.test(line)) bad.push(`${file}:${i + 1}: ${line.trim()}`);
+  for (const [i, line] of css.split('\n').entries()) {
+    HEX.lastIndex = 0;
+    if (HEX.test(line)) bad.push(`${file}:${i + 1}: ${line.trim()}`);
+    if (SPACED.test(line)) spaced.push(`${file}:${i + 1}: ${line.trim()}`);
+  }
 }
 if (bad.length) {
   console.error(`::error::Hex colour in site CSS (use --aui-* tokens):\n${bad.join('\n')}`);
+  process.exit(1);
+}
+
+// AC-S21-1: Bangla text is never letter-spaced. The same classes style English and Bangla pages, so no site rule sets it.
+if (spaced.length) {
+  console.error(`::error::letter-spacing in site CSS (it breaks Bangla text):\n${spaced.join('\n')}`);
   process.exit(1);
 }
 
@@ -47,4 +59,4 @@ for (const name of ['site.css', 'library.css', 'landing.css', 'forms.css']) {
     process.exit(1);
   }
 }
-console.log('lint: OK (no hex colours in site CSS; all its classes inside @layer site)');
+console.log('lint: OK (no hex colours or letter-spacing in site CSS; all its classes inside @layer site)');

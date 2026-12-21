@@ -7,10 +7,9 @@ import '../../styles/landing.css';
 import Edge from '../../components/site/Edge.astro';
 import { support } from '../../config/support.ts';
 import { npmInstall, PKG } from 'registry/install';
-import { iconCategories, icons, iconSvg, palettes, REGISTRY_OUT } from '../../lib/registry.ts';
-import { existsSync } from 'node:fs';
-import path from 'node:path';
+import { iconCategories, icons, iconSvg, meta, palettes } from '../../lib/registry.ts';
 import { t, type Key } from '../../i18n/index.ts';
+import { realCounts } from '../../lib/counts.ts';
 
 const tb = (k: Key, v: Record<string, string | number> = {}) => t(k, v, 'bn');
 // "Copy: pick an icon…" → a label and its sentence.
@@ -23,10 +22,10 @@ const pack = iconCategories().find((c) => c.slug === 'bangladesh');
 const shop = ['store', 'shopping-cart', 'package', 'truck', 'map-pin-house', 'phone', 'banknote', 'receipt', 'wallet', 'coins', 'graduation-cap', 'book-open', 'calendar', 'school', 'fish', 'coffee', 'gift', 'percent', 'clock', 'bell'];
 const shown = pack ? icons().filter((i) => i.category === 'bangladesh').map((i) => i.name) : shop;
 const bdPalettes = palettes().filter((p) => p.group === 'bangladesh');
-const templates = (['bd-cod-storefront', 'coaching-centre'] as const).filter((s) => existsSync(path.join(REGISTRY_OUT, 'templates', `${s}.json`)));
+const templates = (['bd-cod-storefront', 'coaching-centre'] as const).filter(() => meta().counts.templates > 0);
 const FOUR = ['bg', 'surface_raised', 'accent', 'primary'] as const;
 ---
-<BaseBn title={tb('seo.title.bn')} description={tb('seo.desc.bn')} pair={{ en: '/', bn: '/bn' }}>
+<BaseBn title={realCounts(tb('seo.title.bn'))} description={tb('seo.desc.bn')} pair={{ en: '/', bn: '/bn' }}>
   <div class="bn-page">
     <p class="bn-note" id="lowdata-note" hidden>
       <span>{tb('bn.lowdata.note').replace('Display', tb('shell.display.title'))}</span>
@@ -40,7 +39,7 @@ const FOUR = ['bg', 'surface_raised', 'accent', 'primary'] as const;
     <header class="bn-hero">
       <p class="bn-hero__eyebrow">{tb('bn.hero.eyebrow')}</p>
       <h1>{tb('bn.hero.h1')}</h1>
-      <p class="bn-hero__sub">{tb('bn.hero.sub')}</p>
+      <p class="bn-hero__sub">{realCounts(tb('bn.hero.sub'))}</p>
       <p class="bn-hero__cta">
         <a class="aui-btn" data-variant="solid" data-tone="brand" data-size="lg" href="/icons"><span class="aui-btn__content">{tb('bn.hero.cta1')}</span></a>
         <a class="aui-btn" data-variant="outline" data-tone="neutral" data-size="lg" href="/bn/guide"><span class="aui-btn__content">{tb('bn.hero.cta2')}</span></a>

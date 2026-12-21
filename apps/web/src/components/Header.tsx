@@ -1,7 +1,7 @@
 // S-01 header: ArtUI SiteHeader + the Display menu (Sound · Volume · Motion · Theme · Low-data). Hydrated client:idle
 // because the mobile drawer and the Display controls need JS; all strings arrive as props (no copy tables in the bundle).
 // The Display menu is a Popover (non-modal dialog), not a DropdownMenu: an APG menu can't hold switches and sliders.
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Button, Popover, SegmentedControl, SiteHeader, Slider, Switch, glyphs, type NavItem } from '@tarunno/artui';
 import { unlockAudio } from '@tarunno/articon';
 import { readPrefs, writePrefs, applyMode, lowDataOn, PREFS_EVENT, type Mode } from '../lib/prefs.ts';
@@ -10,9 +10,8 @@ import { DEFAULT_VOLUME, followDisplay } from '../lib/display.ts';
 import { BRAND_NAME } from '../config/site.ts';
 import { SEARCH_EVENT } from '../lib/search-event.ts';
 import { followSound } from '../lib/sound-cues.ts';
+import type Dialog from './SearchDialog.tsx';
 import type { SearchStrings } from './SearchDialog.tsx';
-
-const SearchDialog = lazy(() => import('./SearchDialog.tsx'));
 
 export interface HeaderStrings {
   brandBy: string; cta: string; other: { label: string; href: string; lang: string }; menu: string; nav: string;
@@ -47,11 +46,20 @@ const typing = (el: EventTarget | null) => el instanceof HTMLElement && (el.isCo
 
 function Search({ s }: { s: HeaderStrings }) {
   const [open, setOpen] = useState(false);
-  const [loaded, setLoaded] = useState(false); // stays mounted after the first open, for the closing motion and focus return
+  const [SearchDialog, setDialog] = useState<typeof Dialog>(); // stays mounted after the first open, for the closing motion and focus return
+  const [failed, setFailed] = useState(false);
   const [query, setQuery] = useState('');
   const [keys, setKeys] = useState('');
+  // Not React.lazy: a chunk that can't load (offline, or a tab left open over a deploy) would take the whole header down.
+  const show = (q = '', again = false) => {
+    setQuery(q);
+    setOpen(true);
+    import('./SearchDialog.tsx').then((m) => { setDialog(() => m.default); setFailed(false); }, () => {
+      if (again && navigator.onLine) location.reload(); // the file is gone: this page is older than the site
+      else { setOpen(false); setFailed(true); }
+    });
+  };
   useEffect(() => {
-    const show = (q = '') => { setQuery(q); setLoaded(true); setOpen(true); };
     const onKey = (e: KeyboardEvent) => {
       const combo = (e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'k';
       if (combo) {
@@ -73,11 +81,18 @@ function Search({ s }: { s: HeaderStrings }) {
     <>
       <Button variant="ghost" tone="neutral" size="sm" className="site-search" data-keep="" aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K /"
         icon={<glyphs.Search size={18} />}
-        onClick={() => { setQuery(''); setLoaded(true); setOpen(true); }}>
+        onClick={() => show()}>
         <span className="site-search__label">{s.searchButton}</span>
         {keys && <kbd className="aui-kbd site-search__keys" aria-hidden="true">{keys}</kbd>}
       </Button>
-      {loaded && <Suspense fallback={null}><SearchDialog open={open} onOpenChange={setOpen} query={query} onQueryChange={setQuery} s={s.search} /></Suspense>}
+      {SearchDialog && <SearchDialog open={open} onOpenChange={setOpen} query={query} onQueryChange={setQuery} s={s.search} />}
+      {failed && (
+        <div className="search-fail" role="alert">
+          <p>{s.search.error}</p>
+          <Button size="sm" variant="outline" onClick={() => show('', true)}>{s.search.retry}</Button>
+          <Button size="sm" variant="ghost" tone="neutral" onClick={() => setFailed(false)}>{s.search.close}</Button>
+        </div>
+      )}
     </>
   );
 }
