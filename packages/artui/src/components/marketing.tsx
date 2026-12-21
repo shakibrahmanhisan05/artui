@@ -255,7 +255,7 @@ export function SpotlightCard({ as: Tag = 'div', className, children, onPointerM
   const ref = useRef<HTMLElement>(null);
   const frame = useRef(0);
   const move = (e: RPointerEvent<HTMLElement>) => {
-    onPointerMove?.(e as any);
+    onPointerMove?.(e);
     const el = ref.current; if (!el || e.pointerType === 'touch') return;
     el.setAttribute('data-lit', '');
     if (motionLevel(el) !== 'full') { el.style.removeProperty('--sx'); el.style.removeProperty('--sy'); return; }
@@ -267,7 +267,7 @@ export function SpotlightCard({ as: Tag = 'div', className, children, onPointerM
       el.style.setProperty('--sy', `${Math.round(clientY - r.top)}px`);
     });
   };
-  const leave = (e: RPointerEvent<HTMLElement>) => { onPointerLeave?.(e as any); cancelAnimationFrame(frame.current); ref.current?.removeAttribute('data-lit'); };
+  const leave = (e: RPointerEvent<HTMLElement>) => { onPointerLeave?.(e); cancelAnimationFrame(frame.current); ref.current?.removeAttribute('data-lit'); };
   useEffect(() => () => cancelAnimationFrame(frame.current), []);
   return <Tag ref={ref} className={cx('aui-spotlight', className)} onPointerMove={move} onPointerLeave={leave} {...rest}>{children}</Tag>;
 }
