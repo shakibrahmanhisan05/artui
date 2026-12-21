@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/og.mjs && node scripts/headers.mjs",
+    "og": "node scripts/og.mjs",
     "preview": "astro preview",
     "typecheck": "tsc --noEmit -p ."
   },
@@ -40,6 +41,7 @@
   },
   "devDependencies": {
     "@playwright/test": "1.66.1",
+    "@resvg/resvg-js": "2.6.2",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "typescript": "^7.1.2"
