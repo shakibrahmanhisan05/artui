@@ -212,15 +212,30 @@ html:has(dialog:modal) { overflow: hidden; scrollbar-gutter: stable; }
 @layer site {
   @media (pointer: coarse) {
     :is(.site-brand, .aui-chip, a.aui-tag, .aui-tag > a, .aui-link, .aui-crumbs__back, .aui-segmented__item,
-      :is(h2, h3) > a, .home-bd__links a, .bn-parts a, .bn-end a, .home-lab__chip):not(.aui-card__link, p .aui-link) { position: relative; }
+      :is(h2, h3) > a, .home-bd__links a, .bn-parts a, .bn-end a, .home-lab__chip, .crumbs a, .icon-usedin a):not(.aui-card__link, p .aui-link) { position: relative; }
     :is(.aui-btn:not([data-variant='link']), .aui-navlink, .icon-tile__copy, .site-brand, .aui-chip, a.aui-tag, .aui-tag > a,
       .aui-link, .aui-crumbs__back, .aui-segmented__item, :is(h2, h3) > a, .home-bd__links a, .bn-parts a, .bn-end a,
-      .home-lab__chip):not(.aui-card__link, p .aui-link)::after {
+      .home-lab__chip, .crumbs a, .icon-usedin a):not(.aui-card__link, p .aui-link)::after {
       content: ''; position: absolute;
       inset-block: min(0px, calc((100% - 44px) / 2)); inset-inline: min(0px, calc((100% - 44px) / 2));
     }
     .aui-input:not(.aui-input--area, [data-size='lg']) { --h: max(44px, var(--aui-ctl-h-md)); }
-    .aui-segmented__item { min-height: 38px; } /* + the 3 px track padding (filled by its ::after) = 44 */
+    /* Switches in a scrolling track: 38 px + the 3 px track padding (filled by the ::after) = 44; 44 wide so
+       neighbours' areas don't overlap. */
+    :is(.aui-segmented__item, .aui-segnav .aui-navlink) { min-height: 38px; min-inline-size: 44px; }
     .aui-tab { min-height: 44px; }
+    /* Bars inside boxes that clip their corners: tall enough for the 44 px area of the button they hold. */
+    .comp-demo__bar { min-height: 44px; padding-block: 0; align-items: center; }
+    .aui-code__bar:not(.aui-codetabs .aui-code__bar) { min-height: 44px; }
+    /* Rows of small controls sit 44 px apart (centre to centre), so each area belongs to one control. The site's own
+       lists do the same in library.css and landing.css, which load after this file. */
+    .aui-chips { row-gap: 14px; } /* chips 30 px */
+    /* Checkbox and radio rows: the 44 px area around each box (ArtUI's input::before) stays inside its row. */
+    :is(.aui-check, .aui-radio) { padding-block: 12px; }
+    .aui-choicelist { row-gap: 0; }
+    /* A link on its own line (the only thing in its paragraph or list item) is 44 px tall, so stacked ones don't
+       share their areas; a plain line in a list of them takes the same height. Links inside running text keep their
+       size (WCAG 2.5.8 inline exception). */
+    .tap-line { display: inline-flex; align-items: center; min-height: 44px; }
   }
 }

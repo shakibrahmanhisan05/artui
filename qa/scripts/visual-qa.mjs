@@ -36,18 +36,21 @@ function measure() {
   // to the middle of the screen and probed 20.5 px above, below, left and right of its centre (a 41 px cross: the
   // inner size of a 44 px field with its two 1 px borders), so invisible ::after hit areas count and covered or
   // clipped ones don't. Inline links inside running text are exempt (WCAG 2.5.8 inline exception); so is the skip
-  // link, which only appears on keyboard focus.
+  // link, which only appears on keyboard focus. An input wrapped in its label (a chip) is measured by the label: that
+  // is the control a finger sees.
   const small = [];
   const reach = (el, t) => !!t && (t === el || el.contains(t) || [...(el.labels ?? [])].some((l) => l === t || l.contains(t)));
   const touch = matchMedia('(pointer: coarse)').matches; // the 390 contexts are touch screens (hasTouch)
   for (const el of touch ? document.querySelectorAll('a[href], button, input:not([type=hidden]), select, textarea, [role=button], [role=tab], [role=switch], summary') : []) {
     if (!vis(el) || el.closest('[inert], [aria-hidden=true]') || el.classList.contains('aui-skip')) continue;
-    const inline = el.tagName === 'A' && getComputedStyle(el).display === 'inline' && el.parentElement && /^(P|LI|SPAN|DD|TD|SMALL|EM|STRONG|FIGCAPTION|LABEL)$/.test(el.parentElement.tagName);
+    const inline = el.tagName === 'A' && getComputedStyle(el).display === 'inline' && el.parentElement && /^(P|LI|SPAN|DD|TD|SMALL|EM|STRONG|FIGCAPTION|LABEL)$/.test(el.parentElement.tagName)
+      && el.parentElement.textContent.trim().length > el.textContent.trim().length; // running text, not a link on its own line
     if (inline) continue;
-    const r0 = el.getBoundingClientRect();
+    const box = (el.tagName === 'INPUT' && el.closest('label')) || el;
+    const r0 = box.getBoundingClientRect();
     if (Math.round(r0.height) >= 44 && Math.round(r0.width) >= 44) continue;
-    el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
-    const r = el.getBoundingClientRect();
+    box.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
+    const r = box.getBoundingClientRect();
     const cx = r.left + r.width / 2, cy = r.top + r.height / 2, d = 20.5;
     if (!reach(el, document.elementFromPoint(cx, cy))) { small.push(`${label(el)} covered`); continue; }
     const miss = [[0, -d, 'top'], [0, d, 'bottom'], [-d, 0, 'left'], [d, 0, 'right']].filter(([dx, dy]) => !reach(el, document.elementFromPoint(cx + dx, cy + dy))).map((m) => m[2]);

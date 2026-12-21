@@ -121,7 +121,7 @@ const words = (name: string) => name.replace(/-/g, ' ');
     <div class="home-draw__text">
       <h2 id="draw">{t('home.draw.title')}</h2>
       <p data-note>{t('home.draw.hint')}</p>
-      <p><a class="aui-link" href="/draw">{t('home.draw.open')}</a></p>
+      <p><a class="aui-link tap-line" href="/draw">{t('home.draw.open')}</a></p>
     </div>
     <div class="home-draw__pad">
       <canvas role="img" aria-label={t('draw.canvas.label')} width="280" height="280"></canvas>
@@ -144,7 +144,7 @@ const words = (name: string) => name.replace(/-/g, ' ');
           </li>
         ))}
       </ul>
-      <p><a class="aui-link" href="/agents">{t('home.agents.more')}</a></p>
+      <p><a class="aui-link tap-line" href="/agents">{t('home.agents.more')}</a></p>
       <span class="aui-vh" role="status"></span>
     </div>
   </section>

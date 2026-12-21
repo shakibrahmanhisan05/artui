@@ -181,4 +181,7 @@
     .home-tpl-row { --tpl-w: 400px; }
     .home-stack { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
   }
+
+  /* Touch screens (design-reference §9.1): the links' 44 px areas don't overlap row to row (links are 32 px). */
+  @media (pointer: coarse) { .bn-parts, .bn-end { row-gap: 12px; } }
 }

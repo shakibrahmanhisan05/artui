@@ -387,4 +387,18 @@
     :root:not([data-motion='reduce']) .draw-grid > li { animation: draw-in var(--aui-d-micro, 120ms) var(--aui-ease, ease-out) both; }
   }
   @keyframes draw-in { from { opacity: 0; } }
+
+  /* Touch screens (design-reference §9.1, see site.css): rows of tags and buttons sit 44 px apart centre to centre,
+     so each control's 44 px area is its own. The icon grid takes the desktop tile width (3 columns at 390): the copy
+     mini-button's 44 px area then fits inside its tile (tiles use content-visibility, which clips) and stays clear of
+     the glyph a finger taps to open the icon. */
+  @media (pointer: coarse) {
+    :is(.icon-tags, .chip-list:has(a.aui-tag, .aui-tag > a)) { row-gap: 18px; } /* tag links 26 px */
+    :is(.chip-list:has(> li > a), .icon-usedin) { row-gap: 24px; } /* text links 20 px */
+    .lab-export { row-gap: 6px; } /* buttons 38 px */
+    .icon-grid { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); }
+    .icon-tile__copy { inset-block-start: 8px; inset-inline-end: 8px; }
+    .tpl-use__more > a { position: relative; } /* a link on its own line, not in running text */
+    .tpl-use__more > a::after { content: ''; position: absolute; inset: -12px 0; }
+  }
 }
