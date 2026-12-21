@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState, type CSSProperties, type ElementType, type HTMLAttributes, type PointerEvent as RPointerEvent, type ReactNode, type RefObject } from 'react';
-import { motionLevel } from '../core/motion/runtime';
+import { motionLevel, watchMotion } from '../core/motion/runtime';
 import { formatNumber, type FormatNumberOptions } from '../core/format';
 import { cx, useEvent, useIsoLayout } from '../react/hooks';
 import { Button } from './buttons';
@@ -193,7 +193,10 @@ export interface MarqueeProps {
   pauseLabel?: string;
   playLabel?: string;
   className?: string;
-  /** Hide the Pause button (only when the marquee is shorter than five seconds of motion or purely decorative). */
+  /**
+   * Hide the Pause button. Only for a marquee you stop yourself within five seconds (WCAG 2.2.2): the loop is endless,
+   * so with the button hidden users can still pause it by hovering or by focusing inside it.
+   */
   hideControl?: boolean;
 }
 /**
@@ -210,9 +213,7 @@ export function Marquee({ items, label, speed = 40, direction = 'start', pauseLa
     const el = ref.current; if (!el) return;
     const sync = () => setMoving(motionLevel(el) === 'full');
     sync();
-    const mq = typeof window !== 'undefined' && typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-    mq?.addEventListener?.('change', sync);
-    return () => mq?.removeEventListener?.('change', sync);
+    return watchMotion(sync);
   }, []);
   useEffect(() => {
     const el = ref.current; if (!moving || !el || typeof IntersectionObserver === 'undefined') return;
@@ -298,11 +299,11 @@ export function StickyStorySection({ steps, title, label, minWidth = 900, onStep
   useIsoLayout(() => {
     const el = ref.current; if (!el || typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
     const wide = window.matchMedia(`(min-width: ${minWidth}px)`);
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     const sync = () => setSticky(wide.matches && motionLevel(el) === 'full');
     sync();
-    wide.addEventListener?.('change', sync); reduce.addEventListener?.('change', sync);
-    return () => { wide.removeEventListener?.('change', sync); reduce.removeEventListener?.('change', sync); };
+    wide.addEventListener?.('change', sync);
+    const stop = watchMotion(sync);
+    return () => { wide.removeEventListener?.('change', sync); stop(); };
   }, [minWidth]);
   useEffect(() => {
     const el = ref.current; if (!sticky || !el || typeof IntersectionObserver === 'undefined') return;

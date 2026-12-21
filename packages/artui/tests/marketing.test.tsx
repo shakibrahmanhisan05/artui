@@ -163,6 +163,9 @@ describe('TextReveal', () => {
   });
 });
 
+const motionRoot = () => document.querySelector('[data-aui-motion]') as HTMLElement;
+const setMotion = (v: string) => act(async () => { motionRoot().setAttribute('data-aui-motion', v); });
+
 describe('Marquee', () => {
   const items = ['Alpha', 'Beta', 'Gamma'];
   it('moves with full motion: loop copy is aria-hidden and inert; each item is exposed once; Pause toggles', () => {
@@ -188,6 +191,17 @@ describe('Marquee', () => {
     expect(container.querySelectorAll('.aui-marquee__list')).toHaveLength(1);
     expect(screen.getByRole('region', { name: 'Templates' })).toHaveAttribute('data-static');
     expect(screen.queryByRole('button')).toBeNull();
+  });
+  it('follows a mid-session motion toggle on the root: static list without the copy, then moving again', async () => {
+    const { container } = wrap(<A.Marquee label="Templates" items={items} />);
+    expect(container.querySelectorAll('.aui-marquee__list')).toHaveLength(2);
+    await setMotion('reduced');
+    expect(screen.getByRole('region', { name: 'Templates' })).toHaveAttribute('data-static');
+    expect(container.querySelectorAll('.aui-marquee__list')).toHaveLength(1);
+    expect(screen.queryByRole('button', { name: 'Pause' })).toBeNull();
+    await setMotion('auto');
+    expect(container.querySelectorAll('.aui-marquee__list')).toHaveLength(2);
+    expect(screen.getByRole('button', { name: 'Pause' })).toBeTruthy();
   });
 });
 
@@ -261,6 +275,16 @@ describe('StickyStorySection', () => {
     wrap(<A.StickyStorySection steps={steps} label="Story" />, 'reduced');
     expect(screen.getByRole('region', { name: 'Story' })).toHaveAttribute('data-mode', 'static');
   });
+  it('turns static when motion is turned down mid-session, and sticky again when it is restored', async () => {
+    wide(true);
+    const { container } = wrap(<A.StickyStorySection steps={steps} label="Story" />);
+    expect(screen.getByRole('region', { name: 'Story' })).toHaveAttribute('data-mode', 'sticky');
+    await setMotion('none');
+    expect(screen.getByRole('region', { name: 'Story' })).toHaveAttribute('data-mode', 'static');
+    expect(container.querySelector('.aui-stickystory__stage')).toBeNull();
+    await setMotion('auto');
+    expect(screen.getByRole('region', { name: 'Story' })).toHaveAttribute('data-mode', 'sticky');
+  });
 });
 
 describe('ScrollProgress (verified for v1.1)', () => {
@@ -277,5 +301,43 @@ describe('ScrollProgress (verified for v1.1)', () => {
     act(() => { window.dispatchEvent(new Event('scroll')); });
     expect((bar.firstChild as HTMLElement).style.getPropertyValue('--p')).toBe('1');
     Object.defineProperty(window, 'scrollY', { configurable: true, value: 0 });
+  });
+  const scrollTo = (y: number) => { Object.defineProperty(window, 'scrollY', { configurable: true, value: y }); act(() => { window.dispatchEvent(new Event('scroll')); }); };
+  const pOf = (bar: Element) => (bar.firstChild as HTMLElement).style.getPropertyValue('--p');
+  it('under OS reduced motion the bar is hidden and scrolling does not move it', () => {
+    (globalThis as any).__reduced = true;
+    Object.defineProperty(document.documentElement, 'scrollHeight', { configurable: true, value: 2000 });
+    const { container } = wrap(<A.ScrollProgress />);
+    const bar = container.querySelector('.aui-scrollprogress')!;
+    expect(bar).toHaveAttribute('data-off');
+    scrollTo(500);
+    expect(pOf(bar)).toBe('');
+    scrollTo(0);
+  });
+  it('with data-aui-motion="reduced" on the root the bar is hidden and does not follow the scroll', () => {
+    Object.defineProperty(document.documentElement, 'scrollHeight', { configurable: true, value: 2000 });
+    const { container } = wrap(<A.ScrollProgress />, 'reduced');
+    const bar = container.querySelector('.aui-scrollprogress')!;
+    expect(bar).toHaveAttribute('data-off');
+    scrollTo(500);
+    expect(pOf(bar)).toBe('');
+    scrollTo(0);
+  });
+  it('stops when motion is turned down mid-session and resumes when it is restored', async () => {
+    Object.defineProperty(document.documentElement, 'scrollHeight', { configurable: true, value: 2000 });
+    const { container } = wrap(<A.ScrollProgress />);
+    const bar = container.querySelector('.aui-scrollprogress')!;
+    expect(bar).not.toHaveAttribute('data-off');
+    scrollTo(300);
+    const before = pOf(bar);
+    expect(Number(before)).toBeGreaterThan(0);
+    await setMotion('reduced');
+    expect(bar).toHaveAttribute('data-off');
+    scrollTo(900);
+    expect(pOf(bar)).toBe(before);
+    await setMotion('auto');
+    expect(bar).not.toHaveAttribute('data-off');
+    expect(Number(pOf(bar))).toBeCloseTo(900 / (2000 - window.innerHeight), 3);
+    scrollTo(0);
   });
 });
