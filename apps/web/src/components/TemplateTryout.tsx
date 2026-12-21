@@ -19,6 +19,21 @@ type Mode = 'light' | 'dark';
 const FRAME_W = 1280;
 const TIMEOUT = 8000;
 
+/** Runs `go` once the page is idle and nobody has scrolled for `quiet` ms; returns a cancel function. */
+function whenCalm(go: () => void, quiet = 300): () => void {
+  const EVENTS = ['scroll', 'wheel', 'touchmove'] as const;
+  let timer = 0;
+  let idle = 0;
+  const idleOk = typeof requestIdleCallback === 'function'; // not in every Safari
+  const later = (f: () => void) => (idleOk ? requestIdleCallback(f, { timeout: 2000 }) : window.setTimeout(f, 1));
+  const unlater = (id: number) => (idleOk ? cancelIdleCallback(id) : clearTimeout(id));
+  const off = () => { for (const e of EVENTS) removeEventListener(e, arm); clearTimeout(timer); unlater(idle); };
+  function arm() { clearTimeout(timer); unlater(idle); timer = window.setTimeout(() => { idle = later(() => { off(); go(); }); }, quiet); }
+  for (const e of EVENTS) addEventListener(e, arm, { passive: true });
+  arm();
+  return off;
+}
+
 export default function TemplateTryout({ slug, palettes, targets, shots, github, s }: Props) {
   const first = palettes[0]!;
   const [st, setSt] = useState<{ palette: string; mode: Mode }>({ palette: first.slug, mode: first.mode });
@@ -27,7 +42,7 @@ export default function TemplateTryout({ slug, palettes, targets, shots, github,
   const [narrow, setNarrow] = useState(false);
   const [scale, setScale] = useState(1);
   const [src, setSrc] = useState<string>();
-  const [state, setState] = useState<'waiting' | 'loading' | 'ready' | 'error' | 'offline'>('loading');
+  const [state, setState] = useState<'waiting' | 'loading' | 'settling' | 'ready' | 'error' | 'offline'>('loading');
   const stage = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
   const now = useRef(st);
@@ -45,9 +60,9 @@ export default function TemplateTryout({ slug, palettes, targets, shots, github,
 
   useEffect(() => {
     const asked = palettes.find((p) => p.slug === new URL(location.href).searchParams.get('palette'));
-    const start = asked ? { palette: asked.slug, mode: asked.mode } : now.current;
-    if (asked) setSt(start);
-    if (lowDataOn()) setState('waiting'); else load(start);
+    if (asked) setSt({ palette: asked.slug, mode: asked.mode });
+    // The frame runs on this page's main thread (same origin), so it starts when that is free: no stutter mid-scroll.
+    const stop = lowDataOn() ? (setState('waiting'), () => {}) : whenCalm(() => load());
     const mq = matchMedia('(max-width: 600px)');
     const f = () => setNarrow(mq.matches);
     f();
@@ -56,12 +71,14 @@ export default function TemplateTryout({ slug, palettes, targets, shots, github,
     ro.observe(stage.current!);
     const on = (e: MessageEvent) => {
       if (e.origin !== location.origin || e.source !== frame.current?.contentWindow) return;
-      if (e.data?.type === 'artui-demo-ready') setState('ready');
+      if (e.data?.type === 'artui-demo-ready') setState((v) => (v === 'loading' ? 'settling' : v));
       if (e.data?.type === 'artui-demo-error') setState('error');
     };
     addEventListener('message', on);
-    return () => { mq.removeEventListener('change', f); ro.disconnect(); removeEventListener('message', on); };
+    return () => { stop(); mq.removeEventListener('change', f); ro.disconnect(); removeEventListener('message', on); };
   }, []);
+  // Its first paint is the whole template at once: show it when nobody is scrolling, and keep the screenshot until then.
+  useEffect(() => (state === 'settling' ? whenCalm(() => setState('ready'), 200) : undefined), [state]);
   useEffect(() => {
     if (state !== 'offline') return;
     const again = () => load();

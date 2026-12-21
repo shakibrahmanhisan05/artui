@@ -2,7 +2,7 @@
 // frame follows the parent: {type:'artui-demo', palette, mode, pack} from S-14, {type:'artui-theme', config} from the
 // Theme Lab. Reports 'artui-demo-ready' | 'artui-demo-error'. On its own it shows the floating bar.
 // Its ArtUI is a copy of its own (templateCopy in astro.config.mjs), so content pages don't carry what the templates use.
-import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import { startTransition, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { IconButton, NativeSelect, SegmentedControl, STYLE_PACK_NAMES, ThemeRoot, configureSound, glyphs, withPalette, type ThemeConfig } from '@tarunno/artui';
 import { loadTemplate, type TemplateModule, type TemplateSlug } from '@tarunno/artui/templates';
 import { DEFAULT_VOLUME } from '../lib/display.ts';
@@ -17,6 +17,20 @@ interface Props {
 type Mode = 'light' | 'dark';
 interface State { palette: string; mode: Mode; pack?: ThemeConfig['style'] }
 const framed = () => window.top !== window;
+/**
+ * Starts the fonts the template's root CSS names and waits for them (1.2 s at most). The page is empty until the template
+ * renders, so waiting here means its first paint already has the right fonts: no swap, no jump.
+ */
+function fontsFor(css: string, lang: string): Promise<unknown> {
+  if (!document.fonts) return Promise.resolve();
+  const v = (n: string) => css.match(new RegExp(`--aui-${n}:\\s*([^;}]+)`))?.[1]?.trim();
+  const text = lang === 'bn' ? 'Aa অআক' : 'Aa';
+  const loads = ([['font-body', 'fw-body'], ['font-body', 'fw-strong'], ['font-ui', 'fw-ui'], ['font-display', 'fw-display']] as const)
+    .map(([f, w]) => [v(f), v(w) ?? '400'] as const)
+    .filter(([f]) => f)
+    .map(([f, w]) => document.fonts.load(`${w} 16px ${f}`, text).catch(() => []));
+  return Promise.race([Promise.all(loads), new Promise((r) => setTimeout(r, 1200))]);
+}
 const post = (type: string) => { if (framed()) parent.postMessage({ type }, location.origin); };
 
 export default function TemplatePreview({ slug, palettes, s }: Props) {
@@ -39,13 +53,17 @@ export default function TemplatePreview({ slug, palettes, s }: Props) {
 
   useEffect(() => {
     configureSound({ enabled: opts.sound, volume: opts.volume });
-    loadTemplate(slug as TemplateSlug).then(setMod, () => { setMod('failed'); post('artui-demo-error'); });
+    // In a frame this page shares the parent's main thread (same origin). Rendering in a transition lets React yield
+    // every few milliseconds, so the parent keeps scrolling smoothly while the template starts or changes theme.
+    const fonts = fontsFor(document.getElementById('tpl-root')?.textContent ?? '', document.documentElement.lang);
+    Promise.all([loadTemplate(slug as TemplateSlug), fonts])
+      .then(([m]) => startTransition(() => setMod(m)), () => { setMod('failed'); post('artui-demo-error'); });
     const on = (e: MessageEvent) => {
       if (e.origin !== location.origin || e.source !== parent) return;
-      if (e.data?.type === 'artui-theme') setConfig(e.data.config as ThemeConfig);
+      if (e.data?.type === 'artui-theme') startTransition(() => setConfig(e.data.config as ThemeConfig));
       if (e.data?.type === 'artui-demo') {
         const { palette, mode, pack } = e.data as Partial<State>;
-        setSt((v) => ({ ...v, ...(palette ? { palette } : {}), ...(mode ? { mode } : {}), ...(pack ? { pack } : {}) }));
+        startTransition(() => setSt((v) => ({ ...v, ...(palette ? { palette } : {}), ...(mode ? { mode } : {}), ...(pack ? { pack } : {}) })));
       }
     };
     addEventListener('message', on);
