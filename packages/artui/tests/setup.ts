@@ -18,6 +18,14 @@ if (D && !D.showModal) {
 if (!(globalThis as any).CSS) (globalThis as any).CSS = {};
 if (!(globalThis as any).CSS.escape) (globalThis as any).CSS.escape = (s: string) => s.replace(/[^a-zA-Z0-9_-]/g, (c) => '\\' + c);
 (document as any).fonts = { ready: Promise.resolve() };
+// Frames are 16 ms timeouts, looked up at call time. jsdom runs every frame off one shared timer, and a test that
+// fakes timers can leave that timer on a clock that is gone; after that no frame runs for the rest of the file.
+{
+  let seq = 0; const pending = new Map<number, ReturnType<typeof setTimeout>>();
+  const raf = (cb: FrameRequestCallback) => { const id = ++seq; pending.set(id, setTimeout(() => { pending.delete(id); cb(performance.now()); }, 16)); return id; };
+  const caf = (id: number) => { clearTimeout(pending.get(id)); pending.delete(id); };
+  for (const w of new Set<any>([globalThis, window])) { w.requestAnimationFrame = raf; w.cancelAnimationFrame = caf; }
+}
 import { afterEach } from 'vitest';
 import { cleanup } from '@testing-library/react';
 afterEach(() => cleanup());
