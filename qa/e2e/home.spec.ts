@@ -25,7 +25,7 @@ test('AC-S02-1: the hero shows only counts the library really has; one H1; axe',
   const errors = watchConsole(page);
   await mockConvex(page, totals);
   await page.goto('/');
-  await expect(page).toHaveTitle('ArtUI — free animated icons, UI components & templates');
+  await expect(page).toHaveTitle(meta().counts.templates ? 'ArtUI — free animated icons, UI components & templates' : 'ArtUI — free animated icons & UI components');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Your AI can build this. We already did.');
   const sub = await page.locator('.home-hero__sub').innerText();
   const { counts } = meta();
@@ -115,19 +115,42 @@ test('AC-S02-3: drawing a bell in the teaser shows bell among the six results', 
   await expect(tiles).toHaveCount(0);
 });
 
-test('draw teaser: a stroke made before the drawing code has loaded still counts', async ({ page }) => {
+test.describe(() => {
+  test.use({ serviceWorkers: 'block' }); // the worker's own requests would skip the delay below
+  test('draw teaser: a stroke made before the drawing code has loaded still counts', async ({ page }) => {
+    await mockConvex(page, totals);
+    await page.route(/draw-pad[^/]*\.js/, async (r) => { await new Promise((ok) => setTimeout(ok, 1500)); await r.continue(); });
+    await page.goto('/');
+    const canvas = page.locator('.home-draw canvas');
+    await canvas.hover();
+    const box = (await canvas.boundingBox())!;
+    await page.mouse.move(box.x + 40, box.y + 40);
+    await page.mouse.down();
+    for (const [x, y] of [[240, 40], [240, 240], [40, 240], [40, 40]] as const) await page.mouse.move(box.x + x, box.y + y, { steps: 4 });
+    await page.mouse.up();
+    await expect(page.locator('.home-draw').getByRole('button', { name: 'Clear' })).toBeEnabled();
+    await expect(page.locator('.home-draw__tile')).toHaveCount(6);
+  });
+});
+
+test('offline: Shuffle still works from the palettes it fetched ahead, and says so when it has none', async ({ page, context }) => {
   await mockConvex(page, totals);
-  await page.route(/draw-pad[^/]*\.js/, async (r) => { await new Promise((ok) => setTimeout(ok, 1500)); await r.continue(); });
   await page.goto('/');
-  const canvas = page.locator('.home-draw canvas');
-  await canvas.hover();
-  const box = (await canvas.boundingBox())!;
-  await page.mouse.move(box.x + 40, box.y + 40);
-  await page.mouse.down();
-  for (const [x, y] of [[240, 40], [240, 240], [40, 240], [40, 40]] as const) await page.mouse.move(box.x + x, box.y + y, { steps: 4 });
-  await page.mouse.up();
-  await expect(page.locator('.home-draw').getByRole('button', { name: 'Clear' })).toBeEnabled();
-  await expect(page.locator('.home-draw__tile')).toHaveCount(6);
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+  const button = page.getByRole('button', { name: 'Shuffle palette' });
+  const palette = () => page.evaluate(() => document.documentElement.dataset.palette);
+  await button.click();
+  await expect.poll(palette).toBeTruthy();
+  const first = await palette();
+  const saved = () => page.evaluate(async () => (await Promise.all((await caches.keys()).map(async (k) => (await (await caches.open(k)).keys()).map((r) => r.url)))).flat().filter((u) => u.includes('/theme/palette/')).length);
+  await expect.poll(saved).toBeGreaterThan(3);
+  await context.setOffline(true);
+  await button.click();
+  await expect.poll(palette).not.toBe(first);
+  await page.evaluate(async () => { for (const k of await caches.keys()) { const c = await caches.open(k); for (const r of await c.keys()) if (r.url.includes('/theme/palette/')) await c.delete(r); } });
+  await button.click();
+  await expect(page.locator('.home-palette [role="status"]')).toHaveText("You're offline. Everything you've opened still works; live counts and forms will wait.");
 });
 
 test('AC-S02-4: each agent card copies its exact command', async ({ page }) => {
