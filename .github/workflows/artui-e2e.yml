@@ -1,0 +1,60 @@
+# Cross-browser job for ArtUI (ENHANCE-ARTUI §6 and §9; Phase 12): the gallery's 958 routes in Chromium, Firefox and
+# WebKit at 320 px (no errors, no horizontal overflow), axe (WCAG 2.0–2.2 A/AA) on every route in light and dark, and
+# a right-to-left pass with an axe sample and screenshots. Specs: packages/artui/qa/e2e.
+#
+# Written by the ARTUI track on 22 Dec 2026 (a .github file is SITE-owned: noted in the Phase 12 PR). Why a separate
+# job: WebKit does not launch on the Windows machine that built Phase 12, so a Linux runner is the reference for all
+# three engines. None of these is real Safari; Safari itself is covered by Chrome QA notes and manual checks.
+name: artui-e2e
+
+on:
+  pull_request:
+    paths:
+      - 'packages/artui/**'
+      - 'packages/palettes/**'
+      - '.github/workflows/artui-e2e.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'packages/artui/**'
+      - 'packages/palettes/**'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: artui-e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    name: artui e2e (${{ matrix.project }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @tarunno/artui run build
+      - name: Install browser
+        run: pnpm exec playwright install --with-deps ${{ matrix.project }}
+      - name: Gallery in ${{ matrix.project }}
+        run: pnpm --filter @tarunno/artui exec playwright test --project=${{ matrix.project }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: artui-e2e-${{ matrix.project }}
+          path: |
+            packages/artui/qa/out/e2e-results.json
+            packages/artui/qa/out/a11y
+            packages/artui/qa/out/playwright
+          if-no-files-found: ignore
