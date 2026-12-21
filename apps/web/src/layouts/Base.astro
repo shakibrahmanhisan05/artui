@@ -3,8 +3,12 @@
 import '../styles/shell.css'; // stays first, see the file
 import '@fontsource-variable/fraunces/opsz.css';
 import '@fontsource-variable/instrument-sans/wght.css';
-import '@fontsource/ibm-plex-mono/400.css';
-import '@fontsource/ibm-plex-mono/500.css';
+// Code font: Latin and Latin Extended only. Code, commands and hex values are ASCII (no Cyrillic or Vietnamese in any
+// <pre>/<code>, checked 22 Dec); the other subsets only added @font-face text to the per-page CSS budget (S-38).
+import '@fontsource/ibm-plex-mono/latin-ext-400.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-ext-500.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
 import display from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url';
 import ui from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
 import code from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url';
