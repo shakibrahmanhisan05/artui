@@ -66,7 +66,7 @@ const P = (s = '') => out.push(s);
 const env = Object.fromEntries(PROJECTS.map((p) => [p, rowsOf(p, 'env')[0]]));
 P('# Articon cross-browser results');
 P();
-P(`Generated ${new Date().toISOString().slice(0, 10)} by \`pnpm --filter @tarunno/articon e2e\` (Playwright ${pw?.config?.version ?? '?'}, Node ${process.version}, ${process.platform}).`);
+P(`Generated ${new Date().toLocaleDateString('en-CA')} (build machine local date) by \`pnpm --filter @tarunno/articon e2e\` (Playwright ${pw?.config?.version ?? '?'}, Node ${process.version}, ${process.platform}).`);
 P('Spec: ENHANCE-ARTICON section 5. Sources: `qa/e2e/*.spec.ts`, sample list in `qa/e2e/sample.ts`. Run output lives in `qa/out/` (gitignored); this file is the committed copy.');
 P();
 P('## Summary');

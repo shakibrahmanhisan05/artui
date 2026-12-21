@@ -263,11 +263,15 @@ pnpm --filter @tarunno/articon run search:review  # top 5 per fixture query → 
 pnpm --filter @tarunno/articon run size           # per-icon and bundle sizes → docs/SIZES.md
 pnpm --filter @tarunno/articon run sheets         # contact sheets per category (16/24/32 px) → qa/contact-sheets
 pnpm --filter @tarunno/articon run gallery        # self-contained gallery → gallery/dist/index.html
+pnpm --filter @tarunno/articon exec playwright test   # cross-browser matrix (Chromium, Firefox, WebKit, 360×800 Android) → qa/out/crossbrowser.md
+pnpm --filter @tarunno/articon run e2e:report       # rebuild qa/out/crossbrowser.md and the committed copy qa/crossbrowser.md
+pnpm --filter @tarunno/articon run sound:measure    # objective sound pass: measure every icon sound, trim outliers → qa/sound-measurements.md
+pnpm --filter @tarunno/articon run sound:sheet      # rebuild the listening sheet → qa/sheets/sound-listening.html
 ```
 
 ## Platform notes
 
-- **Browsers.** Rendering and motion are verified in Chrome. Check Safari and Firefox before release. Where the Web Animations API is missing, icons stay static.
+- **Browsers.** Rendering, motion and sound unlock are verified in desktop Chromium, desktop Firefox and a Chromium 360×800 Android profile (`qa/crossbrowser.md`). WebKit/Safari is configured in the same suite but could not be run on the machine that built 1.0.0; the Linux CI job in `qa/ci/` runs it. Where the Web Animations API is missing, icons stay static.
 - **React Native / Expo.** Not included. The `IconDef` data and renderer logic port to react-native-svg, but Web Audio and the Web Animations API don't exist natively. A native port needs Reanimated and a native audio module; don't expect identical sound behaviour.
 
 ## License
