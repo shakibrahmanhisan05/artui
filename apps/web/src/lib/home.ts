@@ -84,12 +84,15 @@ function shuffle(box: HTMLElement) {
       if (!queue.length) refill();
       const slug = queue.pop()!;
       if (!(await applySitePalette(slug))) continue;
+      live.classList.add('aui-vh');
       live.textContent = live.dataset.text!.replace('{paletteName}', palettes[slug]!);
       show();
       // The next ones, so Shuffle answers at once and keeps working offline (the service worker keeps them).
       if (!lowDataOn()) for (const next of queue.slice(-4)) void fetch(`/theme/palette/${next}.css`).catch(() => undefined);
       return;
     }
+    live.textContent = box.dataset.offline!;
+    live.classList.remove('aui-vh');
   }));
   reset.addEventListener('click', () => { void fade(() => { resetSitePalette(); show(); }); live.textContent = reset.textContent; $('[data-shuffle]', box).focus(); });
   window.addEventListener(PREFS_EVENT, show); // the Display menu has the same reset

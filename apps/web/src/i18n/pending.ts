@@ -188,6 +188,7 @@ export const pending = {
   'support.other.contribute': 'Contribute an icon or a fix', // S-20 "Other ways to help": contribute
   // Phase 11 (S-23, S-24, S-25): text the layout lines name with no copy-table key ⟦ASK: copy_keys_missing⟧.
   'forms.choose': 'Choose…', // placeholder of an optional Select
+  'support.gift.refund': 'Donations are gifts and are not refundable.', // ⟦ASK: refund_wording⟧ interim, crypto and bKash
   'forms.close': 'Close', // after a request or a supporter name is sent
   'list.more': 'Show more', // next page of requests or supporters
   'hire.svc.title': 'What we do', // heading over the three service cards
@@ -240,6 +241,8 @@ export const pending = {
   'admin.done.link': 'Link (optional)',
   'admin.done.link.hint': 'A page on this site, like /icons/bell.',
   'admin.proof': 'Payment hint',
+  'admin.wall.on': 'On the wall',
+  'admin.wall.off': 'Take down',
   'admin.channel.card': 'Card',
   'admin.channel.crypto': 'Crypto',
   'admin.channel.bkash': 'bKash',

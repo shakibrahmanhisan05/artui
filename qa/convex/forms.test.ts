@@ -2,7 +2,7 @@
 import { convexTest } from 'convex-test';
 import rateLimiter from '@convex-dev/rate-limiter/test';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { api, internal } from '../../convex/_generated/api.js';
+import { api, components, internal } from '../../convex/_generated/api.js';
 import schema from '../../convex/schema.ts';
 import { validateLead } from 'validation';
 
@@ -173,6 +173,8 @@ describe('supporters (S-25)', () => {
     expect(Object.keys(items[0]!).sort()).toEqual(['channel', 'displayName', 'link', 'message', 'month']);
     expect(items[0]!.month).toMatch(/^\d{4}-\d{2}$/);
     expect((await t.run((ctx) => ctx.db.query('supporters').collect()))[0]!.proofHint).toBeUndefined();
+    // Anyone can ask to be taken down again: the approved entry stays in the admin list.
+    expect((await t.query(api.admin.listPending, { adminToken: ADMIN })).supporters).toMatchObject([{ id: s!.id, status: 'approved' }]);
   });
   it('AC-S25-3: refuses a proof hint over 12 characters; the 4th in a day is RATE_LIMITED', async () => {
     vi.useFakeTimers({ toFake: ['Date'] });
@@ -250,6 +252,19 @@ describe('rollup and retention (S-30)', () => {
     expect((await t.query(api.counters.totals, { keys: ['all:copy'] }))['all:copy']).toBe(6);
     await expect(t.query(api.counters.totals, { keys: ['nope'] })).rejects.toThrow(/INVALID|known/);
   });
+  it('AC-S27-1: forgets the rate limiter’s row of a browser two days after its first action', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    const t = setup();
+    const left = () => t.run((ctx) => ctx.runQuery(components.rateLimiter.lib.getValue, { name: 'leadSubmit', key: SK, config: { kind: 'fixed window', rate: 5, period: 24 * 3600_000 } })).then((r) => r.value);
+    await t.action(api.leads.submit, { ...human, ...lead });
+    expect(await left()).toBe(4);
+    vi.setSystemTime(Date.now() + 1.5 * 24 * 3600_000);
+    await t.mutation(internal.retention.run, {});
+    expect(await left()).toBe(4);
+    vi.setSystemTime(Date.now() + 24 * 3600_000);
+    await t.mutation(internal.retention.run, {});
+    expect(await left()).toBe(5); // no row: the full allowance
+  });
   it('AC-S30-2: deletes what is past its period, keeps what is not, and keeps lifetime totals', async () => {
     const t = setup();
     const DAY = 24 * 3600_000;
@@ -263,6 +278,7 @@ describe('rollup and retention (S-30)', () => {
         await ctx.db.insert('requestVotes', { requestId, sessionKey: SK, createdAt: ago(d) });
       }
       await ctx.db.insert('supporters', { displayName: 'Old', channel: 'card', status: 'rejected', month: '2026-01', createdAt: ago(31) });
+      await ctx.db.insert('supporters', { displayName: 'Rejected yesterday', channel: 'card', status: 'rejected', month: '2026-01', createdAt: ago(90), reviewedAt: ago(1) });
       await ctx.db.insert('supporters', { displayName: 'Kept', channel: 'card', status: 'approved', month: '2025-01', createdAt: ago(700) });
       await ctx.db.insert('sketches', { strokes: '[]', registryVersion: '1', createdAt: ago(700) });
       await ctx.db.insert('counterShards', { key: 'icon:bell:copy', shard: 0, count: 9, day: new Date(ago(61)).toISOString().slice(0, 10) });
@@ -277,7 +293,7 @@ describe('rollup and retention (S-30)', () => {
       supporters: (await ctx.db.query('supporters').collect()).map((r) => r.displayName), sketches: (await ctx.db.query('sketches').collect()).length,
       shards: (await ctx.db.query('counterShards').collect()).length,
     }));
-    expect(left).toEqual({ leads: ['d364'], abuse: ['d29'], requests: ['done 90', 'pending 90', 'rejected 29'], votes: 3, supporters: ['Kept'], sketches: 1, shards: 0 });
+    expect(left).toEqual({ leads: ['d364'], abuse: ['d29'], requests: ['done 90', 'pending 90', 'rejected 29'], votes: 3, supporters: ['Rejected yesterday', 'Kept'], sketches: 1, shards: 0 });
     expect(await t.query(api.counters.item, { key: 'icon:bell:copy' })).toBe(9);
   });
 });

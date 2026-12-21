@@ -31,6 +31,8 @@ export const pendingBn: Partial<Record<keyof typeof pending, string>> = {
   'support.tabs': 'সহায়তার উপায়',
   'support.card.pack': 'একটি সাপোর্টার ওয়ালপেপার আর আইকন-ব্যাজ প্যাক, আর চাইলে সাপোর্টারদের তালিকায় আপনার নাম',
   'support.card.refund': 'ডিজিটাল পণ্য; রিফান্ড Gumroad-এর নিয়ম অনুযায়ী।',
+  'forms.close': 'বন্ধ করুন',
+  'support.gift.refund': 'সাপোর্টের টাকা উপহার, তাই ফেরত দেওয়া হয় না।',
   'support.card.pending': 'কার্ডের ব্যবস্থা করা হচ্ছে। একটু পরে আবার দেখুন।',
   'support.bkash.pending': 'বিকাশ নম্বর যোগ করা হচ্ছে। একটু পরে আবার দেখুন।',
   'support.bkash.qr': 'বিকাশ QR কোড',

@@ -9,6 +9,8 @@ import HireForm from '../components/forms/HireForm.tsx';
 import { countries } from '../lib/countries.ts';
 import { formWords } from '../lib/form-words.ts';
 import { t } from '../i18n/index.ts';
+import { realCounts } from '../lib/counts.ts';
+import { meta } from '../lib/registry.ts';
 
 const services = [
   { title: t('hire.svc.sites'), body: t('hire.svc.sites.body') },
@@ -52,7 +54,7 @@ const strings = {
     </section>
     <div class="hire__rest">
       <section aria-labelledby="how"><h2 id="how">{t('hire.how.title')}</h2><ol class="hire__steps">{steps.map((s) => <li>{s}</li>)}</ol></section>
-      <section aria-labelledby="work"><h2 id="work">{t('hire.proof.title')}</h2><p>{t('hire.proof')}</p><p><a href="/templates">{t('hire.proof.templates')}</a></p></section>
+      <section aria-labelledby="work"><h2 id="work">{t('hire.proof.title')}</h2><p>{realCounts(t('hire.proof'))}</p>{meta().counts.templates > 0 && <p><a href="/templates">{t('hire.proof.templates')}</a></p>}</section>
       <section aria-labelledby="faq"><h2 id="faq">{t('hire.faq.title')}</h2><Faq client:visible items={faq} /></section>
     </div>
   </div>

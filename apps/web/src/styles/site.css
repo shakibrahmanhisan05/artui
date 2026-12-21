@@ -71,6 +71,9 @@
   .search-loading { display: grid; gap: var(--aui-s-4); }
   .search-note { display: grid; justify-items: center; gap: var(--aui-s-5); }
   .search-note p { margin: 0; }
+  /* The search window itself could not load */
+  .search-fail { position: fixed; inset: 72px var(--aui-s-7) auto auto; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; gap: var(--aui-s-4); max-width: min(420px, calc(100vw - 2 * var(--aui-s-7))); padding: var(--aui-s-5) var(--aui-s-6); border: var(--aui-bw) solid var(--aui-c-border-strong); border-radius: var(--aui-r-surface); background: var(--aui-c-surface-elevated); font-size: var(--aui-fs-ui); }
+  .search-fail p { margin: 0; flex: 1 1 100%; }
   /* Display menu (S-01): one column of labelled controls, in the popover and inline in the mobile drawer. */
   .display-controls { display: grid; gap: var(--aui-s-4); padding: var(--aui-s-2); }
   .display-controls__title { margin: 0; font-weight: 600; }

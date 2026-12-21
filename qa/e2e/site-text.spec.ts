@@ -7,9 +7,9 @@ import { DIST, expectAxeClean, hydrated, ROOT, watchConsole } from './_helpers.t
 
 test.beforeEach(async ({ page }) => { await mockConvex(page); });
 
-test('AC-S27-1: both privacy pages have a row for every Convex table', async ({ request }) => {
+test('AC-S27-1: both privacy pages have a row for every Convex table, the rate limiter’s own included', async ({ request }) => {
   const schema = readFileSync(path.join(ROOT, 'convex/schema.ts'), 'utf8');
-  const tables = [...schema.matchAll(/^\s+(\w+): defineTable/gm)].map((m) => m[1]!).sort();
+  const tables = [...schema.matchAll(/^\s+(\w+): defineTable/gm)].map((m) => m[1]!).concat('rateLimits').sort();
   expect(tables.length).toBeGreaterThan(4);
   for (const url of ['/privacy', '/bn/privacy']) {
     const html = await (await request.get(url)).text();

@@ -5,7 +5,7 @@ import type { Doc, Id } from './_generated/dataModel';
 import { internalMutation, mutation, query } from './_generated/server';
 import { DAY_MS, dayOf, ITEM_COPY } from './counters';
 import { env, fail, sameSecret } from './helpers';
-import { requestStatus, requestType, supportChannel } from './schema';
+import { requestStatus, requestType, supportChannel, supporterStatus } from './schema';
 
 async function requireAdmin(token: string) {
   const secret = env('ADMIN_TOKEN');
@@ -15,7 +15,7 @@ const token = { adminToken: v.string() };
 const done = v.object({ ok: v.literal(true) });
 const OK = { ok: true } as const;
 
-/** Requests that still need something (pending first, then approved and planned) and supporters waiting for a match. */
+/** Everything the public pages show or are waiting to show, so that all of it can be taken down again: pending first. */
 export const listPending = query({
   args: token,
   returns: v.object({
@@ -24,17 +24,18 @@ export const listPending = query({
     })),
     supporters: v.array(v.object({
       id: v.id('supporters'), displayName: v.string(), link: v.optional(v.string()), message: v.optional(v.string()), channel: supportChannel,
-      proofHint: v.optional(v.string()), month: v.string(), createdAt: v.number(),
+      proofHint: v.optional(v.string()), status: supporterStatus, month: v.string(), createdAt: v.number(),
     })),
   }),
   handler: async (ctx, { adminToken }) => {
     await requireAdmin(adminToken);
     const by = (s: Doc<'requests'>['status']) => ctx.db.query('requests').withIndex('by_status_created', (q) => q.eq('status', s)).order('desc').take(100);
-    const requests = [...(await by('pending')), ...(await by('approved')), ...(await by('planned'))];
-    const supporters = await ctx.db.query('supporters').withIndex('by_status_created', (q) => q.eq('status', 'pending')).order('desc').take(100);
+    const requests = [...(await by('pending')), ...(await by('approved')), ...(await by('planned')), ...(await by('done'))];
+    const wall = (s: Doc<'supporters'>['status'], n: number) => ctx.db.query('supporters').withIndex('by_status_created', (q) => q.eq('status', s)).order('desc').take(n);
+    const supporters = [...(await wall('pending', 100)), ...(await wall('approved', 300))];
     return {
       requests: requests.map(({ _id, type, title, details, status, votes, createdAt }) => ({ id: _id, type, title, status, votes, createdAt, ...(details !== undefined && { details }) })),
-      supporters: supporters.map(({ _id, _creationTime, status: _s, ...s }) => ({ id: _id, ...s })),
+      supporters: supporters.map(({ _id, _creationTime, reviewedAt: _r, ...s }) => ({ id: _id, ...s })),
     };
   },
 });
@@ -62,7 +63,7 @@ export const reviewSupporter = mutation({
   handler: async (ctx, { adminToken, supporterId, status }) => {
     await requireAdmin(adminToken);
     if (!(await ctx.db.get(supporterId))) throw fail('NOT_FOUND', 'No such supporter.');
-    await ctx.db.patch(supporterId, { status, proofHint: undefined }); // S-30: the proof hint goes on review, either way
+    await ctx.db.patch(supporterId, { status, proofHint: undefined, reviewedAt: Date.now() }); // S-30: the proof hint goes on review, either way
     return OK;
   },
 });

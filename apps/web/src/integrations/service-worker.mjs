@@ -2,7 +2,7 @@
 // whole site, with caches named after the build, so a deploy that changes anything starts clean:
 //   core   the /offline page with its styles and scripts, stored when the worker installs
 //   pages  the last five pages the visitor opened (never /admin or the demo frames)
-//   files  scripts, styles, fonts, sprites and the search index those pages loaded
+//   files  scripts, styles, fonts, sprites and the search index those pages loaded, and palettes tried with Shuffle
 //   draw   /draw with its matcher and features, stored when a visitor opens /draw (DrawFind.tsx asks for it)
 // The Shell registers it and hands over the page the worker didn't see load (components/site/Offline.astro).
 import { createHash } from 'node:crypto';
@@ -16,6 +16,7 @@ const CORE = 'artui-core-' + KEY, PAGES = 'artui-pages-' + KEY, FILES = 'artui-f
 const CORE_LIST = ${JSON.stringify(core)};
 const DRAW_LIST = ${JSON.stringify(draw)};
 const KEEP = 5;
+const PALETTE = /^\\/theme\\/palette\\//; // not hashed: network first, the saved copy when offline
 const FILE = /^\\/(_astro|sprites|data\\/registry\\/(draw|search))\\//;
 const NEVER = /^\\/(admin|frame|mcp|offline|404|500)(\\/|$)/;
 const same = (u) => { try { const x = new URL(u, location.origin); return x.origin === location.origin ? x : null; } catch { return null; } };
@@ -54,6 +55,13 @@ self.addEventListener('fetch', (e) => {
       if (res.ok && !res.redirected && (res.headers.get('content-type') || '').includes('text/html')) e.waitUntil(savePage(url.pathname, res.clone()));
       return res;
     }).catch(async () => (await caches.match(url.pathname)) || (await caches.match('/offline')) || Response.error()));
+    return;
+  }
+  if (PALETTE.test(url.pathname)) {
+    e.respondWith(fetch(req).then((res) => {
+      if (res.ok) { const copy = res.clone(); e.waitUntil(caches.open(FILES).then((c) => c.put(url.pathname, copy))); }
+      return res;
+    }).catch(async () => (await caches.match(url.pathname)) || Response.error()));
     return;
   }
   if (!FILE.test(url.pathname)) return;

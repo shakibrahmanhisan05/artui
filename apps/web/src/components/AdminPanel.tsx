@@ -13,13 +13,13 @@ export interface AdminStrings {
   approve: string; reject: string; planned: string; done: string; replied: string; remove: string; removeConfirm: string; cancel: string;
   empty: string; refresh: string; offline: string; server: string; retry: string; loading: string;
   status: Record<Exclude<RequestStatus, 'rejected'>, string>; types: Record<string, string>; votes: string;
-  doneLink: string; doneLinkHint: string; proof: string; channels: Record<string, string>; leadWords: Record<string, string>; leadNew: string; leadReplied: string; leadNotEmailed: string;
+  doneLink: string; doneLinkHint: string; proof: string; onWall: string; takeDown: string; channels: Record<string, string>; leadWords: Record<string, string>; leadNew: string; leadReplied: string; leadNotEmailed: string;
   sketches: string; sketchesMore: string; sketchesDelete: string; sketchesGone: string; partial: string; countItem: string; countCopies: string;
   registryVersion: string;
   health: { convex: string; registry: string; email: string; turnstile: string; mcp: string; refused: string; yes: string; no: string; none: string };
 }
 interface Req { id: string; type: string; title: string; details?: string; status: RequestStatus; votes: number; createdAt: number }
-interface Sup { id: string; displayName: string; link?: string; message?: string; channel: string; proofHint?: string; month: string; createdAt: number }
+interface Sup { id: string; displayName: string; link?: string; message?: string; channel: string; proofHint?: string; status: 'pending' | 'approved'; month: string; createdAt: number }
 interface Lead { id: string; name: string; email: string; company?: string; country?: string; need: string; budget?: string; timeline?: string; message: string; lang: string; status: 'new' | 'replied'; createdAt: number; emailed: boolean }
 interface Health { now: number; sketches: number; sketchesMore: boolean; refused24h: Record<string, number>; email: boolean; turnstile: boolean; mcpStats: boolean }
 
@@ -126,8 +126,8 @@ function Desk({ s, token, signOut }: { s: AdminStrings; token: string; signOut: 
   const health = data['admin:health'] as Health | undefined;
   const top = data['admin:topCounters'] as { items: { key: string; count: number }[]; partial: boolean } | undefined;
 
-  const review = (r: Req, status: Exclude<RequestStatus, 'pending'>, doneUrl?: string) => act(r.id, 'reviewRequest', { requestId: r.id, status, ...(doneUrl && { doneUrl }) }, `${r.title}: ${status === 'approved' ? s.approve : status === 'planned' ? s.planned : status === 'done' ? s.done : s.reject}`, () =>
-    setLists((l) => ({ ...l, requests: status === 'done' || status === 'rejected' ? l.requests.filter((x) => x.id !== r.id) : l.requests.map((x) => (x.id === r.id ? { ...x, status } : x)) })));
+  const review = (r: Req, status: Exclude<RequestStatus, 'pending'>, doneUrl?: string) => act(r.id, 'reviewRequest', { requestId: r.id, status, ...(doneUrl && { doneUrl }) }, `${r.title}: ${status === 'approved' ? s.approve : status === 'planned' ? s.planned : status === 'done' ? s.done : r.status === 'pending' ? s.reject : s.takeDown}`, () =>
+    setLists((l) => ({ ...l, requests: status === 'rejected' ? l.requests.filter((x) => x.id !== r.id) : l.requests.map((x) => (x.id === r.id ? { ...x, status } : x)) })));
   const off = (id: string) => offline || (busy !== '' && busy === id);
   const btn = (id: string, of: string, text: string, onClick: () => void, tone?: 'danger') => (
     <Button key={text} size="sm" variant={tone ? 'ghost' : 'outline'} tone={tone ?? 'neutral'} disabled={off(id)} onClick={onClick}>{text}<span className="aui-vh">: {of}</span></Button>
@@ -144,17 +144,19 @@ function Desk({ s, token, signOut }: { s: AdminStrings; token: string; signOut: 
       r.title, r.details && <p className="board__details">{r.details}</p>,
       <>
         {r.status === 'pending' && btn(r.id, r.title, s.approve, () => void review(r, 'approved'))}
-        {r.status !== 'planned' && btn(r.id, r.title, s.planned, () => void review(r, 'planned'))}
-        {btn(r.id, r.title, s.done, () => { setError(''); setFinish(r); })}
-        {btn(r.id, r.title, s.reject, () => void review(r, 'rejected'), 'danger')}
+        {(r.status === 'pending' || r.status === 'approved') && btn(r.id, r.title, s.planned, () => void review(r, 'planned'))}
+        {r.status !== 'done' && btn(r.id, r.title, s.done, () => { setError(''); setFinish(r); })}
+        {btn(r.id, r.title, r.status === 'pending' ? s.reject : s.takeDown, () => void review(r, 'rejected'), 'danger')}
       </>))}</ul> : none),
     supporters: () => lists && (lists.supporters.length ? <ul className="board__list">{lists.supporters.map((p) => {
       const drop = () => setLists((l) => ({ ...l, supporters: l.supporters.filter((x) => x.id !== p.id) }));
-      return row(p.id, <><Badge size="sm">{s.channels[p.channel]}</Badge><span>{p.month}</span>{time(p.createdAt)}</>, p.displayName,
+      const waiting = p.status === 'pending';
+      const no = waiting ? s.reject : s.takeDown;
+      return row(p.id, <><Badge size="sm" tone={waiting ? 'warning' : 'success'}>{waiting ? s.status.pending : s.onWall}</Badge><Badge size="sm">{s.channels[p.channel]}</Badge><span>{p.month}</span>{time(p.createdAt)}</>, p.displayName,
         <>{p.link && <p className="board__details"><a href={p.link} rel="noopener noreferrer nofollow" target="_blank">{p.link}</a></p>}{p.message && <p className="board__details">{p.message}</p>}{p.proofHint && <p className="board__details">{s.proof}: {p.proofHint}</p>}</>,
         <>
-          {btn(p.id, p.displayName, s.approve, () => void act(p.id, 'reviewSupporter', { supporterId: p.id, status: 'approved' }, `${p.displayName}: ${s.approve}`, drop))}
-          {btn(p.id, p.displayName, s.reject, () => void act(p.id, 'reviewSupporter', { supporterId: p.id, status: 'rejected' }, `${p.displayName}: ${s.reject}`, drop), 'danger')}
+          {waiting && btn(p.id, p.displayName, s.approve, () => void act(p.id, 'reviewSupporter', { supporterId: p.id, status: 'approved' }, `${p.displayName}: ${s.approve}`, () => setLists((l) => ({ ...l, supporters: l.supporters.map((x) => (x.id === p.id ? { ...x, status: 'approved', proofHint: undefined } : x)) }))))}
+          {btn(p.id, p.displayName, no, () => void act(p.id, 'reviewSupporter', { supporterId: p.id, status: 'rejected' }, `${p.displayName}: ${no}`, drop), 'danger')}
         </>);
     })}</ul> : none),
     leads: () => leads && (leads.length ? <ul className="board__list">{leads.map((l) => row(l.id,

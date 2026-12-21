@@ -14,8 +14,9 @@ const CEILING = { ...LIMIT };
 // Non-content pages with their own cap: the shared live-demo frame (S-08) holds every ArtUI gallery demo so the 669
 // component pages stay small, the static palette previews (S-11) carry the component CSS their composition needs, and a
 // template preview (S-15) is a whole site page in any of 15 style packs. All are noindex and load inside an <iframe> on a
-// content page. ⟦ASK: demo_frame_budget⟧
-const FRAME_CAP = { css: 60_000, js: 360_000 };
+// content page. Hisan (21 Dec, demo_frame_budget): no need to shrink these, smoothness matters more. The cap only catches
+// a runaway jump.
+const FRAME_CAP = { css: 60_000, js: 450_000 };
 const capOf = (page) => (/^\/frame\/|^\/templates\/[^/]+\/preview\.html$/.test(page) ? FRAME_CAP : null);
 const gz = new Map();
 const size = (buf) => gzipSync(buf, { level: 9 }).length;

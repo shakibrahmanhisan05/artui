@@ -5,7 +5,7 @@ import { Button, CommandPalette, Skeleton, type Command } from '@tarunno/artui';
 import { createSearch, type SearchAll, type SearchDoc, type SearchFn, type SearchKind } from 'registry/search-all';
 
 export interface SearchStrings {
-  title: string; placeholder: string; empty: string; draw: string; error: string; retry: string; loading: string;
+  title: string; placeholder: string; empty: string; draw: string; error: string; retry: string; close: string; loading: string;
   results: string; allIcons: string; groups: Record<SearchKind, string>;
 }
 interface Loaded { search: SearchFn; pages: SearchDoc[] }

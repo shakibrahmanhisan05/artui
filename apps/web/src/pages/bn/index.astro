@@ -9,6 +9,7 @@ import { support } from '../../config/support.ts';
 import { npmInstall, PKG } from 'registry/install';
 import { hasTemplate, iconCategories, icons, iconSvg, palettes } from '../../lib/registry.ts';
 import { t, type Key } from '../../i18n/index.ts';
+import { realCounts } from '../../lib/counts.ts';
 
 const tb = (k: Key, v: Record<string, string | number> = {}) => t(k, v, 'bn');
 // "Copy: pick an icon…" → a label and its sentence.
@@ -24,7 +25,7 @@ const bdPalettes = palettes().filter((p) => p.group === 'bangladesh');
 const templates = (['bd-cod-storefront', 'coaching-centre'] as const).filter(hasTemplate);
 const FOUR = ['bg', 'surface_raised', 'accent', 'primary'] as const;
 ---
-<BaseBn title={tb('seo.title.bn')} description={tb('seo.desc.bn')} pair={{ en: '/', bn: '/bn' }}>
+<BaseBn title={realCounts(tb('seo.title.bn'))} description={tb('seo.desc.bn')} pair={{ en: '/', bn: '/bn' }}>
   <div class="bn-page">
     <p class="bn-note" id="lowdata-note" hidden>
       <span>{tb('bn.lowdata.note').replace('Display', tb('shell.display.title'))}</span>
@@ -38,7 +39,7 @@ const FOUR = ['bg', 'surface_raised', 'accent', 'primary'] as const;
     <header class="bn-hero">
       <p class="bn-hero__eyebrow">{tb('bn.hero.eyebrow')}</p>
       <h1>{tb('bn.hero.h1')}</h1>
-      <p class="bn-hero__sub">{tb('bn.hero.sub')}</p>
+      <p class="bn-hero__sub">{realCounts(tb('bn.hero.sub'))}</p>
       <p class="bn-hero__cta">
         <a class="aui-btn" data-variant="solid" data-tone="brand" data-size="lg" href="/icons"><span class="aui-btn__content">{tb('bn.hero.cta1')}</span></a>
         <a class="aui-btn" data-variant="outline" data-tone="neutral" data-size="lg" href="/bn/guide"><span class="aui-btn__content">{tb('bn.hero.cta2')}</span></a>
