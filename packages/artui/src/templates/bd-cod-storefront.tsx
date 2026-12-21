@@ -11,13 +11,13 @@ import type { TemplateMeta } from './types';
 import { usage } from './usage';
 
 const taka = (n: number) => A.formatBDT(n, { digits: 'bn', maximumFractionDigits: 0 });
-const bn = (n: number) => A.toBanglaDigits(n);
+const bn = (n: number | string) => A.toBanglaDigits(n);
 
 const products = [
-  { id: 'gamchha', name: 'হাতে বোনা গামছা (২টি)', note: 'সুতি, নরম, দ্রুত শুকায়', price: 450, scene: 'abstract' as const },
-  { id: 'kantha', name: 'নকশি কাঁথার কুশন কভার', note: 'হাতের সেলাই, ১৬×১৬ ইঞ্চি', price: 690, compareAt: 850, scene: 'still-life' as const },
+  { id: 'gamchha', name: `হাতে বোনা গামছা (${bn(2)}টি)`, note: 'সুতি, নরম, দ্রুত শুকায়', price: 450, scene: 'abstract' as const },
+  { id: 'kantha', name: 'নকশি কাঁথার কুশন কভার', note: `হাতের সেলাই, ${bn(16)}×${bn(16)} ইঞ্চি`, price: 690, compareAt: 850, scene: 'still-life' as const },
   { id: 'jute', name: 'পাটের শপিং ব্যাগ', note: 'মজবুত হাতল, ভেতরে পকেট', price: 380, scene: 'nature' as const },
-  { id: 'clay', name: 'মাটির পানির জগ', note: 'হাতে গড়া, ১.৫ লিটার', price: 520, scene: 'food' as const },
+  { id: 'clay', name: 'মাটির পানির জগ', note: `হাতে গড়া, ${bn('1.5')} লিটার`, price: 520, scene: 'food' as const },
   { id: 'saree', name: 'সুতি তাঁতের শাড়ি', note: 'হালকা, প্রতিদিন পরার জন্য', price: 1850, scene: 'bd-river' as const },
   { id: 'mat', name: 'শীতলপাটি (ছোট)', note: 'বসার বা নামাজের জন্য', price: 980, scene: 'campus' as const },
 ];
@@ -58,7 +58,7 @@ export default function BdCodStorefront() {
           <A.FeatureGrid columns={4} features={[
             { icon: Banknote, title: 'ক্যাশ অন ডেলিভারি', description: 'পণ্য হাতে পেয়ে টাকা দিন।' },
             { icon: Phone, title: 'ফোনে নিশ্চিত', description: 'পাঠানোর আগে একবার কল করি।' },
-            { icon: RotateCcw, title: '৭ দিনে ফেরত', description: 'ত্রুটি থাকলে বদলে দেব।' },
+            { icon: RotateCcw, title: `${bn(7)} দিনে ফেরত`, description: 'ত্রুটি থাকলে বদলে দেব।' },
             { icon: ShieldCheck, title: 'নিরাপদ প্যাকিং', description: 'ভাঙার মতো জিনিস আলাদা করে মোড়ানো।' },
           ]} />
         </section>
@@ -108,8 +108,8 @@ export default function BdCodStorefront() {
           <div className="aui-container tpl-bd__narrow">
             <A.FAQSection title="সাধারণ প্রশ্ন" items={[
               { q: 'পণ্য দেখে টাকা দেওয়া যাবে?', a: 'হ্যাঁ। ডেলিভারি ম্যানের সামনে প্যাকেট খুলে দেখে তারপর টাকা দিন।' },
-              { q: 'ঢাকার বাইরে কত দিন লাগে?', a: 'সাধারণত ৩–৫ দিন। দূরের উপজেলায় এক-দুই দিন বেশি লাগতে পারে।' },
-              { q: 'পণ্য পছন্দ না হলে?', a: 'ত্রুটি থাকলে ৭ দিনের মধ্যে জানান, আমরা বদলে দেব বা টাকা ফেরত দেব।' },
+              { q: 'ঢাকার বাইরে কত দিন লাগে?', a: `সাধারণত ${bn(3)}–${bn(5)} দিন। দূরের উপজেলায় এক-দুই দিন বেশি লাগতে পারে।` },
+              { q: 'পণ্য পছন্দ না হলে?', a: `ত্রুটি থাকলে ${bn(7)} দিনের মধ্যে জানান, আমরা বদলে দেব বা টাকা ফেরত দেব।` },
               { q: 'ফোনে অর্ডার করা যায়?', a: 'যায়। নিচের নম্বরে কল বা মেসেজ করুন, আমরা অর্ডার লিখে নেব।' },
             ]} />
           </div>
@@ -117,9 +117,9 @@ export default function BdCodStorefront() {
       </main>
       <div data-section="footer">
         <A.CommerceFooter brand={<span className="tpl-bd__brand"><Store size={20} aria-hidden="true" /> নকশি ঘর</span>} tagline="দেশি হাতের কাজ, সারা দেশে ক্যাশ অন ডেলিভারি।"
-          trust={<><span><Banknote size={16} aria-hidden="true" /> ক্যাশ অন ডেলিভারি</span><span><Truck size={16} aria-hidden="true" /> ৬৪ জেলায় ডেলিভারি</span><span><MessageCircle size={16} aria-hidden="true" /> ফোন: ০১XXXXXXXXX (ডেমো)</span></>}
+          trust={<><span><Banknote size={16} aria-hidden="true" /> ক্যাশ অন ডেলিভারি</span><span><Truck size={16} aria-hidden="true" /> {bn(64)} জেলায় ডেলিভারি</span><span><MessageCircle size={16} aria-hidden="true" /> ফোন: {bn('01')}XXXXXXXXX (ডেমো)</span></>}
           groups={[{ title: 'সাহায্য', links: [{ label: 'ডেলিভারি', href: '#delivery' }, { label: 'ফেরত ও বদল', href: '#faq' }, { label: 'অর্ডার ট্র্যাক', href: '#' }] }, { title: 'দোকান', links: [{ label: 'আমাদের কারিগর', href: '#' }, { label: 'পাইকারি অর্ডার', href: '#' }] }]}
-          legal={<A.LegalBar owner="নকশি ঘর (ডেমো দোকান)" links={[{ label: 'গোপনীয়তা', href: '#' }, { label: 'শর্তাবলি', href: '#' }]} />} />
+          legal={<A.LegalBar owner="নকশি ঘর (ডেমো দোকান)" label="আইনি তথ্য" formatNumber={bn} links={[{ label: 'গোপনীয়তা', href: '#' }, { label: 'শর্তাবলি', href: '#' }]} />} />
       </div>
       <style>{`
 .tpl-bd__brand{display:inline-flex;align-items:center;gap:var(--aui-s-2);font-weight:700;color:inherit;text-decoration:none}

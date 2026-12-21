@@ -411,8 +411,9 @@ export const NewsletterBlock = FooterNewsletter;
 export function SocialLinks({ links, label = 'Social', iconOnly }: { links: { label: string; href: string; icon?: IconSource }[]; label?: string; iconOnly?: boolean }) {
   return <ul className="aui-social" aria-label={label}>{links.map((l) => <li key={l.label}><a href={l.href} target="_blank" rel="noreferrer me" aria-label={iconOnly ? `${l.label} (opens in a new tab)` : undefined}>{renderIcon(l.icon, { size: 18 })}{!iconOnly && <span>{l.label}</span>}</a></li>)}</ul>;
 }
-export function LegalBar({ owner, year = new Date().getFullYear(), links = [], end }: { owner: string; year?: number; links?: { label: string; href: string }[]; end?: ReactNode }) {
-  return <div className="aui-legalbar"><p>© {year} {owner}</p>{links.length > 0 && <ul aria-label="Legal">{links.map((l) => <li key={l.label}><a href={l.href}>{l.label}</a></li>)}</ul>}{end && <div className="aui-legalbar__end">{end}</div>}</div>;
+/** `label` names the links list for screen readers and `formatNumber` prints the year (e.g. Bangla digits on a Bangla page). */
+export function LegalBar({ owner, year = new Date().getFullYear(), links = [], end, label = 'Legal', formatNumber = String }: { owner: string; year?: number; links?: { label: string; href: string }[]; end?: ReactNode; label?: string; formatNumber?: (n: number) => string }) {
+  return <div className="aui-legalbar"><p>© {formatNumber(year)} {owner}</p>{links.length > 0 && <ul aria-label={label}>{links.map((l) => <li key={l.label}><a href={l.href}>{l.label}</a></li>)}</ul>}{end && <div className="aui-legalbar__end">{end}</div>}</div>;
 }
 export interface SiteFooterProps { variant?: 'standard' | 'minimal' | 'mega' | 'commerce' | 'app'; brand?: ReactNode; tagline?: ReactNode; groups?: FooterGroup[]; newsletter?: ReactNode; social?: ReactNode; legal?: ReactNode; extra?: ReactNode; status?: ReactNode; trust?: ReactNode; className?: string; motif?: boolean }
 /** Footer system. Variants are distinct structures: minimal (one row), standard, mega, commerce, app. */
