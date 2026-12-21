@@ -169,7 +169,7 @@ if (blocked.length || unselected.length) {
   for (const p of unselected) P(`- **${LABEL[p]}** was not selected in this run (ARTICON_E2E_SKIP).`);
   if (blocked.includes('webkit')) {
     P();
-    P('WebKit on the Windows 11 build machine of 20 Dec 2026: Smart App Control (enforcement mode) blocks Playwright\'s unsigned WebKit build. The Code Integrity log (`Microsoft-Windows-CodeIntegrity/Operational`, events 3033 and 3077) lists `WebKit2.dll` among the blocked files. This is a host security policy and was not bypassed. WebKit runs on a Linux CI runner: see `qa/ci/articon-e2e.yml.example`; `pnpm --filter @tarunno/articon exec playwright test` needs no other change.');
+    P('WebKit on the Windows 11 build machine (December 2026): Smart App Control (enforcement mode) blocks Playwright\'s unsigned WebKit build. The Code Integrity log (`Microsoft-Windows-CodeIntegrity/Operational`, events 3033 and 3077) lists `WebKit2.dll` among the blocked files. This is a host security policy and was not bypassed. WebKit runs on a Linux CI runner: see `qa/ci/articon-e2e.yml.example`; `pnpm --filter @tarunno/articon exec playwright test` needs no other change.');
   }
 }
 
