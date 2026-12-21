@@ -1,0 +1,23 @@
+---
+// S-24 /requests. The list and the form are live (Convex); the page itself is static.
+import Base from '../layouts/Base.astro';
+import RequestsBoard from '../components/forms/RequestsBoard.tsx';
+import { formWords } from '../lib/form-words.ts';
+import { t } from '../i18n/index.ts';
+
+const strings = {
+  new: t('req.new'), tabs: { top: t('req.tab.top'), new: t('req.tab.new'), done: t('req.tab.done') }, tabsLabel: t('req.tabs'),
+  types: { icon: t('req.f.type.icon'), component: t('req.f.type.component'), template: t('req.f.type.template') },
+  labels: { type: t('req.f.type'), title: t('req.f.title'), details: t('req.f.details') },
+  submit: t('req.submit'), success: t('req.success'), vote: t('req.vote'), voted: t('req.voted'), votes: t('req.votes'), planned: t('req.status.planned'),
+  done: t('req.status.done'), empty: t('req.empty'), duplicate: t('req.duplicate'), exists: t('req.exists'), unavailable: t('common.live.unavailable'),
+  offline: t('common.offline.banner'), retry: t('common.retry'), loading: t('common.loading'), more: t('list.more'), close: t('forms.close'), words: formWords(),
+};
+---
+<Base title={t('seo.title.page', { title: t('req.h1') })} description={t('req.intro')}>
+  <div class="site-container page">
+    <header class="page-head"><h1>{t('req.h1')}</h1><p class="page-lede">{t('req.intro')}</p></header>
+    {/* client:load: the list is the page, and ?type=&q= opens the form at once. */}
+    <RequestsBoard client:load strings={strings} />
+  </div>
+</Base>

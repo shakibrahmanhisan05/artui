@@ -184,4 +184,14 @@ export const pending = {
   'support.crypto.copy.address': 'Copy address',
   'support.crypto.copy.memo': 'Copy memo / tag',
   'support.other.contribute': 'Contribute an icon or a fix', // S-20 "Other ways to help": contribute
+  // Phase 11 (S-23, S-24, S-25): text the layout lines name with no copy-table key ⟦ASK: copy_keys_missing⟧.
+  'forms.choose': 'Choose…', // placeholder of an optional Select
+  'forms.close': 'Close', // after a request or a supporter name is sent
+  'list.more': 'Show more', // next page of requests or supporters
+  'hire.svc.title': 'What we do', // heading over the three service cards
+  'hire.proof.title': 'Our work',
+  'hire.proof.templates': 'See the templates',
+  'hire.faq.title': 'Questions', // heading over the FAQ
+  'req.tabs': 'Sort requests', // a11y label of Top · New · Done
+  'req.exists': 'We already have something similar: {title}. Take a look?', // S-24 hint when the match is a shipped icon or component
 } as const;
