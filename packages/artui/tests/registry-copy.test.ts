@@ -21,7 +21,7 @@ describe('dist/registry/r', () => {
 
   it('has an item for every component, preset and alias, named by its kebab-case slug', () => {
     const wanted = manifest.items.filter((i) => ['component', 'preset', 'alias'].includes(i.kind));
-    expect(wanted.length).toBe(658 + 274);
+    expect(wanted.length).toBe(665 + 274);
     expect(wanted.filter((i) => !items.has(slugOf(i.name))).map((i) => i.name)).toEqual([]);
     expect(items.get('date-picker').meta.registryName).toBe('DatePicker');
     expect(items.get('faq-accordion').title).toBe('FAQAccordion');
@@ -32,7 +32,7 @@ describe('dist/registry/r', () => {
   it('writes the shared items: core, one module per components file, one stylesheet per family', () => {
     const modules = fs.readdirSync(path.join(root, 'src/components')).map((f) => `artui-${f.replace(/\.tsx?$/, '')}`);
     for (const m of modules) expect(items.has(m), m).toBe(true);
-    for (const f of ['base', 'controls', 'pickers', 'nav', 'surfaces', 'feedback', 'overlays', 'data', 'charts', 'content', 'media', 'domain', 'more']) expect(items.has(`artui-styles-${f}`), f).toBe(true);
+    for (const f of ['base', 'controls', 'pickers', 'nav', 'surfaces', 'feedback', 'overlays', 'data', 'charts', 'content', 'media', 'domain', 'more', 'marketing']) expect(items.has(`artui-styles-${f}`), f).toBe(true);
     const core = items.get('artui-core');
     expect(core.type).toBe('registry:lib');
     expect(core.files.map((f: any) => f.target)).toEqual(expect.arrayContaining(['components/artui/react/theme-root.tsx', 'components/artui/react/hooks.ts', 'components/artui/core/theme/palettes.ts', 'components/artui/core/sound/bus.ts']));

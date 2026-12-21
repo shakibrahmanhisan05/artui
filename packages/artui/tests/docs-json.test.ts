@@ -24,7 +24,7 @@ describe('dist/docs', () => {
     expect(missing).toEqual([]);
     const files = fs.readdirSync(docsDir).filter((f) => f.endsWith('.json'));
     expect(files.length).toBeGreaterThanOrEqual(catalogue.length + 2); // + aliases.json + index.json
-    expect(catalogue.length).toBe(658); // 652 + the six Bangladesh components of Phase 6 (Phase 9 adds seven more)
+    expect(catalogue.length).toBe(665); // 652 + the six Bangladesh components of Phase 6 + the seven v1.1 additions of Phase 9 (ScenePlaceholder + six motion components)
   });
 
   it('aliases.json maps every alias in the manifest to a target that has docs', () => {
@@ -45,7 +45,7 @@ describe('dist/docs', () => {
   it('index.json counts match the manifest and list every item', () => {
     const idx = read('index.json');
     expect(idx.package).toBe('@tarunno/artui');
-    expect(idx.counts).toMatchObject({ components: 511, presets: 147, aliases: 274, docs: 658 });
+    expect(idx.counts).toMatchObject({ components: 518, presets: 147, aliases: 274, docs: 665 });
     expect(idx.items.map((i: { name: string }) => i.name)).toEqual(catalogue.map((i) => i.name));
     for (const i of idx.items) expect(fs.existsSync(path.join(docsDir, i.file)), i.file).toBe(true);
     expect(idx.implementations.length).toBe(idx.counts.implementations);

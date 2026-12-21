@@ -1,6 +1,7 @@
 'use client';
 import { forwardRef, useEffect, useRef, useState, type CSSProperties, type ElementType, type HTMLAttributes, type ReactNode } from 'react';
 import { cx, useControllable, useEvent } from '../react/hooks';
+import { motionLevel, watchMotion } from '../core/motion/runtime';
 
 type Space = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13;
 const sp = (n?: Space | string) => (n === undefined ? undefined : typeof n === 'number' ? (n === 0 ? '0px' : `var(--aui-s-${n})`) : n);
@@ -93,9 +94,15 @@ export function ResponsiveSpacer({ size = 8, small = 6 }: { size?: Space; small?
   return <div aria-hidden="true" className="aui-spacer" style={vars({ '--h': sp(size), '--h-sm': sp(small) })} />;
 }
 
-/** Reading progress for the page (or a scroll container via `target`). Decorative: progress is not announced. */
+/**
+ * Reading progress for the page (or a scroll container via `target`). Decorative: progress is not announced.
+ * Scroll-linked motion, so it only runs with full motion: under OS reduced motion or `data-aui-motion="reduced|none"`
+ * (also when that changes mid-session) the scroll listener stops and the bar is hidden (its 3 px box stays, no shift).
+ */
 export function ScrollProgress({ target, position = 'fixed', label = 'Reading progress' }: { target?: React.RefObject<HTMLElement | null>; position?: 'fixed' | 'contained'; label?: string }) {
+  const host = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLSpanElement>(null);
+  const [off, setOff] = useState(false);
   useEffect(() => {
     const el = target?.current ?? null;
     const src: HTMLElement | Window = el ?? window;
@@ -103,11 +110,18 @@ export function ScrollProgress({ target, position = 'fixed', label = 'Reading pr
       const s = el ? el.scrollTop / Math.max(1, el.scrollHeight - el.clientHeight) : window.scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight);
       bar.current?.style.setProperty('--p', String(Math.min(1, Math.max(0, s))));
     };
-    upd();
-    src.addEventListener('scroll', upd, { passive: true });
-    return () => src.removeEventListener('scroll', upd);
+    let listening = false;
+    const sync = () => {
+      const full = motionLevel(host.current) === 'full';
+      setOff(!full);
+      if (full && !listening) { upd(); src.addEventListener('scroll', upd, { passive: true }); listening = true; }
+      else if (!full && listening) { src.removeEventListener('scroll', upd); listening = false; }
+    };
+    sync();
+    const stop = watchMotion(sync);
+    return () => { stop(); if (listening) src.removeEventListener('scroll', upd); };
   }, [target]);
-  return <div className="aui-scrollprogress" data-position={position} aria-hidden="true" title={label}><span ref={bar} /></div>;
+  return <div ref={host} className="aui-scrollprogress" data-position={position} data-off={off ? '' : undefined} aria-hidden="true" title={label}><span ref={bar} /></div>;
 }
 
 export function BackToTop({ threshold = 600, target, label = 'Back to top', children }: { threshold?: number; target?: React.RefObject<HTMLElement | null>; label?: string; children?: ReactNode }) {

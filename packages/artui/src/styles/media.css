@@ -76,4 +76,27 @@
   .aui-waveform { display: flex; align-items: center; gap: 2px; }
   .aui-waveform span { flex: 1; min-width: 2px; border-radius: 2px; background: var(--aui-c-border-strong); transition: background-color var(--aui-d-micro) var(--aui-ease); }
   .aui-waveform span[data-played] { background: var(--aui-c-brand-mark); }
+
+  /* ScenePlaceholder: every fill is a theme mix, so scenes recolour with the palette and hold up in dark mode. */
+  .aui-scene { display: block; width: 100%; height: auto; max-width: 100%;
+    --sc-base: var(--aui-c-surface-sunken); --sc-ink-src: var(--aui-c-text);
+    --sc-sky: color-mix(in oklab, var(--sc-base), var(--aui-c-brand) 9%);
+    --sc-paper: var(--aui-c-surface);
+    --sc-t1: color-mix(in oklab, var(--sc-base), var(--sc-ink-src) 9%);
+    --sc-t2: color-mix(in oklab, var(--sc-base), var(--sc-ink-src) 22%);
+    --sc-t3: color-mix(in oklab, var(--sc-base), var(--sc-ink-src) 42%);
+    --sc-ink: color-mix(in oklab, var(--sc-base), var(--sc-ink-src) 74%);
+    --sc-brand-soft: color-mix(in oklab, var(--aui-c-surface), var(--aui-c-brand) 34%);
+    --sc-accent-soft: color-mix(in oklab, var(--aui-c-surface), var(--aui-c-accent) 38%);
+    --sc-a2-soft: color-mix(in oklab, var(--aui-c-surface), var(--aui-c-accent2) 34%); }
+  .aui-scene__sky { fill: var(--sc-sky); } .aui-scene__paper { fill: var(--sc-paper); }
+  .aui-scene__t1 { fill: var(--sc-t1); } .aui-scene__t2 { fill: var(--sc-t2); } .aui-scene__t3 { fill: var(--sc-t3); } .aui-scene__ink { fill: var(--sc-ink); }
+  .aui-scene__brand { fill: var(--aui-c-brand); } .aui-scene__brand-soft { fill: var(--sc-brand-soft); }
+  .aui-scene__accent { fill: var(--aui-c-accent); } .aui-scene__accent-soft { fill: var(--sc-accent-soft); }
+  .aui-scene__a2 { fill: var(--aui-c-accent2); } .aui-scene__a2-soft { fill: var(--sc-a2-soft); }
+  .aui-scene__s-paper { stroke: var(--sc-paper); } .aui-scene__s-t2 { stroke: var(--sc-t2); } .aui-scene__s-t3 { stroke: var(--sc-t3); } .aui-scene__s-ink { stroke: var(--sc-ink); }
+  .aui-scene__s-brand { stroke: var(--aui-c-brand); } .aui-scene__s-brand-soft { stroke: var(--sc-brand-soft); } .aui-scene__s-accent { stroke: var(--aui-c-accent); } .aui-scene__s-a2 { stroke: var(--aui-c-accent2); }
+  /* Inside a sized media box (card media, carousel slide…) the scene fills the box and crops (`fit="cover"`) instead of keeping its own ratio. */
+  .aui-card__media > .aui-scene { height: 100%; }
+  @media (forced-colors: active) { .aui-scene { forced-color-adjust: none; } }
 }

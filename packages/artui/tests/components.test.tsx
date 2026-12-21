@@ -145,8 +145,15 @@ describe('Navigation', () => {
   it('Pagination marks the current page and disables edges', () => {
     wrap(<A.Pagination count={10} page={1} />);
     expect(screen.getByRole('button', { name: 'Page 1' })).toHaveAttribute('aria-current', 'page');
-    expect(screen.getByLabelText('Previous page')).toHaveAttribute('aria-disabled', 'true');
+    expect(screen.getByRole('button', { name: 'Previous page' })).toBeDisabled();
     expect(A.pageRange(5, 10)).toEqual([1, 'gap', 4, 5, 6, 'gap', 10]);
+  });
+  it('Pagination with links keeps a disabled edge a link, with its label', () => {
+    wrap(<A.Pagination count={3} page={3} hrefFor={(p) => `?p=${p}`} />);
+    const next = screen.getByRole('link', { name: 'Next page' });
+    expect(next).toHaveAttribute('aria-disabled', 'true');
+    expect(next).not.toHaveAttribute('href');
+    expect(screen.getByRole('link', { name: 'Previous page' })).toHaveAttribute('href', '?p=2');
   });
   it('NavList dropdown is a disclosure: aria-expanded, Escape returns focus', async () => {
     const user = u();
@@ -172,6 +179,16 @@ describe('Navigation', () => {
     wrap(<A.SiteHeader brand="Co" items={[{ label: 'Docs', href: '#' }]} />);
     expect(screen.getAllByRole('navigation', { name: 'Main' }).length).toBeGreaterThan(0);
     expect(screen.getByRole('button', { name: 'Menu' })).toHaveAttribute('aria-haspopup', 'dialog');
+  });
+  it('SiteHeader: the menu for links that do not fit takes translated words', () => {
+    const RO = globalThis.ResizeObserver;
+    const width = vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(100);
+    globalThis.ResizeObserver = class { constructor(private cb: ResizeObserverCallback) {} observe() { this.cb([{ contentRect: { width: 200 } } as ResizeObserverEntry], this as never); } unobserve() {} disconnect() {} } as never;
+    try {
+      wrap(<A.SiteHeader brand="Co" label="মূল মেনু" moreLabels={{ more: 'আরও', menu: 'আরও লিংক' }} items={['আইকন', 'প্যালেট', 'টেমপ্লেট', 'ডকস'].map((label) => ({ label, href: `#${label}` }))} />);
+      expect(screen.getByRole('button', { name: 'আরও' })).toBeInTheDocument();
+      expect(screen.queryByText('More')).toBeNull();
+    } finally { globalThis.ResizeObserver = RO; width.mockRestore(); }
   });
   it('BottomNavigationBar and Sidebar expose aria-current on the active destination', () => {
     wrap(<><A.BottomNavigationBar position="static" items={[{ label: 'Home', href: '#', current: true }, { label: 'Me', href: '#' }]} /><A.Sidebar sections={[{ items: [{ label: 'Inbox', href: '#', current: true, badge: 3 }] }]} /></>);
@@ -215,6 +232,25 @@ describe('Overlays', () => {
     expect(screen.getAllByRole('option')).toHaveLength(1);
     await user.keyboard('{Enter}'); await act(async () => { await new Promise((r) => setTimeout(r, 5)); });
     expect(run).toHaveBeenCalled();
+  });
+  it('CommandPalette with filter={false} shows the caller\'s results in the caller\'s order, with translated labels', async () => {
+    const seen: string[] = []; const user = u();
+    function Search() {
+      const [q, setQ] = useState('zz');
+      seen.push(q);
+      return <A.CommandPalette open hotkey={false} filter={false} query={q} onQueryChange={setQ} labels={{ list: 'ফলাফল', results: (n) => `${n}টি` }} empty={<button>Retry</button>}
+        commands={q === 'none' ? [] : [{ id: 'z', label: 'Zeta', onRun() {} }, { id: 'a', label: 'Alpha', onRun() {} }]} />;
+    }
+    wrap(<Search />);
+    const input = screen.getByRole('combobox');
+    expect(input).toHaveValue('zz'); // opening keeps a query the caller filled in
+    expect(screen.getAllByRole('option').map((o) => o.textContent)).toEqual(['Zeta', 'Alpha']);
+    expect(screen.getByRole('listbox', { name: 'ফলাফল' })).toBeTruthy();
+    expect(screen.getByText('2টি')).toBeTruthy();
+    await user.clear(input); await user.type(input, 'none');
+    expect(seen.at(-1)).toBe('none');
+    expect(screen.queryAllByRole('option')).toHaveLength(0);
+    expect(screen.getByRole('button', { name: 'Retry' })).toBeTruthy();
   });
   it('scoreCommand ranks prefix > word > substring > subsequence', () => {
     const c = (label: string) => ({ id: label, label, onRun() {} });

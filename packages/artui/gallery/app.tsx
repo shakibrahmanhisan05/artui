@@ -4,31 +4,21 @@ import { configure as aConfigure, subscribe as aSubscribe, getConfig as aGetConf
 import { Home, Sparkles, Settings, Folder, Search, ChartBar, Book, Volume2, VolumeX, Sun, Moon, Monitor } from '@tarunno/articon/react';
 import { PalettesPage, PaletteSelect } from './palettes-page';
 import { DEMOS } from './demos';
+import { DEMO_CODE } from './demo-code';
 import { MANIFEST, type ManifestItem } from './manifest';
-import { SaasDashboard } from '../examples/saas-dashboard';
-import { Storefront } from '../examples/storefront';
-import { Editorial } from '../examples/editorial';
-import { University } from '../examples/university';
-import { Healthcare } from '../examples/healthcare';
-import { Portfolio } from '../examples/portfolio';
-import { AIWorkspace } from '../examples/ai-workspace';
-import { MobileApp } from '../examples/mobile-app';
+import { TEMPLATE_MODULES } from './templates';
 
 type Item = ManifestItem;
 const ITEMS = MANIFEST.items;
 const store = { get: <T,>(k: string, d: T): T => { try { const v = localStorage.getItem('artui-gallery:' + k); return v ? JSON.parse(v) : d; } catch { return d; } }, set: (k: string, v: unknown) => { try { localStorage.setItem('artui-gallery:' + k, JSON.stringify(v)); } catch { /* storage unavailable */ } } };
 const DEFAULT_THEME: A.ThemeConfig = A.withPalette({ style: 'clean-minimal', sound: { policy: 'optional', volume: 0.5 }, typography: { script: 'auto' } }, 'cloud-dancer-persimmon');
 
-export const SHOWCASES: { id: string; title: string; recipe: string; render: () => ReactNode; description: string; height?: number; width?: number }[] = [
-  { id: 'saas', title: 'SaaS dashboard', recipe: 'saas-dashboard', render: () => <SaasDashboard />, description: 'App shell, KPIs, charts, selectable table with bulk actions, notifications and a command palette.', height: 980 },
-  { id: 'store', title: 'E-commerce storefront', recipe: 'ecommerce-storefront', render: () => <Storefront />, description: 'Promo bar, store header, product page with variants, faceted results, cart drawer and checkout bar.' },
-  { id: 'editorial', title: 'Editorial magazine', recipe: 'editorial-publication', render: () => <Editorial />, description: 'Centred masthead, lead story grid, long-form article with outline, pull quote, footnotes and newsletter.' },
-  { id: 'university', title: 'University portal', recipe: 'university-portal', render: () => <University />, description: 'Utility bar, mega navigation, course finder with tabs and empty state, events agenda and admissions FAQ.' },
-  { id: 'health', title: 'Healthcare booking', recipe: 'healthcare-booking', render: () => <Healthcare />, description: 'Calm, silent, high-legibility booking flow: clinician, calendar and slots, details, review and confirmation.' },
-  { id: 'portfolio', title: 'Creative portfolio', recipe: 'creative-portfolio', render: () => <Portfolio />, description: 'Floating nav, typographic hero, project carousel, masonry work, process steps, testimonials and contact form.' },
-  { id: 'ai', title: 'AI workspace & dev console', recipe: 'ai-workspace', render: () => <AIWorkspace />, description: 'Chat shell with streaming, tool calls, citations and approvals; console with deployments, logs, flags and traces.', height: 900 },
-  { id: 'mobile', title: 'Mobile app layout', recipe: 'events-booking', render: () => <MobileApp />, description: 'Large-title header, search focus mode, segmented filter, list, FAB and bottom navigation.', height: 820, width: 430 },
-];
+/** The 14 templates (src/templates), each shown in its own recommended theme by default. */
+export const SHOWCASES: { id: string; title: string; theme: A.ThemeConfig; themeLabel: string; render: () => ReactNode; description: string; height?: number; width?: number }[] = TEMPLATE_MODULES.map(({ meta, default: Page }) => ({
+  id: meta.slug, title: meta.name, description: meta.description, render: () => <Page />,
+  theme: A.withPalette({ style: meta.stylePack, ...meta.theme }, meta.recommendedPalettes[0]!), themeLabel: `${meta.recommendedPalettes[0]} · ${meta.stylePack}`,
+  height: meta.layout === 'page' ? 920 : meta.layout === 'mobile' ? 820 : 900, width: meta.layout === 'mobile' ? 430 : undefined,
+}));
 
 // ── hash router ────────────────────────────────────────────────────────────
 function useRoute() {
@@ -125,7 +115,7 @@ function ComponentPage({ name, theme }: { name: string; theme: A.ThemeConfig }) 
         {PLAYGROUNDS[base] && <section className="g-section"><h2>State playground</h2><Playground name={base} /></section>}
         <A.Tabs value={tab} onValueChange={setTab} className="g-section">
           <A.Tabs.List label="Details"><A.Tabs.Trigger value="usage">Usage</A.Tabs.Trigger><A.Tabs.Trigger value="a11y">Accessibility</A.Tabs.Trigger><A.Tabs.Trigger value="motion">Motion & sound</A.Tabs.Trigger><A.Tabs.Trigger value="tokens">Tokens & theme</A.Tabs.Trigger></A.Tabs.List>
-          <A.Tabs.Panel value="usage"><A.Stack gap={4}><A.CodeBlock language="tsx" code={`import { ${item.name} } from '@tarunno/artui';\n\n${DEMOS[name]?.code ?? (item.kind === 'alias' && DEMOS[base]?.code ? DEMOS[base].code!.split(base).join(item.name) : `<${item.name} />`)}`} />{aliases.length > 0 && <p className="aui-muted">Related catalogue names: {aliases.map((a, i) => <span key={a.name}>{i ? ', ' : ''}<a href={`#/c/${a.name}`}>{a.name}</a></span>)}</p>}<p className="aui-muted">Source: <code>src/components/{item.file ?? '—'}</code></p></A.Stack></A.Tabs.Panel>
+          <A.Tabs.Panel value="usage"><A.Stack gap={4}><A.CodeBlock language="tsx" code={`import { ${item.name} } from '@tarunno/artui';\n\n${DEMO_CODE[name] ?? DEMOS[name]?.code ?? (item.kind === 'alias' && DEMOS[base]?.code ? DEMOS[base].code!.split(base).join(item.name) : `<${item.name} />`)}`} />{aliases.length > 0 && <p className="aui-muted">Related catalogue names: {aliases.map((a, i) => <span key={a.name}>{i ? ', ' : ''}<a href={`#/c/${a.name}`}>{a.name}</a></span>)}</p>}<p className="aui-muted">Source: <code>src/components/{item.file ?? '—'}</code></p></A.Stack></A.Tabs.Panel>
           <A.Tabs.Panel value="a11y"><A.KeyValueList items={[{ label: 'Pattern & semantics', value: fam.pattern }, { label: 'Keyboard', value: fam.keyboard }, { label: 'States', value: <A.Cluster gap={2}>{(fam.states ?? []).map((s: string) => <A.Tag key={s}>{s}</A.Tag>)}</A.Cluster> }, { label: 'Anatomy', value: (fam.anatomy ?? []).join(' · ') }]} /></A.Tabs.Panel>
           <A.Tabs.Panel value="motion"><A.KeyValueList items={[{ label: 'Motion concept', value: fam.motion }, { label: 'Reduced motion', value: fam.reduced }, { label: 'Sound', value: fam.sound }]} /></A.Tabs.Panel>
           <A.Tabs.Panel value="tokens"><TokensPanel theme={theme} /></A.Tabs.Panel>
@@ -275,13 +265,13 @@ function Showcases({ theme, id }: { theme: A.ThemeConfig; id?: string }) {
   const [own, setOwn] = useState(true);
   const [vp, setVp] = useState(cur.width ? String(cur.width) : 'full');
   useEffect(() => setVp(cur.width ? String(cur.width) : 'full'), [cur.id]); // eslint-disable-line
-  const t = own ? A.recipe(cur.recipe as any).theme : theme;
+  const t = own ? cur.theme : theme;
   return (
     <div className="g-page">
-      <header className="g-page__head"><h1 className="g-page__title">Showcases</h1><p className="aui-muted">Full pages composed only from ArtUI and Articon. Source in <code>examples/</code>.</p></header>
+      <header className="g-page__head"><h1 className="g-page__title">Showcases</h1><p className="aui-muted">Full pages composed only from ArtUI and Articon. All names, prices and images are demo content. Source in <code>src/templates/</code>.</p></header>
       <A.Tabs value={cur.id} onValueChange={(v) => go('/showcase/' + v)} variant="pill"><A.Tabs.List label="Showcase">{SHOWCASES.map((s) => <A.Tabs.Trigger key={s.id} value={s.id}>{s.title}</A.Tabs.Trigger>)}</A.Tabs.List></A.Tabs>
       <p className="aui-muted" style={{ marginBlock: 12 }}>{cur.description}</p>
-      <div className="g-toolbar"><A.SegmentedControl label="Viewport width" size="sm" options={VIEWPORTS} value={vp} onValueChange={setVp} /><A.Switch label={`Use the “${cur.recipe}” recipe`} size="sm" checked={own} onCheckedChange={setOwn} labelPosition="end" /></div>
+      <div className="g-toolbar"><A.SegmentedControl label="Viewport width" size="sm" options={VIEWPORTS} value={vp} onValueChange={setVp} /><A.Switch label={`Use the template theme (${cur.themeLabel})`} size="sm" checked={own} onCheckedChange={setOwn} labelPosition="end" /></div>
       <Frame key={cur.id + vp + own} theme={t} width={vp} height={cur.height ?? 920} label={`${cur.title} showcase`}>{cur.render()}</Frame>
     </div>
   );
@@ -295,7 +285,7 @@ function Overview({ theme, setTheme }: { theme: A.ThemeConfig; setTheme: (t: A.T
         <p className="g-intro__kicker">ArtUI 0.1, built with Articon</p>
         <h1 className="g-intro__title">Components that take their whole character from your theme.</h1>
         <p className="g-intro__lead">Pick one of sixty-eight curated palettes and one of fifteen style packs; every component — from a checkbox to a checkout — follows. Contrast is checked for every pair, motion respects the reader, and sound stays off until someone turns it on.</p>
-        <div className="g-intro__actions"><A.Button size="lg" href="#/lab">Open the theme lab</A.Button><a href="#/palettes">Browse the palettes</a><a href="#/showcase/saas">See the showcases</a></div>
+        <div className="g-intro__actions"><A.Button size="lg" href="#/lab">Open the theme lab</A.Button><a href="#/palettes">Browse the palettes</a><a href="#/showcase/saas-landing">See the templates</a></div>
       </section>
       <A.StatsStrip stats={[{ value: String(s.total), label: 'catalogue names, each with a live demo' }, { value: String(s.byKind.component), label: 'components with their own code' }, { value: String(A.PALETTES.length), label: 'curated palettes, light and dark' }, { value: String(A.STYLE_PACK_NAMES.length), label: 'style packs' }]} />
       <section className="g-palindex" aria-labelledby="pi-title">
@@ -331,7 +321,7 @@ export function App() {
   const [, page, arg] = route.split('/');
   const docNames = useMemo(() => Object.keys(DEMOS).sort(), []);
   const sections = [
-    { items: [{ label: 'Overview', icon: Home, href: '#/', current: !page }, { label: 'Theme lab', icon: Sparkles, href: '#/lab', current: page === 'lab' }, { label: 'Palettes', icon: Sparkles, href: '#/palettes', badge: A.PALETTES.length, current: page === 'palettes' }, { label: 'Showcases', icon: Book, href: '#/showcase/saas', current: page === 'showcase' }, { label: 'Coverage', icon: ChartBar, href: '#/coverage', current: page === 'coverage' }] },
+    { items: [{ label: 'Overview', icon: Home, href: '#/', current: !page }, { label: 'Theme lab', icon: Sparkles, href: '#/lab', current: page === 'lab' }, { label: 'Palettes', icon: Sparkles, href: '#/palettes', badge: A.PALETTES.length, current: page === 'palettes' }, { label: 'Templates', icon: Book, href: '#/showcase/saas-landing', current: page === 'showcase' }, { label: 'Coverage', icon: ChartBar, href: '#/coverage', current: page === 'coverage' }] },
     { label: 'Categories', items: cats.map(([c, n]) => ({ label: c.replace(/,.*$/, '').replace(/ and .*$/, ''), href: `#/cat/${encodeURIComponent(c)}`, badge: n, current: page === 'cat' && decodeURIComponent(arg ?? '') === c, icon: Folder })) },
   ];
   const cmds: A.Command[] = [...ITEMS.filter((i) => i.kind !== 'planned').map((i) => ({ id: 'c-' + i.name, label: i.name, group: 'Components', keywords: [i.category, i.of ?? ''], description: i.of ? `${i.kind} of ${i.of}` : i.category.split(',')[0], onRun: () => go('/c/' + i.name) })), ...SHOWCASES.map((s) => ({ id: 's-' + s.id, label: s.title, group: 'Showcases', onRun: () => go('/showcase/' + s.id) })), { id: 'lab', label: 'Theme lab', group: 'Pages', onRun: () => go('/lab') }, { id: 'palettes', label: 'Palettes', group: 'Pages', onRun: () => go('/palettes') }, ...A.PALETTES.map((p) => ({ id: 'p-' + p.slug, label: p.name, group: 'Palettes', keywords: [p.category, p.mode, p.bestFor], description: `${p.mode} · ${p.category}`, onRun: () => setTheme(A.withPalette(theme, p.slug)) }))];

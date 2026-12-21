@@ -30,6 +30,14 @@
       "types": "./dist/types/components/*.d.ts",
       "import": "./dist/esm/components/*.js"
     },
+    "./templates": {
+      "types": "./dist/types/templates/index.d.ts",
+      "import": "./dist/esm/templates/index.js"
+    },
+    "./templates/*": {
+      "types": "./dist/types/templates/*.d.ts",
+      "import": "./dist/esm/templates/*.js"
+    },
     "./styles.css": "./dist/artui.css",
     "./styles.min.css": "./dist/artui.min.css",
     "./styles/*": "./dist/styles/*",
@@ -59,12 +67,15 @@
     }
   },
   "scripts": {
-    "build": "node scripts/build.mjs && tsx scripts/docs-json.ts && tsx scripts/registry-copy.ts",
+    "build": "node scripts/build.mjs && tsx scripts/docs-json.ts && tsx scripts/registry-copy.ts && tsx scripts/templates.ts build",
     "build:lib": "node scripts/build.mjs lib",
     "build:gallery": "node scripts/build.mjs gallery",
     "registry": "tsx scripts/build-registry.ts",
     "docs:json": "tsx scripts/docs-json.ts",
     "registry:copy": "tsx scripts/registry-copy.ts",
+    "templates:sync": "tsx scripts/templates.ts sync",
+    "templates:build": "tsx scripts/templates.ts build",
+    "template:export": "tsx scripts/templates.ts export",
     "typecheck": "tsc --noEmit -p . && tsc --noEmit -p gallery && tsc --noEmit -p scripts",
     "test": "vitest run",
     "qa:smoke": "python3 qa/smoke.py",

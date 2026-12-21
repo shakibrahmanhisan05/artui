@@ -1,20 +1,20 @@
 {
  "summary": {
-  "total": 932,
+  "total": 939,
   "byKind": {
-   "component": 511,
+   "component": 518,
    "preset": 147,
    "alias": 274,
    "feature": 0,
    "planned": 0
   },
   "byStatus": {
-   "documented": 224,
+   "documented": 237,
    "tested": 0,
-   "implemented": 708,
+   "implemented": 702,
    "planned": 0
   },
-  "generated": "2026-12-20T05:14:18.217Z"
+  "generated": "2026-12-20T23:35:47.435Z"
  },
  "items": [
   {
@@ -622,11 +622,11 @@
    "name": "ScrollProgress",
    "category": "Page structure, layout, and responsive primitives",
    "kind": "component",
-   "status": "implemented",
+   "status": "documented",
    "file": "layout.tsx",
    "family": "layout",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "direct",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "ScrollProgress"
@@ -10735,7 +10735,7 @@
   {
    "name": "BDAddressFields",
    "category": "Form fields and input controls",
-   "subcategory": "Field composition",
+   "subcategory": "Bangladesh fields",
    "kind": "component",
    "status": "documented",
    "file": "bd.tsx",
@@ -21609,6 +21609,194 @@
    ]
   },
   {
+   "name": "ScrollReveal",
+   "category": "Content, editorial, and documentation components",
+   "subcategory": "Marketing motion (v1.1)",
+   "kind": "component",
+   "status": "documented",
+   "file": "marketing.tsx",
+   "family": "content",
+   "checks": {
+    "behaviour": "direct",
+    "ssr": "rendered + hydrated",
+    "axe": "not run",
+    "demo": "ScrollReveal"
+   },
+   "pattern": "Wrapper element; visible in the server render; after mount, only a block that starts below the fold is hidden, then revealed once by an IntersectionObserver that disconnects",
+   "keyboard": "Focus moving into a hidden block reveals it at once",
+   "motion": "One rise-and-fade on the spatial token with the enter easing; never reverses",
+   "reduced": "Static: never hidden, no observer",
+   "sound": "silent",
+   "anatomy": [
+    "wrapper"
+   ],
+   "states": [
+    "static",
+    "hidden",
+    "shown"
+   ]
+  },
+  {
+   "name": "NumberTicker",
+   "category": "Content, editorial, and documentation components",
+   "subcategory": "Marketing motion (v1.1)",
+   "kind": "component",
+   "status": "documented",
+   "file": "marketing.tsx",
+   "family": "content",
+   "checks": {
+    "behaviour": "direct",
+    "ssr": "rendered + hydrated",
+    "axe": "not run",
+    "demo": "NumberTicker"
+   },
+   "pattern": "The final value is in the server render and in a visually hidden span from the start; the moving digits are aria-hidden over a hidden ghost of the final value, so width never jumps",
+   "keyboard": "Not interactive",
+   "motion": "Counts once from `from` to `value` on first view (ease-out, default 1200 ms); unmount cancels the frame",
+   "reduced": "Static final value; no frames requested",
+   "sound": "silent",
+   "anatomy": [
+    "accessible value",
+    "ghost",
+    "moving value"
+   ],
+   "states": [
+    "rest",
+    "armed",
+    "counting",
+    "empty (no value: renders nothing)"
+   ]
+  },
+  {
+   "name": "TextReveal",
+   "category": "Content, editorial, and documentation components",
+   "subcategory": "Marketing motion (v1.1)",
+   "kind": "component",
+   "status": "documented",
+   "file": "marketing.tsx",
+   "family": "content",
+   "checks": {
+    "behaviour": "direct",
+    "ssr": "rendered + hydrated",
+    "axe": "not run",
+    "demo": "TextReveal"
+   },
+   "pattern": "Heading or paragraph whose rest state is one plain text node; while words move, the full text is in a visually hidden span and the word spans are aria-hidden; split on whitespace only",
+   "keyboard": "Not interactive",
+   "motion": "Words rise in once on view with a small stagger, then the element returns to plain text",
+   "reduced": "Plain text; no split",
+   "sound": "silent",
+   "anatomy": [
+    "element",
+    "accessible text",
+    "word spans"
+   ],
+   "states": [
+    "rest",
+    "waiting",
+    "playing"
+   ]
+  },
+  {
+   "name": "Marquee",
+   "category": "Content, editorial, and documentation components",
+   "subcategory": "Marketing motion (v1.1)",
+   "kind": "component",
+   "status": "documented",
+   "file": "marketing.tsx",
+   "family": "content",
+   "checks": {
+    "behaviour": "direct",
+    "ssr": "rendered + hydrated",
+    "axe": "not run",
+    "demo": "Marquee"
+   },
+   "pattern": "<section> labelled by `label`; a real list plus an aria-hidden, inert copy for the seamless loop; a visible Pause/Play toggle button (aria-pressed) satisfies WCAG 2.2.2",
+   "keyboard": "Tab reaches the items once and the Pause button; focus inside pauses the loop",
+   "motion": "Linear loop, 40 s per cycle by default; pauses on hover, focus, the toggle, and when scrolled off screen",
+   "reduced": "Static wrapping list, no copy, no toggle (CSS and JS both stop it)",
+   "sound": "silent",
+   "anatomy": [
+    "region",
+    "viewport",
+    "track",
+    "list",
+    "loop copy",
+    "toggle"
+   ],
+   "states": [
+    "moving",
+    "paused",
+    "static"
+   ]
+  },
+  {
+   "name": "SpotlightCard",
+   "category": "Content, editorial, and documentation components",
+   "subcategory": "Marketing motion (v1.1)",
+   "kind": "component",
+   "status": "documented",
+   "file": "marketing.tsx",
+   "family": "content",
+   "checks": {
+    "behaviour": "direct",
+    "ssr": "rendered + hydrated",
+    "axe": "not run",
+    "demo": "SpotlightCard"
+   },
+   "pattern": "Plain container (div/article/li); the tint is a ::before layer under the content and carries no meaning",
+   "keyboard": "Focus inside shows the tint at the centre",
+   "motion": "A soft brand tint follows a mouse or pen (one rAF per move); fades out on leave",
+   "reduced": "The tint shows on hover/focus but does not follow the pointer",
+   "sound": "silent",
+   "anatomy": [
+    "card",
+    "tint layer",
+    "content"
+   ],
+   "states": [
+    "rest",
+    "lit",
+    "focus-within",
+    "touch (never lit)"
+   ]
+  },
+  {
+   "name": "StickyStorySection",
+   "category": "Content, editorial, and documentation components",
+   "subcategory": "Marketing motion (v1.1)",
+   "kind": "component",
+   "status": "documented",
+   "file": "marketing.tsx",
+   "family": "content",
+   "checks": {
+    "behaviour": "direct",
+    "ssr": "rendered + hydrated",
+    "axe": "not run",
+    "demo": "StickyStorySection"
+   },
+   "pattern": "<section> labelled by its h2 (or `label`); an <ol> of steps (h3 + body + inline media) is the content and the fallback; on wide screens with full motion an aria-hidden, inert sticky stage repeats the media of the step in view",
+   "keyboard": "Normal reading order; nothing to operate",
+   "motion": "Crossfade between stage frames on the spatial token; a rail fills with scroll progress; the active step text darkens",
+   "reduced": "Static list (media inline beside each step); no observer, no rail",
+   "sound": "silent",
+   "anatomy": [
+    "section",
+    "title",
+    "step list",
+    "step",
+    "inline media",
+    "stage",
+    "rail",
+    "frame"
+   ],
+   "states": [
+    "static",
+    "sticky",
+    "active step"
+   ]
+  },
+  {
    "name": "Image",
    "category": "Media, gallery, and creative controls",
    "kind": "component",
@@ -22843,6 +23031,36 @@
     "error",
     "playing",
     "paused"
+   ]
+  },
+  {
+   "name": "ScenePlaceholder",
+   "category": "Media, gallery, and creative controls",
+   "subcategory": "Illustration (v1.1)",
+   "kind": "component",
+   "status": "documented",
+   "file": "scenes.tsx",
+   "family": "media",
+   "checks": {
+    "behaviour": "direct",
+    "ssr": "rendered + hydrated",
+    "axe": "not run",
+    "demo": "ScenePlaceholder"
+   },
+   "pattern": "Inline <svg>; decorative (aria-hidden) unless a label is given, then role=\"img\" with that name; every fill is a theme-token class, no literal colours",
+   "keyboard": "Not interactive",
+   "motion": "None: the art is static",
+   "reduced": "n/a",
+   "sound": "silent",
+   "anatomy": [
+    "backdrop",
+    "scene shapes"
+   ],
+   "states": [
+    "decorative",
+    "labelled",
+    "cover",
+    "contain"
    ]
   },
   {
@@ -29748,11 +29966,11 @@
    "category": "Industry-specific component packs",
    "subcategory": "Education and learning",
    "kind": "component",
-   "status": "implemented",
+   "status": "documented",
    "file": "apps.tsx",
    "family": "industry",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "direct",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "LessonList"
@@ -29827,12 +30045,12 @@
    "category": "Industry-specific component packs",
    "subcategory": "Education and learning",
    "kind": "alias",
-   "status": "implemented",
+   "status": "documented",
    "of": "QuizQuestion",
    "file": "apps.tsx",
    "family": "industry",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "via QuizQuestion",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "QuizQuestion"
@@ -29854,11 +30072,11 @@
    "category": "Industry-specific component packs",
    "subcategory": "Education and learning",
    "kind": "component",
-   "status": "implemented",
+   "status": "documented",
    "file": "apps.tsx",
    "family": "industry",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "direct",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "QuizQuestion"
@@ -30056,11 +30274,11 @@
    "category": "Industry-specific component packs",
    "subcategory": "Education and learning",
    "kind": "component",
-   "status": "implemented",
+   "status": "documented",
    "file": "documents.tsx",
    "family": "industry",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "direct",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "CertificatePreview"
@@ -30082,11 +30300,11 @@
    "category": "Industry-specific component packs",
    "subcategory": "Education and learning",
    "kind": "component",
-   "status": "implemented",
+   "status": "documented",
    "file": "more-domain.tsx",
    "family": "industry",
    "checks": {
-    "behaviour": "none",
+    "behaviour": "direct",
     "ssr": "rendered + hydrated",
     "axe": "clean",
     "demo": "LearningPath"

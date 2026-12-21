@@ -37,12 +37,15 @@ export function NavGroup({ label, children, className }: { label?: ReactNode; ch
 }
 export const NavSection = NavGroup;
 
+/** Words of the overflow menu ("More", the menu's accessible name, "Current page"), for other languages. */
+export interface NavMoreLabels { more?: string; menu?: string; current?: string }
+
 /**
  * Horizontal primary navigation. Items with `children` become disclosure dropdowns (APG disclosure
  * navigation, not role=menu); items with `mega` open a MegaMenu. Priority+ overflow moves items that don't
  * fit into "More". The indicator rests on the current item, follows hover/focus, and returns on leave.
  */
-export function NavList({ items, label = 'Main', overflow = true, className, size = 'md', onNavigate }: { items: NavItem[]; label?: string; overflow?: boolean; className?: string; size?: 'sm' | 'md'; onNavigate?: () => void }) {
+export function NavList({ items, label = 'Main', overflow = true, className, size = 'md', onNavigate, moreLabels }: { items: NavItem[]; label?: string; overflow?: boolean; className?: string; size?: 'sm' | 'md'; onNavigate?: () => void; moreLabels?: NavMoreLabels }) {
   const ul = useRef<HTMLUListElement>(null);
   const wrap = useRef<HTMLElement>(null);
   const [openIdx, setOpenIdx] = useState<number | null>(null);
@@ -84,10 +87,10 @@ export function NavList({ items, label = 'Main', overflow = true, className, siz
         ))}
         {hidden.length > 0 && (
           <li data-more="">
-            <DropdownMenu label={`More ${label.toLowerCase()} links`} placement="bottom-end" items={hidden.flatMap(({ it }) => it.children || it.mega
+            <DropdownMenu label={moreLabels?.menu ?? moreLabels?.more ?? `More ${label.toLowerCase()} links`} placement="bottom-end" items={hidden.flatMap(({ it }) => it.children || it.mega
               ? [{ type: 'label', label: it.label } as MenuItem, ...((it.children ?? it.mega!.columns.flatMap((c) => c.items)).map((c) => ({ label: c.label, href: c.href, icon: c.icon })) as MenuItem[]), { type: 'separator' } as MenuItem]
-              : [{ label: it.label, href: it.href, icon: it.icon, description: it.current ? 'Current page' : undefined } as MenuItem])}
-              trigger={<button type="button" className="aui-navlink aui-navlink--more" data-current={hidden.some(({ it }) => isCurrent(it)) || undefined}><span className="aui-navlink__label">More</span><G.ChevronDown size={14} /></button>} />
+              : [{ label: it.label, href: it.href, icon: it.icon, description: it.current ? moreLabels?.current ?? 'Current page' : undefined } as MenuItem])}
+              trigger={<button type="button" className="aui-navlink aui-navlink--more" data-current={hidden.some(({ it }) => isCurrent(it)) || undefined}><span className="aui-navlink__label">{moreLabels?.more ?? 'More'}</span><G.ChevronDown size={14} /></button>} />
           </li>
         )}
       </ul>
@@ -229,7 +232,9 @@ export function Pagination({ page, defaultPage = 1, count, onPageChange, hrefFor
     const disabled = to < 1 || to > count;
     const cur = to === p && !rel;
     const props = { className: 'aui-page', 'aria-current': cur ? ('page' as const) : undefined, 'aria-label': aria, 'data-rel': rel };
-    if (disabled) return <span {...props} aria-disabled="true" data-disabled="">{children}</span>;
+    // A disabled edge keeps its role, so its label stays allowed (a bare <span aria-label> is prohibited ARIA).
+    if (disabled) return hrefFor ? <a {...props} role="link" aria-disabled="true" data-disabled="">{children}</a>
+      : <button type="button" {...props} disabled data-disabled="">{children}</button>;
     return hrefFor ? <a href={hrefFor(to)} {...props} onClick={(e) => { cue('navigate', e); setP(to); }}>{children}</a>
       : <button type="button" {...props} onClick={(e) => { if (!cur) { cue('navigate', e); setP(to); } }}>{children}</button>;
   };

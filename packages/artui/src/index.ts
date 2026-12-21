@@ -36,6 +36,8 @@ export * from './components/more-overlays';
 export * from './components/more-data';
 export * from './components/documents';
 export * from './components/more-domain';
+export * from './components/scenes';
+export * from './components/marketing';
 export * from './core/format';
 export { BD_PHONE_PATTERN, BD_STRINGS, normalizeBDPhone, isValidBDPhone, formatBDPhone, type BDLocale, type BDStrings } from './core/bd';
 export * from './components/bd';
