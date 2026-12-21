@@ -1,6 +1,6 @@
 // SaaS dashboard: app shell, KPIs, charts, table with bulk actions, activity, goals, notifications, command palette.
 // "Ledger", the "Northwind" workspace, its accounts and every figure are made-up demo content.
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import * as A from '../index';
 import { Home, ChartBar, Inbox, User, Settings, Folder, Bell, Download } from '@tarunno/articon/react';
 import { DemoNotice } from './kit';
@@ -11,10 +11,10 @@ const weeks = Array.from({ length: 12 }, (_, i) => `W${i + 1}`);
 const accounts = [
   { id: 'a1', name: 'Harbor Clinic', plan: 'Campus', seats: 84, mrr: 2520, health: 'active' as const, owner: 'Liu Wen' },
   { id: 'a2', name: 'Northfield College', plan: 'Campus', seats: 410, mrr: 9840, health: 'active' as const, owner: 'Priya Nair' },
-  { id: 'a3', name: 'Pebble Studio', plan: 'Studio', seats: 12, mrr: 288, health: 'warning' as const, owner: 'Sofia Reyes' },
+  { id: 'a3', name: 'Brackenhill Studio', plan: 'Studio', seats: 12, mrr: 288, health: 'warning' as const, owner: 'Sofia Reyes' },
   { id: 'a4', name: 'Okafor & Sons', plan: 'Studio', seats: 9, mrr: 216, health: 'error' as const, owner: 'Liu Wen' },
-  { id: 'a5', name: 'Lumen Labs', plan: 'Starter', seats: 3, mrr: 0, health: 'pending' as const, owner: 'Jonas Berg' },
-  { id: 'a6', name: 'Coastline Hotels', plan: 'Studio', seats: 46, mrr: 1104, health: 'active' as const, owner: 'Priya Nair' },
+  { id: 'a5', name: 'Quillfern Labs', plan: 'Starter', seats: 3, mrr: 0, health: 'pending' as const, owner: 'Jonas Berg' },
+  { id: 'a6', name: 'Saltmere Hotels', plan: 'Studio', seats: 46, mrr: 1104, health: 'active' as const, owner: 'Priya Nair' },
 ];
 export default function SaasDashboard() {
   const [sel, setSel] = useState<string[]>([]);
@@ -44,7 +44,7 @@ export default function SaasDashboard() {
           toolbar={<A.InlineSearch label="Filter accounts" placeholder="Filter accounts" />}
           columns={[{ id: 'name', header: 'Account', isRowHeader: true, cell: (r) => <A.Inline gap={3}><A.Avatar name={r.name} size="sm" shape="square" decorative />{r.name}</A.Inline>, sortValue: (r) => r.name }, { id: 'plan', header: 'Plan', cell: (r) => <A.Badge tone="neutral">{r.plan}</A.Badge> }, { id: 'seats', header: 'Seats', cell: (r) => r.seats, sortValue: (r) => r.seats, numeric: true }, { id: 'mrr', header: 'MRR', cell: (r) => `$${r.mrr.toLocaleString()}`, sortValue: (r) => r.mrr, numeric: true }, { id: 'health', header: 'Health', cell: (r) => <A.StatusBadge status={r.health} /> }, { id: 'owner', header: 'Owner', cell: (r) => r.owner, hideable: true }]} />
         <A.SelectionActionBar count={sel.length} noun="account" onClear={() => setSel([])}><A.Button size="sm" variant="outline" tone="neutral">Assign owner</A.Button><A.Button size="sm" variant="outline" tone="neutral">Export</A.Button></A.SelectionActionBar></div>
-        <div className="aui-grid" data-section="activity-and-goals" style={{ ['--min' as any]: '320px' }}>
+        <div className="aui-grid" data-section="activity-and-goals" style={{ '--min': '320px' } as CSSProperties}>
           <A.Panel title="Activity"><A.Timeline relative events={[{ id: '1', actor: 'Priya', title: 'upgraded Northfield to 410 seats', time: new Date(Date.now() - 2 * 36e5), status: 'done', tone: 'success' }, { id: '2', actor: 'System', title: 'retried payment for Okafor & Sons', time: new Date(Date.now() - 5 * 36e5), tone: 'warning' }, { id: '3', actor: 'Liu', title: 'closed 6 tickets', time: new Date(Date.now() - 864e5), status: 'done', tone: 'success' }]} /></A.Panel>
           <A.Panel title="Goals"><A.Stack gap={5}><A.GoalTracker label="Q4 new MRR" current={6400} target={9000} format={(v) => `$${(v / 1000).toFixed(1)}k`} due={new Date('2026-12-31')} /><A.GoalTracker label="Seats onboarded" current={1204} target={1100} /></A.Stack></A.Panel>
         </div>

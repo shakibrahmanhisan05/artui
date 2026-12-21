@@ -138,8 +138,8 @@ describe('Navigation and content', () => {
   });
   it('FilterChipsBar: each chip removes its own filter; Clear all is offered', async () => {
     const onRemove = vi.fn(); const onClear = vi.fn(); const user = u();
-    wrap(<A.FilterChipsBar filters={[{ id: 'b', label: 'Brand: Arcadia', text: 'Brand: Arcadia' }]} onRemove={onRemove} onClear={onClear} />);
-    await user.click(screen.getByRole('button', { name: /Remove.*Arcadia/ })); expect(onRemove).toHaveBeenCalledWith('b');
+    wrap(<A.FilterChipsBar filters={[{ id: 'b', label: 'Brand: Larkfell', text: 'Brand: Larkfell' }]} onRemove={onRemove} onClear={onClear} />);
+    await user.click(screen.getByRole('button', { name: /Remove.*Larkfell/ })); expect(onRemove).toHaveBeenCalledWith('b');
     await user.click(screen.getByRole('button', { name: /Clear all/ })); expect(onClear).toHaveBeenCalled();
   });
   it('SelectionActionBar: announces the count and clears', async () => {

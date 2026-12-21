@@ -43,10 +43,10 @@ export default function Storefront() {
             <A.FeatureGrid columns={2} features={[{ icon: Truck, title: 'Free shipping', description: 'Over $80' }, { icon: RotateCcw, title: 'Free returns', description: 'Within 30 days' }, { icon: Shield, title: '2-year warranty', description: 'Repairs included' }, { icon: Gift, title: 'Gift wrap', description: 'At checkout' }]} />
           </A.Stack>
         </section>
-        <section data-section="results" aria-label="Jackets and layers"><A.SidebarLayout sideWidth="240px" side={<A.FilterSidebar onClear={() => { setBrands([]); setPrice([0, 220]); }} facets={[{ id: 'b', label: 'Brand', value: brands, onChange: setBrands, options: [{ value: 'a', label: 'Arcadia', count: 24 }, { value: 'b', label: 'Bodhi', count: 12 }, { value: 'c', label: 'Coast', count: 7 }] }]} price={{ min: 0, max: 220, value: price, onChange: setPrice }} />}>
+        <section data-section="results" aria-label="Jackets and layers"><A.SidebarLayout sideWidth="240px" side={<A.FilterSidebar onClear={() => { setBrands([]); setPrice([0, 220]); }} facets={[{ id: 'b', label: 'Brand', value: brands, onChange: setBrands, options: [{ value: 'a', label: 'Larkfell', count: 24 }, { value: 'b', label: 'Quernstone', count: 12 }, { value: 'c', label: 'Tamsel', count: 7 }] }]} price={{ min: 0, max: 220, value: price, onChange: setPrice }} />}>
           <A.Stack gap={5}>
             <A.ProductResultsHeader count={products.length} sort={<A.SortMenu value={sort} onValueChange={setSort} options={[{ value: 'pop', label: 'Popular' }, { value: 'low', label: 'Price: low to high' }, { value: 'new', label: 'Newest' }]} />} />
-            <A.FilterChipsBar filters={brands.map((b) => ({ id: b, label: `Brand: ${{ a: 'Arcadia', b: 'Bodhi', c: 'Coast' }[b]}` }))} onRemove={(id) => setBrands(brands.filter((b) => b !== id))} onClear={() => setBrands([])} />
+            <A.FilterChipsBar filters={brands.map((b) => ({ id: b, label: `Brand: ${{ a: 'Larkfell', b: 'Quernstone', c: 'Tamsel' }[b]}` }))} onRemove={(id) => setBrands(brands.filter((b) => b !== id))} onClear={() => setBrands([])} />
             <A.Grid min="190px" gap={5}>{products.filter((p) => p.price >= price[0] && p.price <= price[1]).sort((a, b) => sort === 'low' ? a.price - b.price : 0).map((p) => <A.ProductCard key={p.id} {...p} href="#" badge={p.compareAt ? <A.Badge tone="danger" variant="solid" size="sm">Sale</A.Badge> : undefined} onAdd={() => add(p)} />)}</A.Grid>
           </A.Stack>
         </A.SidebarLayout></section>
