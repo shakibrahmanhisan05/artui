@@ -53,6 +53,7 @@ Named in plain text only; no endorsement is implied. `/privacy` and `/bn/privacy
 | Cloudflare Turnstile | Bot check on the public forms | https://www.cloudflare.com/turnstile-privacy-policy/ |
 | Cloudflare Web Analytics | Cookie-free page-view totals, only while the site sets its token (`PUBLIC_CF_ANALYTICS_TOKEN`) | https://www.cloudflare.com/web-analytics/ |
 | Convex | Database for the copy counters, icon requests, supporters, the hire form and opt-in sketches | https://www.convex.dev/legal/privacy |
+| Resend | Sends the e-mail that tells the team about a new hire-form message (only while `RESEND_API_KEY` and `LEAD_EMAIL` are set) | https://resend.com/legal/privacy-policy |
 
 ## Registry format compatibility
 ArtUI's component registry (`packages/artui/registry/`, served under `/r/*.json`) follows the publicly documented shadcn registry item JSON shape so that existing tooling can read it. This is format compatibility only; ArtUI is not affiliated with or endorsed by the shadcn/ui project.
