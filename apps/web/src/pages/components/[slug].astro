@@ -37,7 +37,7 @@ const desc = clip(t('seo.desc.component', { description: c.description }));
 // SEO-PLAN §3 component page: SoftwareSourceCode (part of ArtUI) + BreadcrumbList. C-06: one OG card per category.
 const ld = [
   {
-    '@type': 'SoftwareSourceCode', name: c.name, description: c.description, programmingLanguage: 'TypeScript', runtimePlatform: 'React',
+    '@type': 'SoftwareSourceCode', name: c.name, description: c.description.replace(/\s+/g, ' ').trim(), programmingLanguage: 'TypeScript', runtimePlatform: 'React',
     codeRepository: REPO_URL, license: LICENSE, isPartOf: { '@type': 'SoftwareSourceCode', name: 'ArtUI' },
   },
   breadcrumbs([{ name: t('shell.nav.components'), path: '/components' }, { name: c.category, path: `/components/category/${c.categorySlug}` }, { name: c.name }]),

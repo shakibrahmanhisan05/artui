@@ -204,3 +204,23 @@ html:has(dialog:modal) { overflow: hidden; scrollbar-gutter: stable; }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0s !important; }
 }
+
+/* design-reference §9.1: tap targets ≥ 44 px on touch screens (pointer: coarse; mouse layouts don't change).
+   Small controls keep their look, and an invisible ::after makes the area a finger can hit at least 44 × 44 px
+   (ArtUI's checkboxes already work this way). Fields, tabs and segmented switches sit inside boxes that clip their
+   edges, so on touch screens they really grow to 44 px. */
+@layer site {
+  @media (pointer: coarse) {
+    :is(.site-brand, .aui-chip, a.aui-tag, .aui-tag > a, .aui-link, .aui-crumbs__back, .aui-segmented__item,
+      :is(h2, h3) > a, .home-bd__links a, .bn-parts a, .bn-end a, .home-lab__chip):not(.aui-card__link, p .aui-link) { position: relative; }
+    :is(.aui-btn:not([data-variant='link']), .aui-navlink, .icon-tile__copy, .site-brand, .aui-chip, a.aui-tag, .aui-tag > a,
+      .aui-link, .aui-crumbs__back, .aui-segmented__item, :is(h2, h3) > a, .home-bd__links a, .bn-parts a, .bn-end a,
+      .home-lab__chip):not(.aui-card__link, p .aui-link)::after {
+      content: ''; position: absolute;
+      inset-block: min(0px, calc((100% - 44px) / 2)); inset-inline: min(0px, calc((100% - 44px) / 2));
+    }
+    .aui-input:not(.aui-input--area, [data-size='lg']) { --h: max(44px, var(--aui-ctl-h-md)); }
+    .aui-segmented__item { min-height: 38px; } /* + the 3 px track padding (filled by its ::after) = 44 */
+    .aui-tab { min-height: 44px; }
+  }
+}

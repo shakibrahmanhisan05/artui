@@ -90,6 +90,7 @@ for (const { loc } of urls) {
   for (const b of blocks) {
     try { const j = JSON.parse(b); if (!j['@context'] || !Array.isArray(j['@graph'])) fail(`${loc}: JSON-LD is not in @graph form`); } catch (e) { fail(`${loc}: JSON-LD does not parse (${e.message})`); }
     if (banned.test(b)) fail(`${loc}: JSON-LD has rating, review or offer markup`);
+    if (b.includes('\\n')) fail(`${loc}: JSON-LD text has a line break (rich results show it as is)`);
   }
   if (!/^(\/|\/(icons|components|palettes|templates|docs|draw|theme-lab|agents|support|hire|changelog|requests|supporters|privacy|license|about|bn)(\/.*)?)$/.test(new URL(loc).pathname)) fail(`${loc}: not a known URL pattern (SEO-PLAN §1)`);
 }

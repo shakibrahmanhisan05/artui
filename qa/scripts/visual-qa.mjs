@@ -32,21 +32,33 @@ function measure() {
   const label = (el) => (el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (el.classList[0] ? '.' + el.classList[0] : '') + ' "' + (el.getAttribute('aria-label') || el.textContent || '').trim().slice(0, 24) + '"');
   const h1 = document.querySelector('h1');
   const r1 = h1?.getBoundingClientRect();
-  // Tap targets: controls a finger aims at. Inline links inside running text are exempt (WCAG 2.5.8 inline exception).
+  // Tap targets: controls a finger aims at, measured by what a tap actually reaches. Each small control is scrolled
+  // to the middle of the screen and probed 20.5 px above, below, left and right of its centre (a 41 px cross: the
+  // inner size of a 44 px field with its two 1 px borders), so invisible ::after hit areas count and covered or
+  // clipped ones don't. Inline links inside running text are exempt (WCAG 2.5.8 inline exception); so is the skip
+  // link, which only appears on keyboard focus.
   const small = [];
-  for (const el of document.querySelectorAll('a[href], button, input:not([type=hidden]), select, textarea, [role=button], [role=tab], [role=switch], summary')) {
-    if (!vis(el) || el.closest('[inert], [aria-hidden=true]')) continue;
-    const r = el.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > document.documentElement.scrollHeight) continue;
+  const reach = (el, t) => !!t && (t === el || el.contains(t) || [...(el.labels ?? [])].some((l) => l === t || l.contains(t)));
+  const touch = matchMedia('(pointer: coarse)').matches; // the 390 contexts are touch screens (hasTouch)
+  for (const el of touch ? document.querySelectorAll('a[href], button, input:not([type=hidden]), select, textarea, [role=button], [role=tab], [role=switch], summary') : []) {
+    if (!vis(el) || el.closest('[inert], [aria-hidden=true]') || el.classList.contains('aui-skip')) continue;
     const inline = el.tagName === 'A' && getComputedStyle(el).display === 'inline' && el.parentElement && /^(P|LI|SPAN|DD|TD|SMALL|EM|STRONG|FIGCAPTION|LABEL)$/.test(el.parentElement.tagName);
     if (inline) continue;
-    if (el.type === 'checkbox' || el.type === 'radio') { const l = el.closest('label'); if (l && l.getBoundingClientRect().height >= 44) continue; }
-    if (Math.round(r.height) < 44 || Math.round(r.width) < 44) small.push(`${label(el)} ${Math.round(r.width)}×${Math.round(r.height)}`);
+    const r0 = el.getBoundingClientRect();
+    if (Math.round(r0.height) >= 44 && Math.round(r0.width) >= 44) continue;
+    el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
+    const r = el.getBoundingClientRect();
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2, d = 20.5;
+    if (!reach(el, document.elementFromPoint(cx, cy))) { small.push(`${label(el)} covered`); continue; }
+    const miss = [[0, -d, 'top'], [0, d, 'bottom'], [-d, 0, 'left'], [d, 0, 'right']].filter(([dx, dy]) => !reach(el, document.elementFromPoint(cx + dx, cy + dy))).map((m) => m[2]);
+    if (miss.length) small.push(`${label(el)} ${Math.round(r.width)}×${Math.round(r.height)} misses ${miss.join('/')}`);
   }
+  scrollTo({ top: 0, left: 0, behavior: 'instant' });
   return {
     hscroll: document.documentElement.scrollWidth - vw,
     h1: h1 ? { text: h1.textContent.trim().slice(0, 50), inView: r1.top < vh && r1.bottom > 0 && r1.top >= 0 } : null,
     small,
+    touch,
   };
 }
 function lcp() {
@@ -60,11 +72,13 @@ function lcp() {
   });
 }
 function focusStyle() {
-  const el = document.activeElement;
+  // Follows focus into same-origin frames (component demos); a field's ring is drawn on its .aui-input box.
+  let el = document.activeElement;
+  while (el && el.tagName === 'IFRAME') { try { const inner = el.contentDocument?.activeElement; if (!inner || inner === el.contentDocument.body) break; el = inner; } catch { break; } }
   if (!el || el === document.body) return null;
-  const cs = getComputedStyle(el);
-  const ring = (cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0) || (cs.boxShadow && cs.boxShadow !== 'none');
-  return { el: el.tagName.toLowerCase() + (el.classList[0] ? '.' + el.classList[0] : ''), ring };
+  const has = (e) => { const cs = e.ownerDocument.defaultView.getComputedStyle(e); return (cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0) || (cs.boxShadow && cs.boxShadow !== 'none'); };
+  const box = el.closest('.aui-input');
+  return { el: el.tagName.toLowerCase() + (el.classList[0] ? '.' + el.classList[0] : '') + (el.ownerDocument !== document ? ' (in frame)' : ''), ring: has(el) || (!!box && has(box)) };
 }
 function motion() {
   // Running animations that move something or last longer than 150 ms (design-reference §9 check 5).
@@ -116,7 +130,7 @@ for (const [vpName, vp] of Object.entries(VIEWPORTS)) {
       await page.waitForTimeout(v.reducedMotion === 'reduce' ? 1200 : 500);
       const m = await page.evaluate(measure);
       const l = await page.evaluate(lcp);
-      const row = { url, vp: vpName, variant: v.tag, hscroll: m.hscroll, h1: m.h1, small: m.small, lcp: l, errors };
+      const row = { url, vp: vpName, variant: v.tag, hscroll: m.hscroll, h1: m.h1, small: m.small, touch: m.touch, lcp: l, errors };
       if (v.tag === 'reduced') row.motion = await page.evaluate(motion);
       if (v.tag === 'dark') row.dark = await page.evaluate(darkLeftovers);
       if (v.tag === 'light') {
@@ -181,14 +195,14 @@ await browser.close();
 const pass = (b) => (b ? 'pass' : '**fail**');
 const lines = [];
 lines.push(`# Chrome visual QA — ${phase} — ${day}`, '', `Base: ${base}. Script: \`qa/scripts/visual-qa.mjs\` (design-reference §9). Screenshots: \`${shots.replace(/\\/g, '/')}/<page>-<viewport>-<variant>.png\`.`, '');
-lines.push('## Per URL × viewport × variant', '', '| URL | vp | variant | 1 h-scroll | 1 targets <44 | 2 H1 in view | 2 LCP | 3 focus (15 Tab) | 4 dark | 5 motion | errors |', '|---|---|---|---|---|---|---|---|---|---|---|');
+lines.push('## Per URL × viewport × variant', '', '| URL | vp | variant | 1 h-scroll | 1 tap area <44 | 2 H1 in view | 2 LCP | 3 focus (15 Tab) | 4 dark | 5 motion | errors |', '|---|---|---|---|---|---|---|---|---|---|---|');
 for (const r of rows) {
-  lines.push(`| ${r.url} | ${r.vp} | ${r.variant} | ${pass(r.hscroll <= 0)}${r.hscroll > 0 ? ` (+${r.hscroll}px)` : ''} | ${r.vp === '390' ? (r.small.length ? `${r.small.length}` : 'pass') : '—'} | ${r.h1 ? pass(r.h1.inView) : 'no H1'} | ${r.lcp ? `${r.lcp.tag}${r.lcp.sized ? '' : ' (unsized!)'}` : '—'} | ${r.focus ? (r.focus.missing.length ? `**${r.focus.missing.length} without ring**` : `pass (${r.focus.stops})`) : '—'} | ${r.dark ? (r.dark.length ? `look: ${r.dark.length}` : 'pass') : '—'} | ${r.motion ? (r.motion.length ? `**${r.motion.length}**` : 'pass') : '—'} | ${r.errors.length ? `**${r.errors.length}**` : '0'} |`);
+  lines.push(`| ${r.url} | ${r.vp} | ${r.variant} | ${pass(r.hscroll <= 0)}${r.hscroll > 0 ? ` (+${r.hscroll}px)` : ''} | ${r.vp === '390' ? (r.touch ? (r.small.length ? `**${r.small.length}**` : 'pass') : 'no touch!') : '—'} | ${r.h1 ? pass(r.h1.inView) : 'no H1'} | ${r.lcp ? `${r.lcp.tag}${r.lcp.sized ? '' : ' (unsized!)'}` : '—'} | ${r.focus ? (r.focus.missing.length ? `**${r.focus.missing.length} without ring**` : `pass (${r.focus.stops})`) : '—'} | ${r.dark ? (r.dark.length ? `look: ${r.dark.length}` : 'pass') : '—'} | ${r.motion ? (r.motion.length ? `**${r.motion.length}**` : 'pass') : '—'} | ${r.errors.length ? `**${r.errors.length}**` : '0'} |`);
 }
 lines.push('', '## Details', '');
 for (const r of rows) {
   const d = [];
-  if (r.vp === '390' && r.variant === 'light' && r.small.length) d.push(`targets <44: ${r.small.slice(0, 8).join('; ')}${r.small.length > 8 ? ` … +${r.small.length - 8}` : ''}`);
+  if (r.vp === '390' && r.variant === 'light' && r.small.length) d.push(`tap areas under 44 px: ${r.small.slice(0, 10).join('; ')}${r.small.length > 10 ? ` … +${r.small.length - 10}` : ''}`);
   if (r.focus?.missing.length) d.push(`no focus ring: ${r.focus.missing.join(', ')}`);
   if (r.dark?.length) d.push(`light boxes in dark mode: ${r.dark.join('; ')}`);
   if (r.motion?.length) d.push(`running under reduced motion: ${r.motion.slice(0, 5).join('; ')}`);
