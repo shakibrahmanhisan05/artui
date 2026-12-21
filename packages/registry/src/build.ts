@@ -1,5 +1,5 @@
-// pnpm registry:build → packages/registry/out/ (S-34): icons (Phase 1), components + palettes (Phase 7); templates later.
-// Reads Articon's dist-data, ArtUI's dist/docs + dist/registry, and the palettes package. Counts are computed, never typed.
+// pnpm registry:build → packages/registry/out/ (S-34): icons, components, palettes, templates, search and draw data.
+// Reads Articon's dist-data, ArtUI's dist/docs + dist/registry + dist/templates, and the palettes package. Counts are computed, never typed.
 // registryVersion = siteSemver + "+" + first8(sha256 of every out/ file except meta.json, sorted by path).
 import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -38,7 +38,7 @@ interface ArticonManifestEntry {
   motion?: { concept?: string }; keywordsBn?: string[]; description?: string;
 }
 
-function buildIcons() {
+function buildIcons(templates: TemplateRecord[]) {
   const manifest = readJson<Record<string, ArticonManifestEntry>>(path.join(ARTICON, 'dist-data/manifest.json'));
   const articonRegistry = readJson<{ categories: { n: number; title: string }[] }>(path.join(ARTICON, 'dist-data/registry.json'));
   const names = Object.keys(manifest).sort();
@@ -62,7 +62,7 @@ function buildIcons() {
       animatedParts: [...(m.animatedParts ?? [])],
       soundVoices: [...(m.soundVoices ?? [])],
       a11y: { decorativeByDefault: m.a11y.decorativeByDefault, suggestedLabel: m.a11y.suggestedLabel },
-      usedInTemplates: [],
+      usedInTemplates: templates.filter((t) => t.iconsUsed.includes(m.name)).map((t) => t.slug),
     };
     index.push(rec);
     const svg = {} as IconDetail['svg'];
@@ -228,12 +228,20 @@ function listFiles(dir: string, base = dir): string[] {
   });
 }
 
-// S-34 templates/index.json: ArtUI's templates arrive in Phase 9; until then the list is empty (never invented), so
-// list_templates answers [] and the CLI's `create` says the template doesn't exist.
-function buildTemplates() {
-  const templates: TemplateRecord[] = [];
-  writeJson('templates/index.json', templates);
-  return { templates: templates.length };
+// S-34 templates/index.json (C-09): only templates marked `qa: "pass"`, which needs Hisan's review as well as the checks
+// (packages/artui/templates/review.json). Each one brings its starter per framework, templates/{slug}/{target}.json, which
+// `artui create` and the MCP get_template tool read, and its two screenshots (shots/, AC-S13-1).
+function buildTemplates(): TemplateRecord[] {
+  const src = path.join(ARTUI, 'dist/templates');
+  const list = readJson<TemplateRecord[]>(path.join(src, 'index.json')).filter((t) => t.qa === 'pass').map((t): TemplateRecord => {
+    for (const target of t.targets) writeJson(`templates/${t.slug}/${target}.json`, readJson(path.join(src, t.slug, `${target}.json`)));
+    const shots = { desktop: `shots/${t.slug}-desktop.png`, phone: `shots/${t.slug}-phone.png` };
+    mkdirSync(path.join(OUT, 'shots'), { recursive: true });
+    for (const k of ['desktop', 'phone'] as const) cpSync(path.join(ARTUI, t.screenshots[k]), path.join(OUT, shots[k]));
+    return { ...t, screenshots: shots };
+  });
+  writeJson('templates/index.json', list);
+  return list;
 }
 
 // S-34/S-35.2: search/all.json (the site adds its pages when it serves the file) and Articon's own icon index.
@@ -250,7 +258,8 @@ function buildSearch() {
 function main() {
   rmSync(OUT, { recursive: true, force: true });
   mkdirSync(OUT, { recursive: true });
-  const counts = { ...buildIcons(), ...buildComponents(), ...buildPalettes(), ...buildTemplates() };
+  const templates = buildTemplates();
+  const counts = { ...buildIcons(templates), ...buildComponents(), ...buildPalettes(), templates: templates.length };
   buildSearch();
 
   const hash = createHash('sha256');
