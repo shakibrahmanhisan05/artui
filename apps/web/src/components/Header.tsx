@@ -2,17 +2,23 @@
 // because the mobile drawer and the Display controls need JS; all strings arrive as props (no copy tables in the bundle).
 // The Display menu is a Popover (non-modal dialog), not a DropdownMenu: an APG menu can't hold switches and sliders.
 import { useEffect, useState } from 'react';
-import { Button, Popover, SegmentedControl, SiteHeader, Slider, Switch, type NavItem } from '@tarunno/artui';
+import { Button, Popover, SegmentedControl, SiteHeader, Slider, Switch, glyphs, type NavItem } from '@tarunno/artui';
 import { unlockAudio } from '@tarunno/articon';
 import { readPrefs, writePrefs, applyMode, lowDataOn, PREFS_EVENT, type Mode } from '../lib/prefs.ts';
 import { resetSitePalette } from '../lib/site-palette.ts';
 import { DEFAULT_VOLUME, followDisplay } from '../lib/display.ts';
 import { BRAND_NAME } from '../config/site.ts';
+import { SEARCH_EVENT } from '../lib/search-event.ts';
+import { followSound } from '../lib/sound-cues.ts';
+import type Dialog from './SearchDialog.tsx';
+import type { SearchStrings } from './SearchDialog.tsx';
 
 export interface HeaderStrings {
-  brandBy: string; cta: string; bangla: string;
+  brandBy: string; cta: string; other: { label: string; href: string; lang: string }; menu: string; nav: string;
   display: string; sound: string; soundHint: string; volume: string; motion: string; motionAuto: string; motionReduce: string;
   theme: string; light: string; dark: string; system: string; lowData: string; lowDataHint: string; themeReset: string;
+  more: { more: string; menu: string; current: string };
+  searchButton: string; search: SearchStrings;
 }
 
 interface State { mode: Mode; sound: boolean; volume: number; motion: 'auto' | 'reduce'; lowData: boolean; custom: boolean }
@@ -35,10 +41,67 @@ function DisplayControls({ s, st, set, reset }: { s: HeaderStrings; st: State; s
   );
 }
 
+/** Search (S-01): click, ⌘K / Ctrl K or `/` anywhere outside a field; the 404 page opens it with words filled in. */
+const typing = (el: EventTarget | null) => el instanceof HTMLElement && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+
+function Search({ s }: { s: HeaderStrings }) {
+  const [open, setOpen] = useState(false);
+  const [SearchDialog, setDialog] = useState<typeof Dialog>(); // stays mounted after the first open, for the closing motion and focus return
+  const [failed, setFailed] = useState(false);
+  const [query, setQuery] = useState('');
+  const [keys, setKeys] = useState('');
+  // Not React.lazy: a chunk that can't load (offline, or a tab left open over a deploy) would take the whole header down.
+  const show = (q = '', again = false) => {
+    setQuery(q);
+    setOpen(true);
+    import('./SearchDialog.tsx').then((m) => { setDialog(() => m.default); setFailed(false); }, () => {
+      if (again && navigator.onLine) location.reload(); // the file is gone: this page is older than the site
+      else { setOpen(false); setFailed(true); }
+    });
+  };
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const combo = (e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'k';
+      if (combo) {
+        e.preventDefault();
+        if (document.querySelector('dialog.aui-cmdk[open]')) setOpen(false);
+        else if (!document.querySelector('dialog[open]')) show();
+      } else if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey && !e.defaultPrevented && !typing(e.target) && !document.querySelector('dialog[open]')) {
+        e.preventDefault();
+        show();
+      }
+    };
+    const onEvent = (e: Event) => { e.preventDefault(); show((e as CustomEvent<string>).detail); }; // preventDefault = "answered"
+    window.addEventListener('keydown', onKey);
+    window.addEventListener(SEARCH_EVENT, onEvent);
+    setKeys(/Mac|iP(hone|ad|od)/.test(navigator.platform) ? '⌘K' : 'Ctrl K');
+    return () => { window.removeEventListener('keydown', onKey); window.removeEventListener(SEARCH_EVENT, onEvent); };
+  }, []);
+  return (
+    <>
+      <Button variant="ghost" tone="neutral" size="sm" className="site-search" data-keep="" aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K /"
+        icon={<glyphs.Search size={18} />}
+        onClick={() => show()}>
+        <span className="site-search__label">{s.searchButton}</span>
+        {keys && <kbd className="aui-kbd site-search__keys" aria-hidden="true">{keys}</kbd>}
+      </Button>
+      {SearchDialog && <SearchDialog open={open} onOpenChange={setOpen} query={query} onQueryChange={setQuery} s={s.search} />}
+      {failed && (
+        <div className="search-fail" role="alert">
+          <p>{s.search.error}</p>
+          <Button size="sm" variant="outline" onClick={() => show('', true)}>{s.search.retry}</Button>
+          <Button size="sm" variant="ghost" tone="neutral" onClick={() => setFailed(false)}>{s.search.close}</Button>
+        </div>
+      )}
+    </>
+  );
+}
+
 export default function Header({ items, s }: { items: NavItem[]; s: HeaderStrings }) {
   const [st, setSt] = useState<State>({ mode: 'system', sound: false, volume: DEFAULT_VOLUME, motion: 'auto', lowData: false, custom: false });
   useEffect(() => {
     followDisplay();
+    const unsound = followSound(); // the header is on every page, so every ArtUI cue follows the Sound setting
     const sync = () => {
       const p = readPrefs();
       setSt({ mode: p.theme?.mode ?? 'system', sound: p.sound === true, volume: p.volume ?? DEFAULT_VOLUME, motion: p.motion ?? 'auto', lowData: lowDataOn(p), custom: !!p.theme?.palette });
@@ -48,7 +111,7 @@ export default function Header({ items, s }: { items: NavItem[]; s: HeaderString
     const onStorage = (e: StorageEvent) => { if (e.key === 'artui:prefs') sync(); };
     window.addEventListener(PREFS_EVENT, sync);
     window.addEventListener('storage', onStorage);
-    return () => { window.removeEventListener(PREFS_EVENT, sync); window.removeEventListener('storage', onStorage); };
+    return () => { unsound(); window.removeEventListener(PREFS_EVENT, sync); window.removeEventListener('storage', onStorage); };
   }, []);
   const set = (patch: Partial<State>) => {
     const next = { ...st, ...patch };
@@ -62,7 +125,7 @@ export default function Header({ items, s }: { items: NavItem[]; s: HeaderString
     });
   };
   const reset = () => resetSitePalette();
-  const lang = <a className="site-lang aui-link" href="/bn" lang="bn">{s.bangla}</a>;
+  const lang = <a className="site-lang aui-link" href={s.other.href} lang={s.other.lang} hrefLang={s.other.lang}>{s.other.label}</a>;
   const display = (
     <Popover label={s.display} placement="bottom-end" width={300} trigger={<Button variant="ghost" size="sm" className="site-display">{s.display}</Button>}>
       <DisplayControls s={s} st={st} set={set} reset={reset} />
@@ -77,7 +140,10 @@ export default function Header({ items, s }: { items: NavItem[]; s: HeaderString
         </a>
       }
       items={items}
-      actions={<>{display}{lang}<Button href="/agents" size="sm">{s.cta}</Button></>}
+      label={s.nav}
+      menuLabel={s.menu}
+      moreLabels={s.more}
+      actions={<><Search s={s} />{display}{lang}<Button href="/agents" size="sm">{s.cta}</Button></>}
       menuFooter={
         <div style={{ display: 'grid', gap: 'var(--aui-s-4)' }}>
           <p className="display-controls__title">{s.display}</p>
@@ -86,7 +152,7 @@ export default function Header({ items, s }: { items: NavItem[]; s: HeaderString
           <Button href="/agents" fullWidth>{s.cta}</Button>
         </div>
       }
-      maxWidth="1200px"
+      maxWidth="1264px" // 1200 px of content plus its own side padding, so the brand lines up with the page
     />
   );
 }

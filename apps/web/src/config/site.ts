@@ -6,3 +6,5 @@ export const BRAND_NAME = 'ArtUI';
 export const SITE_URL = SITE;
 export const REPO_URL = REPO;
 export const INSTALL = { articon: npmInstall(PKG.articon) } as const;
+/** Cloudflare Web Analytics (ADR-12). Phase 13 adds the beacon and turns this on; /privacy mentions it only while it is on. */
+export const ANALYTICS_ON: boolean = false;

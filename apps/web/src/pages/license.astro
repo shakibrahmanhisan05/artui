@@ -1,0 +1,29 @@
+---
+// S-27 /license: the root LICENSE word for word (AC-S27-2), a plain summary, and THIRD_PARTY.md as it is in the repo.
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import Base from '../layouts/Base.astro';
+import ProsePage from '../components/site/ProsePage.astro';
+import { compiledContent } from '../../../../THIRD_PARTY.md';
+import { REPO_URL } from '../config/site.ts';
+import { t, type Key } from '../i18n/index.ts';
+
+const license = readFileSync(path.resolve('../../LICENSE'), 'utf8').trim();
+const holders = license.match(/^Copyright \(c\) .+$/gm) ?? [];
+if (holders.length !== 2) throw new Error('LICENSE must keep both copyright lines (AC-S27-2)');
+// THIRD_PARTY.md has its own h1 and h2s: its title is ours here, and its sections go one level down.
+const notices = (await compiledContent()).replace(/<h1[\s\S]*?<\/h1>/, '').replace(/<(\/?)h2/g, '<$1h3').replace(/<h3 id="/g, '<h3 id="notice-');
+const parts: Key[] = ['legal.license.icons', 'legal.license.components', 'legal.license.palettes', 'legal.license.fonts'];
+---
+<Base title={t('seo.title.page', { title: t('legal.license.h1') })} description={t('legal.license.intro')}>
+  <ProsePage h1={t('legal.license.h1')} intro={t('legal.license.intro')}>
+    <ul>{parts.map((k) => <li>{t(k)}</li>)}</ul>
+    <h2>{t('legal.license.mit')}</h2>
+    <pre class="license-text" tabindex="0">{license}</pre>
+    <h2>{t('legal.license.third')}</h2>
+    <Fragment set:html={notices} />
+    <h2>{t('legal.license.marks')}</h2>
+    <p>{t('common.disclaimer.vendors')} {t('legal.license.pay')}</p>
+    <p><a href={`${REPO_URL}/blob/main/LICENSE`}>{t('legal.license.repo')}</a></p>
+  </ProsePage>
+</Base>

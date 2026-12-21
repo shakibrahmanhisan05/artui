@@ -1,0 +1,12 @@
+/* The ArtUI style groups every page uses (S-38 CSS ≤ 40 KB gzip per page: the full sheet is ~52 KB). Pages that need
+   more import their group after `import Base from …`.
+   base (root, skip link, container) · controls (Button, SegmentedControl) · nav (SiteHeader, SiteFooter)
+   · feedback (Toast) · overlays (the header's mobile menu dialog)
+   Base.astro and BaseBn.astro import this file before anything else: Astro orders a page's stylesheets by the sum of the
+   import positions on the way to each one, so from a deeper layout these would load after a page's own group, and
+   `artui.components` would be declared before `artui.base` (scripts/check-css-layers.mjs). */
+@import '@tarunno/artui/styles/base.css';
+@import '@tarunno/artui/styles/controls.css';
+@import '@tarunno/artui/styles/nav.css';
+@import '@tarunno/artui/styles/feedback.css';
+@import '@tarunno/artui/styles/overlays.css';

@@ -1,0 +1,10 @@
+---
+// S-27 /about.
+import Base from '../layouts/Base.astro';
+import ProsePage from '../components/site/ProsePage.astro';
+import About from '../content/legal/about.mdx';
+import { t } from '../i18n/index.ts';
+---
+<Base title={t('legal.about.h1')} description={t('legal.about.intro')}>
+  <ProsePage h1={t('legal.about.h1')} intro={t('legal.about.intro')}><About /></ProsePage>
+</Base>

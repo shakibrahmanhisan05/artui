@@ -1,0 +1,105 @@
+// PHASE-11 T7/T8: S-21 /bn and S-22 /bn/guide.
+import { gzipSync } from 'node:zlib';
+import { expect, test, type Page } from '@playwright/test';
+import { INSTALL, cliAdd } from '../../packages/registry/src/install.ts';
+import { mockConvex } from './_convex.ts';
+import { captureClipboard, copied, expectAxeClean, hydrated, watchConsole } from './_helpers.ts';
+
+/** Elements with Bangla text of their own whose computed letter-spacing isn't normal. */
+const spaced = (page: Page) => page.evaluate(() => [...document.querySelectorAll<HTMLElement>('body *')]
+  .filter((el) => [...el.childNodes].some((n) => n.nodeType === 3 && /[\u0980-\u09FF]/.test(n.textContent!)))
+  .filter((el) => !['normal', '0px'].includes(getComputedStyle(el).letterSpacing))
+  .map((el) => `${el.tagName}.${el.className}: ${el.textContent!.slice(0, 30)}`));
+
+for (const url of ['/bn', '/bn/guide']) {
+  test(`${url}: Bangla page, axe, AC-S21-1 no letter-spacing, no sideways scroll`, async ({ page }) => {
+    const errors = watchConsole(page);
+    await mockConvex(page);
+    await page.goto(url);
+    await hydrated(page);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'bn');
+    await expect(page.locator('h1:visible')).toHaveText(/[\u0980-\u09FF]/);
+    expect(await spaced(page)).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    await expectAxeClean(page);
+    expect(errors()).toEqual([]);
+  });
+}
+
+test('AC-S21-2: the Bangla headline leaves room for stacked conjuncts', async ({ page }) => {
+  await mockConvex(page);
+  await page.goto('/bn');
+  const h1 = page.locator('h1:visible');
+  await h1.evaluate((el) => { el.textContent = 'ক্ষ্ম স্ত্র ড়ি'; });
+  await page.evaluate(() => document.fonts.ready);
+  const room = await h1.evaluate((el) => {
+    const cs = getComputedStyle(el);
+    const g = document.createElement('canvas').getContext('2d')!;
+    g.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const m = g.measureText(el.textContent!);
+    return { ink: m.actualBoundingBoxAscent + m.actualBoundingBoxDescent, line: parseFloat(cs.lineHeight), overflow: cs.overflow };
+  });
+  expect(room.overflow).toBe('visible');
+  expect(room.line).toBeGreaterThanOrEqual(room.ink);
+});
+
+test('S-21 performance: the first load is at most 150 KB without fonts', async ({ page, baseURL }, info) => {
+  test.skip(/:4331/.test(baseURL ?? ''), 'the dev server serves unbundled files');
+  await mockConvex(page);
+  const sizes: [string, number][] = [];
+  const reads: Promise<void>[] = [];
+  page.on('response', (r) => {
+    if (r.request().resourceType() === 'font' || /convex/.test(r.url())) return;
+    reads.push(r.body().then((b) => { sizes.push([new URL(r.url()).pathname, gzipSync(b).length]); }, () => undefined));
+  });
+  await page.goto('/bn');
+  await hydrated(page);
+  await page.waitForLoadState('networkidle');
+  await Promise.all(reads);
+  const total = sizes.reduce((n, [, s]) => n + s, 0) / 1000;
+  const list = sizes.sort((a, b) => b[1] - a[1]).slice(0, 8).map(([p, s]) => `${p} ${(s / 1000).toFixed(1)}`).join(', ');
+  console.log(`[${info.project.name}] /bn first load ${total.toFixed(1)} KB gzip without fonts (${list})`);
+  expect(total).toBeLessThanOrEqual(150);
+});
+
+test('fonts: English pages load no Bangla font, and Bangla pages none of the English display fonts', async ({ page }) => {
+  await mockConvex(page);
+  const seen: string[] = [];
+  page.on('request', (r) => { if (r.resourceType() === 'font') seen.push(new URL(r.url()).pathname.split('/').pop()!); });
+  await page.goto('/');
+  await page.waitForLoadState('networkidle');
+  expect(seen.length).toBeGreaterThan(0);
+  expect(seen.filter((f) => /bengali/i.test(f))).toEqual([]);
+  seen.length = 0;
+  await page.goto('/bn');
+  await page.waitForLoadState('networkidle');
+  expect(seen.filter((f) => /fraunces|instrument/i.test(f))).toEqual([]);
+});
+
+test('/bn: the taka demo writes Bangla digits; the low-data note closes for good', async ({ page }) => {
+  await mockConvex(page);
+  await page.goto('/bn');
+  await page.locator('#taka').fill('150000');
+  await expect(page.locator('.bn-taka__out')).toContainText('১,৫০,০০০');
+  const note = page.locator('#lowdata-note');
+  await expect(note).toBeVisible();
+  await note.getByRole('button').click();
+  await expect(note).toBeHidden();
+  await page.reload();
+  await expect(page.locator('h1:visible')).toBeVisible();
+  await expect(note).toBeHidden();
+});
+
+test('AC-S22-1: every install command in the guide is the registry’s own, and copies exactly', async ({ page }) => {
+  await captureClipboard(page);
+  await mockConvex(page);
+  await page.goto('/bn/guide');
+  const blocks = (await page.locator('main pre').allTextContents()).map((x) => x.trim());
+  const known = new Set(Object.values(INSTALL).filter((x): x is string => typeof x === 'string').map((x) => x.trim()));
+  known.add(cliAdd('button'));
+  for (const need of [INSTALL.claudeCode, INSTALL.cursorJson]) expect(blocks).toContain(need.trim());
+  for (const b of blocks.filter((x) => /^(claude mcp add|npx|npm|codex|\{)/.test(x))) expect(known.has(b), b).toBe(true);
+  const first = page.locator('main pre').filter({ hasText: 'claude mcp add' }).first();
+  await first.locator('xpath=..').getByRole('button').first().click();
+  await expect.poll(async () => (await copied(page)).at(-1)?.trim()).toBe(INSTALL.claudeCode);
+});

@@ -1,0 +1,101 @@
+---
+// S-29: 404, 500 and offline. One static file answers for English and Bangla addresses, so both languages are in it and
+// a one-line script shows the one that fits the address. Bangla here uses the system font (Latin pages load no Bengali).
+import Base from '../../layouts/Base.astro';
+import { t, type Key, type Lang } from '../../i18n/index.ts';
+interface Props { kind: '404' | '500' | 'offline' }
+const { kind } = Astro.props;
+const langs: Lang[] = ['en', 'bn'];
+const links: [Key, string][] = [['shell.nav.icons', '/icons'], ['shell.nav.components', '/components'], ['shell.nav.palettes', '/palettes']];
+---
+<Base title={t('seo.title.page', { title: t(`err.${kind}.h1`) })} noindex>
+  {langs.map((lang) => {
+    const tl = (k: Key) => t(k, {}, lang);
+    return (
+      <section class="site-container page err" lang={lang} data-err={kind} hidden={lang === 'bn'}>
+        <div class="page-head">
+          <h1>{tl(`err.${kind}.h1`)}</h1>
+          <p class="page-lede" data-err-body>{tl(`err.${kind}.body`)}</p>
+        </div>
+        {kind === '404' && (
+          <Fragment>
+            {/* Opens the site search; without JavaScript it searches the icons. */}
+            <form class="err__search" role="search" action="/icons" method="get">
+              <input class="err__input" type="search" name="q" aria-label={tl('shell.search.button')} autocomplete="off" />
+              <button class="aui-btn" data-variant="solid" data-size="md" type="submit"><span class="aui-btn__content">{tl('shell.search.button')}</span></button>
+            </form>
+            <div data-err-suggest hidden>
+              <h2 class="err__label">{tl('err.404.suggest')}</h2>
+              <ul class="err__list"></ul>
+            </div>
+          </Fragment>
+        )}
+        {kind === 'offline' && <ul class="err__list" data-err-saved></ul>}
+        <nav class="err__links" aria-label={tl('shell.search.pages')}>
+          {kind !== '404' && <a class="aui-btn" data-variant="outline" data-size="md" href="" data-err-retry><span class="aui-btn__content">{tl('common.retry')}</span></a>}
+          {kind !== 'offline' && links.map(([key, href]) => <a class="aui-link" href={href}>{tl(key)}</a>)}
+          {kind === '404' && <a class="aui-link" href={lang === 'bn' ? '/bn' : '/'}>{tl('err.home')}</a>}
+        </nav>
+      </section>
+    );
+  })}
+  <script is:inline>
+    if (/^\/bn(\/|$)/.test(location.pathname)) for (const s of document.querySelectorAll('.err')) s.hidden = s.lang !== 'bn';
+  </script>
+</Base>
+
+<script>
+  import { closest, loadNames } from '../../lib/closest.ts';
+  import { openSearch } from '../../lib/search-event.ts';
+
+  const page = document.querySelector<HTMLElement>('.err:not([hidden])');
+  const link = (href: string, text: string) => {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.className = 'aui-link';
+    a.href = href;
+    a.textContent = text;
+    li.append(a);
+    return li;
+  };
+
+  if (page?.dataset.err === '404') {
+    let path = location.pathname;
+    try { path = decodeURIComponent(path); } catch { /* a broken escape: use it as it is */ }
+    const parts = path.replace(/\.html?$/, '').split('/').filter(Boolean);
+    const section = parts[0] === 'icons' ? 'icon' : parts[0] === 'components' ? 'component' : null;
+    const last = parts.length > 1 || !section ? (parts.at(-1) ?? '') : '';
+    const form = page.querySelector<HTMLFormElement>('form')!;
+    const input = form.querySelector('input')!;
+    input.value = last.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[-_+.]+/g, ' ').trim().slice(0, 60);
+    form.addEventListener('submit', (e) => { if (openSearch(input.value.trim())) e.preventDefault(); });
+    if (section && last) {
+      loadNames().then((names) => {
+        const near = closest(last.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase(), names.filter((n) => n.type === section), 3);
+        page.querySelector('[data-err-suggest] ul')!.replaceChildren(...near.map((n) => link(n.href, n.name)));
+        page.querySelector<HTMLElement>('[data-err-suggest]')!.hidden = !near.length;
+      }).catch(() => { /* the links and the search box are still there */ });
+    }
+  }
+
+  if (page?.dataset.err === 'offline') {
+    const list = page.querySelector<HTMLUListElement>('[data-err-saved]')!;
+    const saved = async () => {
+      const found: HTMLLIElement[] = [];
+      for (const name of (await caches.keys()).filter((k) => /^artui-(draw|pages)-/.test(k)).sort()) {
+        const cache = await caches.open(name);
+        const pages = (await cache.keys()).filter((r) => name.startsWith('artui-pages-') || new URL(r.url).pathname === '/draw').reverse(); // newest first
+        for (const req of pages) {
+          const title = /<title>([^<]*)<\/title>/.exec(await (await cache.match(req))!.text())?.[1] ?? '';
+          const text = new DOMParser().parseFromString(title, 'text/html').body.textContent ?? '';
+          const path = new URL(req.url).pathname;
+          found.push(link(path, text.replace(/\s+[|·]\s+ArtUI\s*$/, '') || path));
+        }
+      }
+      list.replaceChildren(...found);
+      page.querySelector<HTMLElement>('[data-err-body]')!.hidden = !found.length;
+    };
+    if ('caches' in window) saved().catch(() => { /* storage blocked */ });
+    addEventListener('online', () => location.reload());
+  }
+</script>

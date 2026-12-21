@@ -1,0 +1,24 @@
+---
+// S-25 /supporters. No amounts anywhere (AC-S25-1).
+import Base from '../layouts/Base.astro';
+import '../styles/forms.css';
+import '@tarunno/artui/styles/pickers.css'; // Select
+import SupportersWall from '../components/forms/SupportersWall.tsx';
+import { formWords } from '../lib/form-words.ts';
+import { t } from '../i18n/index.ts';
+
+const strings = {
+  add: t('sup.add'), proofHint: t('sup.f.proof.hint'), submit: t('sup.submit'), success: t('sup.success'), empty: t('sup.empty'),
+  labels: { displayName: t('sup.f.name'), link: t('sup.f.link'), message: t('sup.f.message'), channel: t('sup.f.channel'), proofHint: t('sup.f.proof') },
+  channels: { card: t('support.tab.card.short'), crypto: t('support.tab.crypto.short'), bkash: t('support.tab.bkash.short') },
+  supportLink: t('support.h1'), choose: t('forms.choose'), unavailable: t('common.live.unavailable'), offline: t('common.offline.banner'), retry: t('common.retry'),
+  loading: t('common.loading'), more: t('list.more'), close: t('forms.close'), words: formWords(),
+};
+---
+<Base title={t('seo.title.page', { title: t('sup.h1') })} description={t('sup.intro')}>
+  <div class="site-container page">
+    <header class="page-head"><h1>{t('sup.h1')}</h1><p class="page-lede">{t('sup.intro')}</p></header>
+    {/* client:load: the names are the page. */}
+    <SupportersWall client:load strings={strings} />
+  </div>
+</Base>

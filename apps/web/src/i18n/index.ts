@@ -3,14 +3,16 @@
 import { en, type CopyKey } from './en.ts';
 import { bn } from './bn.ts';
 import { pending } from './pending.ts';
+import { pendingBn } from './pending-bn.ts';
 
 export type Lang = 'en' | 'bn';
 export type Key = CopyKey | keyof typeof pending;
 
 export function t(key: Key, vars: Record<string, string | number> = {}, lang: Lang = 'en'): string {
-  const table = (lang === 'bn' ? bn : en) as Record<string, string>;
-  const raw = table[key] ?? (en as Record<string, string>)[key] ?? (pending as Record<string, string>)[key];
-  if (raw === undefined) throw new Error(`Missing copy key: ${key}`);
+  // Bangla never falls back to English: a missing string fails the build, not the reader.
+  const tables = (lang === 'bn' ? [bn, pendingBn] : [en, pending]) as Partial<Record<string, string>>[];
+  const raw = tables[0]![key] ?? tables[1]![key];
+  if (raw === undefined) throw new Error(`Missing ${lang} copy key: ${key}`);
   return raw.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m));
 }
 

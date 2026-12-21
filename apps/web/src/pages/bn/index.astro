@@ -1,0 +1,116 @@
+---
+// S-21 /bn: the Bangla landing. Static and light (first load ≤ 150 KB without fonts): no icon field, marquee or Lenis,
+// icons as plain SVG. Sections about things the registry doesn't have yet leave themselves out: the Bangladesh icon
+// pack (Phase 5, skipped) and the two templates (Phase 9).
+import BaseBn from '../../layouts/BaseBn.astro';
+import '../../styles/landing.css';
+import Edge from '../../components/site/Edge.astro';
+import { support } from '../../config/support.ts';
+import { npmInstall, PKG } from 'registry/install';
+import { iconCategories, icons, iconSvg, meta, palettes } from '../../lib/registry.ts';
+import { t, type Key } from '../../i18n/index.ts';
+import { realCounts } from '../../lib/counts.ts';
+
+const tb = (k: Key, v: Record<string, string | number> = {}) => t(k, v, 'bn');
+// "Copy: pick an icon…" → a label and its sentence.
+const ways = (['copy', 'install', 'agent'] as const).map((k) => {
+  const [label, ...rest] = tb(`bn.ways.${k}`).split(':');
+  return { k, label: label!, text: rest.join(':').trim(), href: { copy: '/icons', install: '/docs/getting-started', agent: '/bn/guide' }[k] };
+});
+const parts: [Key, string][] = [['bn.part.phone', 'bd-phone-field'], ['bn.part.address', 'bd-address-fields'], ['bn.part.zone', 'delivery-zone-picker'], ['bn.part.wallet', 'mobile-wallet-picker'], ['bn.part.cod', 'cod-notice'], ['bn.part.checkout', 'cash-on-delivery-checkout']];
+const pack = iconCategories().find((c) => c.slug === 'bangladesh');
+const shop = ['store', 'shopping-cart', 'package', 'truck', 'map-pin-house', 'phone', 'banknote', 'receipt', 'wallet', 'coins', 'graduation-cap', 'book-open', 'calendar', 'school', 'fish', 'coffee', 'gift', 'percent', 'clock', 'bell'];
+const shown = pack ? icons().filter((i) => i.category === 'bangladesh').map((i) => i.name) : shop;
+const bdPalettes = palettes().filter((p) => p.group === 'bangladesh');
+const templates = (['bd-cod-storefront', 'coaching-centre'] as const).filter(() => meta().counts.templates > 0);
+const FOUR = ['bg', 'surface_raised', 'accent', 'primary'] as const;
+---
+<BaseBn title={realCounts(tb('seo.title.bn'))} description={tb('seo.desc.bn')} pair={{ en: '/', bn: '/bn' }}>
+  <div class="bn-page">
+    <p class="bn-note" id="lowdata-note" hidden>
+      <span>{tb('bn.lowdata.note').replace('Display', tb('shell.display.title'))}</span>
+      <button class="aui-btn" data-variant="ghost" data-tone="neutral" data-size="sm" type="button"><span class="aui-btn__content">{tb('bn.lowdata.close')}</span></button>
+    </p>
+    <script is:inline>
+      // Before paint, so the page doesn't jump: shown until it is closed once, while low-data mode is on.
+      try { if (!localStorage.getItem('artui:lowdata-note') && document.documentElement.dataset.lowdata === 'true') document.getElementById('lowdata-note').hidden = false; } catch { /* storage blocked */ }
+    </script>
+
+    <header class="bn-hero">
+      <p class="bn-hero__eyebrow">{tb('bn.hero.eyebrow')}</p>
+      <h1>{tb('bn.hero.h1')}</h1>
+      <p class="bn-hero__sub">{realCounts(tb('bn.hero.sub'))}</p>
+      <p class="bn-hero__cta">
+        <a class="aui-btn" data-variant="solid" data-tone="brand" data-size="lg" href="/icons"><span class="aui-btn__content">{tb('bn.hero.cta1')}</span></a>
+        <a class="aui-btn" data-variant="outline" data-tone="neutral" data-size="lg" href="/bn/guide"><span class="aui-btn__content">{tb('bn.hero.cta2')}</span></a>
+      </p>
+    </header>
+    <Edge id="bn" />
+
+    <section class="bn-sec">
+      <h2>{tb('bn.ways.title')}</h2>
+      <ol class="bn-ways">
+        {ways.map(({ k, label, text, href }) => (
+          <li><h3><a href={href}>{label}</a></h3><p>{k === 'install' ? <code>{npmInstall(`${PKG.artui} ${PKG.articon}`)}</code> : text}</p></li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="bn-sec">
+      <div><h2>{tb('bn.bdcomp.title')}</h2><p class="bn-sec__lede">{tb('bn.bdcomp.body')}</p></div>
+      <div>
+        <div class="bn-taka">
+          <label for="taka">{tb('bn.demo.label')}</label>
+          <input id="taka" inputmode="numeric" autocomplete="off" value="150000" maxlength="12" />
+          <output for="taka" class="bn-taka__out">৳১,৫০,০০০</output>
+          <p>{tb('bn.bdcomp.demo').split('—').at(-1)!.trim()}</p>
+        </div>
+        <ul class="bn-parts">{parts.map(([key, slug]) => <li><a href={`/components/${slug}`}>{tb(key)}</a></li>)}</ul>
+      </div>
+    </section>
+
+    <section class="bn-sec">
+      <div><h2>{tb(pack ? 'bn.icons.title' : 'bn.icons.shop')}</h2><p><a class="aui-link" href={pack ? '/icons/category/bangladesh' : '/icons'}>{tb('bn.hero.cta1')}</a></p></div>
+      <ul class="bn-icons">{shown.map((name) => <li><a href={`/icons/${name}`} aria-label={name} title={name} set:html={iconSvg(name, 32)} /></li>)}</ul>
+    </section>
+
+    <section class="bn-sec">
+      <div><h2>{tb('bn.palettes.title')}</h2></div>
+      <ul class="bn-pals">
+        {bdPalettes.map((p) => (
+          <li><a href={`/palettes/${p.slug}`}><span class="bn-pals__strip" aria-hidden="true">{FOUR.map((c) => <span style={`background:${p.colors[c]}`} />)}</span><span lang="en">{p.name}</span></a></li>
+        ))}
+      </ul>
+    </section>
+
+    {templates.length > 0 && (
+      <section class="bn-sec">
+        <h2>{tb('bn.templates.title')}</h2>
+        <ul class="bn-parts">{templates.map((s) => <li><a href={`/templates/${s}`}>{tb(`bn.tpl.${s}`)}</a></li>)}</ul>
+      </section>
+    )}
+
+    <nav class="bn-end" aria-label={tb('bn.end')}>
+      <a class="bn-end__guide" href="/bn/guide">{tb('bn.guide.link')}</a>
+      <a href="/hire">{tb('bn.hire.link')}</a>
+      <a href="/bn/support">{support.bkash.number ? tb('bn.support.link') : tb('shell.footer.support')}</a>
+      <a href="/" hreflang="en">{tb('bn.english')}</a>
+    </nav>
+  </div>
+</BaseBn>
+
+<script>
+  import { formatBDT } from '@tarunno/artui/core/format';
+  const input = document.querySelector<HTMLInputElement>('#taka')!;
+  const out = document.querySelector<HTMLOutputElement>('.bn-taka__out')!;
+  const bn = '০১২৩৪৫৬৭৮৯';
+  input.addEventListener('input', () => {
+    const digits = input.value.replace(/[০-৯]/g, (d) => String(bn.indexOf(d))).replace(/\D/g, '').slice(0, 12); // Bangla keyboards type ০-৯
+    out.textContent = formatBDT(Number(digits || 0), { digits: 'bn' });
+  });
+  const note = document.getElementById('lowdata-note');
+  note?.querySelector('button')!.addEventListener('click', () => {
+    note.hidden = true;
+    try { localStorage.setItem('artui:lowdata-note', '1'); } catch { /* storage blocked */ }
+  });
+</script>

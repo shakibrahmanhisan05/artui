@@ -1,0 +1,11 @@
+---
+// Bangla pages (/bn*): the shared shell in Bangla, the dhaka-rickshaw-art / monsoon-teal-marigold palettes, and only the
+// Bangla fonts (ADR-17): Hind Siliguri (UI/body, with its own Latin) and Noto Serif Bengali (headings). Low-data mode,
+// on by default here, uses system fonts, so none of them download until the visitor turns it off.
+import '../styles/shell.css'; // stays first, see the file
+import '@fontsource/hind-siliguri/400.css';
+import '@fontsource/hind-siliguri/600.css';
+import '@fontsource/noto-serif-bengali/600.css';
+import Shell, { type Props } from './Shell.astro';
+---
+<Shell {...Astro.props} lang="bn"><slot name="head" slot="head" /><slot /></Shell>

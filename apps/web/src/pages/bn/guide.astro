@@ -1,0 +1,65 @@
+---
+// S-22 /bn/guide: the docs layout in Bangla. Every command comes from the S-41 constants (AC-S22-1).
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { CURSOR_DEEPLINK_SHOWN, INSTALL, RATE_LIMIT_MESSAGE, cliAdd, cliCreate } from 'registry/install';
+import BaseBn from '../../layouts/BaseBn.astro';
+import { REGISTRY_OUT } from '../../lib/registry.ts';
+import { t, toBnDigits, type Key } from '../../i18n/index.ts';
+
+const tb = (k: Key, v: Record<string, string | number> = {}) => t(k, v, 'bn');
+const has = (slug: string) => existsSync(path.join(REGISTRY_OUT, 'templates', `${slug}.json`));
+// The template step waits for the template itself (Phase 9).
+const steps = ([1, 2, 3, 4, 5, 6] as const).filter((n) => n !== 5 || has('bd-cod-storefront')).map((n, i) => ({ n, no: toBnDigits(i + 1), title: tb(n === 1 ? 'guide.s1.title' : `guide.s${n}`).replace(/-(?=[\u0980-\u09ff])/g, '-\u2060') })); // no line break inside "Code-এ"
+const prompts = (['agents.ex1', 'agents.ex2', 'agents.ex3', 'agents.ex4', 'agents.ex5'] as const).filter((k) => k !== 'agents.ex3' || has('saas-landing')).map((k) => tb(k));
+// "আপনার এজেন্টকে বলুন: "…"" → the prompt alone, so Copy takes only what is typed.
+const first = tb('agents.check.prompt').match(/"(.+)"/)![1]!;
+const [before, after] = tb('guide.s1').split('nodejs.org');
+const title = tb('guide.h1');
+---
+<BaseBn title={tb('seo.title.page', { title })} description={tb('guide.intro')} pair={{ en: '/docs/getting-started', bn: '/bn/guide' }}>
+  <div class="site-container docs-layout guide">
+    <nav class="docs-nav" aria-label={tb('docs.onpage')}>
+      <ol class="docs-nav__list guide-toc">
+        {steps.map((s) => <li><a href={`#step-${s.n}`}><span aria-hidden="true">{s.no}</span>{s.title}</a></li>)}
+      </ol>
+    </nav>
+    <article class="docs-content" data-copy={tb('docs.code.copy')} data-copied={tb('docs.code.copied')}>
+      <h1>{title}</h1>
+      <p class="docs-lede">{tb('guide.intro')}</p>
+      {steps.map((s) => (
+        <>
+          <h2 id={`step-${s.n}`}><span class="guide-no">{s.no}</span> {s.title}</h2>
+          {s.n === 1 && (<><p>{before}<a href="https://nodejs.org/" rel="noopener">nodejs.org</a>{after}</p><p>{tb('guide.s1.check')}</p><pre class="astro-code"><code>node --version</code></pre></>)}
+          {s.n === 2 && (<>
+            <p>{tb('guide.s2.body')}</p><pre class="astro-code"><code>{INSTALL.claudeCode}</code></pre>
+            <p>{tb('guide.s2.check')}</p><pre class="astro-code"><code>claude mcp list</code></pre>
+          </>)}
+          {s.n === 3 && (<>
+            {CURSOR_DEEPLINK_SHOWN && <p><a class="aui-btn" data-variant="solid" data-tone="brand" href={INSTALL.cursorDeeplink}><span class="aui-btn__content">{tb('agents.cursor.button')}</span></a></p>}
+            <p>{tb('guide.s3.body')}</p><pre class="astro-code"><code>{INSTALL.cursorJson}</code></pre><p>{tb('guide.s3.after')}</p></>)}
+          {s.n === 4 && (<>
+            <p>{tb('guide.s4.body')}</p><pre class="astro-code guide-prompt"><code>{first}</code></pre>
+            <p>{tb('guide.s4.more')}</p><ul>{prompts.map((p) => <li>{p}</li>)}</ul>
+          </>)}
+          {s.n === 5 && (<><p>{tb('guide.s5.body')}</p><pre class="astro-code"><code>{cliCreate('bd-cod-storefront', 'vite')}</code></pre></>)}
+          {s.n === 6 && (<>
+            <h3><code>command not found</code></h3><p>{tb('guide.fix.notfound')}</p>
+            <h3>{tb('guide.fix.mcp.title')}</h3><p>{tb('guide.fix.mcp')}</p>
+            <pre class="astro-code"><code>{INSTALL.claudeCodeLocal}</code></pre>
+            <h3><code>{RATE_LIMIT_MESSAGE.split(' (')[0]}</code></h3><p>{tb('guide.fix.rate')}</p>
+            <h3><code>npm error code EACCES</code></h3><p>{tb('guide.fix.npm')}</p>
+            <pre class="astro-code"><code>{cliAdd('button')}</code></pre>
+            {CURSOR_DEEPLINK_SHOWN && <><h3>{tb('guide.fix.cursor.title')}</h3><p>{tb('guide.fix.cursor')} <a href="#step-3">{tb('guide.s3')}</a></p></>}
+          </>)}
+        </>
+      ))}
+      <footer class="docs-foot"><p><a href="/docs/getting-started" hreflang="en">{tb('bn.english')}</a></p></footer>
+    </article>
+  </div>
+</BaseBn>
+
+<script>
+  import { addCopyButtons } from '../../lib/code-copy.ts';
+  addCopyButtons();
+</script>

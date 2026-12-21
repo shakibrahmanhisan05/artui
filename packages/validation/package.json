@@ -1,0 +1,20 @@
+{
+  "name": "validation",
+  "version": "0.1.0",
+  "private": true,
+  "description": "S-37 form rules and their en/bn messages: one module for the site forms and the Convex functions.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./sketch": "./src/sketch.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

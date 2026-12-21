@@ -4,7 +4,9 @@
 import { ConvexError, v } from 'convex/values';
 import { internal } from './_generated/api';
 import { httpAction, internalMutation } from './_generated/server';
-import { addCount, limiter } from './counters';
+import { addCount } from './counters';
+import { env, sameSecret } from './helpers';
+import { limiter } from './limits';
 
 /** The ten S-32 tool names (packages/mcp-core TOOLS; a test there keeps both lists equal). */
 export const MCP_TOOLS = [
@@ -12,8 +14,6 @@ export const MCP_TOOLS = [
   'list_templates', 'get_template', 'build_theme', 'design_rules',
 ] as const;
 const MAX_PER_TOOL = 1_000_000;
-// Convex functions read deployment env vars through process.env (set with `npx convex env set`); this tsconfig has no Node types.
-declare const process: { env: Record<string, string | undefined> };
 
 const invalid = (message: string) => new ConvexError({ code: 'INVALID', message });
 
@@ -39,20 +39,9 @@ export const flush = internalMutation({
   },
 });
 
-const hex = async (s: string) =>
-  [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map((b) => b.toString(16).padStart(2, '0')).join('');
-
-/** Compares digests, not the raw strings, so the time taken says nothing about how much of the secret matched. */
-async function sameSecret(given: string, secret: string) {
-  const [a, b] = await Promise.all([hex(given), hex(secret)]);
-  let diff = 0;
-  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  return diff === 0;
-}
-
 /** 204 stored · 400 bad body (the Worker drops it) · 401 wrong or unset secret · 429 rate-limited (the Worker keeps the counts). */
 export const flushHttp = httpAction(async (ctx, req) => {
-  const secret = process.env.MCP_STATS_SECRET;
+  const secret = env('MCP_STATS_SECRET');
   if (!secret || !(await sameSecret(req.headers.get('x-mcp-stats-secret') ?? '', secret))) return new Response(null, { status: 401 });
   let counts: unknown;
   try {

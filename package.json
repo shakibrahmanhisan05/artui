@@ -23,7 +23,8 @@
     "budgets": "node scripts/check-budgets.mjs",
     "docs:check": "node scripts/check-doc-snippets.mjs",
     "links:check": "node scripts/check-links.mjs",
-    "css:check": "node scripts/check-css-layers.mjs"
+    "css:check": "node scripts/check-css-layers.mjs",
+    "version-packages": "changeset version && node scripts/date-changelogs.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
@@ -31,10 +32,12 @@
     "@playwright/test": "1.66.1",
     "convex": "1.52.0",
     "convex-test": "0.0.76",
+    "jsqr": "1.4.0",
     "typescript": "7.1.2",
     "vitest": "5.1.2"
   },
   "dependencies": {
-    "@convex-dev/rate-limiter": "0.5.0"
+    "@convex-dev/rate-limiter": "0.5.0",
+    "validation": "workspace:*"
   }
 }

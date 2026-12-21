@@ -1,0 +1,11 @@
+---
+// S-27 /bn/privacy.
+import BaseBn from '../../layouts/BaseBn.astro';
+import ProsePage from '../../components/site/ProsePage.astro';
+import Privacy, { frontmatter } from '../../content/legal/privacy.bn.mdx';
+import { t } from '../../i18n/index.ts';
+const tb = (k: Parameters<typeof t>[0], v = {}) => t(k, v, 'bn');
+---
+<BaseBn title={tb('seo.title.page', { title: tb('legal.privacy.h1') })} description={tb('legal.privacy.intro')} pair={{ en: '/privacy', bn: '/bn/privacy' }}>
+  <ProsePage lang="bn" h1={tb('legal.privacy.h1')} intro={tb('legal.privacy.intro')} updated={frontmatter.updated}><Privacy /></ProsePage>
+</BaseBn>

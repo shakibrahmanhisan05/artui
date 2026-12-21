@@ -1,0 +1,61 @@
+---
+// S-23 /hire. No invented logos, testimonials or client counts (AC-S23-3).
+import Base from '../layouts/Base.astro';
+import '../styles/forms.css';
+import '@tarunno/artui/styles/content.css'; // Accordion
+import '@tarunno/artui/styles/pickers.css'; // Select
+import Faq from '../components/Faq.tsx';
+import HireForm from '../components/forms/HireForm.tsx';
+import { countries } from '../lib/countries.ts';
+import { formWords } from '../lib/form-words.ts';
+import { t } from '../i18n/index.ts';
+import { realCounts } from '../lib/counts.ts';
+import { meta } from '../lib/registry.ts';
+
+const services = [
+  { title: t('hire.svc.sites'), body: t('hire.svc.sites.body') },
+  { title: t('hire.svc.packs'), body: t('hire.svc.packs.body') },
+  { title: t('hire.svc.system'), body: t('hire.svc.system.body') },
+];
+const steps = [t('hire.how.1'), t('hire.how.2'), t('hire.how.3'), t('hire.how.4')];
+const faq = [
+  { id: 'faq-1', title: t('hire.faq.1.q'), content: t('hire.faq.1.a') },
+  { id: 'faq-2', title: t('hire.faq.2.q'), content: t('hire.faq.2.a') },
+  { id: 'faq-3', title: t('hire.faq.3.q'), content: t('hire.faq.3.a') },
+  { id: 'faq-4', title: t('hire.faq.4.q'), content: t('hire.faq.4.a') },
+];
+const strings = {
+  labels: {
+    name: t('hire.f.name'), email: t('hire.f.email'), company: t('hire.f.company'), country: t('hire.f.country'), need: t('hire.f.need'),
+    budget: t('hire.f.budget'), timeline: t('hire.f.timeline'), message: t('hire.f.message'), consent: t('hire.consent'),
+  },
+  needs: { site: t('hire.f.need.site'), icons: t('hire.f.need.icons'), templates: t('hire.f.need.templates'), system: t('hire.f.need.system'), other: t('hire.f.need.other') },
+  budgets: {
+    usd1: t('hire.budget.usd.1'), usd2: t('hire.budget.usd.2'), usd3: t('hire.budget.usd.3'), usd4: t('hire.budget.usd.4'),
+    bdt1: t('hire.budget.bdt.1'), bdt2: t('hire.budget.bdt.2'), bdt3: t('hire.budget.bdt.3'), unsure: t('hire.budget.unsure'),
+  },
+  timelines: { asap: t('hire.timeline.asap'), '1to3': t('hire.timeline.1to3'), later: t('hire.timeline.later'), unsure: t('hire.budget.unsure') },
+  choose: t('forms.choose'), submit: t('hire.submit'), success: t('hire.success'), words: formWords(),
+};
+---
+<Base title={t('seo.title.page', { title: t('hire.h1') })} description={t('hire.intro')}>
+  <div class="site-container page hire">
+    <header class="page-head"><h1>{t('hire.h1')}</h1><p class="page-lede">{t('hire.intro')}</p></header>
+    <section class="hire__services" aria-labelledby="services">
+      <h2 id="services">{t('hire.svc.title')}</h2>
+      <ul class="hire__cards">{services.map((s) => <li class="card"><h3>{s.title}</h3><p>{s.body}</p></li>)}</ul>
+    </section>
+    <section class="hire__form" id="form" aria-labelledby="form-title">
+      <div class="card">
+        <h2 id="form-title">{t('hire.form.title')}</h2>
+        {/* client:load, not visible: text typed before React arrives would be lost. */}
+        <HireForm client:load strings={strings} countries={countries()} />
+      </div>
+    </section>
+    <div class="hire__rest">
+      <section aria-labelledby="how"><h2 id="how">{t('hire.how.title')}</h2><ol class="hire__steps">{steps.map((s) => <li>{s}</li>)}</ol></section>
+      <section aria-labelledby="work"><h2 id="work">{t('hire.proof.title')}</h2><p>{realCounts(t('hire.proof'))}</p>{meta().counts.templates > 0 && <p><a href="/templates">{t('hire.proof.templates')}</a></p>}</section>
+      <section aria-labelledby="faq"><h2 id="faq">{t('hire.faq.title')}</h2><Faq client:visible items={faq} /></section>
+    </div>
+  </div>
+</Base>

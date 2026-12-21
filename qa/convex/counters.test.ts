@@ -1,13 +1,15 @@
 // S-30/S-31 (Phase 1 subset): counters.track + counters.item, offline with convex-test.
 import { convexTest } from 'convex-test';
 import rateLimiter from '@convex-dev/rate-limiter/test';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { api } from '../../convex/_generated/api.js';
 import schema from '../../convex/schema.ts';
 
 const modules = import.meta.glob('../../convex/**/*.*s');
 const setup = () => { const t = convexTest(schema, modules); rateLimiter.register(t); return t; };
 const SK = 'test-session-0000000001';
+
+afterEach(() => vi.useRealTimers());
 
 describe('counters', () => {
   it('starts at 0 and counts every tracked event across shards', async () => {
@@ -36,6 +38,7 @@ describe('counters', () => {
     for (const args of bad) await expect(t.mutation(api.counters.track, args)).rejects.toThrow(/INVALID|Unknown|Bad|n must|Send/);
   });
   it('AC-S31-2: the 31st call in a minute from one sessionKey is RATE_LIMITED', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] }); // windows start at a random offset: a moving clock can cross into the next one
     const t = setup();
     for (let i = 0; i < 30; i++) await t.mutation(api.counters.track, { sessionKey: SK, events: [{ key: 'icon:bell:copy', n: 1 }] });
     await expect(t.mutation(api.counters.track, { sessionKey: SK, events: [{ key: 'icon:bell:copy', n: 1 }] })).rejects.toThrow(/RATE_LIMITED|Too many/);

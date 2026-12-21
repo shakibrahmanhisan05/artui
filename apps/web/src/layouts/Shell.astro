@@ -1,0 +1,109 @@
+---
+// Site shell (S-01 minimum): skip link, header island, footer, theme tokens, noindex while INDEXING=off.
+// Pages use Base.astro (English) or BaseBn.astro (Bangla); those two add only their language's fonts (ADR-17).
+// The ArtUI styles come from styles/shell.css, imported by those two.
+import '../styles/site.css';
+import Header from '../components/Header.tsx';
+import Footer from '../components/Footer.astro';
+import Offline from '../components/site/Offline.astro';
+import { siteThemeCSS } from '../theme/site-theme.ts';
+import { t, type Key, type Lang } from '../i18n/index.ts';
+import { SITE_URL } from '../config/site.ts';
+
+export interface Props {
+  title: string; description?: string; lang?: Lang;
+  current?: 'icons' | 'home' | 'components' | 'palettes' | 'templates' | 'themelab' | 'draw' | 'agents' | 'docs';
+  /** Pages that exist in both languages (S-36 hreflang): the English and the Bangla path. */
+  pair?: { en: string; bn: string };
+  /** Pages that are never indexed, also after launch (S-28 admin, S-15 previews, error pages). */
+  noindex?: boolean;
+  /** Font files to fetch early, so headings don't re-wrap when they arrive (S-38 CLS). Skipped in low-data mode. */
+  fonts?: string[];
+}
+const { title, description, current, lang = 'en', pair, noindex = false, fonts = [] } = Astro.props;
+const indexing = (import.meta.env.INDEXING ?? process.env.INDEXING ?? 'off') === 'on';
+const theme = siteThemeCSS(lang);
+const tl = (key: Key) => t(key, {}, lang);
+const items = [
+  { label: tl('shell.nav.icons'), href: '/icons', current: current === 'icons' },
+  { label: tl('shell.nav.draw'), href: '/draw', current: current === 'draw' },
+  { label: tl('shell.nav.components'), href: '/components', current: current === 'components' },
+  { label: tl('shell.nav.palettes'), href: '/palettes', current: current === 'palettes' },
+  { label: tl('shell.nav.templates'), href: '/templates', current: current === 'templates' },
+  { label: tl('shell.nav.themelab'), href: '/theme-lab', current: current === 'themelab' },
+  { label: tl('shell.nav.agents'), href: '/agents', current: current === 'agents' },
+];
+// The header's language link: বাংলা on English pages, English on Bangla ones, to the same page when it has a pair (S-36).
+const other = lang === 'bn'
+  ? { label: t('shell.lang.en'), href: pair?.en ?? '/', lang: 'en' }
+  : { label: t('shell.lang.bn'), href: pair?.bn ?? '/bn', lang: 'bn' };
+const strings = {
+  brandBy: tl('shell.brand.by'), cta: tl('shell.cta.agent'), other,
+  menu: tl('shell.menu'), nav: tl('shell.nav.label'),
+  display: tl('shell.display.title'), sound: tl('shell.display.sound'), soundHint: tl('shell.display.sound.hint'), volume: tl('shell.display.volume'),
+  motion: tl('shell.display.motion'), motionAuto: tl('shell.display.motion.auto'), motionReduce: tl('shell.display.motion.reduce'),
+  theme: tl('shell.display.theme'), light: tl('shell.display.theme.light'), dark: tl('shell.display.theme.dark'), system: tl('shell.display.theme.system'),
+  lowData: tl('shell.display.lowdata'), lowDataHint: tl('shell.display.lowdata.hint'), themeReset: tl('lab.site.reset'),
+  more: { more: tl('shell.more'), menu: tl('shell.more.menu'), current: tl('shell.current') },
+  searchButton: tl('shell.search.button'),
+  search: {
+    title: tl('shell.search.button'), placeholder: tl('shell.search.placeholder'), empty: tl('shell.search.empty'), draw: tl('shell.search.empty.draw'),
+    error: tl('shell.search.error'), retry: tl('common.retry'), close: tl('forms.close'), loading: tl('common.loading'), results: tl('comps.results'), allIcons: tl('shell.search.allicons'),
+    groups: { i: tl('shell.nav.icons'), c: tl('shell.nav.components'), p: tl('shell.nav.palettes'), t: tl('shell.nav.templates'), g: tl('shell.search.pages') },
+  },
+};
+---
+<!doctype html>
+<html lang={lang} class="aui-root" data-mode="system" {...theme.attrs}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {(noindex || !indexing) && <meta name="robots" content="noindex, nofollow" />}
+    {pair && <link rel="alternate" hreflang="en" href={SITE_URL + pair.en} />}
+    {pair && <link rel="alternate" hreflang="bn" href={SITE_URL + pair.bn} />}
+    {pair && <link rel="alternate" hreflang="x-default" href={SITE_URL + pair.en} />}
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      // Apply saved theme/motion before first paint (S-00 prefs; no flash).
+      try {
+        var p = JSON.parse(localStorage.getItem('artui:prefs') || '{}');
+        if (p.theme && p.theme.mode) document.documentElement.dataset.mode = p.theme.mode;
+        if (p.motion === 'reduce') document.documentElement.dataset.motion = 'reduce';
+        // S-00 low-data: on by default on /bn* and with Save-Data unless the visitor turned it off (lib/prefs.ts lowDataOn).
+        var bn = location.pathname === '/bn' || location.pathname.indexOf('/bn/') === 0;
+        var sd = navigator.connection && navigator.connection.saveData === true;
+        if (p.lowData === true || (p.lowData !== false && (bn || sd))) document.documentElement.dataset.lowdata = 'true';
+        // "Try on this site" / Theme Lab "This site" (S-10, S-16): the chosen palette's CSS, stored by lib/site-palette.ts.
+        var c = localStorage.getItem('artui:theme-css');
+        if (c && p.theme && p.theme.palette) {
+          var s = document.createElement('style');
+          s.id = 'aui-site-palette';
+          s.textContent = c;
+          document.head.appendChild(s);
+          document.documentElement.dataset.palette = p.theme.palette;
+        }
+      } catch (e) {}
+    </script>
+    {fonts.length > 0 && <script is:inline define:vars={{ fonts }}>
+      if (document.documentElement.dataset.lowdata !== 'true') for (const href of fonts) document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'font', type: 'font/woff2', crossOrigin: '', href }));
+    </script>}
+    <style is:inline set:html={theme.css}></style>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="aui-skip" href="#main">{tl('common.skip')}</a>
+    <Header client:idle items={items} s={strings} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <Offline />
+    <script>
+      import { smoothScroll } from '../lib/smooth-scroll.ts';
+      if (document.documentElement.lang !== 'bn') smoothScroll();
+    </script>
+  </body>
+</html>

@@ -180,6 +180,20 @@ describe('check-support.mjs', () => {
       assertNoLeak(r, [address]);
     });
 
+    it('fails when the Pay ID or the bKash number is written in another file, spaced or not', () => {
+      const f = filledFixture();
+      const bkash = `01${randomInt(300_000_000, 999_999_999)}`;
+      const support = f.source.replace('bkash: { number: ""', `bkash: { number: ${JSON.stringify(bkash)}`);
+      const spaced = `${f.payId.slice(0, 4)} ${f.payId.slice(4)}`;
+      const dir = sandbox({ support, files: { 'docs/pay.md': `Pay ID: ${spaced}\n`, 'docs/bkash.md': `\n${bkash.slice(0, 5)}-${bkash.slice(5)}\n`, 'docs/fine.md': `${f.payId}7 is another number\n` } });
+      const r = run(dir, { SUPPORT_SHA256: hashList(f.hashes) });
+      assertExit(r, 1, 'copied values');
+      assert.match(r.output, /binance\.payId is written outside support\.ts: docs\/pay\.md:1/);
+      assert.match(r.output, /bkash\.number is written outside support\.ts: docs\/bkash\.md:2/);
+      assert.doesNotMatch(r.output, /fine\.md/);
+      assertNoLeak(r, [f.payId, bkash, spaced]);
+    });
+
     it('also fails with --scan-only', () => {
       const address = randomBase58(34);
       const dir = sandbox({

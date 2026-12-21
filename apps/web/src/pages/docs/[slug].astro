@@ -55,28 +55,6 @@ const here = docHref(entry.id);
 </Base>
 
 <script>
-  import { copyText } from '../../lib/clipboard.ts';
-  const article = document.querySelector<HTMLElement>('.docs-content');
-  if (article) {
-    const label = article.dataset.copy ?? 'Copy';
-    const done = article.dataset.copied ?? 'Copied';
-    for (const pre of article.querySelectorAll<HTMLPreElement>('pre.astro-code')) {
-      const wrap = document.createElement('div');
-      wrap.className = 'docs-code';
-      pre.replaceWith(wrap);
-      wrap.append(pre);
-      pre.tabIndex = 0;
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'docs-code__copy';
-      btn.textContent = label;
-      btn.addEventListener('click', async () => {
-        const ok = await copyText(pre.innerText.replace(/\n$/, ''));
-        if (!ok) return;
-        btn.textContent = done;
-        setTimeout(() => { btn.textContent = label; }, 1600);
-      });
-      wrap.append(btn);
-    }
-  }
+  import { addCopyButtons } from '../../lib/code-copy.ts';
+  addCopyButtons();
 </script>
