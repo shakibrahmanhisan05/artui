@@ -1,0 +1,77 @@
+---
+// S-20 /support and /bn/support: one structure in two languages. Values come only from config/support.ts (Hisan types
+// them, S-40); each QR is built here, at build time, from the same string the page shows (AC-S20-3).
+import { encodeQr, qrPath } from '@tarunno/artui';
+import SupportTabs, { type Qr, type SupportData, type SupportStrings } from '../SupportTabs.tsx';
+import { support } from '../../config/support.ts';
+import { REPO_URL } from '../../config/site.ts';
+import { t as lookup, toBnDigits, type Key, type Lang } from '../../i18n/index.ts';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = (key: Key, vars: Record<string, string | number> = {}) => lookup(key, vars, lang);
+const digits = (n: number) => (lang === 'bn' ? toBnDigits(n) : String(n));
+const qr = (text: string, label: string): Qr => { const { d, size } = qrPath(encodeQr(text, 'M'), 4); return { size, path: d, label }; };
+
+const data: SupportData = {
+  gumroad: support.gumroad.url,
+  payId: support.binance.payId ? { value: support.binance.payId, qr: qr(support.binance.payId, t('support.crypto.payid.qr')) } : undefined,
+  coins: support.crypto.map(({ coin, network, address, memo }) => ({
+    title: t('support.crypto.coin', { coin, network }), network, address,
+    warning: t('support.crypto.network', { coin, network }),
+    memo, memoLabel: memo && t('support.crypto.memo', { memo }),
+    qr: qr(address, t('support.crypto.qr', { network })),
+  })),
+  bkash: support.bkash.number
+    ? { number: support.bkash.number, qrImage: support.bkash.qrImage || undefined, qrLabel: t('support.bkash.qr') }
+    : undefined,
+};
+const s: SupportStrings = {
+  tabs: t('support.tabs'), notifications: t('comp.notifications'), copyDone: t('common.copy.done'), copyFail: t('common.copy.fail'),
+  tab: {
+    card: { long: t('support.tab.card'), short: t('support.tab.card.short') },
+    crypto: { long: t('support.tab.crypto'), short: t('support.tab.crypto.short') },
+    bkash: { long: t('support.tab.bkash'), short: t('support.tab.bkash.short') },
+  },
+  card: {
+    body: t('support.card.body', { packContents: t('support.card.pack') }), button: t('support.card.button'), note: t('support.card.note'),
+    monthly: t('support.card.monthly'), refund: t('support.card.refund'), pending: t('support.card.pending'),
+  },
+  gift: t('support.gift.refund'),
+  crypto: {
+    payId: t('support.crypto.payid'), payIdHint: t('support.crypto.payid.hint'), check: t('support.crypto.check'), fees: t('support.crypto.fees'),
+    pending: t('support.crypto.pending'), copyAddress: t('support.crypto.copy.address'), copyPayId: t('support.crypto.copy.payid'), copyMemo: t('support.crypto.copy.memo'),
+  },
+  bkash: {
+    title: t('support.bkash.title'), copy: t('support.bkash.copy'), scam: t('support.bkash.scam'), personal: t('support.bkash.personal'), pending: t('support.bkash.pending'),
+    steps: [t('support.bkash.step1'), t('support.bkash.step2', { number: support.bkash.number }), t('support.bkash.step3'), t('support.bkash.step4')],
+    presets: [50, 100, 500].map((n) => ({ label: t('support.bkash.preset', { amount: digits(n) }), amount: String(n) })),
+  },
+};
+---
+<div class="site-container page support">
+  <header class="page-head">
+    <h1>{t('support.h1')}</h1>
+    <p class="page-lede">{t('support.sub')}</p>
+    <p>{t('support.intro')}</p>
+    {lang === 'en' && <p lang="bn" class="support-tea">{t('support.tea')}</p>}
+  </header>
+  <SupportTabs client:load data={data} s={s} start={lang === 'bn' ? 'bkash' : 'card'} />
+  <noscript><style is:inline>.support-tabs [role='tabpanel'][hidden] { display: block !important; }</style></noscript>
+  <div class="page-cols">
+    <section aria-labelledby="other">
+      <h2 id="other">{t('support.other.title')}</h2>
+      <ul>
+        <li><a class="aui-link" href={REPO_URL}>{t('support.other.star')}</a></li>
+        <li>{t('support.other.share')}</li>
+        <li><a class="aui-link" href="/requests">{t('support.other.request')}</a></li>
+        <li><a class="aui-link" href="/docs/contributing">{t('support.other.contribute')}</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="where">
+      <h2 id="where">{t('support.where.title')}</h2>
+      <p>{t('support.where.body')}</p>
+      <p><a class="aui-link" href="/supporters">{t('support.wall')}</a></p>
+      <p><a class="aui-link" href="/hire">{t('support.hire')}</a></p>
+    </section>
+  </div>
+</div>

@@ -5,7 +5,7 @@ import mdx from '@astrojs/mdx';
 import { cpSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { drawServiceWorker } from './src/integrations/draw-sw.mjs';
+import { serviceWorker } from './src/integrations/service-worker.mjs';
 
 const REGISTRY_OUT = fileURLToPath(new URL('../../packages/registry/out/', import.meta.url));
 const kebab = (n) => n.replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1-$2').toLowerCase(); // = registry/src/names.ts
@@ -25,7 +25,8 @@ function registryAssets() {
         // (S-32 version-drift rule) and the icon JSON-LD contentUrl (S-34, SEO-PLAN §3).
         cpSync(path.join(REGISTRY_OUT, 'r'), path.join(out, 'r'), { recursive: true });
         for (const entry of readdirSync(REGISTRY_OUT)) {
-          if (entry !== 'r') cpSync(path.join(REGISTRY_OUT, entry), path.join(out, 'data/registry', entry), { recursive: true });
+          // search/all.json is served by pages/data/registry/search/all.json.ts, which adds the site's own pages.
+          if (entry !== 'r' && entry !== 'search') cpSync(path.join(REGISTRY_OUT, entry), path.join(out, 'data/registry', entry), { recursive: true });
         }
         const read = (rel) => JSON.parse(readFileSync(path.join(REGISTRY_OUT, rel), 'utf8'));
         const aliases = read('components/aliases.json');
@@ -50,13 +51,29 @@ function registryAssets() {
   };
 }
 
+// AC-S20-3 needs support values to test the QR codes, and config/support.ts is Hisan's alone. So the Playwright dev server
+// (never a build) can read qa/fixtures/support.ts instead: SUPPORT_FIXTURE=1 pnpm --filter web dev.
+function supportFixture() {
+  const FIXTURE = fileURLToPath(new URL('../../qa/fixtures/support.ts', import.meta.url));
+  return {
+    name: 'artui-support-fixture',
+    hooks: {
+      'astro:config:setup': ({ command, updateConfig }) => {
+        if (!process.env.SUPPORT_FIXTURE) return;
+        if (command !== 'dev') throw new Error('SUPPORT_FIXTURE is for the test dev server only; a build must use config/support.ts');
+        updateConfig({ vite: { plugins: [{ name: 'support-fixture', enforce: 'pre', resolveId: (id) => (/config\/support\.ts$/.test(id) ? FIXTURE : undefined) }] } });
+      },
+    },
+  };
+}
+
 export default defineConfig({
   site: 'https://artui.tarunno.tech',
   output: 'static',
   trailingSlash: 'never',
   build: { format: 'file' },
-  // drawServiceWorker after registryAssets: it checks the draw features copied into dist/data/registry.
-  integrations: [react(), mdx(), registryAssets(), drawServiceWorker({ registryOut: REGISTRY_OUT })],
+  // serviceWorker after registryAssets: it checks the draw features copied into dist/data/registry.
+  integrations: [react(), mdx(), registryAssets(), serviceWorker({ registryOut: REGISTRY_OUT }), supportFixture()],
   // S-18 docs code: Shiki's css-variables theme, mapped to --aui-* tokens in site.css, so code follows all 68 palettes.
   markdown: { shikiConfig: { theme: 'css-variables' } },
   vite: { ssr: { noExternal: ['@tarunno/artui', '@tarunno/articon'] } },

@@ -9,7 +9,8 @@
 // 2. Required switch: when SUPPORT_REQUIRED=true (GitHub repo variable Hisan sets after typing the
 //    values on Day 5), an empty crypto list or an empty payId also fails. Crypto is mandatory.
 // 3. Address scan: fails if a crypto-address-looking string appears in any repo file other than
-//    support.ts (tracked files plus untracked files that are not gitignored).
+//    support.ts (tracked files plus untracked files that are not gitignored), or if the Pay ID, a memo or the bKash
+//    number from support.ts is written anywhere else, with or without spaces and dashes.
 //
 // Usage: node scripts/check-support.mjs            (all checks)
 //        node scripts/check-support.mjs --scan-only (only check 3)
@@ -32,6 +33,8 @@ const env = (k) => ENV[k] ?? '';
 const flag = (k) => ['true', '1', 'yes', 'on'].includes(env(k).toLowerCase());
 const sha256 = (s) => createHash('sha256').update(s, 'utf8').digest('hex');
 const problems = [];
+/** Values of support.ts that don't look like an address, as patterns: { where, re }. */
+const copies = [];
 
 async function loadSupport() {
   // Node >= 22.18 / 23.6 strips TypeScript types natively; support.ts uses erasable syntax only.
@@ -50,6 +53,15 @@ async function checkValues() {
   const payId = String(support?.binance?.payId ?? '');
   const crypto = Array.isArray(support?.crypto) ? support.crypto : null;
   if (crypto === null) { problems.push('support.crypto must be an array'); return; }
+
+  const watch = (where, value) => {
+    const chars = String(value ?? '').replace(/[\s-]/g, '');
+    if (chars.length < 6) return; // too short to tell from any other number
+    copies.push({ where, re: new RegExp(`(?<![0-9A-Za-z])${[...chars].map((c) => c.replace(/\W/g, '\\$&')).join('[\\s-]?')}(?![0-9A-Za-z])`) });
+  };
+  watch('binance.payId', payId);
+  watch('bkash.number', support?.bkash?.number);
+  crypto.forEach((c, i) => watch(`crypto[${i}].memo`, c?.memo));
 
   // Required switch (PX-064)
   if (flag('SUPPORT_REQUIRED')) {
@@ -130,6 +142,10 @@ function scanRepo() {
     for (const h of scanText(text)) {
       const line = text.slice(0, h.index).split('\n').length;
       problems.push(`address-looking string (${h.kind}) outside support.ts: ${norm}:${line}`);
+    }
+    for (const { where, re } of copies) {
+      const m = re.exec(text);
+      if (m) problems.push(`the value of ${where} is written outside support.ts: ${norm}:${text.slice(0, m.index).split('\n').length}`);
     }
   }
   console.log(`check-support: address scan read ${scanned} files.`);

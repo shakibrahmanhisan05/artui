@@ -1,9 +1,12 @@
 ---
 import SiteFooterIsland from './SiteFooterIsland.tsx';
-import { t } from '../i18n/index.ts';
+import { t as lookup, type Key, type Lang } from '../i18n/index.ts';
 import { meta } from '../lib/registry.ts';
 import { REPO_URL } from '../config/site.ts';
 
+const { lang = 'en' } = Astro.props as { lang?: Lang };
+const t = (key: Key, vars: Record<string, string | number> = {}) => lookup(key, vars, lang);
+const bn = lang === 'bn';
 const m = meta();
 const groups = [
   { title: t('shell.footer.library'), links: [
@@ -16,11 +19,11 @@ const groups = [
     { label: t('shell.footer.github'), href: REPO_URL, external: true } ] },
   { title: t('shell.footer.tarunno'), links: [
     { label: t('shell.footer.hire'), href: '/hire' }, { label: t('shell.footer.about'), href: '/about' },
-    { label: t('shell.footer.support'), href: '/support' }, { label: t('shell.footer.supporters'), href: '/supporters' },
+    { label: t('shell.footer.support'), href: bn ? '/bn/support' : '/support' }, { label: t('shell.footer.supporters'), href: '/supporters' },
     { label: t('shell.footer.requests'), href: '/requests' } ] },
   { title: t('shell.footer.legal'), links: [
-    { label: t('shell.footer.privacy'), href: '/privacy' }, { label: t('shell.footer.licence'), href: '/license' },
-    { label: t('shell.lang.bn'), href: '/bn' } ] },
+    { label: t('shell.footer.privacy'), href: bn ? '/bn/privacy' : '/privacy' }, { label: t('shell.footer.licence'), href: '/license' },
+    bn ? { label: t('shell.lang.en'), href: '/' } : { label: t('shell.lang.bn'), href: '/bn' } ] },
 ];
 const lines = [
   t('common.made_in_bd'),

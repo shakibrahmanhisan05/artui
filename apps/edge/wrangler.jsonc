@@ -1,5 +1,5 @@
 // Worker "artui" (ADR-02): one Worker serves the static site (apps/web/dist) and the remote MCP server.
-// /mcp runs the Worker first; everything else is served straight from static assets.
+// /mcp and /support (S-20: country for the default tab) run the Worker first; everything else is served straight from static assets.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "artui",
@@ -12,7 +12,7 @@
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/mcp", "/mcp/*"]
+    "run_worker_first": ["/mcp", "/mcp/*", "/support"]
   },
   // S-32 / PX-011: 60 MCP calls a minute per IP (Workers Rate Limiting binding).
   "ratelimits": [
@@ -20,7 +20,9 @@
   ],
   // S-32 usage counts go to Convex POST /mcp-stats (public origin; the shared secret is a Worker secret, never here).
   "vars": { "CONVEX_SITE_URL": "https://descriptive-cricket-245.eu-west-1.convex.site" },
-  "observability": { "enabled": true }
+  // Errors and console output are logged, requests are not: Cloudflare's invocation logs can keep a visitor's IP address
+  // (cf-connecting-ip), and /privacy says we don't store it.
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } }
   // Custom domain (T9): once tarunno.tech is Active on Cloudflare, add
   //   "routes": [{ "pattern": "artui.tarunno.tech", "custom_domain": true }]
   // (Hisan approves attaching it).

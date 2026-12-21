@@ -30,3 +30,6 @@ export const paletteGroups = (): PaletteGroup[] => read<PaletteGroup[]>('palette
 /** AC-S07-2: "Only behaviour-tested" = status tested|documented and a behaviour test exists (manifest checks.behaviour ≠ "none"). */
 export const isBehaviourTested = (c: ComponentRecord) => (c.status === 'tested' || c.status === 'documented') && c.behaviour !== 'none';
 export const REGISTRY_OUT = OUT;
+/** An icon's static outline SVG, for pages that show icons without their animation (the /bn pages, reduced motion). */
+export const iconSvg = (name: string, size = 24): string =>
+  readFileSync(path.join(OUT, 'svg', `${name}-outline.svg`), 'utf8').replace(/ width="24" height="24"/, ` width="${size}" height="${size}"`).replace(/ data-p="[^"]*"/g, '').trim();

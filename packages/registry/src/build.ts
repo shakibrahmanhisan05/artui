@@ -9,6 +9,7 @@ import { categorySlugFromNumber } from './categories.ts';
 import { PKG as PACKAGES, cliAdd, npmInstall, shadcnAdd } from './install.ts';
 import { buildDraw } from './draw-build.ts';
 import { kebab } from './names.ts';
+import { buildSearchDocs, type SearchAll } from './search-all.ts';
 import {
   ICON_VARIANTS, PALETTE_EXPORTS, PALETTE_ROLES,
   type ComponentCategory, type ComponentDetail, type ComponentRecord, type ComponentStatus, type IconCategory, type IconDetail,
@@ -235,10 +236,22 @@ function buildTemplates() {
   return { templates: templates.length };
 }
 
+// S-34/S-35.2: search/all.json (the site adds its pages when it serves the file) and Articon's own icon index.
+function buildSearch() {
+  const out = <T>(rel: string) => readJson<T>(path.join(OUT, rel));
+  const docs = buildSearchDocs({
+    icons: out('icons/index.json'), components: out('components/index.json'), componentAliases: out('components/aliases.json'),
+    palettes: out('palettes/index.json'), templates: out('templates/index.json'),
+  });
+  writeJson('search/all.json', { v: 1, docs } satisfies SearchAll);
+  cpSync(path.join(ARTICON, 'dist-data/search-index.json'), path.join(OUT, 'search/icons.json'));
+}
+
 function main() {
   rmSync(OUT, { recursive: true, force: true });
   mkdirSync(OUT, { recursive: true });
   const counts = { ...buildIcons(), ...buildComponents(), ...buildPalettes(), ...buildTemplates() };
+  buildSearch();
 
   const hash = createHash('sha256');
   for (const rel of listFiles(OUT).sort()) {
@@ -261,7 +274,7 @@ function main() {
       icons: 'icons/index.json', iconCategories: 'icons/categories.json',
       components: 'components/index.json', componentCategories: 'components/categories.json', aliases: 'components/aliases.json',
       palettes: 'palettes/index.json', paletteGroups: 'palettes/groups.json',
-      templates: 'templates/index.json', draw: 'draw/features.bin', drawNames: 'draw/names.json',
+      templates: 'templates/index.json', search: 'search/all.json', draw: 'draw/features.bin', drawNames: 'draw/names.json',
     },
   };
   writeJson('meta.json', meta);

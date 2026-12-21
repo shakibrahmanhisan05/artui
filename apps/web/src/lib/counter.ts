@@ -1,25 +1,5 @@
-// Convex counters over the Functions HTTP API (no client SDK in the bundle). S-31: 5 s timeout, then
-// the UI shows common.live.unavailable; no page depends on Convex to render (PX-029).
-const CONVEX_URL = import.meta.env.PUBLIC_CONVEX_URL as string | undefined;
-
-async function call<T>(kind: 'query' | 'mutation', path: string, args: Record<string, unknown>, timeoutMs = 5000): Promise<T> {
-  if (!CONVEX_URL) throw new Error('convex-not-configured');
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
-  try {
-    const res = await fetch(`${CONVEX_URL.replace(/\/$/, '')}/api/${kind}`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ path, args, format: 'json' }),
-      signal: ctrl.signal,
-    });
-    const body = (await res.json()) as { status: string; value?: T; errorMessage?: string };
-    if (body.status !== 'success') throw new Error(body.errorMessage ?? 'convex-error');
-    return body.value as T;
-  } finally {
-    clearTimeout(timer);
-  }
-}
+// Convex counters (S-31): 5 s timeout, then the UI shows common.live.unavailable.
+import { CONVEX_URL, callConvex } from './convex.ts';
 
 // S-30: random per browser, never shown. Falls back to a per-tab key when storage is blocked.
 let memoryKey: string | undefined;
@@ -36,7 +16,7 @@ export function sessionKey(): string {
 // AC-S39-2: per-item counts stay hidden below this.
 export const MIN_SHOWN_COUNT = 10;
 
-export const getCount = (key: string) => call<number>('query', 'counters:item', { key });
+export const getCount = (key: string) => callConvex<number>('query', 'counters:item', { key });
 // S-31 client batching: events wait in memory + localStorage `artui:q` (max 200, dropped after 7 days) and leave every
 // 15 s, when 20 are waiting, or on pagehide / visibilitychange=hidden through `navigator.sendBeacon` to the Convex HTTP
 // action `POST /track` (convex/http.ts). Offline, the queue stays and flushes on the next page or `online`.

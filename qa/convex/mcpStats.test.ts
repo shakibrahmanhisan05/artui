@@ -15,7 +15,7 @@ const post = (t: ReturnType<typeof setup>, body: unknown, secret?: string) =>
     body: typeof body === 'string' ? body : JSON.stringify(body),
   });
 
-afterEach(() => vi.unstubAllEnvs());
+afterEach(() => { vi.unstubAllEnvs(); vi.useRealTimers(); });
 
 describe('mcpStats', () => {
   it('adds each tool count and the total; item reads both', async () => {
@@ -35,6 +35,7 @@ describe('mcpStats', () => {
   });
 
   it('the 11th flush in a minute is RATE_LIMITED', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] }); // windows start at a random offset: a moving clock can cross into the next one
     const t = setup();
     for (let i = 0; i < 10; i++) await t.mutation(internal.mcpStats.flush, { counts: { design_rules: 1 } });
     await expect(t.mutation(internal.mcpStats.flush, { counts: { design_rules: 1 } })).rejects.toThrow(/RATE_LIMITED|Too many/);

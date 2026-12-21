@@ -19,12 +19,23 @@ export default defineConfig({
     { name: 'desktop-1440', use: { ...devices['Desktop Chrome'], channel, viewport: { width: 1440, height: 900 } } },
   ],
   webServer: local
-    ? {
-        command: 'pnpm --filter edge exec wrangler dev --port 8787 --ip 127.0.0.1',
-        url: `${BASE_URL}/icons`,
-        reuseExistingServer: true,
-        timeout: 120_000,
-        env: { WRANGLER_SEND_METRICS: 'false' },
-      }
+    ? [
+        {
+          command: 'pnpm --filter edge exec wrangler dev --port 8787 --ip 127.0.0.1',
+          url: `${BASE_URL}/icons`,
+          reuseExistingServer: true,
+          timeout: 120_000,
+          env: { WRANGLER_SEND_METRICS: 'false' },
+        },
+        {
+          // support.spec.ts only: the real support values are Hisan's, so its QR and copy checks use qa/fixtures/support.ts.
+          // --force: a production build leaves a Vite cache that breaks islands in dev.
+          command: 'pnpm exec astro dev --host 127.0.0.1 --port 4331 --force',
+          url: 'http://127.0.0.1:4331/support',
+          reuseExistingServer: true,
+          timeout: 120_000,
+          env: { SUPPORT_FIXTURE: '1', PUBLIC_CONVEX_URL: process.env.PUBLIC_CONVEX_URL ?? 'https://convex-mock.invalid', ASTRO_TELEMETRY_DISABLED: '1' },
+        },
+      ]
     : undefined,
 });

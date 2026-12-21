@@ -18,6 +18,9 @@ Development-only fonts (package galleries, not shipped in the npm packages): Arc
 ## Data
 - **Bangladesh divisions, districts and upazilas** (`packages/artui/src/components/bd-geo.ts`, used by `BDAddressFields`): generated from [nuhil/bangladesh-geocode](https://github.com/nuhil/bangladesh-geocode) at commit `c4b950b5cd2a65d42d75b12f7fad459e12777df6`. MIT licence, Copyright (c) 2014 Nuhil Mehdy. Names and BBS geocodes only. The full licence text ships with `@tarunno/artui` in `docs/BANGLA.md`.
 
+## Bundled in the website
+React and React DOM, Lenis (smooth wheel scrolling on desktops) and fflate (zip downloads), each under the MIT licence. Their copyright lines are in the packages' own `LICENSE` files.
+
 ## Bundled in `@tarunno/artui-mcp`
 The stdio MCP server ships as one bundled file, so the code of these packages is inside it. Their full licence texts ship with the package in `dist/THIRD_PARTY_LICENSES.txt`, generated at build from each package's own licence file (`packages/mcp-stdio/scripts/build.ts`).
 
@@ -30,6 +33,7 @@ The stdio MCP server ships as one bundled file, so the code of these packages is
 | `zod-to-json-schema` | ISC |
 
 ## Build-time tools
+- `jsqr` (Apache-2.0) is a root devDependency, used only by `qa/e2e/support.spec.ts` to read the QR codes back.
 - `lucide-static` (ISC) is a devDependency of `packages/articon`, read by its build scripts for icon name and alias mapping (`packages/articon/scripts/build.ts`).
 
 ## Registry format compatibility

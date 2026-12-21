@@ -1,0 +1,20 @@
+---
+// S-27: one block per thing we store (a five-column table doesn't fit a phone). Data: content/legal/privacy-data.ts.
+import { STORED } from '../../content/legal/privacy-data.ts';
+import { t, type Lang } from '../../i18n/index.ts';
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const tl = (k: Parameters<typeof t>[0]) => t(k, {}, lang);
+---
+<div class="stored">
+  {Object.entries(STORED[lang]).map(([table, r]) => (
+    <section data-table={table}>
+      <h3>{r.feature}</h3>
+      <dl>
+        <div><dt>{tl('legal.privacy.what')}</dt><dd>{r.what}</dd></div>
+        <div><dt>{tl('legal.privacy.why')}</dt><dd>{r.why}</dd></div>
+        <div><dt>{tl('legal.privacy.keep')}</dt><dd>{r.keep}</dd></div>
+      </dl>
+    </section>
+  ))}
+</div>

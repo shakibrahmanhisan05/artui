@@ -7,6 +7,11 @@ export const pending = {
   'seo.title.page': '{title} | ArtUI',
   'shell.breadcrumb': 'Breadcrumb', // a11y label for breadcrumbs (S-05 layout names breadcrumbs; no key)
   'shell.lang.bn': 'বাংলা', // S-01 Header: the `বাংলা` link (same text in both languages)
+  'shell.lang.en': 'English', // the header/footer language link on Bangla pages
+  'shell.menu': 'Menu', // header menu button label @390
+  'shell.nav.label': 'Main', // a11y label of the main navigation
+  'shell.search.allicons': 'See all {n} icons', // S-01 Search, exact
+  'shell.search.pages': 'Pages', // S-01 Search group
   'shell.footer.library': 'Library', // S-01 Footer @1440 column titles
   'shell.footer.build': 'Build',
   'shell.footer.tarunno': 'Tarunno',
@@ -169,4 +174,152 @@ export const pending = {
   'draw.live': '{n} matches, top: {name}', // S-06 Accessibility: the live announcement, exact
   'draw.tools': 'Drawing tools', // toolbar a11y label
   'draw.stroke.label': 'Stroke width', // the Thin/Bold SegmentedControl's a11y label
+  // Phase 11 (S-20 support): text the layout lines or states name with no copy-table key ⟦ASK: copy_keys_missing⟧.
+  'support.tabs': 'Ways to support', // a11y label of the three tabs
+  'support.card.pack': 'a supporter wallpaper and icon-badge pack, and your name on the supporters wall if you want', // interim ⟦ASK: supporter_pack⟧
+  'support.card.refund': 'Digital product; refunds follow Gumroad’s policy.', // MONEY.md §2.1 interim ⟦ASK: refund_wording⟧
+  'support.card.pending': 'The card option is being set up. Please check back soon.', // empty gumroad.url
+  'support.bkash.pending': 'The bKash number is being added. Please check back soon.', // empty bkash.number
+  'support.bkash.qr': 'bKash QR code',
+  'support.crypto.payid.qr': 'QR code for this Binance Pay ID',
+  'support.crypto.copy.payid': 'Copy Pay ID',
+  'support.crypto.copy.address': 'Copy address',
+  'support.crypto.copy.memo': 'Copy memo / tag',
+  'support.other.contribute': 'Contribute an icon or a fix', // S-20 "Other ways to help": contribute
+  // Phase 11 (S-23, S-24, S-25): text the layout lines name with no copy-table key ⟦ASK: copy_keys_missing⟧.
+  'forms.choose': 'Choose…', // placeholder of an optional Select
+  'support.gift.refund': 'Donations are gifts and are not refundable.', // ⟦ASK: refund_wording⟧ interim, crypto and bKash
+  'forms.close': 'Close', // after a request or a supporter name is sent
+  'list.more': 'Show more', // next page of requests or supporters
+  'hire.svc.title': 'What we do', // heading over the three service cards
+  'hire.proof.title': 'Our work',
+  'hire.proof.templates': 'See the templates',
+  'hire.faq.title': 'Questions', // heading over the FAQ
+  'req.tabs': 'Sort requests', // a11y label of Top · New · Done
+  'req.exists': 'We already have something similar: {title}. Take a look?', // S-24 hint when the match is a shipped icon or component
+  // Phase 11 (S-01, S-26, S-27): text the specs name or describe without a key ⟦ASK: copy_keys_missing⟧.
+  'shell.more': 'More', // the header menu that takes links that don't fit
+  'shell.more.menu': 'More pages',
+  'shell.current': 'Current page',
+  'legal.about.intro': 'Who makes ArtUI, why it is free, and how it is made.',
+  'legal.privacy.what': 'What',
+  'legal.privacy.why': 'Why',
+  'legal.privacy.keep': 'How long',
+  'legal.license.intro': 'Everything in ArtUI is free to use, change and sell with, in personal and paid work. No attribution required, appreciated.',
+  'legal.license.icons': 'Icons (Articon), with their SVGs, motion and sounds: MIT.',
+  'legal.license.components': 'Components, templates, the command line tool and the MCP server: MIT.',
+  'legal.license.palettes': 'Palettes: MIT.', // interim ⟦ASK: palettes_licence⟧
+  'legal.license.fonts': 'The fonts this site uses belong to their makers and are under the SIL Open Font License.',
+  'legal.license.mit': 'The MIT licence',
+  'legal.license.third': 'Other people’s work we use',
+  'legal.license.marks': 'Trademarks',
+  'legal.license.pay': 'bKash and Binance are trademarks of their owners; we only name them to show how to pay.', // S-27, exact
+  'legal.license.repo': 'This licence file on GitHub',
+  'log.h1': 'Changelog', // S-26, exact (the H1 and intro stand in the page spec, without keys)
+  'log.intro': 'What changed in ArtUI, Articon and the palettes, newest first.',
+  'log.site': 'Site', // the chip of apps/web/CHANGELOG.md entries
+  'log.release': 'Release on GitHub',
+  'log.more': '{n} more changes on GitHub',
+  'log.rss': 'Follow with RSS',
+  'err.home': 'Home', // S-29 links
+  // S-28 /admin: the labels its table leaves out (English only)
+  'admin.h1': 'Admin',
+  'admin.token.hint': 'Kept in this browser tab only, until you close it.',
+  'admin.open': 'Open',
+  'admin.signout': 'Forget token',
+  'admin.tabs': 'Admin sections',
+  'admin.tab.requests': 'Requests',
+  'admin.tab.supporters': 'Supporters',
+  'admin.tab.leads': 'Leads',
+  'admin.tab.sketches': 'Sketches',
+  'admin.tab.counters': 'Counters',
+  'admin.tab.health': 'Health',
+  'admin.cancel': 'Cancel',
+  'admin.refresh': 'Refresh',
+  'admin.status.pending': 'Waiting',
+  'admin.status.approved': 'Approved',
+  'admin.done.link': 'Link (optional)',
+  'admin.done.link.hint': 'A page on this site, like /icons/bell.',
+  'admin.proof': 'Payment hint',
+  'admin.wall.on': 'On the wall',
+  'admin.wall.off': 'Take down',
+  'admin.channel.card': 'Card',
+  'admin.channel.crypto': 'Crypto',
+  'admin.channel.bkash': 'bKash',
+  'admin.lead.new': 'New',
+  'admin.lead.replied': 'Replied',
+  'admin.lead.notemailed': 'No e-mail alert sent',
+  'admin.sketches': '{n} sketches stored.',
+  'admin.sketches.more': 'More than {n} sketches stored.',
+  'admin.sketches.delete': 'Delete all sketches',
+  'admin.sketches.gone': 'Deleting every sketch now. Large sets take a minute.',
+  'admin.counters.item': 'Top 20 by copies, last 7 days',
+  'admin.counters.copies': 'Copies',
+  'admin.counters.partial': 'A busy day had more rows than one read allows, so these counts are too low.',
+  'admin.health.convex': 'Convex answered at',
+  'admin.health.registry': 'Library version on this site',
+  'admin.health.email': 'E-mail alerts for new leads',
+  'admin.health.turnstile': 'Bot check (Turnstile) secret',
+  'admin.health.mcp': 'MCP usage counts',
+  'admin.health.refused': 'Refused in the last 24 hours',
+  'admin.health.yes': 'Set up',
+  'admin.health.no': 'Not set up',
+  'admin.health.none': 'None',
+  // S-21 /bn
+  'bn.lowdata.close': 'Got it',
+  'bn.demo.label': 'Type an amount in taka',
+  'bn.part.phone': 'Phone number',
+  'bn.part.address': 'Address by division and district',
+  'bn.part.zone': 'Delivery zone',
+  'bn.part.wallet': 'Mobile wallet',
+  'bn.part.cod': 'Cash on delivery notice',
+  'bn.part.checkout': 'Whole checkout form',
+  'bn.icons.shop': 'Icons for your shop', // in place of bn.icons.title while there is no Bangladesh icon pack
+  'bn.tpl.bd-cod-storefront': 'Online shop with cash on delivery',
+  'bn.tpl.coaching-centre': 'Coaching centre',
+  'bn.end': 'Where next',
+  'seo.title.bn': 'ArtUI — Bangla UI components, icons and templates', // S-36 table
+  'seo.desc.bn': 'Hand-animated icons, Bangla-ready components, taka formatting and cash-on-delivery checkout, free for everyone.',
+  // S-22 /bn/guide
+  'guide.s1.title': 'Install Node.js',
+  'guide.s1.check': 'Then open a new terminal and run this. If it prints v20 or higher, you are ready.',
+  'guide.s2.body': 'Run this once in your terminal. There is no key and no sign-up.',
+  'guide.s2.check': 'Check that "artui" is in the list:',
+  'guide.s3.body': 'In your project folder, make a file called .cursor/mcp.json and paste this into it. If the file already has other servers, add only the "artui" part.',
+  'guide.s3.after': 'Then restart Cursor. ArtUI appears in the MCP section of its settings.',
+  'guide.s4.body': 'Write this to your agent. It should answer with the code of a bell icon.',
+  'guide.s4.more': 'Then try these:',
+  'guide.s5.body': 'This makes a full online shop with cash on delivery in a new folder.',
+  'guide.fix.notfound': 'Node.js is not installed, or the terminal was open before you installed it. Do step 1, close the terminal and open it again.',
+  'guide.fix.mcp.title': 'The MCP connection failed',
+  'guide.fix.mcp': 'Check your internet connection and that the address is copied exactly. If it still fails, use the local server, which runs on your own computer:',
+  'guide.fix.rate': 'Too many calls in one minute. Wait a minute, or use the local server above, which has no limit.',
+  'guide.fix.npm': 'npm has no permission to install for the whole computer. You don’t need that: npx runs the tool without installing it.',
+  'guide.fix.cursor.title': 'The Cursor button doesn’t open',
+  'guide.fix.cursor': 'Paste the JSON yourself instead, as in this step:',
+  // S-02 home
+  'seo.title.home': 'ArtUI — free animated icons, UI components & templates', // S-36 table
+  'seo.desc.home': 'Hand-animated icons, 650+ React components, 68 palettes and templates. Free forever, accessible, and ready for your AI agent over MCP.',
+  'home.hero.icons': 'Sample icons', // S-02 aria-label
+  'home.draw.error': 'Shapes couldn’t load. Check your connection and reload.', // draw.error.* without "search by text above", which this page has not got
+  'home.draw.worker': 'Your browser blocked the matching engine.',
+  'home.card.name': 'Everything here', // the story ends on this card, which states real facts only
+  'home.card.period': 'forever',
+  'home.card.icons': '{n} animated icons',
+  'home.card.components': '{n} components',
+  'home.card.palettes': '{n} palettes',
+  'home.card.licence': 'MIT licence',
+  'home.card.cta': 'Copy this card',
+  'home.lab.palette': 'Palette',
+  'home.lab.pack': 'Style pack',
+  'home.stack.title': 'Order 1042', // Theme Lab teaser: sample interface text
+  'home.stack.status': 'Paid',
+  'home.stack.l1': 'Clay teapot',
+  'home.stack.l2': 'Delivery',
+  'home.stack.button': 'Send receipt',
+  'home.stack.second': 'View order',
+  'home.stack.field': 'Delivery note',
+  'home.stack.value': 'Call before you come',
+  'home.stack.note': 'Payment received',
+  'home.bd.sub.nopack': 'Bangla fonts, taka formatting, BD phone and address fields, and cash-on-delivery checkout, all built in.', // home.bd.sub without the icon pack, which does not exist yet
 } as const;
