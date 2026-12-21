@@ -85,7 +85,7 @@ export default function NgoDonation() {
             <A.FAQSection title="Questions" items={[
               { q: 'Where does my money go?', a: 'In this demo, nowhere. In your version, link to your published accounts here.' },
               { q: 'Can I change or cancel a monthly gift?', a: 'Yes, any time, from the link in your receipt email.' },
-              { q: 'Can my company match my gift?', a: 'Many employers do. Send us the form and we will fill in our part.' },
+              { q: 'Can my company match my gift?', a: 'Some employers do; ask yours. Send us the form and we will fill in our part.' },
             ]} />
           </div>
         </section>
@@ -115,7 +115,7 @@ export const meta: TemplateMeta = {
   slug: 'ngo-donation',
   name: 'NGO donation campaign',
   description: 'Charity campaign page: campaign hero, sample progress, a donation form with once or monthly giving and impact examples, a beneficiary story with a consent note, volunteer sign-up and FAQ.',
-  tags: ['business'],
+  tags: ['business', 'education'],
   recommendedPalettes: ['sundarbans-mangrove', 'quiet-stone-green', 'deep-forest-brass'],
   stylePack: 'organic-botanical',
   sections: ['Header', 'Hero', 'Progress', 'Donate', 'Impact', 'Story', 'Volunteer', 'FAQ', 'Footer'],

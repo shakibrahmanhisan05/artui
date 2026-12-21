@@ -28,7 +28,6 @@ export interface TemplateMeta {
   iconsUsed: string[];
   /** Language of the page copy. */
   lang: 'en' | 'bn';
-  /** `page`: scrolls with the document. `app`: fills a fixed-height viewport (dashboard, chat). `mobile`: phone-width app. */
   /** How it fills the window: 'page' scrolls the document (min-height 100dvh); 'app' fills the viewport exactly and
    *  scrolls inside its panes (height 100dvh); 'mobile' is a phone-width app column that fills the viewport. */
   layout: 'page' | 'app' | 'mobile';

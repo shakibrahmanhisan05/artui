@@ -17,7 +17,7 @@ const plans = (period: string): A.PricingPlan[] => {
   const yearly = period === 'yearly';
   return [
     { name: 'Free', price: '$0', period: 'forever', description: 'For a side project or a first look.', features: ['1 inbox', '3 teammates', 'Web widget', { label: 'Integrations', included: false }, { label: 'SSO', included: false }], cta: <A.Button variant="outline" tone="neutral" fullWidth>Start free</A.Button> },
-    { name: 'Team', price: yearly ? '$10' : '$12', period: yearly ? 'per seat / month, billed yearly' : 'per seat / month', description: 'For product teams that ship every week.', features: ['Unlimited inboxes', 'Unlimited teammates', 'All channels', 'Integrations', { label: 'SSO', included: false }], cta: <A.Button fullWidth>Try Team free for 14 days</A.Button>, highlighted: true, badge: 'Most teams pick this' },
+    { name: 'Team', price: yearly ? '$10' : '$12', period: yearly ? 'per seat / month, billed yearly' : 'per seat / month', description: 'For product teams that ship every week.', features: ['Unlimited inboxes', 'Unlimited teammates', 'All channels', 'Integrations', { label: 'SSO', included: false }], cta: <A.Button fullWidth>Try Team free for 14 days</A.Button>, highlighted: true, badge: 'Recommended' },
     { name: 'Business', price: yearly ? '$24' : '$29', period: yearly ? 'per seat / month, billed yearly' : 'per seat / month', description: 'For larger teams with security reviews.', features: ['Everything in Team', 'SSO and audit log', 'Data residency', 'Priority support', 'Custom roles'], cta: <A.Button variant="outline" tone="neutral" fullWidth>Talk to us</A.Button> },
   ];
 };
@@ -68,7 +68,7 @@ export default function SaasLanding() {
                 { icon: Tags, title: 'Duplicates merged', description: 'Similar requests are grouped; votes and customers carry over.' },
                 { icon: ChartLine, title: 'Weighted by impact', description: 'Sort by votes, revenue at stake or the segment you care about this quarter.' },
                 { icon: Users, title: 'Close the loop', description: 'When a request ships, everyone who asked hears about it in one click.' },
-                { icon: Zap, title: 'Keyboard first', description: 'Triage with J, K and E. Most teams clear the inbox in ten minutes.' },
+                { icon: Zap, title: 'Keyboard first', description: 'Triage with J, K and E. Snooze with S, assign with A.' },
                 { icon: ShieldCheck, title: 'Private by default', description: 'Public boards show only what you publish. Customer details stay inside.' },
               ]} />
             </A.ScrollReveal>
