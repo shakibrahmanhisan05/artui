@@ -30,6 +30,15 @@ const pages = readdirSync(DIST, { recursive: true, withFileTypes: true })
   .map((e) => path.join(e.parentPath ?? e.path, e.name));
 const verdict = new Map();
 const bad = [];
+// Server-rendered ArtUI markup must come with the ArtUI stylesheet that styles it. Each page imports the extra sheets it
+// needs (content.css, data.css …); a page that forgets one still renders the markup unstyled (PHASE 13: the palette
+// export CodeBlock got the browser's 40 px figure margin and pushed the page 56 px sideways on phones).
+const SHEETS = [
+  { sheet: 'content.css', mark: 'class="aui-code"', rule: /(^|[};,])\.aui-code\{/ },
+  { sheet: 'content.css', mark: 'class="aui-accordion', rule: /(^|[};,])\.aui-accordion\{/ },
+  { sheet: 'data.css', mark: 'class="aui-table"', rule: /(^|[};,])\.aui-table\{/ },
+];
+const unstyled = [];
 for (const file of pages) {
   const html = readFileSync(file, 'utf8');
   // Stylesheets and <style> blocks in document order.
@@ -40,12 +49,18 @@ for (const file of pages) {
     const order = firstSeen(css).filter((n) => ORDER.includes(n));
     const ok = order.every((n, i) => ORDER.indexOf(n) > (i ? ORDER.indexOf(order[i - 1]) : -1));
     verdict.set(key, ok ? null : order.join(' → '));
+    verdict.set(`css:${key}`, css.replace(/\s+/g, ''));
   }
+  for (const s of SHEETS) if (html.includes(s.mark) && !s.rule.test(verdict.get(`css:${key}`))) unstyled.push(`${path.relative(DIST, file)}: ${s.mark} without ${s.sheet}`);
   const wrong = verdict.get(key);
   if (wrong) bad.push(`${path.relative(DIST, file)}: ${wrong}`);
+}
+if (unstyled.length) {
+  console.error(`::error::${unstyled.length} page(s) render ArtUI markup without its stylesheet (import it after Base):\n  ${unstyled.slice(0, 20).join('\n  ')}`);
+  process.exit(1);
 }
 if (bad.length) {
   console.error(`::error::${bad.length} page(s) declare the cascade layers out of order (want ${ORDER.join(' → ')}):\n  ${bad.slice(0, 20).join('\n  ')}`);
   process.exit(1);
 }
-console.log(`check-css-layers: ${pages.length} pages declare ${ORDER.join(' → ')} in order (${verdict.size} distinct stylesheet sets)`);
+console.log(`check-css-layers: ${pages.length} pages declare ${ORDER.join(' → ')} in order (${verdict.size / 2} distinct stylesheet sets); ArtUI markup has its stylesheet`);

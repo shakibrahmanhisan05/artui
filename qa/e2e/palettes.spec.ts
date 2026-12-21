@@ -47,6 +47,8 @@ test('S-11: swatches, contrast table and exports come straight from the data (AC
   // The CSS tab shows the palettes package's own file (byte-equality to the package is asserted in the registry tests).
   const code = page.locator('section[aria-labelledby="h-export"] .aui-code pre').first();
   await expect(code).toContainText(p.exportText.css.split('\n').find((l) => l.includes('--'))!.trim());
+  // Long export lines scroll inside the code box; the page itself never scrolls sideways (design-reference §9.1).
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
   if (info.project.name !== 'mobile-390') {
     await page.locator('.swatch').first().click();
     await expect.poll(async () => (await copied(page)).join()).toContain(p.colors.bg ?? Object.values(p.colors)[0]!);
