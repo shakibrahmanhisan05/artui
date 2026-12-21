@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Articon sound listening check</title>
+<style>
+  :root { --bg: #f7f5f0; --fg: #1c1b19; --muted: #5d5a53; --line: #d9d4c8; --card: #fff; --accent: #b4321a; --accent-fg: #fff; --ok: #1d6b45; --bar: #3a6ea5; --focus: #1a56db; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #17161a; --fg: #f1eee8; --muted: #b3aea3; --line: #3a3740; --card: #211f25; --accent: #ff7a59; --accent-fg: #1a1210; --ok: #7bd3a0; --bar: #7fb0e6; --focus: #8ab4ff; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 56rem; margin: 0 auto; padding: 1.25rem 1rem 6rem; }
+  h1 { font-size: 1.7rem; line-height: 1.2; margin: .2rem 0 .5rem; }
+  h2 { font-size: 1.25rem; margin: 2.2rem 0 .5rem; }
+  p, li { max-width: 46rem; }
+  .lead { font-size: 1.1rem; }
+  .muted { color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem; margin: 1rem 0; }
+  ol.steps { padding-left: 1.3rem; } ol.steps li { margin: .35rem 0; }
+  button, input[type=text] { font: inherit; }
+  button { cursor: pointer; border: 1px solid var(--line); background: var(--card); color: var(--fg); padding: .55rem .9rem; border-radius: 8px; min-height: 44px; }
+  button.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 600; }
+  button.play { min-width: 5.5rem; font-weight: 600; }
+  button[aria-pressed=true], .row.playing { outline: 2px solid var(--accent); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .row { display: grid; grid-template-columns: 6rem 1fr; gap: .4rem .9rem; align-items: center; padding: .7rem .2rem; border-top: 1px solid var(--line); }
+  .row .name { min-width: 0; overflow-wrap: anywhere; }
+  .row .meta { grid-column: 2; display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; }
+  .meter { width: 9rem; height: .7rem; background: var(--line); border-radius: 99px; overflow: hidden; flex: none; }
+  .meter span { display: block; height: 100%; background: var(--bar); border-radius: 99px; }
+  .num { font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  label.mute { display: inline-flex; gap: .45rem; align-items: center; min-height: 44px; }
+  input[type=checkbox] { width: 1.3rem; height: 1.3rem; }
+  input.note { flex: 1 1 12rem; min-width: 9rem; padding: .45rem .6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
+  .row.muted-on { background: color-mix(in srgb, var(--accent) 9%, transparent); }
+  details { border: 1px solid var(--line); border-radius: 10px; margin: .6rem 0; background: var(--card); }
+  summary { cursor: pointer; padding: .7rem 1rem; font-weight: 600; min-height: 44px; }
+  details .rows { padding: 0 1rem .6rem; }
+  textarea { width: 100%; min-height: 12rem; font: .9rem/1.4 ui-monospace, Consolas, monospace; padding: .7rem; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+  #status { min-height: 1.5rem; color: var(--ok); font-weight: 600; }
+  #warn { color: var(--accent); font-weight: 600; }
+  .sticky { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); padding: .5rem 0; display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; }
+  .sticky label { display: inline-flex; gap: .5rem; align-items: center; }
+  input[type=range] { width: 11rem; }
+  @media (max-width: 34rem) { .row { grid-template-columns: 1fr; } .row .meta { grid-column: 1; } .sticky { position: static; } }
+  @media (prefers-reduced-motion: no-preference) { .meter span { transition: width .2s; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Articon sound listening check</h1>
+  <p class="lead">This takes about 10 minutes. You only listen and tick boxes. Nothing is sent anywhere: this page works on its own, and your ticks stay in this browser.</p>
+
+  <div class="card">
+    <h2 style="margin-top:0">What to do</h2>
+    <ol class="steps">
+      <li><strong>Get ready.</strong> Put on headphones or use your speakers, then press <em>Play a test sound</em> below and set the volume slider so it is comfortable. Later you can repeat the check on the other (speakers or headphones).</li>
+      <li><strong>Part 1: the 17 sound types.</strong> Press <em>Play</em> on each row. Every icon sound is built from one of these types. If you would not want a type to play at all, tick <em>Mute by default</em>.</li>
+      <li><strong>Part 2: quick listen.</strong> A short list of icon sounds the measuring program flagged as the loudest or quietest of their type. Tick <em>Mute by default</em> for any that is too loud, harsh or annoying. Use the note box to say why, for example "too loud" or "sounds like an error".</li>
+      <li><strong>Part 3 (optional): all 597 icons.</strong> Open a group and listen to as many as you like.</li>
+      <li><strong>Finish.</strong> Press <em>Export my choices</em> at the bottom. It copies a short summary. Paste it into the chat with Claude.</li>
+    </ol>
+    <p class="muted">A sound plays only when you press its Play button. The bar on each row shows how loud a program measured that sound (longer is louder). It is a measurement, not an opinion: you are the judge of whether a sound is good.</p>
+  </div>
+
+  <div class="sticky" role="group" aria-label="Playback controls">
+    <button id="testBtn" class="primary" type="button">Play a test sound</button>
+    <label>Volume <input id="vol" type="range" min="0.1" max="1" step="0.05" value="0.6" aria-label="Volume"></label>
+    <button id="seqBtn" type="button">Play the 17 types in order</button>
+    <button id="stopBtn" type="button" hidden>Stop</button>
+    <span id="warn" role="alert"></span>
+  </div>
+
+  <h2 id="voices-h">Part 1: the 17 sound types</h2>
+  <div id="voices" aria-labelledby="voices-h"></div>
+
+  <h2 id="quick-h">Part 2: quick listen</h2>
+  <p class="muted">For each sound type that has enough icons to compare, the loudest and the quietest icon, as measured. <span id="quickCount"></span></p>
+  <div id="quick" aria-labelledby="quick-h"></div>
+
+  <h2 id="all-h">Part 3 (optional): every icon sound</h2>
+  <div id="all" aria-labelledby="all-h"></div>
+
+  <h2 id="export-h">Finish</h2>
+  <div class="card">
+    <button id="exportBtn" class="primary" type="button">Export my choices</button>
+    <button id="clearBtn" type="button">Clear all my ticks and notes</button>
+    <p id="status" role="status" aria-live="polite"></p>
+    <label for="out" class="muted">This is the summary. If it did not copy by itself, select it and copy it (Ctrl+C), then paste it into the chat.</label>
+    <textarea id="out" readonly placeholder="Press Export my choices"></textarea>
+  </div>
+  <p class="muted" id="foot"></p>
+</main>
+<script>/*RUNTIME*/</script>
+<script>window.SOUND_DATA = /*DATA*/;</script>
+<script>
+(function () {
+  'use strict';
+  var A = window.Articon, D = window.SOUND_DATA;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var KEY = 'articon-sound-listening-v1';
+  var saved = { mute: {}, note: {}, vol: 0.6 };
+  try { var raw = localStorage.getItem(KEY); if (raw) saved = Object.assign(saved, JSON.parse(raw)); } catch (e) { /* storage blocked: work without it */ }
+  var persist = function () { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) { /* ignore */ } };
+
+  // Loudness bar scale from the data itself, so the shortest bar is the quietest sound measured.
+  var all = D.voices.map(function (v) { return v.l; }).concat(D.icons.map(function (i) { return i.l; }));
+  var lo = Math.min.apply(null, all) - 2, hi = Math.max.apply(null, all) + 2;
+  var pct = function (l) { return Math.round(((l - lo) / (hi - lo)) * 100); };
+  var f1 = function (n) { return (Math.round(n * 10) / 10).toFixed(1).replace('-', '\u2212'); };
+
+  var rowHtml = function (kind, id, title, sub, ev, l, p, extra) {
+    var key = kind + ':' + id;
+    return '<div class="row" data-key="' + esc(key) + '" data-kind="' + kind + '" data-id="' + esc(id) + '">' +
+      '<button type="button" class="play" aria-label="Play ' + esc(title) + '">Play</button>' +
+      '<div class="name"><strong>' + esc(title) + '</strong> <span class="muted">' + esc(sub) + '</span></div>' +
+      '<div class="meta"><span class="meter" role="img" aria-label="Measured loudness ' + f1(l) + ' LUFS"><span style="width:' + pct(l) + '%"></span></span>' +
+      '<span class="num">' + f1(l) + ' LUFS \u00b7 peak ' + f1(p) + ' dB' + (extra || '') + '</span>' +
+      '<label class="mute"><input type="checkbox" class="muteBox"' + (saved.mute[key] ? ' checked' : '') + '> Mute by default</label>' +
+      '<input type="text" class="note" aria-label="Note for ' + esc(title) + '" placeholder="Note (optional)" value="' + esc(saved.note[key] || '') + '"></div></div>';
+  };
+  var events = {};
+  D.voices.forEach(function (v) { events['voice:' + v.name] = v.events; });
+  D.icons.forEach(function (i) { events['icon:' + i.n] = i.ev; });
+
+  $('#voices').innerHTML = D.voices.map(function (v) { return rowHtml('voice', v.name, v.name, v.info, v.events, v.l, v.p, ''); }).join('');
+
+  var quick = [];
+  D.quick.forEach(function (n) { quick.push(D.icons.filter(function (i) { return i.n === n; })[0]); });
+  $('#quick').innerHTML = quick.map(function (i) { return rowHtml('icon', i.n, i.n, 'type: ' + i.v + (i.q ? ' \u00b7 ' + i.q : ''), i.ev, i.l, i.p, ''); }).join('');
+  $('#quickCount').textContent = '(' + quick.length + ' sounds)';
+
+  var groups = {};
+  D.icons.forEach(function (i) { (groups[i.v] = groups[i.v] || []).push(i); });
+  $('#all').innerHTML = Object.keys(groups).sort().map(function (v) {
+    return '<details data-voice="' + v + '"><summary>' + esc(v) + ' (' + groups[v].length + ' icons)</summary><div class="rows"></div></details>';
+  }).join('');
+  document.querySelectorAll('#all details').forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      var box = $('.rows', d);
+      if (d.open && !box.dataset.done) {
+        box.dataset.done = '1';
+        box.innerHTML = groups[d.dataset.voice].map(function (i) { return rowHtml('icon', i.n, i.n, i.s, i.ev, i.l, i.p, ''); }).join('');
+        refreshMuted();
+      }
+    });
+  });
+
+  var vol = $('#vol');
+  vol.value = saved.vol;
+  var setCfg = function () { A.configure({ sound: { enabled: true, volume: +vol.value, spatial: true, onHover: false } }); saved.vol = +vol.value; persist(); };
+  var warn = function (m) { $('#warn').textContent = m || ''; };
+
+  // Plays only from a click on a Play button. unlockAudio() inside the click is what lets the browser start sound.
+  var play = function (ev) {
+    setCfg();
+    A.unlockAudio();
+    var ok = A.playSound(ev, {}, 0);
+    if (!ok) setTimeout(function () { // the first press can arrive while the browser is still starting audio
+      if (!A.playSound(ev, {}, 0)) warn('No sound? Check your device volume, that this browser tab is not muted, and press Play again.');
+    }, 160);
+    else warn('');
+  };
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('button.play');
+    if (!b) return;
+    var row = b.closest('.row');
+    play(events[row.dataset.key]);
+  });
+  $('#testBtn').addEventListener('click', function () { play(D.voices.filter(function (v) { return v.name === 'glass'; })[0].events); });
+
+  var seq = null;
+  var stopSeq = function () { if (seq) { clearTimeout(seq.t); seq = null; } $('#stopBtn').hidden = true; document.querySelectorAll('.row.playing').forEach(function (r) { r.classList.remove('playing'); }); };
+  $('#seqBtn').addEventListener('click', function () {
+    stopSeq();
+    var i = 0; $('#stopBtn').hidden = false;
+    var step = function () {
+      document.querySelectorAll('.row.playing').forEach(function (r) { r.classList.remove('playing'); });
+      if (i >= D.voices.length) { stopSeq(); return; }
+      var v = D.voices[i++], row = $('.row[data-key="voice:' + v.name + '"]');
+      row.classList.add('playing'); row.scrollIntoView({ block: 'center', behavior: 'auto' });
+      play(v.events);
+      seq = { t: setTimeout(step, 1100) };
+    };
+    step();
+  });
+  $('#stopBtn').addEventListener('click', stopSeq);
+
+  var refreshMuted = function () {
+    document.querySelectorAll('.row').forEach(function (r) {
+      var k = r.dataset.key, m = !!saved.mute[k];
+      r.classList.toggle('muted-on', m);
+      var c = $('.muteBox', r); if (c) c.checked = m;
+    });
+  };
+  document.addEventListener('change', function (e) {
+    var r = e.target.closest && e.target.closest('.row');
+    if (!r || !e.target.classList.contains('muteBox')) return;
+    var k = r.dataset.key;
+    if (e.target.checked) saved.mute[k] = 1; else delete saved.mute[k];
+    // the same sound can appear in Part 2 and Part 3: keep both rows in step
+    persist(); refreshMuted();
+  });
+  document.addEventListener('input', function (e) {
+    var r = e.target.closest && e.target.closest('.row');
+    if (!r || !e.target.classList.contains('note')) return;
+    var k = r.dataset.key, t = e.target.value.trim();
+    if (t) saved.note[k] = t; else delete saved.note[k];
+    persist();
+  });
+  refreshMuted();
+
+  var summary = function () {
+    var names = function (kind) { return Object.keys(saved.mute).filter(function (k) { return k.indexOf(kind + ':') === 0; }).map(function (k) { return k.slice(kind.length + 1); }).sort(); };
+    var nv = names('voice'), ni = names('icon');
+    var notes = Object.keys(saved.note).sort().map(function (k) { return '- ' + k.replace(':', ' ') + ': ' + saved.note[k]; });
+    return ['ARTICON SOUND LISTENING RESULT',
+      'Sheet built ' + D.built + ' (' + D.icons.length + ' icons, ' + D.voices.length + ' sound types). Volume slider at ' + Math.round(saved.vol * 100) + '%.',
+      '',
+      'MUTE BY DEFAULT, sound types (' + nv.length + '): ' + (nv.length ? nv.join(', ') : 'none'),
+      'MUTE BY DEFAULT, icons (' + ni.length + '): ' + (ni.length ? ni.join(', ') : 'none'),
+      '',
+      'NOTES' + (notes.length ? '' : ': none'),
+    ].concat(notes).join('\n');
+  };
+  $('#exportBtn').addEventListener('click', function () {
+    var t = summary(), out = $('#out'), st = $('#status');
+    out.value = t;
+    var done = function () { st.textContent = 'Copied. Paste it into the chat with Claude.'; };
+    var fallback = function () {
+      out.focus(); out.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      st.textContent = ok ? 'Copied. Paste it into the chat with Claude.' : 'Select the text below, copy it (Ctrl+C) and paste it into the chat.';
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fallback); else fallback();
+  });
+  $('#clearBtn').addEventListener('click', function () {
+    if (!confirm('Clear all ticks and notes on this page?')) return;
+    saved.mute = {}; saved.note = {}; persist();
+    document.querySelectorAll('.note').forEach(function (n) { n.value = ''; });
+    refreshMuted(); $('#out').value = ''; $('#status').textContent = 'Cleared.';
+  });
+  $('#foot').textContent = 'Measured ' + D.built + ' with ' + D.method + '. Sounds are synthesised in your browser by the Articon runtime shipped in the package.';
+})();
+</script>
+</body>
+</html>

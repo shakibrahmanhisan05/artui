@@ -1,0 +1,62 @@
+# Cross-browser job for Articon (ENHANCE-ARTICON section 5 and section 7: build, qa, test in Chromium, WebKit and Firefox).
+# Proposed by the ARTICON track. `.github/**` belongs to the SITE track, so this file lives next to the checks and
+# is NOT active: SITE copies it to .github/workflows/articon-e2e.yml (action versions below match ci.yml).
+#
+# Why a separate job: a Linux runner is the reference environment for Playwright's three engines. On the Windows 11
+# machine that built Phase 10, WebKit would not launch in the first runs and launched later (cause not established);
+# that Windows WebKit build has no Web Audio, so its sound checks report NOT TESTABLE. Firefox ran there throughout.
+# None of these is real Safari: Safari's audio start-up stays unverified until it is checked on a Mac or iPhone.
+name: articon-e2e
+
+on:
+  pull_request:
+    paths:
+      - 'packages/articon/**'
+      - '.github/workflows/articon-e2e.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'packages/articon/**'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: articon-e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    name: articon e2e (chromium, firefox, webkit, android 360x800)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @tarunno/articon run build
+      - run: pnpm --filter @tarunno/articon run qa
+      - run: pnpm --filter @tarunno/articon run test
+      - name: Install browsers
+        run: pnpm exec playwright install --with-deps chromium firefox webkit
+      - name: Cross-browser matrix
+        run: pnpm --filter @tarunno/articon exec playwright test
+      - name: Results table
+        if: always()
+        run: |
+          echo '## Articon cross-browser results' >> "$GITHUB_STEP_SUMMARY"
+          cat packages/articon/qa/out/crossbrowser.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: articon-e2e
+          path: |
+            packages/articon/qa/out/crossbrowser.md
+            packages/articon/qa/out/crossbrowser/diffs
+            packages/articon/qa/out/playwright-results.json
+          if-no-files-found: ignore

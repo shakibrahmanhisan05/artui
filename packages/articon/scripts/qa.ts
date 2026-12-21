@@ -54,7 +54,7 @@ function checkPath(d: string): string | null {
 const allParts = (ps: PartDef[], chain: PartDef[] = []): { p: PartDef; chain: PartDef[] }[] =>
   ps.flatMap((p) => [{ p, chain }, ...(p.kids ? allParts(p.kids, [...chain, p]) : [])]);
 
-const defs: IconDef[] = [...registry().values()].map(compileIcon);
+const defs: IconDef[] = [...registry().values()].map((a) => compileIcon(a));
 const stats = { icons: defs.length, svgChecked: 0, pathsChecked: 0, tracks: 0, soundEvents: 0, durations: [] as number[] };
 
 for (const d of defs) {

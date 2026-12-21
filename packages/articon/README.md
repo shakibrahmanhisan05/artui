@@ -87,6 +87,15 @@ icon.play();
 defineArticonElement(loadIcon); // enables <articon-icon name="bell" variant="duotone" animate="hover">
 ```
 
+No bundler? One script tag registers the element and loads each icon on demand:
+
+```html
+<script type="module" src="https://cdn.jsdelivr.net/npm/@tarunno/articon@1/dist/element.js"></script>
+<articon-icon name="bell" variant="outline" animate="hover"></articon-icon>
+```
+
+With a bundler, `import '@tarunno/articon/element'` does the same. In Vue, register it once with `import '@tarunno/articon/element'` and tell Vue's compiler that `articon-icon` is a custom element (`compilerOptions.isCustomElement: (tag) => tag === 'articon-icon'`).
+
 Static files are under `@tarunno/articon/svg/<variant>/<name>.svg` (2,985 files). They use `currentColor` and need no JavaScript. <!-- Phase 5: update the file count. -->
 
 ## Search
@@ -129,7 +138,9 @@ Setup for other clients, the agent skill and the plain-text catalogue are descri
 ## Bangla and the Bangladesh pack
 
 Every icon carries Bangla search keywords (`keywordsBn`), so queries such as `ঘণ্টা` (bell) or `টাকা` (money) work today.
-<!-- Phase 5: add the Bangladesh pack here (icon list, aliases, category and counts from dist-data/registry.json) once it is merged. Do not list icons before they exist. -->
+
+The dedicated Bangladesh icon pack is not part of 1.0.0. Nothing in the package is named or counted as part of it yet; when it ships it will be listed here from `dist-data/registry.json`.
+<!-- Phase 5 (skipped by the owner on 20 Dec 2026, to be done later): add the Bangladesh pack here (icon list, aliases, category and counts from dist-data/registry.json) once it is merged. Do not list icons before they exist. -->
 
 ## Variants
 
@@ -185,7 +196,9 @@ subscribe((cfg) => saveToYourSettings(cfg.sound));       // persist only through
 ```
 
 - **When sounds play.** By default, on press and `play()` only. Hover and focus are silent unless you opt in with `onHover` or `sound="always"`.
-- **Before first interaction.** Nothing is created or played until the page has had a user interaction. Sounds are dropped, never queued.
+- **Before first interaction.** Nothing is created or played until the page has had a user interaction. Sounds are dropped, never queued. One exception: when the browser is still starting audio (observed in Firefox, which creates a new context suspended even inside a click; Safari is expected to behave the same but has not been verified), the latest press waits up to 600 ms and then plays, using the volume and spatial setting it was accepted under; if the browser is slower than that it is dropped.
+- **What `playSound` returns.** `true` means the sound was scheduled now or is being held for that short start-up window (it then plays, or is dropped if the browser is too slow). `false` means it was skipped: sound off, no interaction yet, throttled, over the density caps, or no Web Audio. Retry only on `false`.
+- **Turning sound on.** `setSoundEnabled(true)` called inside a click also warms the audio context, so the next press is audible even if your switch forgets `unlockAudio()`. A saved preference restored at page load creates nothing until the person's first interaction.
 - **Spam control.** Each icon waits 140 ms between plays. Globally there are at most 8 events per 700 ms, gain falls to 0.7× with each recent event, and at most 10 voices sound at once.
 - **Spatial audio.** Panning is subtle (±0.35 at most) and follows the moving part plus the icon's position on screen. Mono playback sounds correct.
 - **Never essential.** Sound never carries meaning on its own. Every success, error or navigation cue is also visible.
@@ -251,11 +264,15 @@ pnpm --filter @tarunno/articon run search:review  # top 5 per fixture query → 
 pnpm --filter @tarunno/articon run size           # per-icon and bundle sizes → docs/SIZES.md
 pnpm --filter @tarunno/articon run sheets         # contact sheets per category (16/24/32 px) → qa/contact-sheets
 pnpm --filter @tarunno/articon run gallery        # self-contained gallery → gallery/dist/index.html
+pnpm --filter @tarunno/articon exec playwright test   # cross-browser matrix (Chromium, Firefox, WebKit, 360×800 Android) → qa/out/crossbrowser.md
+pnpm --filter @tarunno/articon run e2e:report       # rebuild qa/out/crossbrowser.md and the committed copy qa/crossbrowser.md
+pnpm --filter @tarunno/articon run sound:measure    # objective sound pass: measure every icon sound, trim outliers → qa/sound-measurements.md
+pnpm --filter @tarunno/articon run sound:sheet      # rebuild the listening sheet → qa/sheets/sound-listening.html
 ```
 
 ## Platform notes
 
-- **Browsers.** Rendering and motion are verified in Chrome. Check Safari and Firefox before release. Where the Web Animations API is missing, icons stay static.
+- **Browsers.** Rendering, motion and reduced motion are verified in desktop Chromium, desktop Firefox, Playwright's WebKit build and a Chromium 360×800 Android profile; sound unlock with real input is verified in Chromium, Firefox and the Android profile (`qa/crossbrowser.md`). Playwright's WebKit build for Windows has no Web Audio, and it is not Safari: real Safari is not verified. Where the Web Animations API is missing, icons stay static.
 - **React Native / Expo.** Not included. The `IconDef` data and renderer logic port to react-native-svg, but Web Audio and the Web Animations API don't exist natively. A native port needs Reanimated and a native audio module; don't expect identical sound behaviour.
 
 ## License
