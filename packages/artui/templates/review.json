@@ -1,4 +1,19 @@
 {
   "how": "Human review gate for qa: \"pass\". Open the Phase 9 review sheet (qa/out/<date>/phase-9/index.html), check each template, then add its slug to approved and run pnpm --filter @tarunno/artui templates:build. Automated checks alone never list a template on the site.",
-  "approved": []
+  "approved": [
+    "saas-landing",
+    "saas-dashboard",
+    "ai-workspace",
+    "agency",
+    "portfolio",
+    "editorial",
+    "storefront",
+    "bd-cod-storefront",
+    "restaurant",
+    "healthcare",
+    "university",
+    "coaching-centre",
+    "ngo-donation",
+    "mobile-app"
+  ]
 }
