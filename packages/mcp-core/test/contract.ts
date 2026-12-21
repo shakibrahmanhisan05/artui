@@ -115,10 +115,17 @@ export function contract(label: string, connect: () => Promise<Client>, { source
     });
 
     it('templates: list matches the registry; unknown slug → isError', async () => {
-      expect((sc(await call('list_templates')).templates as unknown[]).length).toBe(meta.counts.templates);
-      const miss = await call('get_template', { slug: 'saas-landing' });
+      const listed = sc(await call('list_templates')).templates as { slug: string; url: string }[];
+      expect(listed.length).toBe(meta.counts.templates);
+      const miss = await call('get_template', { slug: 'no-such-template' });
       expect(miss.isError).toBe(true);
-      expect(text(miss)).toMatch(/^No template named "saas-landing"\. Try list_templates\./);
+      expect(text(miss)).toMatch(/^No template named "no-such-template"\. Try list_templates\./);
+      // Listed templates (Hisan approved all 14 on 22 Dec) come back with the S-14 command for the asked framework.
+      for (const t of listed) {
+        const hit = sc(await call('get_template', { slug: t.slug, target: 'next' }));
+        expect(hit).toMatchObject({ slug: t.slug, target: 'next', url: t.url });
+        expect(String(hit.command)).toContain(t.slug);
+      }
     });
 
     it('build_theme: ThemeConfig, CSS, Tailwind and a Theme Lab link; unknown palette → isError', async () => {

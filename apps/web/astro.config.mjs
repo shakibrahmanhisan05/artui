@@ -67,6 +67,27 @@ function supportFixture() {
   };
 }
 
+// S-15 / S-38: the template previews use most of ArtUI. Sharing its modules would make Rollup keep their extra exports in
+// the chunks every content page loads, and sharing the source with /frame/component would split that page into many small
+// chunks. So TemplatePreview and template-theme get their own copy of ArtUI's built modules: the same files under an id
+// with a query tag, which Vite reads from disk as usual. React and Articon stay shared.
+function templateCopy() {
+  const ROOTS = /[\\/]src[\\/](?:components[\\/]TemplatePreview\.tsx|theme[\\/]template-theme\.ts)$/;
+  const DIST = /[\\/]packages[\\/]artui[\\/]dist[\\/]/;
+  const TAG = '?artui-template';
+  return {
+    name: 'artui-template-copy',
+    enforce: 'pre',
+    async resolveId(source, importer, options) {
+      if (!importer) return null;
+      const from = importer.split('?')[0];
+      if (!importer.endsWith(TAG) && !ROOTS.test(from)) return null;
+      const r = await this.resolve(source, from, { ...options, skipSelf: true });
+      return r && !r.external && DIST.test(r.id) && !r.id.includes('?') ? { ...r, id: r.id + TAG } : r;
+    },
+  };
+}
+
 export default defineConfig({
   site: 'https://artui.tarunno.tech',
   output: 'static',
@@ -76,5 +97,8 @@ export default defineConfig({
   integrations: [react(), mdx(), registryAssets(), serviceWorker({ registryOut: REGISTRY_OUT }), supportFixture()],
   // S-18 docs code: Shiki's css-variables theme, mapped to --aui-* tokens in site.css, so code follows all 68 palettes.
   markdown: { shikiConfig: { theme: 'css-variables' } },
-  vite: { ssr: { noExternal: ['@tarunno/artui', '@tarunno/articon'] } },
+  vite: {
+    ssr: { noExternal: ['@tarunno/artui', '@tarunno/articon'] },
+    plugins: [templateCopy()],
+  },
 });

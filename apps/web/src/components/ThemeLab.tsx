@@ -1,6 +1,8 @@
 // S-16 Theme Lab island (client:load). Controls on the left (≤600 px: a BottomSheet opened from "Theme controls"; ArtUI's
 // sheet is modal, so the spec's always-visible 120 px peek would block the page — see OPEN-QUESTIONS lab_peek), the preview on
 // the right: "Component sheet" = the shared demo frame in sheet mode, driven by the full ThemeConfig over postMessage;
+// "Template" = a listed template's preview page in the same kind of frame, driven the same way (only offered when the
+// registry lists templates);
 // "This site" = the theme's tokens applied site-wide (kept across pages, cleared by reset). Exports at the bottom.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { BottomSheet, Button, Combobox, SegmentedControl, Select, Slider, ToastProvider, useToast } from '@tarunno/artui';
@@ -18,19 +20,22 @@ export interface LabPalette { slug: string; name: string; strip: string[] }
 export type LabStrings = Record<
   'palette' | 'shuffle' | 'mode' | 'light' | 'dark' | 'system' | 'pack' | 'motion' | 'intensity' | 'density' | 'sound' | 'volume' |
   'target' | 'sheet' | 'site' | 'exJson' | 'exCss' | 'exTailwind' | 'exShare' | 'copied' | 'fail' | 'invalid' | 'reduced' |
-  'contrast' | 'applied' | 'reset' | 'controls' | 'frame' | 'notifications' | 'siteBody' | 'exportGroup',
+  'contrast' | 'applied' | 'reset' | 'controls' | 'frame' | 'notifications' | 'siteBody' | 'exportGroup' | 'template' | 'templateFrame',
   string
 >;
-interface Props { palettes: LabPalette[]; s: LabStrings }
+export interface LabTemplate { slug: string; name: string }
+type Target = 'sheet' | 'template' | 'site';
+interface Props { palettes: LabPalette[]; templates: LabTemplate[]; s: LabStrings }
 
 export default function ThemeLab(props: Props) {
   return <ToastProvider label={props.s.notifications}><Lab {...props} /></ToastProvider>;
 }
 
-function Lab({ palettes, s }: Props) {
+function Lab({ palettes, templates, s }: Props) {
   const { toast } = useToast();
   const [st, setSt] = useState<LabState>(DEFAULTS);
-  const [target, setTarget] = useState<'sheet' | 'site'>('sheet');
+  const [target, setTarget] = useState<Target>('sheet');
+  const [tpl, setTpl] = useState(templates[0]?.slug ?? '');
   const [narrow, setNarrow] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [reduced, setReduced] = useState(false);
@@ -60,8 +65,8 @@ function Lab({ palettes, s }: Props) {
     return () => { for (const m of [mqN, mqR, mqD]) m.removeEventListener('change', f); removeEventListener('message', on); };
   }, []);
 
-  // A re-mounted sheet frame must announce itself again before it gets the theme.
-  useEffect(() => { if (target === 'sheet') setReady(false); }, [target]);
+  // A new frame (sheet, or another template) must announce itself again before it gets the theme.
+  useEffect(() => { if (target !== 'site') setReady(false); }, [target, tpl]);
 
   const [engine, setEngine] = useState<Engine | null>(null);
   useEffect(() => { void loadEngine().then(setEngine); }, []);
@@ -127,17 +132,23 @@ function Lab({ palettes, s }: Props) {
       ) : <aside className="lab-panel" aria-label={s.controls}>{controls}</aside>}
       <div className="lab-main">
         <div className="lab-bar">
-          <SegmentedControl label={s.target} showLabel value={target} onValueChange={(v) => setTarget(v as 'sheet' | 'site')}
-            options={[{ value: 'sheet', label: s.sheet }, { value: 'site', label: s.site }]} />
+          <SegmentedControl label={s.target} showLabel value={target} onValueChange={(v) => setTarget(v as Target)}
+            options={[{ value: 'sheet', label: s.sheet }, ...(templates.length ? [{ value: 'template', label: s.template }] : []), { value: 'site', label: s.site }]} />
+          {target === 'template' && (
+            <Select label={s.template} value={tpl} onValueChange={setTpl} options={templates.map((x) => ({ value: x.slug, label: x.name }))} />
+          )}
           {(onSite || target === 'site') && (
             <Button variant="ghost" tone="neutral" onClick={() => { resetSitePalette(); setOnSite(false); setTarget('sheet'); }}>{s.reset}</Button>
           )}
         </div>
         {reduced && <p className="lab-note" role="note">{s.reduced}</p>}
         {ratio < 4.5 && <p className="lab-warn" role="status">{s.contrast.replace('{ratio}', ratio.toFixed(1))}</p>}
-        {target === 'sheet'
-          ? <iframe ref={frame} className="lab-frame" src="/frame/component?sheet=1" title={s.frame} />
-          : <p className="lab-site-note">{s.siteBody}</p>}
+        {target === 'sheet' && <iframe ref={frame} className="lab-frame" src="/frame/component?sheet=1" title={s.frame} />}
+        {target === 'template' && (
+          <iframe key={tpl} ref={frame} className="lab-frame" src={`/templates/${tpl}/preview`}
+            title={s.templateFrame.replace('{name}', templates.find((x) => x.slug === tpl)?.name ?? tpl)} />
+        )}
+        {target === 'site' && <p className="lab-site-note">{s.siteBody}</p>}
         <div className="lab-export" role="group" aria-label={s.exportGroup}>
           <Button variant="outline" tone="neutral" onClick={() => copy((e) => e.exportJSON(st))}>{s.exJson}</Button>
           <Button variant="outline" tone="neutral" onClick={() => copy((e) => e.exportCSS(st))}>{s.exCss}</Button>

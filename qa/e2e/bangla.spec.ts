@@ -1,9 +1,9 @@
 // PHASE-11 T7/T8: S-21 /bn and S-22 /bn/guide.
 import { gzipSync } from 'node:zlib';
 import { expect, test, type Page } from '@playwright/test';
-import { INSTALL, cliAdd } from '../../packages/registry/src/install.ts';
+import { INSTALL, cliAdd, cliCreate } from '../../packages/registry/src/install.ts';
 import { mockConvex } from './_convex.ts';
-import { captureClipboard, copied, expectAxeClean, hydrated, watchConsole } from './_helpers.ts';
+import { captureClipboard, copied, expectAxeClean, hydrated, readOut, watchConsole } from './_helpers.ts';
 
 /** Elements with Bangla text of their own whose computed letter-spacing isn't normal. */
 const spaced = (page: Page) => page.evaluate(() => [...document.querySelectorAll<HTMLElement>('body *')]
@@ -97,6 +97,8 @@ test('AC-S22-1: every install command in the guide is the registry’s own, and 
   const blocks = (await page.locator('main pre').allTextContents()).map((x) => x.trim());
   const known = new Set(Object.values(INSTALL).filter((x): x is string => typeof x === 'string').map((x) => x.trim()));
   known.add(cliAdd('button'));
+  // With templates listed, the guide also shows how to start one (`artui create`).
+  for (const t of readOut<{ slug: string; targets: string[] }[]>('templates/index.json')) for (const x of t.targets) known.add(cliCreate(t.slug, x));
   for (const need of [INSTALL.claudeCode, INSTALL.cursorJson]) expect(blocks).toContain(need.trim());
   for (const b of blocks.filter((x) => /^(claude mcp add|npx|npm|codex|\{)/.test(x))) expect(known.has(b), b).toBe(true);
   const first = page.locator('main pre').filter({ hasText: 'claude mcp add' }).first();

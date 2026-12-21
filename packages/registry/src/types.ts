@@ -129,7 +129,8 @@ export interface PaletteGroup {
   count: number;
 }
 
-// ── Templates (S-34; filled by ArtUI's templates, Phase 9) ──
+// ── Templates (S-34) ──
+export type TemplateTarget = 'vite' | 'next' | 'astro';
 export interface TemplateRecord {
   slug: string;
   name: string;
@@ -140,6 +141,13 @@ export interface TemplateRecord {
   sections: string[];
   componentsUsed: string[];
   iconsUsed: string[];
+  /** Language of the page copy. */
+  lang: 'en' | 'bn';
+  /** 'page' scrolls the document; 'app' fills the window and scrolls inside; 'mobile' is a phone-width column. */
+  layout: 'page' | 'app' | 'mobile';
+  /** Frameworks with a starter in templates/{slug}/{target}.json. */
+  targets: TemplateTarget[];
+  /** PNG, 1280×800 and 390×844, relative to the registry root. */
   screenshots: { desktop: string; phone: string };
   qa: 'pass' | 'fail';
 }

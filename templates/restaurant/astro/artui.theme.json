@@ -1,0 +1,41 @@
+{
+  "$schema": "https://artui.dev/schema/theme-1.json",
+  "version": 1,
+  "name": "restaurant-food-market-tomato-basil",
+  "style": "soft-friendly",
+  "motion": {
+    "personality": "calm"
+  },
+  "paletteId": "food-market-tomato-basil",
+  "mode": "light",
+  "palette": {
+    "brand": "#C0392B",
+    "accent": "#3F7A2E",
+    "canvas": "#FFF9EE",
+    "surface": "#FFFFFF",
+    "text": "#2A1E12",
+    "muted": "#66543E",
+    "border": "#EFE0C2",
+    "success": "#15803D",
+    "warning": "#B45309",
+    "danger": "#B91C1C",
+    "info": "#0369A1",
+    "data": [
+      "#C0392B",
+      "#3F7A2E",
+      "#D9A404",
+      "#0369A1",
+      "#B45309",
+      "#793020",
+      "#e9c987",
+      "#3b5323"
+    ]
+  },
+  "colors": {
+    "brandFg": "#FFFFFF",
+    "borderStrong": "#968973",
+    "focusRing": "#C0392B",
+    "selection": "#BCCDAB",
+    "accent2": "#D9A404"
+  }
+}

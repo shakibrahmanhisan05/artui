@@ -322,4 +322,21 @@ export const pending = {
   'home.stack.value': 'Call before you come',
   'home.stack.note': 'Payment received',
   'home.bd.sub.nopack': 'Bangla fonts, taka formatting, BD phone and address fields, and cash-on-delivery checkout, all built in.', // home.bd.sub without the icon pack, which does not exist yet
+  // Templates (S-13…S-15): names and labels the copy tables leave out ⟦ASK: copy_keys_missing⟧.
+  'seo.title.template': '{name} template — free, built with ArtUI', // S-36 table
+  'seo.desc.template': '{description} Start with one command for Astro, Next.js or Vite.', // S-36 table
+  'tpl.count': '{n} templates',
+  'tpl.filter': 'Filter templates',
+  'tpl.empty.request': 'Request a template',
+  'tpl.shot': '{name} on a desktop screen',
+  'tpld.frame': '{name}, live preview',
+  'tpld.device': 'Screen size',
+  'tpld.target': 'Framework',
+  'tpld.target.astro': 'Astro',
+  'tpld.target.next': 'Next.js',
+  'tpld.target.vite': 'Vite',
+  'pald.templates': 'Templates it suits', // S-36 internal links: palette → templates recommending it
+  'home.templates.pause': 'Pause',
+  'home.templates.play': 'Play',
+  'lab.template': 'Template', // S-16: the Select beside the Template target
 } as const;

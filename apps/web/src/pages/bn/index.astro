@@ -1,13 +1,13 @@
 ---
 // S-21 /bn: the Bangla landing. Static and light (first load ≤ 150 KB without fonts): no icon field, marquee or Lenis,
 // icons as plain SVG. Sections about things the registry doesn't have yet leave themselves out: the Bangladesh icon
-// pack (Phase 5, skipped) and the two templates (Phase 9).
+// pack (Phase 5, skipped) and any of the two templates that is not approved.
 import BaseBn from '../../layouts/BaseBn.astro';
 import '../../styles/landing.css';
 import Edge from '../../components/site/Edge.astro';
 import { support } from '../../config/support.ts';
 import { npmInstall, PKG } from 'registry/install';
-import { iconCategories, icons, iconSvg, meta, palettes } from '../../lib/registry.ts';
+import { hasTemplate, iconCategories, icons, iconSvg, palettes } from '../../lib/registry.ts';
 import { t, type Key } from '../../i18n/index.ts';
 import { realCounts } from '../../lib/counts.ts';
 
@@ -22,7 +22,7 @@ const pack = iconCategories().find((c) => c.slug === 'bangladesh');
 const shop = ['store', 'shopping-cart', 'package', 'truck', 'map-pin-house', 'phone', 'banknote', 'receipt', 'wallet', 'coins', 'graduation-cap', 'book-open', 'calendar', 'school', 'fish', 'coffee', 'gift', 'percent', 'clock', 'bell'];
 const shown = pack ? icons().filter((i) => i.category === 'bangladesh').map((i) => i.name) : shop;
 const bdPalettes = palettes().filter((p) => p.group === 'bangladesh');
-const templates = (['bd-cod-storefront', 'coaching-centre'] as const).filter(() => meta().counts.templates > 0);
+const templates = (['bd-cod-storefront', 'coaching-centre'] as const).filter(hasTemplate);
 const FOUR = ['bg', 'surface_raised', 'accent', 'primary'] as const;
 ---
 <BaseBn title={realCounts(tb('seo.title.bn'))} description={tb('seo.desc.bn')} pair={{ en: '/', bn: '/bn' }}>

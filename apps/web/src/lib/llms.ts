@@ -3,16 +3,12 @@
 import { TOOLS } from 'mcp-core/tools';
 import { designRules } from 'registry/design-rules';
 import { INSTALL, SITE } from 'registry/install';
-import type { TemplateRecord } from 'registry/types';
 import { docPages, type DocEntry } from './docs.ts';
-import { components, icons, meta, palettes, REGISTRY_OUT } from './registry.ts';
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
+import { components, icons, meta, palettes, templates } from './registry.ts';
 
 export const LLMS_MAX = 10 * 1024;
 export const LLMS_FULL_MAX = 2 * 1024 * 1024;
 const CATALOGUES = ['icons', 'components', 'palettes', 'templates'] as const;
-const templates = (): TemplateRecord[] => JSON.parse(readFileSync(path.join(REGISTRY_OUT, 'templates/index.json'), 'utf8'));
 const cell = (s: string | undefined) => (s ?? '').replace(/\s+/g, ' ').replace(/\|/g, '\\|').trim();
 const abs = (md: string) => md.replace(/\]\(\//g, `](${SITE}/`);
 

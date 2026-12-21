@@ -45,12 +45,12 @@
   @media (min-width: 900px) { .bn-sec { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--aui-s-11); } }
 
   /* S-02 home */
-  main :is(.home-hero, .home-story, .home-draw, .home-agents, .home-lab, .home-bd, .home-live, .home-support) :where(h1, h2, h3, p, ul, ol, dl, dd, pre, fieldset) { margin: 0; }
+  main :is(.home-hero, .home-story, .home-draw, .home-agents, .home-templates, .home-lab, .home-bd, .home-live, .home-support) :where(h1, h2, h3, p, ul, ol, dl, dd, pre, fieldset) { margin: 0; }
   main :is(.home-story, .home-draw, .home-agents, .home-bd) :where(ul:not([class]), ol) { list-style: none; padding: 0; }
   .home-hero ~ * h2 { font-size: clamp(30px, 1.1rem + 2vw, 46px); line-height: 1.12; text-wrap: balance; }
   .home-sub { max-width: 60ch; color: var(--aui-c-text-muted); font-size: var(--aui-fs-lg); }
   .home-band { background: var(--aui-c-surface); border-block: var(--aui-bw) solid var(--aui-c-border); }
-  .home-story, .home-draw, .home-agents, .home-lab, .home-live, .home-support, .home-bd__in { display: grid; gap: var(--aui-s-9); padding-block: var(--aui-s-12); }
+  .home-story, .home-draw, .home-agents, .home-templates, .home-lab, .home-live, .home-support, .home-bd__in { display: grid; gap: var(--aui-s-9); padding-block: var(--aui-s-12); }
 
   .home-hero { display: grid; gap: var(--aui-s-11); padding-block: var(--aui-s-11) var(--aui-s-12); }
   .home-hero__text { display: grid; gap: var(--aui-s-8); align-content: center; }
@@ -103,6 +103,24 @@
   .home-agents li { display: grid; grid-template-rows: auto 1fr auto; justify-items: start; gap: var(--aui-s-4); min-width: 0; padding: var(--aui-s-6); border: var(--aui-bw) solid var(--aui-c-border); border-radius: var(--aui-r-surface); background: var(--aui-c-canvas); scroll-snap-align: start; }
   .home-agents h3 { font-size: var(--aui-fs-lg); }
   .home-agents pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 400 var(--aui-fs-ui) / 1.6 var(--aui-font-code); }
+
+  /* §5 templates row (TemplateRow.tsx). The still row (server HTML, reduced motion, low-data) is one line like the moving
+     one, scrollable without a scrollbar (a scrollbar would change its height), and keeps the Pause button's line, so
+     nothing below moves when the Marquee starts. */
+  .home-templates { gap: var(--aui-s-6); }
+  .home-templates__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--aui-s-4); }
+  .home-tpl-row { --tpl-w: min(76vw, 300px); }
+  .home-tpl { display: grid; gap: var(--aui-s-3); width: var(--tpl-w); color: var(--aui-c-text); text-decoration: none; border-radius: var(--aui-r-surface); }
+  .home-tpl img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; border: var(--aui-bw) solid var(--aui-c-border); border-radius: var(--aui-r-surface); background: var(--aui-c-surface-sunken); }
+  .home-tpl:hover img { border-color: var(--aui-c-border-strong); }
+  .home-tpl:focus-visible { outline: 2px solid var(--aui-c-focus-ring); outline-offset: 4px; }
+  .home-tpl__name { font-weight: 600; }
+  .home-tpl-row .aui-marquee__viewport { padding-block: 6px; } /* room for a card's focus ring inside the clipped row */
+  .home-tpl-row[data-static] .aui-marquee__viewport { overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+  .home-tpl-row[data-static] .aui-marquee__track { width: max-content; }
+  .home-tpl-row[data-static] .aui-marquee__list { flex-wrap: nowrap; justify-content: start; }
+  .home-tpl-row[data-static] .aui-marquee__item { scroll-snap-align: start; }
+  .home-tpl-row[data-static]::after { content: ''; block-size: calc(var(--aui-ctl-h-sm) - 6px); }
 
   .home-lab__text { display: grid; gap: var(--aui-s-6); align-content: center; justify-items: start; }
   .home-lab fieldset { display: grid; gap: var(--aui-s-2); border: 0; padding: 0; }
@@ -160,6 +178,7 @@
     .home-agents li { grid-column: span 2; }
     .home-agents li:nth-child(-n + 2) { grid-column: span 3; }
     .home-lab { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); column-gap: var(--aui-s-11); }
+    .home-tpl-row { --tpl-w: 400px; }
     .home-stack { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
   }
 }

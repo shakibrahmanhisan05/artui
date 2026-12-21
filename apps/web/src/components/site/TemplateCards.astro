@@ -1,0 +1,48 @@
+---
+// S-13 template cards: static HTML, TemplateFilter only hides cards. The first two screenshots load eagerly.
+import { Image } from 'astro:assets';
+import { ScenePlaceholder, Tag } from '@tarunno/artui';
+import { t } from '../../i18n/index.ts';
+import { palette } from '../../lib/registry.ts';
+import { templateShot } from '../../lib/template-shots.ts';
+import type { TemplateRecord } from 'registry/types';
+
+interface Props { items: TemplateRecord[] }
+const { items } = Astro.props;
+const packName = (p: string) => p.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
+---
+<ul class="tpl-grid" role="list">
+  {items.map((tpl, i) => {
+    const desktop = templateShot(tpl.slug, 'desktop');
+    const phone = templateShot(tpl.slug, 'phone');
+    const loading = i < 2 ? 'eager' : 'lazy';
+    const swatches = tpl.recommendedPalettes.slice(0, 3).map((slug) => palette(slug));
+    return (
+      <li class="tpl-card" data-tpl data-tags={tpl.tags.join(' ')}>
+        <a class="tpl-card__shots" href={`/templates/${tpl.slug}`} tabindex="-1" aria-hidden="true">
+          {desktop
+            ? <Image class="tpl-card__desktop" src={desktop} alt="" width={560} height={350} densities={[1, 2]} format="webp" loading={loading} />
+            : <ScenePlaceholder scene="devices" className="tpl-card__desktop" />}
+          {phone && <Image class="tpl-card__phone" src={phone} alt="" width={120} height={260} densities={[1, 2]} format="webp" loading={loading} />}
+        </a>
+        <h2 class="tpl-card__name"><a href={`/templates/${tpl.slug}`}>{tpl.name}</a></h2>
+        <p class="tpl-card__desc">{tpl.description}</p>
+        <div class="tpl-card__facts">
+          <Tag>{packName(tpl.stylePack)}</Tag>
+          <ul class="tpl-card__pals" role="list" aria-label={t('tpld.palettes')}>
+            {swatches.map((p) => (
+              <li>
+                <span class="tpl-swatch" aria-hidden="true">{(['bg', 'surface', 'primary', 'accent'] as const).map((c) => <span style={`background:${p.colors[c]}`} />)}</span>
+                <span class="aui-vh">{p.name}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <p class="tpl-card__go">
+          <a class="aui-btn" data-variant="outline" data-tone="neutral" href={`/templates/${tpl.slug}/preview`}><span class="aui-btn__content">{t('tpl.preview')}<span class="aui-vh">: {tpl.name}</span></span></a>
+          <a class="aui-btn" data-variant="soft" data-tone="brand" href={`/templates/${tpl.slug}#use`}><span class="aui-btn__content">{t('tpl.use')}<span class="aui-vh">: {tpl.name}</span></span></a>
+        </p>
+      </li>
+    );
+  })}
+</ul>

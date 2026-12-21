@@ -27,8 +27,12 @@ const words = (c: ComponentEntry) => [c.name.toLowerCase(), c.name.replace(/([a-
         {list.map((c) => (
           <li data-comp data-k={words(c)} data-kind={c.kind} data-tested={isBehaviourTested(c) ? '1' : '0'}>
             <a class="comp-card" href={`/components/${c.slug}`}>
-              {existsSync(path.join(shots, `${c.slug}.webp`))
-                ? <img class="comp-card__shot" src={`/shots/components/${c.slug}.webp`} alt="" width="320" height="200" loading="lazy" decoding="async" />
+              {existsSync(path.join(shots, `${c.slug}.webp`)) && existsSync(path.join(shots, 'dark', `${c.slug}.webp`))
+                ? <Fragment>
+                    {/* light and dark pictures (scripts/shots-components.mjs); CSS shows the one for the mode, and a hidden lazy image isn't fetched */}
+                    <img class="comp-card__shot comp-card__shot--light" src={`/shots/components/${c.slug}.webp`} alt="" width="320" height="200" loading="lazy" decoding="async" />
+                    <img class="comp-card__shot comp-card__shot--dark" src={`/shots/components/dark/${c.slug}.webp`} alt="" width="320" height="200" loading="lazy" decoding="async" />
+                  </Fragment>
                 : <span class="comp-card__shot comp-card__shot--none" aria-hidden="true">{c.name}</span>}
               <span class="comp-card__name">{c.name}</span>
               <span class="comp-card__desc">{c.description}</span>

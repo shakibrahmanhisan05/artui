@@ -1,0 +1,72 @@
+{
+  "$schema": "https://artui.dev/schema/theme-1.json",
+  "version": 1,
+  "name": "saas-dashboard-soft-slate-teal",
+  "style": "clean-minimal",
+  "motion": {
+    "personality": "calm"
+  },
+  "paletteId": "soft-slate-teal",
+  "mode": "light",
+  "palette": {
+    "brand": "#0F766E",
+    "accent": "#0369A1",
+    "canvas": "#F8FAFC",
+    "surface": "#FFFFFF",
+    "text": "#0F172A",
+    "muted": "#475569",
+    "border": "#E2E8F0",
+    "success": "#15803D",
+    "warning": "#B45309",
+    "danger": "#B91C1C",
+    "info": "#0369A1",
+    "data": [
+      "#0F766E",
+      "#B45309",
+      "#0369A1",
+      "#15803D",
+      "#16494f",
+      "#d69878",
+      "#87b2ad",
+      "#5d6574"
+    ]
+  },
+  "colors": {
+    "brandFg": "#FFFFFF",
+    "borderStrong": "#838A97",
+    "focusRing": "#0F766E",
+    "selection": "#A2C7DC",
+    "accent2": "#B45309"
+  },
+  "darkPalette": {
+    "brand": "#58A6FF",
+    "accent": "#3FB950",
+    "canvas": "#0D1117",
+    "surface": "#161B22",
+    "text": "#E6EDF3",
+    "muted": "#9FB0BE",
+    "border": "#2A3440",
+    "success": "#4ADE80",
+    "warning": "#FBBF24",
+    "danger": "#F87171",
+    "info": "#38BDF8",
+    "data": [
+      "#58A6FF",
+      "#3FB950",
+      "#D29922",
+      "#38BDF8",
+      "#FBBF24",
+      "#4ADE80",
+      "#9ac7fc",
+      "#806431"
+    ]
+  },
+  "darkColors": {
+    "brandFg": "#111111",
+    "borderStrong": "#7F8791",
+    "focusRing": "#58A6FF",
+    "selection": "#1E4C2B",
+    "accent2": "#D29922",
+    "surfaceElevated": "#22282F"
+  }
+}

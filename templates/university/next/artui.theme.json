@@ -1,0 +1,41 @@
+{
+  "$schema": "https://artui.dev/schema/theme-1.json",
+  "version": 1,
+  "name": "university-ivory-bordeaux",
+  "style": "academic-institutional",
+  "motion": {
+    "personality": "calm"
+  },
+  "paletteId": "ivory-bordeaux",
+  "mode": "light",
+  "palette": {
+    "brand": "#7F1D2D",
+    "accent": "#B08D3E",
+    "canvas": "#FAF6EF",
+    "surface": "#FFFFFF",
+    "text": "#241619",
+    "muted": "#655257",
+    "border": "#E7DAD2",
+    "success": "#15803D",
+    "warning": "#B45309",
+    "danger": "#B91C1C",
+    "info": "#0369A1",
+    "data": [
+      "#7F1D2D",
+      "#B08D3E",
+      "#315C4D",
+      "#B45309",
+      "#0369A1",
+      "#15803D",
+      "#551d24",
+      "#809a90"
+    ]
+  },
+  "colors": {
+    "brandFg": "#FFFFFF",
+    "borderStrong": "#8F827F",
+    "focusRing": "#7F1D2D",
+    "selection": "#E0D1B1",
+    "accent2": "#315C4D"
+  }
+}
