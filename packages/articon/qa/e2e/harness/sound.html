@@ -10,12 +10,14 @@
   #direct { top: 20px; }  /* centre (90, 50)  */
   #host { top: 100px; }   /* centre (90, 130) */
   #switch { top: 180px; } /* centre (90, 210) */
+  #preview { top: 260px; } /* centre (90, 290) */
 </style>
 </head>
 <body>
 <button id="direct" type="button">press (direct)</button>
 <button id="host" type="button" aria-label="Alerts"></button>
 <button id="switch" type="button">Sound off</button>
+<button id="preview" type="button">preview (workbench)</button>
 <script src="articon.js"></script>
 <script src="data.js"></script>
 <script>
@@ -38,6 +40,23 @@
     A.attach(host.querySelector('svg'), def, { animate: 'hover' });
     var sw = document.getElementById('switch');
     sw.addEventListener('click', function () { A.setSoundEnabled(true); sw.textContent = 'Sound on'; });
+    // The site's icon workbench preview (apps/web IconWorkbench.previewSound): one explicit press plays once even when
+    // global Sound is off. unlockAudio(), enable, playSound, restore the old setting, all synchronously; the only
+    // retry is when playSound returns false.
+    document.getElementById('preview').addEventListener('click', function () {
+      A.unlockAudio();
+      function go() {
+        var was = A.getConfig().sound.enabled;
+        A.configure({ sound: { enabled: true } });
+        var ok = A.playSound(def.sound, window.__previewKey, 0);
+        A.configure({ sound: { enabled: was } });
+        window.__preview.push(ok);
+        return ok;
+      }
+      window.__previewKey = window.__previewKey || {};
+      if (!go()) setTimeout(go, 80);
+    });
+    window.__preview = [];
     window.__ready = true;
   })();
 </script>

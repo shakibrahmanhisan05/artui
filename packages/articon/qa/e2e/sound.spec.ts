@@ -47,6 +47,7 @@ const PAGE = '/qa/out/harness/sound.html';
 const DIRECT = { x: 90, y: 50 };
 const HOST = { x: 90, y: 130 };
 const SWITCH = { x: 90, y: 210 };
+const PREVIEW = { x: 90, y: 290 };
 
 async function open(page: Page, query = '') {
   await page.addInitScript(instrument);
@@ -57,7 +58,7 @@ const press = (page: Page, p: { x: number; y: number }, touch = false) => (touch
 const settle = (page: Page, ms = 700) => page.waitForTimeout(ms);
 /** Wait (up to 5 s) for real signal at the output stage. A fixed wait is wrong: a new AudioContext's clock can start 20 to 700 ms late on a busy machine. */
 const waitSignal = (page: Page, above = 0.001) => page.waitForFunction((t) => (window as any).__aud.peak > t, above, { timeout: 5000, polling: 25 }).then(() => true, () => false);
-const read = (page: Page) => page.evaluate(() => ({ ...(window as any).__aud, state: (window as any).Articon.audioState(), ret: (window as any).__ret, cold: (window as any).__cold }));
+const read = (page: Page) => page.evaluate(() => ({ ...(window as any).__aud, state: (window as any).Articon.audioState(), ret: (window as any).__ret, preview: (window as any).__preview, soundEnabled: (window as any).Articon.getConfig().sound.enabled, cold: (window as any).__cold }));
 
 test.describe('sound unlock', () => {
   test('is off by default: no AudioContext and nothing plays, even after a real click', async ({ page, hasTouch }, info) => {
@@ -156,6 +157,27 @@ test.describe('sound unlock', () => {
     record(info, 'sound-keyboard', { id: 'keyboard', afterEnter: +a.peak.toFixed(4), afterSpace: +b.peak.toFixed(4), finalState: b.state.state, states: b.states.join('>') });
     expect(b.state.state).toBe('running');
     expect(a.peak, 'Enter produced signal').toBeGreaterThan(0.001);
+  });
+
+  test('workbench preview pattern: one press plays once while global Sound stays off (first press, cold page)', async ({ page, hasTouch }, info) => {
+    await open(page); // global Sound is off; nobody turned it on
+    await press(page, PREVIEW, hasTouch);
+    await waitSignal(page);
+    const a = await read(page);
+    // an ordinary press afterwards must stay silent: the global setting is still off
+    const before = a.peak;
+    await settle(page, 400);
+    await press(page, DIRECT, hasTouch);
+    await settle(page, 600);
+    const b = await read(page);
+    record(info, 'sound-preview', { id: 'preview', firstPreview: a.preview[0], soundEnabledAfter: a.soundEnabled, states: a.states.join('>'), peak: +a.peak.toFixed(4), ordinaryPressAfter: b.ret[b.ret.length - 1] });
+    expect(a.preview[0], 'playSound returns true for the first preview press').toBe(true);
+    expect(a.soundEnabled, 'global Sound restored to off').toBe(false);
+    expect(a.state.state).toBe('running');
+    expect(a.peak, 'the preview press was heard (signal at the output stage)').toBeGreaterThan(0.001);
+    expect(b.ret[b.ret.length - 1], 'ordinary press with Sound off stays silent').toBe(false);
+    expect(b.preview.length, 'preview was not retried').toBe(1);
+    void before;
   });
 
   test('turning sound off again silences the next press', async ({ page, hasTouch }, info) => {
