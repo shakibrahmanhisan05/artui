@@ -3,10 +3,9 @@
 // The Display menu is a Popover (non-modal dialog), not a DropdownMenu: an APG menu can't hold switches and sliders.
 import { useEffect, useState } from 'react';
 import { Button, Popover, SegmentedControl, SiteHeader, Slider, Switch, glyphs, type NavItem } from '@tarunno/artui';
-import { unlockAudio } from '@tarunno/articon';
 import { readPrefs, writePrefs, applyMode, lowDataOn, PREFS_EVENT, type Mode } from '../lib/prefs.ts';
 import { resetSitePalette } from '../lib/site-palette.ts';
-import { DEFAULT_VOLUME, followDisplay } from '../lib/display.ts';
+import { DEFAULT_VOLUME, followDisplay, loadSound, unlockSound } from '../lib/display.ts';
 import { BRAND_NAME } from '../config/site.ts';
 import { SEARCH_EVENT } from '../lib/search-event.ts';
 import { followSound } from '../lib/sound-cues.ts';
@@ -118,7 +117,7 @@ export default function Header({ items, s }: { items: NavItem[]; s: HeaderString
     setSt(next);
     if (patch.mode) applyMode(patch.mode);
     // Turning Sound on is a user gesture: resume the AudioContext now so the next icon press can play (AC-S01-4).
-    if (patch.sound) unlockAudio();
+    if (patch.sound) unlockSound();
     writePrefs({
       sound: next.sound, volume: next.volume, motion: next.motion, lowData: next.lowData,
       theme: { ...(readPrefs().theme ?? {}), mode: next.mode },
@@ -127,7 +126,8 @@ export default function Header({ items, s }: { items: NavItem[]; s: HeaderString
   const reset = () => resetSitePalette();
   const lang = <a className="site-lang aui-link" href={s.other.href} lang={s.other.lang} hrefLang={s.other.lang}>{s.other.label}</a>;
   const display = (
-    <Popover label={s.display} placement="bottom-end" width={300} trigger={<Button variant="ghost" size="sm" className="site-display">{s.display}</Button>}>
+    <Popover label={s.display} placement="bottom-end" width={300} onOpenChange={(open) => { if (open) void loadSound(); }}
+      trigger={<Button variant="ghost" size="sm" className="site-display" onPointerEnter={() => void loadSound()}>{s.display}</Button>}>
       <DisplayControls s={s} st={st} set={set} reset={reset} />
     </Popover>
   );
