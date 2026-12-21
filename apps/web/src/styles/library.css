@@ -230,7 +230,7 @@
   .comp-demo__skeleton { position: absolute; inset: 0; }
   .comp-demo__frame { display: block; width: 100%; border: 0; }
   .comp-demo__error { margin: 0; padding: var(--aui-s-6); color: var(--aui-c-text-muted); }
-  .comp-install { display: grid; gap: var(--aui-s-3); }
+  .comp-install { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--aui-s-3); } /* long code lines scroll in their panel, not the page */
   .comp-install__source { display: flex; flex-wrap: wrap; gap: var(--aui-s-3); padding-block: var(--aui-s-3); }
   .comp-install__agent { margin: 0; font-size: var(--aui-fs-sm); color: var(--aui-c-text-muted); }
   .comp-list { margin: 0; padding-inline-start: 1.25em; display: grid; gap: var(--aui-s-1); max-width: 70ch; }

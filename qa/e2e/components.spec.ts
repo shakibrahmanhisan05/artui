@@ -117,3 +117,14 @@ for (const url of ['/components', '/components/date-picker', `/components/catego
     await expectAxeClean(page);
   });
 }
+
+// Phase 13 sweep: 131 detail pages scrolled sideways at 390 (the install box grew to its longest code line) and long
+// names (MediaUploadPreview) were wider than the phone. The page itself never scrolls sideways.
+for (const slug of ['transparent-hero-navbar', 'media-upload-preview', 'button']) {
+  test(`S-08 @390: /components/${slug} has no sideways scroll`, async ({ page }) => {
+    await page.goto(`/components/${slug}`);
+    await hydrated(page);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  });
+}
