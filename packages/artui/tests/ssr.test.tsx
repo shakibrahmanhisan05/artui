@@ -13,7 +13,10 @@ async function ssrAndHydrate(node: React.ReactNode) {
   const html = renderToString(tree);
   const el = document.createElement('div'); el.innerHTML = html; document.body.appendChild(el);
   const errors: string[] = [];
-  await act(async () => { hydrateRoot(el, tree, { onRecoverableError: (e: any) => errors.push(String(e?.message ?? e).slice(0, 200)) }); });
+  let root!: ReturnType<typeof hydrateRoot>;
+  await act(async () => { root = hydrateRoot(el, tree, { onRecoverableError: (e: any) => errors.push(String(e?.message ?? e).slice(0, 200)) }); });
+  // Unmount, or exit and close timers still running after the last test call setState once jsdom's window is gone.
+  await act(async () => root.unmount());
   el.remove();
   return { html, errors };
 }
