@@ -2,13 +2,14 @@
 // because the mobile drawer and the Display controls need JS; all strings arrive as props (no copy tables in the bundle).
 // The Display menu is a Popover (non-modal dialog), not a DropdownMenu: an APG menu can't hold switches and sliders.
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { Button, Popover, SegmentedControl, SiteHeader, Slider, Switch, type NavItem } from '@tarunno/artui';
+import { Button, Popover, SegmentedControl, SiteHeader, Slider, Switch, glyphs, type NavItem } from '@tarunno/artui';
 import { unlockAudio } from '@tarunno/articon';
 import { readPrefs, writePrefs, applyMode, lowDataOn, PREFS_EVENT, type Mode } from '../lib/prefs.ts';
 import { resetSitePalette } from '../lib/site-palette.ts';
 import { DEFAULT_VOLUME, followDisplay } from '../lib/display.ts';
 import { BRAND_NAME } from '../config/site.ts';
 import { SEARCH_EVENT } from '../lib/search-event.ts';
+import { followSound } from '../lib/sound-cues.ts';
 import type { SearchStrings } from './SearchDialog.tsx';
 
 const SearchDialog = lazy(() => import('./SearchDialog.tsx'));
@@ -71,7 +72,7 @@ function Search({ s }: { s: HeaderStrings }) {
   return (
     <>
       <Button variant="ghost" tone="neutral" size="sm" className="site-search" data-keep="" aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K /"
-        icon={<svg width="18" height="18" aria-hidden="true" focusable="false"><use href="/sprites/outline.svg#search" /></svg>}
+        icon={<glyphs.Search size={18} />}
         onClick={() => { setQuery(''); setLoaded(true); setOpen(true); }}>
         <span className="site-search__label">{s.searchButton}</span>
         {keys && <kbd className="aui-kbd site-search__keys" aria-hidden="true">{keys}</kbd>}
@@ -85,6 +86,7 @@ export default function Header({ items, s }: { items: NavItem[]; s: HeaderString
   const [st, setSt] = useState<State>({ mode: 'system', sound: false, volume: DEFAULT_VOLUME, motion: 'auto', lowData: false, custom: false });
   useEffect(() => {
     followDisplay();
+    const unsound = followSound(); // the header is on every page, so every ArtUI cue follows the Sound setting
     const sync = () => {
       const p = readPrefs();
       setSt({ mode: p.theme?.mode ?? 'system', sound: p.sound === true, volume: p.volume ?? DEFAULT_VOLUME, motion: p.motion ?? 'auto', lowData: lowDataOn(p), custom: !!p.theme?.palette });
@@ -94,7 +96,7 @@ export default function Header({ items, s }: { items: NavItem[]; s: HeaderString
     const onStorage = (e: StorageEvent) => { if (e.key === 'artui:prefs') sync(); };
     window.addEventListener(PREFS_EVENT, sync);
     window.addEventListener('storage', onStorage);
-    return () => { window.removeEventListener(PREFS_EVENT, sync); window.removeEventListener('storage', onStorage); };
+    return () => { unsound(); window.removeEventListener(PREFS_EVENT, sync); window.removeEventListener('storage', onStorage); };
   }, []);
   const set = (patch: Partial<State>) => {
     const next = { ...st, ...patch };

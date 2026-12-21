@@ -1,4 +1,4 @@
-// The site's Sound setting (Display menu, off by default) drives ArtUI's cue bus in islands that use ArtUI controls.
+// The site's Sound setting (Display menu, off by default) drives ArtUI's cue bus. Called once, by the header.
 import { configureSound } from '@tarunno/artui';
 import { DEFAULT_VOLUME } from './display.ts';
 import { PREFS_EVENT, readPrefs } from './prefs.ts';

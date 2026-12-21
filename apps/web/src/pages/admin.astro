@@ -1,6 +1,7 @@
 ---
 // S-28 /admin (noindex, behind Cloudflare Access, ADR-16). English only.
 import Base from '../layouts/Base.astro';
+import '../styles/forms.css';
 import AdminPanel, { type AdminStrings } from '../components/AdminPanel.tsx';
 import { LEAD_BUDGETS, LEAD_NEEDS, LEAD_TIMELINES } from 'validation';
 import { t, type Key } from '../i18n/index.ts';

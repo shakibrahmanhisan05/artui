@@ -1,6 +1,7 @@
 ---
 // S-20 /bn/support: always starts on bKash.
 import BaseBn from '../../layouts/BaseBn.astro';
+import '../../styles/forms.css';
 import SupportPage from '../../components/site/SupportPage.astro';
 import { t } from '../../i18n/index.ts';
 const tb = (k: Parameters<typeof t>[0], v = {}) => t(k, v, 'bn');

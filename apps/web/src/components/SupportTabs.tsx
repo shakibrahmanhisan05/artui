@@ -6,7 +6,6 @@ import { Alert, Button, Tabs, ToastProvider, useToast } from '@tarunno/artui';
 import { copyText } from '../lib/clipboard.ts';
 import { track } from '../lib/counter.ts';
 import { followDisplay } from '../lib/display.ts';
-import { followSound } from '../lib/sound-cues.ts';
 
 export type Channel = 'card' | 'crypto' | 'bkash';
 export interface Qr { size: number; path: string; label: string }
@@ -139,7 +138,7 @@ function Panels({ data, s, start }: { data: SupportData; s: SupportStrings; star
   const [tab, setTab] = useState<Channel>(start);
   // The Worker writes data-country="BD" on <html> for visitors from Bangladesh (S-20): they start on bKash.
   useIsoLayout(() => { if (document.documentElement.dataset.country === 'BD') setTab('bkash'); }, []);
-  useEffect(() => { followDisplay(); return followSound(); }, []);
+  useEffect(() => followDisplay(), []);
   const channels: Channel[] = ['card', 'crypto', 'bkash'];
   const panel = { card: <CardPanel data={data} s={s.card} />, crypto: <CryptoPanel data={data} s={s.crypto} />, bkash: <BkashPanel data={data} s={s.bkash} /> };
   return (

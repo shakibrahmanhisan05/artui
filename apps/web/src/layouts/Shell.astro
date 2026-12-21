@@ -17,8 +17,10 @@ export interface Props {
   pair?: { en: string; bn: string };
   /** Pages that are never indexed, also after launch (S-28 admin, S-15 previews, error pages). */
   noindex?: boolean;
+  /** Font files to fetch early, so headings don't re-wrap when they arrive (S-38 CLS). Skipped in low-data mode. */
+  fonts?: string[];
 }
-const { title, description, current, lang = 'en', pair, noindex = false } = Astro.props;
+const { title, description, current, lang = 'en', pair, noindex = false, fonts = [] } = Astro.props;
 const indexing = (import.meta.env.INDEXING ?? process.env.INDEXING ?? 'off') === 'on';
 const theme = siteThemeCSS(lang);
 const tl = (key: Key) => t(key, {}, lang);
@@ -85,6 +87,9 @@ const strings = {
         }
       } catch (e) {}
     </script>
+    {fonts.length > 0 && <script is:inline define:vars={{ fonts }}>
+      if (document.documentElement.dataset.lowdata !== 'true') for (const href of fonts) document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'font', type: 'font/woff2', crossOrigin: '', href }));
+    </script>}
     <style is:inline set:html={theme.css}></style>
     <slot name="head" />
   </head>
@@ -96,5 +101,9 @@ const strings = {
     </main>
     <Footer lang={lang} />
     <Offline />
+    <script>
+      import { smoothScroll } from '../lib/smooth-scroll.ts';
+      if (document.documentElement.lang !== 'bn') smoothScroll();
+    </script>
   </body>
 </html>
