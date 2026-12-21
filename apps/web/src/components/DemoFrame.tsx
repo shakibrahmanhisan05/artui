@@ -40,12 +40,23 @@ export default function DemoFrame({ errorText }: { errorText: string }) {
     addEventListener('message', on);
     return () => removeEventListener('message', on);
   }, []);
+  // Ready and the first size wait for the demo's fonts: a first layout in a fallback font has another height, and the
+  // parent would resize the frame twice (the page below it jumps). Layout is forced first so the fonts start loading.
   useLayoutEffect(() => {
-    if (!st || !box.current) return;
-    post({ type: 'artui-demo-ready' });
-    const ro = new ResizeObserver(() => post({ type: 'artui-demo-size', h: Math.ceil(box.current!.getBoundingClientRect().height) }));
-    ro.observe(box.current);
-    return () => ro.disconnect();
+    const el = box.current;
+    if (!st || !el) return;
+    let live = true;
+    let ro: ResizeObserver | undefined;
+    const size = () => post({ type: 'artui-demo-size', h: Math.ceil(el.getBoundingClientRect().height) });
+    el.getBoundingClientRect();
+    requestAnimationFrame(() => document.fonts.ready.then(() => {
+      if (!live) return;
+      size();
+      post({ type: 'artui-demo-ready' });
+      ro = new ResizeObserver(size);
+      ro.observe(el);
+    }));
+    return () => { live = false; ro?.disconnect(); };
   }, [st?.name]);
   if (!st) return null;
   const sheet = st.name === '' && new URLSearchParams(location.search).get('sheet') === '1';

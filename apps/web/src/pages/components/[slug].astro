@@ -8,6 +8,7 @@ import '../../styles/library.css';
 import '@tarunno/artui/styles/content.css';
 import '@tarunno/artui/styles/pickers.css';
 import ComponentDemo from '../../components/ComponentDemo.tsx';
+import demoHeights from '../../data/demo-heights.json';
 import ComponentInstall from '../../components/ComponentInstall.tsx';
 import { t } from '../../i18n/index.ts';
 import { SITE_PALETTE } from '../../theme/site-theme.ts';
@@ -41,6 +42,7 @@ const installStrings = {
   agent: t('comp.agent'), agentLink: t('comp.agent.link'),
 };
 const imports = [c.install.import, ...c.install.css.map((f) => `import '${f}';`)].join('\n');
+const DEMO_H: Record<string, number[] | undefined> = demoHeights.heights;
 ---
 <Base title={t('seo.title.component', { Name: c.name })} description={desc} current="components">
   <div class="site-container">
@@ -58,7 +60,7 @@ const imports = [c.install.import, ...c.install.css.map((f) => `import '${f}';`)
 
     <section class="comp-block" aria-labelledby="h-demo">
       <h2 id="h-demo">{t('comp.demo')}</h2>
-      <ComponentDemo client:visible name={c.name} demo={c.demo ?? c.name} palettes={palettes().map((p) => ({ slug: p.slug, name: p.name }))}
+      <ComponentDemo client:visible name={c.name} demo={c.demo ?? c.name} size={DEMO_H[c.demo ?? c.name]} palettes={palettes().map((p) => ({ slug: p.slug, name: p.name }))}
         packs={[...STYLE_PACK_NAMES]} site={SITE_PALETTE} s={demoStrings} />
     </section>
 

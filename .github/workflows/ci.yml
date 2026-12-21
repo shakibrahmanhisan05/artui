@@ -46,6 +46,9 @@ jobs:
       - name: Budgets (S-38 CSS/JS per page)
         run: pnpm budgets
 
+      - name: Component card pictures and demo heights (S-07, S-35.5)
+        run: node scripts/shots-components.mjs --check
+
       - name: Copy check (en/bn tables = specs.md)
         run: pnpm copy:check
 

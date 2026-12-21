@@ -21,6 +21,7 @@
     "copy:check": "node scripts/gen-copy.mjs --check",
     "test:convex": "vitest run",
     "budgets": "node scripts/check-budgets.mjs",
+    "shots:components": "node scripts/shots-components.mjs",
     "docs:check": "node scripts/check-doc-snippets.mjs",
     "links:check": "node scripts/check-links.mjs",
     "css:check": "node scripts/check-css-layers.mjs",
