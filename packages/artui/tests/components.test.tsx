@@ -216,6 +216,25 @@ describe('Overlays', () => {
     await user.keyboard('{Enter}'); await act(async () => { await new Promise((r) => setTimeout(r, 5)); });
     expect(run).toHaveBeenCalled();
   });
+  it('CommandPalette with filter={false} shows the caller\'s results in the caller\'s order, with translated labels', async () => {
+    const seen: string[] = []; const user = u();
+    function Search() {
+      const [q, setQ] = useState('zz');
+      seen.push(q);
+      return <A.CommandPalette open hotkey={false} filter={false} query={q} onQueryChange={setQ} labels={{ list: 'ফলাফল', results: (n) => `${n}টি` }} empty={<button>Retry</button>}
+        commands={q === 'none' ? [] : [{ id: 'z', label: 'Zeta', onRun() {} }, { id: 'a', label: 'Alpha', onRun() {} }]} />;
+    }
+    wrap(<Search />);
+    const input = screen.getByRole('combobox');
+    expect(input).toHaveValue('zz'); // opening keeps a query the caller filled in
+    expect(screen.getAllByRole('option').map((o) => o.textContent)).toEqual(['Zeta', 'Alpha']);
+    expect(screen.getByRole('listbox', { name: 'ফলাফল' })).toBeTruthy();
+    expect(screen.getByText('2টি')).toBeTruthy();
+    await user.clear(input); await user.type(input, 'none');
+    expect(seen.at(-1)).toBe('none');
+    expect(screen.queryAllByRole('option')).toHaveLength(0);
+    expect(screen.getByRole('button', { name: 'Retry' })).toBeTruthy();
+  });
   it('scoreCommand ranks prefix > word > substring > subsequence', () => {
     const c = (label: string) => ({ id: label, label, onRun() {} });
     expect(A.scoreCommand('set', c('Settings'))).toBeGreaterThan(A.scoreCommand('set', c('Reset all')));
