@@ -1,10 +1,13 @@
 import type { SoundEv, Voice } from './types';
-import { getConfig } from './config';
+import { getConfig, subscribe } from './config';
 
 /**
  * One lazily created, shared AudioContext for every icon. Nothing is constructed during SSR,
  * before the user has interacted with the page, or while sound is disabled. Sounds are never
- * queued: if the context is not running at trigger time the sound is dropped.
+ * queued: if the context is not running at trigger time the sound is dropped, with one exception.
+ * A context that is still starting (observed in Firefox, which creates it suspended even inside a click;
+ * Safari is expected to behave the same but has not been verified) holds the latest sound for up to
+ * GRACE_MS so the very first press is not lost.
  */
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
@@ -15,6 +18,19 @@ const lastByKey = new WeakMap<object, number>();
 let active = 0;
 
 export const AUDIO_LIMITS = { minIntervalMs: 140, windowMs: 700, maxPerWindow: 8, maxVoices: 10, density: 0.7, maxPan: 0.35 };
+
+/**
+ * How long the latest sound waits for a still-starting context to reach "running" before it is dropped.
+ * Measured in Firefox (headless, Windows): 71 to 96 ms from creation to running when idle, 459 ms with eight
+ * browsers running at once. Longer than this and the click that asked for the sound is already history.
+ */
+export const GRACE_MS = 600;
+/** Upper bound on how long a voice's nodes are kept when the audio clock is not advancing (suspended context). */
+const MAX_HOLD_MS = 5000;
+/** The settings a press was accepted under. A held press plays with these even if the host changes them meanwhile. */
+type PressCfg = { volume: number; spatial: boolean };
+let waiting: { events: SoundEv[]; key: object; panBias: number; at: number; cfg: PressCfg } | null = null;
+const clockMs = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
 
 /** Testing hook: inspect whether a context exists without creating one. */
 export const audioState = () => ({ created: !!ctx, state: ctx?.state ?? 'none', active });
@@ -35,16 +51,26 @@ function ensure(): AudioContext | null {
   const AC = getCtor();
   if (!AC || !userHasInteracted()) return null;
   ctx = new AC({ latencyHint: 'interactive' });
-  const comp = ctx.createDynamicsCompressor();
+  master = createChain(ctx);
+  return ctx;
+}
+
+/**
+ * The output stage every sound passes through: master gain (starts silent) into a gentle compressor into the
+ * destination. Shared by live playback and the offline loudness pass (scripts/sound-measure.ts), so what is
+ * measured is what ships.
+ */
+export function createChain(c: BaseAudioContext): GainNode {
+  const comp = c.createDynamicsCompressor();
   comp.threshold.value = -20;
   comp.knee.value = 8;
   comp.ratio.value = 8;
   comp.attack.value = 0.002;
   comp.release.value = 0.12;
-  master = ctx.createGain();
-  master.gain.value = 0;
-  master.connect(comp).connect(ctx.destination);
-  return ctx;
+  const m = c.createGain();
+  m.gain.value = 0;
+  m.connect(comp).connect(c.destination);
+  return m;
 }
 
 /** Call from an explicit user gesture (e.g. the "enable sound" toggle) to warm the context. */
@@ -54,7 +80,15 @@ export function unlockAudio(): boolean {
   return !!c;
 }
 
-function noiseBuf(c: AudioContext): AudioBuffer {
+// Turning sound on IS the opt-in gesture. When that happens while the browser still counts the click as
+// active, warm the context right there, so the first press afterwards is audible even if the host's switch
+// only calls setSoundEnabled(true). Outside a gesture (a saved preference restored at load) nothing is created.
+subscribe((c) => {
+  if (!c.sound.enabled || typeof navigator === 'undefined') return;
+  if ((navigator as any).userActivation?.isActive) unlockAudio();
+});
+
+function noiseBuf(c: BaseAudioContext): AudioBuffer {
   if (noise && noise.sampleRate === c.sampleRate) return noise;
   const len = Math.floor(c.sampleRate * 1);
   noise = c.createBuffer(1, len, c.sampleRate);
@@ -76,7 +110,7 @@ function env(g: AudioParam, t: number, peak: number, att: number, dec: number) {
   g.exponentialRampToValueAtTime(0.0001, t + att + dec);
 }
 
-function osc(c: AudioContext, type: OscillatorType, f: number, t: number, end: number, f2?: number, glide = 0.03) {
+function osc(c: BaseAudioContext, type: OscillatorType, f: number, t: number, end: number, f2?: number, glide = 0.03) {
   const o = c.createOscillator();
   o.type = type;
   o.frequency.setValueAtTime(f, t);
@@ -86,7 +120,7 @@ function osc(c: AudioContext, type: OscillatorType, f: number, t: number, end: n
   return o;
 }
 
-function noiseSrc(c: AudioContext, t: number, end: number) {
+function noiseSrc(c: BaseAudioContext, t: number, end: number) {
   const n = c.createBufferSource();
   n.buffer = noiseBuf(c);
   n.loop = true;
@@ -95,7 +129,7 @@ function noiseSrc(c: AudioContext, t: number, end: number) {
   return n;
 }
 
-function filt(c: AudioContext, type: BiquadFilterType, f: number, q = 0.8) {
+function filt(c: BaseAudioContext, type: BiquadFilterType, f: number, q = 0.8) {
   const b = c.createBiquadFilter();
   b.type = type;
   b.frequency.value = f;
@@ -103,7 +137,7 @@ function filt(c: AudioContext, type: BiquadFilterType, f: number, q = 0.8) {
   return b;
 }
 
-type VoiceFn = (c: AudioContext, out: AudioNode, t: number, ev: SoundEv) => number;
+type VoiceFn = (c: BaseAudioContext, out: AudioNode, t: number, ev: SoundEv) => number;
 
 function partials(ratios: number[], amps: number[], defF: number, defD: number, type: OscillatorType = 'sine'): VoiceFn {
   return (c, out, t, ev) => {
@@ -298,12 +332,14 @@ const VOICES: Record<Voice, VoiceFn> = {
 
 /**
  * Play an icon's sound events. `key` identifies the instance for per-icon throttling.
- * Returns false when skipped (disabled, no gesture yet, throttled, or context not running).
+ * Returns true when the sound is scheduled now, or held for up to GRACE_MS while the browser finishes starting
+ * audio (then it plays with the settings it was accepted under, or is dropped). Returns false when skipped:
+ * disabled, no gesture yet, throttled, over the density caps, or no Web Audio.
  */
 export function playSound(events: SoundEv[], key: object, panBias = 0): boolean {
   const cfg = getConfig().sound;
   if (!cfg.enabled || cfg.volume <= 0 || !events.length) return false;
-  const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+  const now = clockMs();
   const last = lastByKey.get(key);
   if (last != null && now - last < AUDIO_LIMITS.minIntervalMs) return false;
   while (recent.length && now - recent[0] > AUDIO_LIMITS.windowMs) recent.shift();
@@ -311,38 +347,82 @@ export function playSound(events: SoundEv[], key: object, panBias = 0): boolean 
   const c = ensure();
   if (!c || !master) return false;
   if (c.state !== 'running') {
-    void c.resume(); // never queue: this sound is dropped, the next gesture will play
-    return false;
+    // The browser is still starting audio. Keep only the latest sound, only for GRACE_MS; the promise below
+    // plays it if the context gets to "running" in time, otherwise it is dropped, never queued.
+    // The press was accepted under the current settings, so it keeps them: a host that enables sound for one
+    // explicit preview press and switches it off straight away (the site's icon workbench does) must still hear it.
+    const mine = (waiting = { events, key, panBias, at: now, cfg: { volume: cfg.volume, spatial: cfg.spatial } });
+    const done = () => { if (waiting === mine) waiting = null; };
+    c.resume().then(
+      () => {
+        if (waiting !== mine) return;
+        done();
+        if (c.state === 'running' && clockMs() - mine.at <= GRACE_MS) start(c, mine.events, mine.key, mine.panBias, mine.cfg);
+      },
+      done,
+    );
+    return true;
   }
+  start(c, events, key, panBias, { volume: cfg.volume, spatial: cfg.spatial });
+  return true;
+}
+
+/** Schedule the sound on a running context and keep its nodes only as long as the audio clock needs them. */
+function start(c: AudioContext, events: SoundEv[], key: object, panBias: number, cfg: PressCfg): void {
+  if (!master) return;
+  const now = clockMs();
+  while (recent.length && now - recent[0] > AUDIO_LIMITS.windowMs) recent.shift(); // a held press plays up to GRACE_MS later: count only what is recent now
   lastByKey.set(key, now);
   const density = Math.pow(AUDIO_LIMITS.density, recent.length);
   recent.push(now);
   master.gain.setTargetAtTime(cfg.volume * 0.9, c.currentTime, 0.01);
-  const t0 = c.currentTime + 0.005;
+  scheduleEvents(c, master, events, c.currentTime + 0.005, { density, panBias, spatial: cfg.spatial }, (bus, end) => {
+    active++;
+    const began = clockMs();
+    // Clean up by the AUDIO clock, not the wall clock: a context whose clock starts late (slow audio device,
+    // loaded machine) must not have its voice disconnected before it has played.
+    const release = () => {
+      const left = end - c.currentTime;
+      if (left > 0.03 && clockMs() - began < MAX_HOLD_MS) return void setTimeout(release, Math.max(50, left * 1000 + 60));
+      active = Math.max(0, active - 1);
+      bus.disconnect();
+    };
+    setTimeout(release, Math.max(50, (end - c.currentTime) * 1000 + 60));
+  });
+}
+
+/**
+ * Build the node graph for `events` (bus gain, optional stereo pan, voice) on any audio context, starting at
+ * `t0` seconds. `onVoice` runs per event with its bus and end time. Used by `playSound` and by the offline
+ * loudness pass.
+ */
+export function scheduleEvents(
+  c: BaseAudioContext,
+  dest: AudioNode,
+  events: SoundEv[],
+  t0: number,
+  o: { density: number; panBias: number; spatial: boolean },
+  onVoice?: (bus: GainNode, end: number) => void,
+): void {
   for (const ev of events) {
     const at = typeof ev.at === 'number' ? ev.at : 0;
     const t = t0 + at / 1000;
     const bus = c.createGain();
-    bus.gain.value = density;
+    bus.gain.value = o.density;
     let node: AudioNode = bus;
-    if (cfg.spatial && typeof c.createStereoPanner === 'function') {
+    if (o.spatial && typeof c.createStereoPanner === 'function') {
       const p = c.createStereoPanner();
-      const clamp = (v: number) => Math.max(-AUDIO_LIMITS.maxPan, Math.min(AUDIO_LIMITS.maxPan, v + panBias));
+      const clamp = (v: number) => Math.max(-AUDIO_LIMITS.maxPan, Math.min(AUDIO_LIMITS.maxPan, v + o.panBias));
       const pan = ev.pan ?? 0;
       if (Array.isArray(pan)) {
         p.pan.setValueAtTime(clamp(pan[0]), t);
         p.pan.linearRampToValueAtTime(clamp(pan[1]), t + T(ev.d ?? 150));
       } else p.pan.value = clamp(pan);
-      bus.connect(p).connect(master);
-    } else bus.connect(master);
-    active++;
+      bus.connect(p).connect(dest);
+    } else bus.connect(dest);
     const end = VOICES[ev.v](c, node, t, ev);
-    setTimeout(() => {
-      active = Math.max(0, active - 1);
-      bus.disconnect();
-    }, Math.max(50, (end - c.currentTime) * 1000 + 60));
+    onVoice?.(bus, end);
   }
-  return true;
 }
 
 export const VOICE_NAMES = Object.keys(VOICES) as Voice[];

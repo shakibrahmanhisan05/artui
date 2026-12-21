@@ -31,7 +31,9 @@
     "provenance": true
   },
   "type": "module",
-  "sideEffects": false,
+  "sideEffects": [
+    "./dist/element.js"
+  ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -58,6 +60,10 @@
     "./dom": {
       "types": "./dist/dom/index.d.ts",
       "import": "./dist/dom/index.js"
+    },
+    "./element": {
+      "types": "./dist/element.d.ts",
+      "import": "./dist/element.js"
     },
     "./search": {
       "types": "./dist/search/index.d.ts",
@@ -91,6 +97,10 @@
     "sheets": "tsx scripts/sheets.ts && python3 scripts/shoot-sheets.py",
     "gallery": "tsx scripts/gallery.ts",
     "docs": "tsx scripts/docs.ts",
+    "sound:measure": "tsx scripts/sound-measure.ts",
+    "sound:sheet": "tsx scripts/sound-sheet.ts",
+    "e2e": "playwright test",
+    "e2e:report": "node qa/e2e/report.mjs --commit-copy",
     "all": "npm run build && npm run qa && npm test && npm run docs && npm run sheets && npm run gallery"
   },
   "peerDependencies": {
