@@ -406,10 +406,13 @@ export function scoreCommand(q: string, c: Command): number {
 /**
  * Keyboard-first command palette: modal dialog with a combobox (aria-activedescendant) over a grouped
  * listbox. ↑/↓ move, Enter runs, Escape closes; `hotkey` (default ⌘/Ctrl+K) toggles it globally.
+ *
+ * For your own search (an API, an index), pass `query` + `onQueryChange` and `filter={false}`: `commands` is then
+ * shown as given, in the given order. `empty` can hold a loading or error state; `labels` translates the rest.
  */
-export function CommandPalette({ commands, open, onOpenChange, placeholder = 'Type a command or search…', hotkey = 'k', empty = 'No matching commands', recent, title = 'Command palette' }: { commands: Command[]; open?: boolean; onOpenChange?: (o: boolean) => void; placeholder?: string; hotkey?: string | false; empty?: ReactNode; recent?: string[]; title?: string }) {
+export function CommandPalette({ commands, open, onOpenChange, query, onQueryChange, filter = true, placeholder = 'Type a command or search…', hotkey = 'k', empty = 'No matching commands', recent, title = 'Command palette', labels }: { commands: Command[]; open?: boolean; onOpenChange?: (o: boolean) => void; query?: string; onQueryChange?: (q: string) => void; filter?: boolean; placeholder?: string; hotkey?: string | false; empty?: ReactNode; recent?: string[]; title?: string; labels?: { list?: string; results?: (n: number) => string } }) {
   const [o, setO] = useControllable(open, false, onOpenChange);
-  const [q, setQ] = useState('');
+  const [q, setQ] = useControllable(query, '', onQueryChange);
   const [active, setActive] = useState(0);
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLDivElement>(null);
@@ -421,15 +424,16 @@ export function CommandPalette({ commands, open, onOpenChange, placeholder = 'Ty
     window.addEventListener('keydown', h);
     return () => window.removeEventListener('keydown', h);
   }, [hotkey, o, setO]);
-  useEffect(() => { if (o) { setQ(''); setActive(0); } }, [o]);
+  // Opening starts a fresh search, unless the caller holds the query (it may open with one filled in).
+  useEffect(() => { if (o) { if (query === undefined) setQ(''); setActive(0); } }, [o]);
   const results = useMemo(() => {
-    const scored = commands.map((c) => ({ c, s: scoreCommand(q, c) })).filter((x) => x.s >= 0);
+    const scored = commands.map((c) => ({ c, s: filter ? scoreCommand(q, c) : 0 })).filter((x) => x.s >= 0);
     if (!q && recent?.length) scored.forEach((x) => { if (recent.includes(x.c.id)) x.s = 1000 - recent.indexOf(x.c.id); });
     scored.sort((a, b) => b.s - a.s);
     const groups = new Map<string, Command[]>();
     for (const { c, s } of scored) { const g = !q && recent?.includes(c.id) && s >= 900 ? 'Recent' : c.group ?? 'Commands'; groups.set(g, [...(groups.get(g) ?? []), c]); }
     return [...groups.entries()];
-  }, [commands, q, recent]);
+  }, [commands, q, recent, filter]);
   const flat = results.flatMap(([, cs]) => cs);
   useEffect(() => { revealNearest(list.current?.querySelector(`[data-i="${active}"]`), 'y'); }, [active]);
   const run = (c: Command, e: React.SyntheticEvent) => { cue('select', e); setO(false); setTimeout(() => c.onRun(), 0); };
@@ -446,8 +450,8 @@ export function CommandPalette({ commands, open, onOpenChange, placeholder = 'Ty
             else if (e.key === 'Enter' && flat[active]) { e.preventDefault(); run(flat[active], e); }
           }} />
         <kbd className="aui-kbd">Esc</kbd></div>}>
-      <div ref={list} id={id} role="listbox" aria-label="Commands" className="aui-cmdk__list">
-        {!flat.length && <p className="aui-cmdk__empty" role="status">{empty}</p>}
+      <div ref={list} id={id} role="listbox" aria-label={labels?.list ?? 'Commands'} className="aui-cmdk__list">
+        {!flat.length && <div className="aui-cmdk__empty" role="status">{empty}</div>}
         {results.map(([g, cs]) => (
           <div key={g} role="group" aria-labelledby={`${id}-g-${g}`} className="aui-cmdk__group">
             <div id={`${id}-g-${g}`} className="aui-cmdk__glabel" role="presentation">{g}</div>
@@ -461,7 +465,7 @@ export function CommandPalette({ commands, open, onOpenChange, placeholder = 'Ty
           </div>
         ))}
       </div>
-      <p className="aui-vh" role="status" aria-live="polite">{q ? `${flat.length} result${flat.length === 1 ? '' : 's'}` : ''}</p>
+      <p className="aui-vh" role="status" aria-live="polite">{q ? (labels?.results?.(flat.length) ?? `${flat.length} result${flat.length === 1 ? '' : 's'}`) : ''}</p>
     </Dialog>
   );
 }
