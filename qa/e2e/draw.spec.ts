@@ -1,7 +1,9 @@
 // PHASE-8 T6 — S-06 /draw (AC-S06-1, AC-S06-3, AC-S06-4, AC-S06-5) and the draw timings for ⟦MEASURE: draw_latency_p95⟧ /
 // ⟦MEASURE: draw_main_thread⟧ (desktop Chromium here; the S-06 target is a mid-range Android, measured in Chrome QA).
 import { expect, test, type Page } from '@playwright/test';
-import { expectAxeClean, hydrated, watchConsole } from './_helpers.ts';
+import { cleanStrokes } from '../../packages/validation/src/index.ts';
+import { mockConvex, mockTurnstile } from './_convex.ts';
+import { expectAxeClean, hydrated, meta, watchConsole } from './_helpers.ts';
 
 const FAMILY = /clock|circle|target/;
 const tiles = (page: Page) => page.locator('.draw-grid .draw-tile__name');
@@ -60,6 +62,47 @@ test('AC-S06-4: drawing sends nothing over the network', async ({ page }) => {
   await expect(tiles(page)).toHaveCount(12);
   await page.waitForTimeout(500);
   expect(sent).toEqual([]);
+});
+
+test('Send sketch: off until ticked, sends one drawing once, and says so', async ({ page }) => {
+  const calls = await mockConvex(page, { 'sketches:submit': () => ({ value: { ok: true } }) });
+  await mockTurnstile(page);
+  const cloudflare: string[] = [];
+  page.on('request', (r) => { if (/challenges\.cloudflare/.test(r.url())) cloudflare.push(r.url()); });
+  await open(page);
+  const send = page.getByRole('button', { name: 'Send sketch' });
+  await expect(send).toHaveCount(0);
+  expect(cloudflare).toEqual([]);
+  await page.getByRole('checkbox', { name: /Share this sketch to improve matching/ }).check();
+  await send.click();
+  await expect(page.getByText('Draw something first, then send it.')).toBeVisible();
+  await page.locator('.draw-canvas').scrollIntoViewIfNeeded();
+  await draw(page, CIRCLE_LINE);
+  await expect(tiles(page)).toHaveCount(12);
+  const top = await tiles(page).first().innerText();
+  await send.click();
+  await expect(page.getByText('Thanks — sketch received.')).toBeVisible();
+  await expectAxeClean(page);
+  await send.click(); // the same drawing again: nothing new to send
+  await expect(page.getByText('Thanks — sketch received.')).toBeVisible();
+  const sent = calls.filter((c) => c.path === 'sketches:submit');
+  expect(sent).toHaveLength(1);
+  expect(sent[0]!.args).toMatchObject({ topResult: top, registryVersion: meta().registryVersion, turnstileToken: 'tok-1' });
+  expect(cleanStrokes(sent[0]!.args.strokes)).not.toBeNull(); // the rule the server applies
+  expect(JSON.parse(String(sent[0]!.args.strokes))).toHaveLength(2);
+});
+
+test('Send sketch: a refused send says why and can be tried again', async ({ page }) => {
+  let tries = 0;
+  await mockConvex(page, { 'sketches:submit': () => (tries++ ? { value: { ok: true } } : { errorData: { code: 'RATE_LIMITED' } }) });
+  await mockTurnstile(page);
+  await open(page);
+  await draw(page, CIRCLE_LINE);
+  await page.getByRole('checkbox', { name: /Share this sketch/ }).check();
+  await page.getByRole('button', { name: 'Send sketch' }).click();
+  await expect(page.locator('.draw-share .aui-alert')).toContainText("That's a lot in a short time.");
+  await page.getByRole('button', { name: 'Send sketch' }).click();
+  await expect(page.locator('.draw-share .aui-alert')).toContainText('Thanks — sketch received.');
 });
 
 test('AC-S06-5: the text field returns the same icons as the /icons search', async ({ page }) => {
