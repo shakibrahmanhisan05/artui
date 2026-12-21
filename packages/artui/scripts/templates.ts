@@ -127,7 +127,7 @@ async function main() {
     }
     fs.writeFileSync(path.join(outDir, 'index.json'), JSON.stringify(index, null, 2) + '\n');
     const pass = index.filter((t) => t.qa === 'pass').length;
-    console.log(`templates: dist/templates (${index.length} templates × ${TARGETS.length} targets; qa pass ${pass}/${index.length}${pass < index.length ? ' — pass needs axe 0 light+dark, both screenshots, a building export and approval in templates/review.json' : ''})`);
+    console.log(`templates: dist/templates (${index.length} templates × ${TARGETS.length} targets; qa pass ${pass}/${index.length}${pass < index.length ? ' — pass needs axe 0 light+dark, both screenshots, every export build and approval in templates/review.json' : ''})`);
     return;
   }
   console.error('Usage: tsx scripts/templates.ts sync [--check] | export <slug> --target vite|next|astro [--out dir] | build');

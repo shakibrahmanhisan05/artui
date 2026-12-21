@@ -1,6 +1,6 @@
 // AI workspace + developer console: chat shell with a real streaming state machine (a local scripted model, no network),
 // tool calls, approvals, citations and a context column; console tab with deployments, logs, flags, incidents and keys.
-// "Relay", its users, invoices and services are made-up demo content.
+// "Fernwire", its users, invoices and services are made-up demo content.
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import * as A from '../index';
 import { Code, Book, Mail, Terminal } from '@tarunno/articon/react';
@@ -15,7 +15,7 @@ export default function AIWorkspace() {
     <div className="aiw-root">
     <DemoNotice />
     <A.Tabs value={tab} onValueChange={setTab} variant="underline" className="aiw">
-      <div className="aiw-top" data-section="top-bar"><b><Terminal size={18} aria-hidden /> Relay</b><A.Tabs.List label="Workspace"><A.Tabs.Trigger value="chat">Assistant</A.Tabs.Trigger><A.Tabs.Trigger value="console">Console</A.Tabs.Trigger></A.Tabs.List><A.UserMenu name="Liu Wen" email="liu@relay.example" items={[{ label: 'Settings' }, { label: 'Sign out' }]} /></div>
+      <div className="aiw-top" data-section="top-bar"><b><Terminal size={18} aria-hidden /> Fernwire</b><A.Tabs.List label="Workspace"><A.Tabs.Trigger value="chat">Assistant</A.Tabs.Trigger><A.Tabs.Trigger value="console">Console</A.Tabs.Trigger></A.Tabs.List><A.UserMenu name="Liu Wen" email="liu@fernwire.example" items={[{ label: 'Settings' }, { label: 'Sign out' }]} /></div>
       <A.Tabs.Panel value="chat" className="aiw-panel" keepMounted><Chat /></A.Tabs.Panel>
       <A.Tabs.Panel value="console" className="aiw-panel" keepMounted><Console /></A.Tabs.Panel>
       <style>{`.aiw-root{display:grid;grid-template-rows:auto minmax(0,1fr);height:100%;min-height:640px}.aiw{gap:0;height:100%;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr)}.aiw-panel{overflow:auto}.aiw-chat{display:grid;grid-template-columns:minmax(0,1fr) 300px;height:100%;min-height:0}.aiw-chat>:first-child{min-width:0;min-height:0;--shell-h:100%}.aiw-ctx{border-left:var(--aui-bw) solid var(--aui-c-border);background:var(--aui-c-surface);padding:var(--aui-s-5);display:grid;gap:var(--aui-s-5);align-content:start;overflow:auto}.aiw-ctx h2{font-size:var(--aui-fs-sm);margin:0;color:var(--aui-c-text-muted);font-weight:600}@container aui-root (max-width: 960px){.aiw-chat{grid-template-columns:minmax(0,1fr)}.aiw-ctx{display:none}}.aiw-top{display:flex;align-items:center;gap:var(--aui-s-6);padding:0 var(--aui-s-5);border-bottom:var(--aui-bw) solid var(--aui-c-border);background:var(--aui-c-surface)}.aiw-top>b{display:flex;gap:8px;align-items:center}.aiw-top .aui-tablist{border:0;flex:1}.aiw-panel{min-height:0;animation:none}`}</style>
@@ -68,8 +68,8 @@ function Chat() {
     <div data-section="conversation"><A.AIChatShell sidebar={<A.ChatHistorySidebar current="1" onSelect={() => {}} onNew={() => {}} chats={[{ id: '1', title: 'Overdue invoices', date: new Date() }, { id: '2', title: 'Q4 hiring plan', date: new Date(Date.now() - 2 * 864e5) }, { id: '3', title: 'Refactor auth middleware', date: new Date(Date.now() - 9 * 864e5) }]} />}
       composer={<A.PromptComposer generating={gen} onStop={stop} onSend={(t) => { setMsgs((m) => [...m, { id: `u${++seq.current}`, role: 'user', content: t }]); run(); }} tools={<A.ModelSelector models={[{ value: 'fast', label: 'Fast' }, { value: 'deep', label: 'Thorough' }]} value="deep" onValueChange={() => {}} />} />}>
       <A.Stack gap={7}>
-        <A.AIConversation messages={msgs} assistantName="Relay" onRegenerate={() => run()} onFeedback={() => {}} />
-        {last.role === 'assistant' && last.status === 'done' && <A.ApprovalRequestCard action="Send 14 reminder emails" risk="medium" decided={decided} detail={<p>From billing@relay.example to each client's billing contact. You can edit the template first.</p>} onApprove={() => setDecided('approved')} onDeny={() => setDecided('denied')} />}
+        <A.AIConversation messages={msgs} assistantName="Fernwire" onRegenerate={() => run()} onFeedback={() => {}} />
+        {last.role === 'assistant' && last.status === 'done' && <A.ApprovalRequestCard action="Send 14 reminder emails" risk="medium" decided={decided} detail={<p>From billing@fernwire.example to each client's billing contact. You can edit the template first.</p>} onApprove={() => setDecided('approved')} onDeny={() => setDecided('denied')} />}
         {msgs.length === 1 && <A.PromptSuggestions onPick={() => {}} suggestions={[{ title: 'Explain a diff', prompt: 'What changed in the last deploy?', icon: Code }, { title: 'Draft a reply', prompt: 'Answer the latest support ticket', icon: Mail }, { title: 'Summarise docs', prompt: 'Summarise the API changelog', icon: Book }]} />}
       </A.Stack>
     </A.AIChatShell></div>

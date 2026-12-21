@@ -1,5 +1,5 @@
 // SaaS dashboard: app shell, KPIs, charts, table with bulk actions, activity, goals, notifications, command palette.
-// "Ledger", the "Northwind" workspace, its accounts and every figure are made-up demo content.
+// "Tallybrook", the "Northwind" workspace, its accounts and every figure are made-up demo content.
 import { useState, type CSSProperties } from 'react';
 import * as A from '../index';
 import { Home, ChartBar, Inbox, User, Settings, Folder, Bell, Download } from '@tarunno/articon/react';
@@ -24,7 +24,7 @@ export default function SaasDashboard() {
     <div className="dash-root">
     <DemoNotice />
     <A.DashboardShell height="100%"
-      sidebar={<div data-section="navigation" style={{ display: 'contents' }}><A.Sidebar collapsible header={<b>Ledger</b>} label="App" sections={[{ items: [{ label: 'Overview', icon: Home, href: '#', current: true }, { label: 'Accounts', icon: User, href: '#', badge: 6 }, { label: 'Inbox', icon: Inbox, href: '#', badge: 3 }] }, { label: 'Reports', items: [{ label: 'Revenue', icon: ChartBar, children: [{ label: 'MRR', href: '#' }, { label: 'Churn', href: '#' }] }, { label: 'Exports', icon: Folder, href: '#' }] }]} footer={<A.OrganizationSwitcher current="n" orgs={[{ id: 'n', name: 'Northwind', plan: 'Studio' }]} onSwitch={() => {}} />} /></div>}
+      sidebar={<div data-section="navigation" style={{ display: 'contents' }}><A.Sidebar collapsible header={<b>Tallybrook</b>} label="App" sections={[{ items: [{ label: 'Overview', icon: Home, href: '#', current: true }, { label: 'Accounts', icon: User, href: '#', badge: 6 }, { label: 'Inbox', icon: Inbox, href: '#', badge: 3 }] }, { label: 'Reports', items: [{ label: 'Revenue', icon: ChartBar, children: [{ label: 'MRR', href: '#' }, { label: 'Churn', href: '#' }] }, { label: 'Exports', icon: Folder, href: '#' }] }]} footer={<A.OrganizationSwitcher current="n" orgs={[{ id: 'n', name: 'Northwind', plan: 'Studio' }]} onSwitch={() => {}} />} /></div>}
       topbar={<A.DashboardTopbar onMenu={() => {}} breadcrumbs={<A.Breadcrumbs items={[{ label: 'Northwind', href: '#' }, { label: 'Overview' }]} />} search={<A.Button variant="outline" tone="neutral" fullWidth onClick={() => setCmd(true)} iconEnd={<kbd className="aui-kbd">⌘K</kbd>}>Search or jump to…</A.Button>}
         actions={<A.NotificationCenter icon={Bell} items={[{ id: '1', title: 'Okafor & Sons payment failed', date: new Date(), unread: true }, { id: '2', title: 'Northfield added 40 seats', date: new Date(), unread: true }]} onMarkAllRead={() => {}} />}
         profile={<A.UserMenu name="Mara Lind" email="mara@northwind.example" items={[{ label: 'Profile' }, { label: 'Sign out' }]} />} />}>
