@@ -14,6 +14,8 @@ export function applyDisplay(p: Prefs = readPrefs()): void {
   const d = document.documentElement.dataset;
   if (p.motion === 'reduce') d.motion = 'reduce'; else delete d.motion;
   if (lowDataOn(p)) d.lowdata = 'true'; else delete d.lowdata;
+  // ArtUI components read data-aui-motion: the menu's Reduce and low-data (S-00: no autoplay) both mean reduced there.
+  d.auiMotion = p.motion === 'reduce' || lowDataOn(p) ? 'reduced' : 'auto';
 }
 
 let wired = false;

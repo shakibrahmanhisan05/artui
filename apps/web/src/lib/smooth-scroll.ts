@@ -10,6 +10,10 @@ const wanted = () => fine.matches && !calm.matches && document.documentElement.d
 
 let lenis: Lenis | null = null;
 let loading = false;
+let dialogs: MutationObserver | null = null;
+// `prevent` only stops new wheel turns; a glide already running would carry on behind a dialog that opens mid-glide.
+// Stop it where it is when a modal opens, and pick up again when the last one closes.
+const hold = () => { if (document.querySelector('dialog:modal')) lenis?.stop(); else lenis?.start(); };
 
 async function start() {
   if (lenis || loading || !wanted()) return;
@@ -23,11 +27,13 @@ async function start() {
         stopInertiaOnNavigate: true,
         prevent: () => document.querySelector('dialog:modal') !== null, // the page behind a dialog holds still (site.css)
       });
+      dialogs = new MutationObserver(hold);
+      dialogs.observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['open'] });
     }
   } catch { /* offline: native scrolling */ }
   loading = false;
 }
-const stop = () => { lenis?.destroy(); lenis = null; };
+const stop = () => { dialogs?.disconnect(); dialogs = null; lenis?.destroy(); lenis = null; };
 
 export function smoothScroll(): void {
   addEventListener('wheel', () => void start(), { passive: true });

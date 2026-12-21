@@ -76,6 +76,8 @@ const strings = {
         var bn = location.pathname === '/bn' || location.pathname.indexOf('/bn/') === 0;
         var sd = navigator.connection && navigator.connection.saveData === true;
         if (p.lowData === true || (p.lowData !== false && (bn || sd))) document.documentElement.dataset.lowdata = 'true';
+        // ArtUI components (Marquee, StickyStorySection…) read data-aui-motion; lib/display.ts keeps it in step later.
+        if (p.motion === 'reduce' || document.documentElement.dataset.lowdata === 'true') document.documentElement.dataset.auiMotion = 'reduced';
         // "Try on this site" / Theme Lab "This site" (S-10, S-16): the chosen palette's CSS, stored by lib/site-palette.ts.
         var c = localStorage.getItem('artui:theme-css');
         if (c && p.theme && p.theme.palette) {

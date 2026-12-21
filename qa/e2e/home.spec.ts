@@ -220,6 +220,33 @@ test('AC-S02-5: with reduced motion, nothing animates while the page scrolls and
   expect(moving).toBe(0);
 });
 
+test('§5 templates row: listed templates only, each once, Pause works, and a still row in low-data takes the same room', async ({ page }) => {
+  const listed = meta().counts.templates ?? 0;
+  await mockConvex(page, totals);
+  await page.goto('/');
+  const section = page.locator('.home-templates');
+  if (!listed) { await expect(section).toHaveCount(0); return; } // no approved templates yet: no row, no claim
+  await section.scrollIntoViewIfNeeded();
+  const row = section.locator('.aui-marquee');
+  await expect(row).not.toHaveAttribute('data-static'); // moving once hydrated
+  const own = row.locator('.aui-marquee__list:not([aria-hidden]) a.home-tpl');
+  await expect(own).toHaveCount(listed);
+  await expect(own.first()).toHaveAttribute('href', /^\/templates\/[a-z0-9-]+$/);
+  await expect(row.locator('.aui-marquee__list[aria-hidden="true"]')).toHaveAttribute('inert', '');
+  const pause = row.getByRole('button', { name: 'Pause' });
+  await pause.click();
+  await expect(row.getByRole('button', { name: 'Play' })).toHaveAttribute('aria-pressed', 'true');
+  const moving = await section.evaluate((el) => el.getBoundingClientRect().height);
+  // Low-data (S-00: no autoplay): a still row, no button, and the same height, so nothing below it moves either way.
+  await page.evaluate(() => localStorage.setItem('artui:prefs', JSON.stringify({ lowData: true })));
+  await page.reload();
+  await section.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(500);
+  await expect(row).toHaveAttribute('data-static', '');
+  await expect(row.getByRole('button')).toHaveCount(0);
+  expect(Math.abs(await section.evaluate((el) => el.getBoundingClientRect().height) - moving)).toBeLessThan(1);
+});
+
 test('dark mode: the default chip, the Bangladesh band and axe', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
   await mockConvex(page, totals);

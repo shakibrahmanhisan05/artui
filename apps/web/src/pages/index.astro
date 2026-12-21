@@ -1,17 +1,21 @@
 ---
-// S-02 Home. Static HTML; lib/home.ts adds the behaviour. Two sections wait for Phase 9 (PR #13): the templates row, and
-// ArtUI's StickyStorySection, Marquee and NumberTicker, which the static versions here stand in for.
+// S-02 Home. Static HTML; lib/home.ts adds the behaviour. The templates row is ArtUI's Marquee (an island, shown only
+// when templates are listed). The story and live numbers are static stand-ins for StickyStorySection and NumberTicker.
 import Base from '../layouts/Base.astro';
 import '@tarunno/artui/styles/surfaces.css'; // Card, PricingCard
+import '@tarunno/artui/styles/marketing.css'; // Marquee (templates row)
 import '../styles/landing.css';
 import { NativeSelect, withPalette } from '@tarunno/artui';
 import { AGENT_CLIENTS, INSTALL } from 'registry/install';
 import { PACKS } from 'registry/theme-state';
+import { getImage } from 'astro:assets';
 import Edge from '../components/site/Edge.astro';
+import TemplateRow, { type TemplateItem } from '../components/home/TemplateRow.tsx';
+import { templateShot } from '../lib/template-shots.ts';
 import { StoryCard, ThemeStack } from '../components/home/HomeSamples.tsx';
 import { t, type Key } from '../i18n/index.ts';
 import { realCounts } from '../lib/counts.ts';
-import { iconCategories, iconSvg, icons, meta, palette, palettes } from '../lib/registry.ts';
+import { iconCategories, iconSvg, icons, meta, palette, palettes, templates } from '../lib/registry.ts';
 import { SITE_PALETTE, bandCSS } from '../theme/site-theme.ts';
 
 // Numbers from the benchmark appear only once it has been run (S-19, PX-053).
@@ -19,6 +23,14 @@ interface Benchmark { status: string; time?: string; cost?: string; rounds?: str
 const bench = Object.values(import.meta.glob<{ default: Benchmark }>('../content/benchmark.json', { eager: true }))[0]?.default;
 const measured = bench?.status === 'measured' ? { time: bench.time!, cost: bench.cost!, rounds: bench.rounds! } : null;
 const { counts } = meta();
+// §5: listed templates only (qa "pass"); none listed → no row.
+const tplItems: TemplateItem[] = [];
+for (const tp of templates()) {
+  const shot = templateShot(tp.slug, 'desktop');
+  if (!shot) continue;
+  const img = await getImage({ src: shot, width: 480, height: 300, densities: [1, 2], format: 'webp' });
+  tplItems.push({ slug: tp.slug, name: tp.name, src: img.src, srcSet: img.srcSet.attribute });
+}
 
 // The first 20 show on phones (4 × 5), all 28 from 1024 px (7 × 4).
 const FIELD = ['bell', 'heart', 'rocket', 'camera', 'coffee', 'gift', 'lock', 'mail', 'map-pin', 'moon', 'sun', 'star', 'cloud', 'key', 'search', 'calendar', 'shopping-cart', 'truck', 'palette', 'lightbulb', 'mic', 'headphones', 'plane', 'flame', 'leaf', 'compass', 'trophy', 'clock'];
@@ -128,6 +140,16 @@ const words = (name: string) => name.replace(/-/g, ' ');
       <span class="aui-vh" role="status"></span>
     </div>
   </section>
+
+  {tplItems.length > 0 && (
+    <section class="site-container home-templates" aria-labelledby="templates">
+      <div class="home-templates__head">
+        <h2 id="templates">{t('home.templates.title')}</h2>
+        <a class="aui-link" href="/templates">{t('home.templates.cta')}</a>
+      </div>
+      <TemplateRow client:visible items={tplItems} label={t('tpl.h1')} pause={t('home.templates.pause')} play={t('home.templates.play')} />
+    </section>
+  )}
 
   <section class="site-container home-lab" aria-labelledby="lab">
     <div class="home-lab__text">
