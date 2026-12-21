@@ -10,6 +10,8 @@ export const pending = {
   'shell.lang.en': 'English', // the header/footer language link on Bangla pages
   'shell.menu': 'Menu', // header menu button label @390
   'shell.nav.label': 'Main', // a11y label of the main navigation
+  'shell.search.allicons': 'See all {n} icons', // S-01 Search, exact
+  'shell.search.pages': 'Pages', // S-01 Search group
   'shell.footer.library': 'Library', // S-01 Footer @1440 column titles
   'shell.footer.build': 'Build',
   'shell.footer.tarunno': 'Tarunno',

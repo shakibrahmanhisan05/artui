@@ -25,7 +25,8 @@ function registryAssets() {
         // (S-32 version-drift rule) and the icon JSON-LD contentUrl (S-34, SEO-PLAN §3).
         cpSync(path.join(REGISTRY_OUT, 'r'), path.join(out, 'r'), { recursive: true });
         for (const entry of readdirSync(REGISTRY_OUT)) {
-          if (entry !== 'r') cpSync(path.join(REGISTRY_OUT, entry), path.join(out, 'data/registry', entry), { recursive: true });
+          // search/all.json is served by pages/data/registry/search/all.json.ts, which adds the site's own pages.
+          if (entry !== 'r' && entry !== 'search') cpSync(path.join(REGISTRY_OUT, entry), path.join(out, 'data/registry', entry), { recursive: true });
         }
         const read = (rel) => JSON.parse(readFileSync(path.join(REGISTRY_OUT, rel), 'utf8'));
         const aliases = read('components/aliases.json');

@@ -1,18 +1,22 @@
 // S-01 header: ArtUI SiteHeader + the Display menu (Sound · Volume · Motion · Theme · Low-data). Hydrated client:idle
 // because the mobile drawer and the Display controls need JS; all strings arrive as props (no copy tables in the bundle).
 // The Display menu is a Popover (non-modal dialog), not a DropdownMenu: an APG menu can't hold switches and sliders.
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Button, Popover, SegmentedControl, SiteHeader, Slider, Switch, type NavItem } from '@tarunno/artui';
 import { unlockAudio } from '@tarunno/articon';
 import { readPrefs, writePrefs, applyMode, lowDataOn, PREFS_EVENT, type Mode } from '../lib/prefs.ts';
 import { resetSitePalette } from '../lib/site-palette.ts';
 import { DEFAULT_VOLUME, followDisplay } from '../lib/display.ts';
 import { BRAND_NAME } from '../config/site.ts';
+import type { SearchStrings } from './SearchDialog.tsx';
+
+const SearchDialog = lazy(() => import('./SearchDialog.tsx'));
 
 export interface HeaderStrings {
   brandBy: string; cta: string; other: { label: string; href: string; lang: string }; menu: string; nav: string;
   display: string; sound: string; soundHint: string; volume: string; motion: string; motionAuto: string; motionReduce: string;
   theme: string; light: string; dark: string; system: string; lowData: string; lowDataHint: string; themeReset: string;
+  searchButton: string; search: SearchStrings;
 }
 
 interface State { mode: Mode; sound: boolean; volume: number; motion: 'auto' | 'reduce'; lowData: boolean; custom: boolean }
@@ -32,6 +36,47 @@ function DisplayControls({ s, st, set, reset }: { s: HeaderStrings; st: State; s
       {/* lab.site.applied promises "Reset it any time from Display": shown only while a tried palette or lab theme styles the site. */}
       {st.custom && <Button variant="outline" tone="neutral" size="sm" onClick={reset}>{s.themeReset}</Button>}
     </div>
+  );
+}
+
+/** Search (S-01): click, ⌘K / Ctrl K or `/` anywhere outside a field; the 404 page opens it with words filled in. */
+export const SEARCH_EVENT = 'artui:search';
+const typing = (el: EventTarget | null) => el instanceof HTMLElement && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+
+function Search({ s }: { s: HeaderStrings }) {
+  const [open, setOpen] = useState(false);
+  const [loaded, setLoaded] = useState(false); // stays mounted after the first open, for the closing motion and focus return
+  const [query, setQuery] = useState('');
+  const [keys, setKeys] = useState('');
+  useEffect(() => {
+    const show = (q = '') => { setQuery(q); setLoaded(true); setOpen(true); };
+    const onKey = (e: KeyboardEvent) => {
+      const combo = (e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'k';
+      if (combo) {
+        e.preventDefault();
+        if (document.querySelector('dialog.aui-cmdk[open]')) setOpen(false);
+        else if (!document.querySelector('dialog[open]')) show();
+      } else if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey && !e.defaultPrevented && !typing(e.target) && !document.querySelector('dialog[open]')) {
+        e.preventDefault();
+        show();
+      }
+    };
+    const onEvent = (e: Event) => show((e as CustomEvent<string>).detail);
+    window.addEventListener('keydown', onKey);
+    window.addEventListener(SEARCH_EVENT, onEvent);
+    setKeys(/Mac|iP(hone|ad|od)/.test(navigator.platform) ? '⌘K' : 'Ctrl K');
+    return () => { window.removeEventListener('keydown', onKey); window.removeEventListener(SEARCH_EVENT, onEvent); };
+  }, []);
+  return (
+    <>
+      <Button variant="ghost" tone="neutral" size="sm" className="site-search" data-keep="" aria-label={s.searchButton} aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K /"
+        icon={<svg width="18" height="18" aria-hidden="true" focusable="false"><use href="/sprites/outline.svg#search" /></svg>}
+        onClick={() => { setQuery(''); setLoaded(true); setOpen(true); }}>
+        <span className="site-search__label">{s.searchButton}</span>
+        {keys && <kbd className="aui-kbd site-search__keys" aria-hidden="true">{keys}</kbd>}
+      </Button>
+      {loaded && <Suspense fallback={null}><SearchDialog open={open} onOpenChange={setOpen} query={query} onQueryChange={setQuery} s={s.search} /></Suspense>}
+    </>
   );
 }
 
@@ -79,7 +124,7 @@ export default function Header({ items, s }: { items: NavItem[]; s: HeaderString
       items={items}
       label={s.nav}
       menuLabel={s.menu}
-      actions={<>{display}{lang}<Button href="/agents" size="sm">{s.cta}</Button></>}
+      actions={<><Search s={s} />{display}{lang}<Button href="/agents" size="sm">{s.cta}</Button></>}
       menuFooter={
         <div style={{ display: 'grid', gap: 'var(--aui-s-4)' }}>
           <p className="display-controls__title">{s.display}</p>

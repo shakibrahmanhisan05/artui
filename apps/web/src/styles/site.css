@@ -59,6 +59,14 @@
   .site-lang:hover { text-decoration: underline; text-underline-offset: 0.2em; } /* never pulls a Bengali web font on Latin pages */
   /* ≤480 px the header bar only fits brand + menu; the Display controls and বাংলা link live in the menu footer too. */
   @media (max-width: 480px) { .aui-header__end > :is(.site-display, .site-lang) { display: none; } }
+  /* Search button (S-01): icon only until the header has room for the word and the ⌘K hint. */
+  .site-search__keys { margin-inline-start: var(--aui-s-3); }
+  @media (max-width: 1279px) { .site-search :is(.site-search__label, .site-search__keys) { display: none; } }
+  .search-swatch { display: inline-flex; width: 18px; height: 18px; border-radius: var(--aui-r-xs); overflow: hidden; box-shadow: 0 0 0 1px var(--aui-c-border); }
+  .search-swatch > span { flex: 1; }
+  .search-loading { display: grid; gap: var(--aui-s-4); }
+  .search-note { display: grid; justify-items: center; gap: var(--aui-s-5); }
+  .search-note p { margin: 0; }
   /* Display menu (S-01): one column of labelled controls, in the popover and inline in the mobile drawer. */
   .display-controls { display: grid; gap: var(--aui-s-4); padding: var(--aui-s-2); }
   .display-controls__title { margin: 0; font-weight: 600; }

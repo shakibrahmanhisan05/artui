@@ -7,6 +7,7 @@
   "type": "module",
   "exports": {
     "./search": "./src/search.ts",
+    "./search-all": "./src/search-all.ts",
     "./categories": "./src/categories.ts",
     "./types": "./src/types.ts",
     "./names": "./src/names.ts",
