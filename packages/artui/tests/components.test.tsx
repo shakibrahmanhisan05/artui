@@ -173,6 +173,16 @@ describe('Navigation', () => {
     expect(screen.getAllByRole('navigation', { name: 'Main' }).length).toBeGreaterThan(0);
     expect(screen.getByRole('button', { name: 'Menu' })).toHaveAttribute('aria-haspopup', 'dialog');
   });
+  it('SiteHeader: the menu for links that do not fit takes translated words', () => {
+    const RO = globalThis.ResizeObserver;
+    const width = vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(100);
+    globalThis.ResizeObserver = class { constructor(private cb: ResizeObserverCallback) {} observe() { this.cb([{ contentRect: { width: 200 } } as ResizeObserverEntry], this as never); } unobserve() {} disconnect() {} } as never;
+    try {
+      wrap(<A.SiteHeader brand="Co" label="মূল মেনু" moreLabels={{ more: 'আরও', menu: 'আরও লিংক' }} items={['আইকন', 'প্যালেট', 'টেমপ্লেট', 'ডকস'].map((label) => ({ label, href: `#${label}` }))} />);
+      expect(screen.getByRole('button', { name: 'আরও' })).toBeInTheDocument();
+      expect(screen.queryByText('More')).toBeNull();
+    } finally { globalThis.ResizeObserver = RO; width.mockRestore(); }
+  });
   it('BottomNavigationBar and Sidebar expose aria-current on the active destination', () => {
     wrap(<><A.BottomNavigationBar position="static" items={[{ label: 'Home', href: '#', current: true }, { label: 'Me', href: '#' }]} /><A.Sidebar sections={[{ items: [{ label: 'Inbox', href: '#', current: true, badge: 3 }] }]} /></>);
     expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page');

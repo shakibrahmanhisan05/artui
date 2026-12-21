@@ -5,7 +5,7 @@ import { renderIcon, useAnnounce, useCue, type IconSource } from '../react/theme
 import * as G from '../react/glyphs';
 import { Button, CloseButton, IconButton } from './buttons';
 import { Drawer, DropdownMenu, type MenuItem } from './overlays';
-import { NavLink, NavList, NestedNav, type NavItem } from './navparts';
+import { NavLink, NavList, NestedNav, type NavItem, type NavMoreLabels } from './navparts';
 import { useIndicator } from './forms';
 import { useMounted } from '../react/hooks';
 
@@ -115,13 +115,15 @@ export interface SiteHeaderProps {
   floating?: boolean; secondaryItems?: NavItem[]; label?: string; className?: string;
   /** Content placed below the main row (category bar, search row). */
   below?: ReactNode; menuSide?: 'left' | 'right'; menuFooter?: ReactNode; menuLabel?: string; search?: ReactNode; maxWidth?: string;
+  /** Words of the "More" menu that takes the links that don't fit, for other languages. */
+  moreLabels?: NavMoreLabels;
 }
 /**
  * Canonical responsive site header. Layouts are structurally different grids (not flags on one row).
  * Scroll states change only when the threshold is crossed; hide-on-scroll never hides while focus or a
  * menu is inside the header. Below the container breakpoint the nav moves into a drawer.
  */
-export function SiteHeader({ brand, items = [], actions, mobileActions, layout = 'standard', position = 'sticky', appearance = 'recipe', overlay = 'dark', floating, secondaryItems, label = 'Main', className, below, menuSide = 'right', menuFooter, menuLabel = 'Menu', search, maxWidth }: SiteHeaderProps) {
+export function SiteHeader({ brand, items = [], actions, mobileActions, layout = 'standard', position = 'sticky', appearance = 'recipe', overlay = 'dark', floating, secondaryItems, label = 'Main', className, below, menuSide = 'right', menuFooter, menuLabel = 'Menu', search, maxWidth, moreLabels }: SiteHeaderProps) {
   const ref = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -147,7 +149,7 @@ export function SiteHeader({ brand, items = [], actions, mobileActions, layout =
     return () => { src.removeEventListener('scroll', on); cancelAnimationFrame(raf); };
   }, [position]);
   const half = Math.ceil(items.length / 2);
-  const nav = (its: NavItem[], l = label) => <NavList items={its} label={l} />;
+  const nav = (its: NavItem[], l = label) => <NavList items={its} label={l} moreLabels={moreLabels} />;
   const menuBtn = <IconButton className="aui-header__menu" label={menuLabel} icon={<G.Menu />} aria-expanded={menu} aria-haspopup="dialog" onClick={() => setMenu(true)} />;
   const row = layout === 'centered' ? (
     <>
