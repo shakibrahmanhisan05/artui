@@ -39,7 +39,6 @@ export default function TemplateTryout({ slug, palettes, targets, shots, github,
   const [st, setSt] = useState<{ palette: string; mode: Mode }>({ palette: first.slug, mode: first.mode });
   const [device, setDevice] = useState('desktop');
   const [target, setTarget] = useState(targets[0]!.id);
-  const [narrow, setNarrow] = useState(false);
   const [scale, setScale] = useState(1);
   const [src, setSrc] = useState<string>();
   const [state, setState] = useState<'waiting' | 'loading' | 'settling' | 'ready' | 'error' | 'offline'>('loading');
@@ -63,10 +62,6 @@ export default function TemplateTryout({ slug, palettes, targets, shots, github,
     if (asked) setSt({ palette: asked.slug, mode: asked.mode });
     // The frame runs on this page's main thread (same origin), so it starts when that is free: no stutter mid-scroll.
     const stop = lowDataOn() ? (setState('waiting'), () => {}) : whenCalm(() => load());
-    const mq = matchMedia('(max-width: 600px)');
-    const f = () => setNarrow(mq.matches);
-    f();
-    mq.addEventListener('change', f);
     const ro = new ResizeObserver(([e]) => setScale(e!.contentRect.width / FRAME_W));
     ro.observe(stage.current!);
     const on = (e: MessageEvent) => {
@@ -75,7 +70,7 @@ export default function TemplateTryout({ slug, palettes, targets, shots, github,
       if (e.data?.type === 'artui-demo-error') setState('error');
     };
     addEventListener('message', on);
-    return () => { stop(); mq.removeEventListener('change', f); ro.disconnect(); removeEventListener('message', on); };
+    return () => { stop(); ro.disconnect(); removeEventListener('message', on); };
   }, []);
   // Its first paint is the whole template at once: show it when nobody is scrolling, and keep the screenshot until then.
   useEffect(() => (state === 'settling' ? whenCalm(() => setState('ready'), 200) : undefined), [state]);
@@ -125,17 +120,17 @@ export default function TemplateTryout({ slug, palettes, targets, shots, github,
       <section className="comp-block" id="use" aria-labelledby="h-use" onClickCapture={count}>
         <h2 id="h-use">{s.use}</h2>
         <p className="tpl-use__hint">{s.hint}</p>
-        {narrow ? (
-          <div className="tpl-use__narrow">
-            <Select label={s.target} hideLabel value={target} onValueChange={setTarget} options={targets.map((t) => ({ value: t.id, label: t.label }))} />
-            {code(targets.find((t) => t.id === target)!)}
-          </div>
-        ) : (
+        {/* Both are in the server HTML and CSS shows one (Select up to 600 px), so nothing swaps when the island starts. */}
+        <div className="tpl-use__narrow">
+          <Select label={s.target} hideLabel value={target} onValueChange={setTarget} options={targets.map((t) => ({ value: t.id, label: t.label }))} />
+          {code(targets.find((t) => t.id === target)!)}
+        </div>
+        <div className="tpl-use__wide">
           <Tabs value={target} onValueChange={setTarget}>
             <Tabs.List label={s.target}>{targets.map((t) => <Tabs.Trigger key={t.id} value={t.id}>{t.label}</Tabs.Trigger>)}</Tabs.List>
             {targets.map((t) => <Tabs.Panel key={t.id} value={t.id}>{code(t)}</Tabs.Panel>)}
           </Tabs>
-        )}
+        </div>
         {github && <p className="tpl-use__more"><a className="aui-link" href={github}>{s.github}</a></p>}
       </section>
     </>
