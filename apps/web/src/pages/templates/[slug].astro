@@ -1,0 +1,88 @@
+---
+// S-14 Template detail. The live preview and the start command share one island, so the command carries the palette the
+// visitor picked. Everything below it is static.
+import { getImage } from 'astro:assets';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { Breadcrumbs, Tag } from '@tarunno/artui';
+import { cliCreate } from 'registry/install';
+import Base from '../../layouts/Base.astro';
+import '../../styles/library.css';
+import '../../styles/templates.css';
+import '@tarunno/artui/styles/content.css';
+import '@tarunno/artui/styles/pickers.css';
+import PaletteCards from '../../components/site/PaletteCards.astro';
+import PaletteTry from '../../components/site/PaletteTry.astro';
+import TemplateTryout from '../../components/TemplateTryout.tsx';
+import { REPO_URL } from '../../config/site.ts';
+import { t } from '../../i18n/index.ts';
+import { recommendedFirst } from '../../lib/palette-ui.ts';
+import { componentPages, paletteGroups, palettes, templates } from '../../lib/registry.ts';
+import { templateShot } from '../../lib/template-shots.ts';
+
+export function getStaticPaths() {
+  return templates().map((tpl) => ({ params: { slug: tpl.slug } }));
+}
+const { slug } = Astro.params as { slug: string };
+const tpl = templates().find((x) => x.slug === slug)!;
+const ordered = recommendedFirst(palettes(), tpl.recommendedPalettes);
+const compSlug = new Map(componentPages().map((c) => [c.name, c.slug]));
+const shot = async (view: 'desktop' | 'phone', width: number) => {
+  const src = templateShot(slug, view);
+  return src ? (await getImage({ src, width, format: 'webp' })).src : undefined;
+};
+const shots = { desktop: await shot('desktop', 1280), phone: await shot('phone', 780) };
+const targets = (['astro', 'next', 'vite'] as const).filter((x) => tpl.targets.includes(x)).map((id) => ({ id, label: t(`tpld.target.${id}`), cmd: cliCreate(slug, id) }));
+// "GitHub template" = the repo's templates/{slug} folder (scripts/sync-templates.mjs); no folder, no link.
+const github = existsSync(path.resolve(process.cwd(), '../../templates', slug)) ? `${REPO_URL}/tree/main/templates/${slug}` : undefined;
+const s = {
+  preview: t('tpld.preview'), device: t('tpld.device'), desktop: t('tpld.device.desktop'), phone: t('tpld.device.phone'), palette: t('lab.palette'),
+  mode: t('lab.mode'), light: t('shell.display.theme.light'), dark: t('shell.display.theme.dark'), open: t('tpld.open'), load: t('tpl.preview'),
+  frame: t('tpld.frame', { name: tpl.name }), error: t('tpld.frame.error'), offline: t('common.offline.banner'), use: t('tpld.use'), hint: t('tpld.use.hint'),
+  target: t('tpld.target'), github: t('tpld.github'),
+};
+const description = t('seo.desc.template', { description: tpl.description });
+---
+<Base title={t('seo.title.template', { name: tpl.name })} description={description.length <= 160 ? description : tpl.description} current="templates">
+  <div class="site-container">
+    <div class="crumbs-wrap">
+      <Breadcrumbs label={t('shell.breadcrumb')} items={[{ label: t('tpl.h1'), href: '/templates' }, { label: tpl.name }]} />
+    </div>
+    <header class="comp-head">
+      <h1>{tpl.name}</h1>
+      <p class="comp-head__desc">{tpl.description}</p>
+      <p class="muted">{t('tpl.demo.label')}</p>
+    </header>
+
+    <TemplateTryout client:visible slug={slug} palettes={ordered} targets={targets} shots={shots} github={github} s={s} />
+
+    <section class="comp-block" aria-labelledby="h-sections">
+      <h2 id="h-sections">{t('tpld.sections')}</h2>
+      <ol class="tpl-sections">{tpl.sections.map((x) => <li>{x}</li>)}</ol>
+    </section>
+
+    <section class="comp-block" aria-labelledby="h-components">
+      <h2 id="h-components">{t('tpld.components')}</h2>
+      <ul class="chip-list" role="list">
+        {tpl.componentsUsed.map((name) => <li>{compSlug.has(name) ? <Tag href={`/components/${compSlug.get(name)}`}>{name}</Tag> : <Tag>{name}</Tag>}</li>)}
+      </ul>
+    </section>
+
+    {tpl.iconsUsed.length > 0 && (
+      <section class="comp-block" aria-labelledby="h-icons">
+        <h2 id="h-icons">{t('tpld.icons')}</h2>
+        <ul class="chip-list" role="list">
+          {tpl.iconsUsed.map((name) => (
+            <li><Tag href={`/icons/${name}`}><svg class="tpl-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href={`/sprites/outline.svg#${name}`} /></svg>{name}</Tag></li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section class="comp-block" aria-labelledby="h-palettes">
+      <h2 id="h-palettes">{t('tpld.palettes')}</h2>
+      <PaletteCards items={palettes().filter((p) => tpl.recommendedPalettes.includes(p.slug)).sort((a, b) => tpl.recommendedPalettes.indexOf(a.slug) - tpl.recommendedPalettes.indexOf(b.slug))} groups={paletteGroups()} headingLevel={3} />
+    </section>
+  </div>
+  <PaletteTry />
+</Base>

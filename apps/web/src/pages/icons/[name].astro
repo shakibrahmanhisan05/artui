@@ -7,7 +7,7 @@ import '../../styles/library.css';
 import IconWorkbench from '../../components/IconWorkbench.tsx';
 import { t } from '../../i18n/index.ts';
 import { INSTALL, REPO_URL } from '../../config/site.ts';
-import { icons, icon, meta } from '../../lib/registry.ts';
+import { icons, icon, meta, templates } from '../../lib/registry.ts';
 import { allIconCategories, relatedIcons } from '../../lib/icon-catalog.ts';
 import { SITE, VARIANTS, type IconVariant } from '../../lib/icon-code.ts';
 
@@ -20,6 +20,7 @@ const version = meta().packages['@tarunno/articon'] ?? '0.1.0';
 const cats = allIconCategories();
 const cat = cats.find((c) => c.slug === rec.categories[0]);
 const related = relatedIcons(rec);
+const usedIn = templates().filter((tpl) => rec.usedInTemplates.includes(tpl.slug));
 const variantName = (v: IconVariant) => t(`icons.variant.${v}`);
 const trigger = rec.defaultTrigger === 'click' ? t('icons.animate.click') : t('icons.animate.hover');
 
@@ -138,11 +139,11 @@ const ld = {
       </section>
     )}
 
-    {rec.usedInTemplates.length > 0 && (
+    {usedIn.length > 0 && (
       <section class="icon-section" aria-labelledby="h-usedin">
         <h2 id="h-usedin">{t('icon.usedin')}</h2>
         <ul class="icon-usedin" role="list">
-          {rec.usedInTemplates.map((slug) => <li><a href={`/templates/${slug}`}>{slug}</a></li>)}
+          {usedIn.map((tpl) => <li><a href={`/templates/${tpl.slug}`}>{tpl.name}</a></li>)}
         </ul>
       </section>
     )}

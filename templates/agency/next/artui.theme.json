@@ -1,0 +1,41 @@
+{
+  "$schema": "https://artui.dev/schema/theme-1.json",
+  "version": 1,
+  "name": "agency-gallery-mono-yellow",
+  "style": "swiss-modernist",
+  "motion": {
+    "personality": "calm"
+  },
+  "paletteId": "gallery-mono-yellow",
+  "mode": "light",
+  "palette": {
+    "brand": "#141414",
+    "accent": "#EAB308",
+    "canvas": "#FFFFFF",
+    "surface": "#F7F7F2",
+    "text": "#141414",
+    "muted": "#57534E",
+    "border": "#E7E5E0",
+    "success": "#15803D",
+    "warning": "#B45309",
+    "danger": "#B91C1C",
+    "info": "#0369A1",
+    "data": [
+      "#141414",
+      "#EAB308",
+      "#B91C1C",
+      "#0369A1",
+      "#B45309",
+      "#15803D",
+      "#da7f73",
+      "#8c6e25"
+    ]
+  },
+  "colors": {
+    "brandFg": "#FFFFFF",
+    "borderStrong": "#888784",
+    "focusRing": "#141414",
+    "selection": "#F8E4A9",
+    "accent2": "#B91C1C"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://artui.dev/schema/theme-1.json",
+  "version": 1,
+  "name": "editorial-jade-plum-editorial",
+  "style": "editorial",
+  "motion": {
+    "personality": "calm"
+  },
+  "paletteId": "jade-plum-editorial",
+  "mode": "light",
+  "palette": {
+    "brand": "#6D213C",
+    "accent": "#AEB8A0",
+    "canvas": "#F3F4EE",
+    "surface": "#FFFFFF",
+    "text": "#2A1B22",
+    "muted": "#5C4D55",
+    "border": "#D9DCCB",
+    "success": "#15803D",
+    "warning": "#B45309",
+    "danger": "#B91C1C",
+    "info": "#0369A1",
+    "data": [
+      "#6D213C",
+      "#AEB8A0",
+      "#B45309",
+      "#0369A1",
+      "#15803D",
+      "#4e2030",
+      "#d69878",
+      "#76746a"
+    ]
+  },
+  "colors": {
+    "brandFg": "#FFFFFF",
+    "borderStrong": "#8A857F",
+    "focusRing": "#6D213C",
+    "selection": "#DBDFD3",
+    "accent2": "#B45309"
+  }
+}

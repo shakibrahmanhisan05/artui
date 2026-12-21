@@ -6,8 +6,9 @@ import '@tarunno/artui/styles/pickers.css';
 import ThemeLab from '../components/ThemeLab.tsx';
 import { t } from '../i18n/index.ts';
 import { STRIP } from '../lib/palette-ui.ts';
-import { palettes } from '../lib/registry.ts';
+import { palettes, templates } from '../lib/registry.ts';
 
+const tpls = templates().map((x) => ({ slug: x.slug, name: x.name }));
 const list = palettes().map((p) => ({ slug: p.slug, name: p.name, strip: STRIP.map((r) => p.colors[r]) }));
 const s = {
   palette: t('lab.palette'), shuffle: t('lab.shuffle'), mode: t('lab.mode'), light: t('shell.display.theme.light'), dark: t('shell.display.theme.dark'),
@@ -16,7 +17,7 @@ const s = {
   exJson: t('lab.export.json'), exCss: t('lab.export.css'), exTailwind: t('lab.export.tailwind'), exShare: t('lab.export.share'),
   copied: t('common.copy.done'), fail: t('common.copy.fail'), invalid: t('lab.share.invalid'), reduced: t('lab.reduced'),
   contrast: t('lab.contrast.warn', { ratio: '{ratio}' }), applied: t('lab.site.applied'), reset: t('lab.site.reset'), controls: t('lab.controls'),
-  frame: t('lab.frame'), notifications: t('comp.notifications'), siteBody: t('lab.site.body'), exportGroup: t('lab.export'),
+  frame: t('lab.frame'), template: t('lab.target.template'), templateFrame: t('tpld.frame', { name: '{name}' }), notifications: t('comp.notifications'), siteBody: t('lab.site.body'), exportGroup: t('lab.export'),
 };
 ---
 <Base title={t('seo.title.page', { title: t('lab.h1') })} description={t('lab.intro')} current="themelab">
@@ -25,6 +26,6 @@ const s = {
       <h1>{t('lab.h1')}</h1>
       <p class="muted">{t('lab.intro')}</p>
     </header>
-    <ThemeLab client:load palettes={list} s={s} />
+    <ThemeLab client:load palettes={list} templates={tpls} s={s} />
   </div>
 </Base>

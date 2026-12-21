@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import type {
-  ComponentCategory, ComponentDetail, ComponentRecord, IconCategory, IconDetail, IconRecord, PaletteDetail, PaletteGroup, PaletteRecord, RegistryMeta,
+  ComponentCategory, ComponentDetail, ComponentRecord, IconCategory, IconDetail, IconRecord, PaletteDetail, PaletteGroup, PaletteRecord, RegistryMeta, TemplateRecord,
 } from 'registry/types';
 
 const OUT = path.resolve(process.cwd(), '../../packages/registry/out');
@@ -27,6 +27,9 @@ export const componentAliases = (): Record<string, string> => read<Record<string
 export const palettes = (): PaletteRecord[] => read<PaletteRecord[]>('palettes/index.json');
 export const palette = (slug: string): PaletteDetail => read<PaletteDetail>(`palettes/${slug}.json`);
 export const paletteGroups = (): PaletteGroup[] => read<PaletteGroup[]>('palettes/groups.json');
+/** Templates that passed QA and Hisan's review, catalogue order (S-13). The registry leaves the others out. */
+export const templates = (): TemplateRecord[] => read<TemplateRecord[]>('templates/index.json');
+export const hasTemplate = (slug: string) => templates().some((t) => t.slug === slug);
 /** AC-S07-2: "Only behaviour-tested" = status tested|documented and a behaviour test exists (manifest checks.behaviour ≠ "none"). */
 export const isBehaviourTested = (c: ComponentRecord) => (c.status === 'tested' || c.status === 'documented') && c.behaviour !== 'none';
 export const REGISTRY_OUT = OUT;

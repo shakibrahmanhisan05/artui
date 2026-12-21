@@ -1,0 +1,41 @@
+{
+  "$schema": "https://artui.dev/schema/theme-1.json",
+  "version": 1,
+  "name": "storefront-universal-khaki-ink",
+  "style": "commerce-conversion",
+  "motion": {
+    "personality": "calm"
+  },
+  "paletteId": "universal-khaki-ink",
+  "mode": "light",
+  "palette": {
+    "brand": "#4F6128",
+    "accent": "#B7791F",
+    "canvas": "#F2EFE6",
+    "surface": "#FFFDF6",
+    "text": "#20201A",
+    "muted": "#5A584A",
+    "border": "#DCD6C4",
+    "success": "#15803D",
+    "warning": "#B45309",
+    "danger": "#B91C1C",
+    "info": "#0369A1",
+    "data": [
+      "#4F6128",
+      "#B7791F",
+      "#9A3412",
+      "#0369A1",
+      "#B45309",
+      "#15803D",
+      "#394323",
+      "#c7856f"
+    ]
+  },
+  "colors": {
+    "brandFg": "#FFFFFF",
+    "borderStrong": "#878478",
+    "focusRing": "#4F6128",
+    "selection": "#DDC6A0",
+    "accent2": "#9A3412"
+  }
+}

@@ -1,0 +1,3 @@
+/* Page basics. Component styles come from @tarunno/artui/styles.css; colours from <ThemeRoot> (artui.theme.json). */
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--aui-c-canvas); color: var(--aui-c-text); }

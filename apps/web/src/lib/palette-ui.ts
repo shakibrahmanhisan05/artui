@@ -15,5 +15,10 @@ export function orderGroups<T extends { slug: string }>(groups: T[]): T[] {
   const rank = (s: string) => (s === 'top-2026' ? 0 : s === 'bangladesh' ? 1 : 2);
   return [...groups].sort((a, b) => rank(a.slug) - rank(b.slug));
 }
+/** Palette choices for a template: its recommended ones first (S-14), then the rest in data order. */
+export function recommendedFirst(all: PaletteRecord[], first: string[]): { slug: string; name: string; mode: 'light' | 'dark' }[] {
+  const own = first.map((s) => all.find((p) => p.slug === s)).filter((p): p is PaletteRecord => !!p);
+  return [...own, ...all.filter((p) => !own.includes(p))].map(({ slug, name, mode }) => ({ slug, name, mode: mode === 'dark' ? 'dark' : 'light' }));
+}
 export const ratioText = (r: number) => `${r.toFixed(1)}:1`;
 export type { PaletteRecord };

@@ -1,17 +1,14 @@
 ---
 // S-22 /bn/guide: the docs layout in Bangla. Every command comes from the S-41 constants (AC-S22-1).
-import { existsSync } from 'node:fs';
-import path from 'node:path';
 import { CURSOR_DEEPLINK_SHOWN, INSTALL, RATE_LIMIT_MESSAGE, cliAdd, cliCreate } from 'registry/install';
 import BaseBn from '../../layouts/BaseBn.astro';
-import { REGISTRY_OUT } from '../../lib/registry.ts';
+import { hasTemplate } from '../../lib/registry.ts';
 import { t, toBnDigits, type Key } from '../../i18n/index.ts';
 
 const tb = (k: Key, v: Record<string, string | number> = {}) => t(k, v, 'bn');
-const has = (slug: string) => existsSync(path.join(REGISTRY_OUT, 'templates', `${slug}.json`));
-// The template step waits for the template itself (Phase 9).
-const steps = ([1, 2, 3, 4, 5, 6] as const).filter((n) => n !== 5 || has('bd-cod-storefront')).map((n, i) => ({ n, no: toBnDigits(i + 1), title: tb(n === 1 ? 'guide.s1.title' : `guide.s${n}`).replace(/-(?=[\u0980-\u09ff])/g, '-\u2060') })); // no line break inside "Code-এ"
-const prompts = (['agents.ex1', 'agents.ex2', 'agents.ex3', 'agents.ex4', 'agents.ex5'] as const).filter((k) => k !== 'agents.ex3' || has('saas-landing')).map((k) => tb(k));
+// The template step needs the template itself to be approved.
+const steps = ([1, 2, 3, 4, 5, 6] as const).filter((n) => n !== 5 || hasTemplate('bd-cod-storefront')).map((n, i) => ({ n, no: toBnDigits(i + 1), title: tb(n === 1 ? 'guide.s1.title' : `guide.s${n}`).replace(/-(?=[\u0980-\u09ff])/g, '-\u2060') })); // no line break inside "Code-এ"
+const prompts = (['agents.ex1', 'agents.ex2', 'agents.ex3', 'agents.ex4', 'agents.ex5'] as const).filter((k) => k !== 'agents.ex3' || hasTemplate('saas-landing')).map((k) => tb(k));
 // "আপনার এজেন্টকে বলুন: "…"" → the prompt alone, so Copy takes only what is typed.
 const first = tb('agents.check.prompt').match(/"(.+)"/)![1]!;
 const [before, after] = tb('guide.s1').split('nodejs.org');

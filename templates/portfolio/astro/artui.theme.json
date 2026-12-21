@@ -1,0 +1,41 @@
+{
+  "$schema": "https://artui.dev/schema/theme-1.json",
+  "version": 1,
+  "name": "portfolio-persimmon-wasabi-pop",
+  "style": "neo-brutalist",
+  "motion": {
+    "personality": "calm"
+  },
+  "paletteId": "persimmon-wasabi-pop",
+  "mode": "light",
+  "palette": {
+    "brand": "#C2410C",
+    "accent": "#DCE94A",
+    "canvas": "#FFF7ED",
+    "surface": "#FFFFFF",
+    "text": "#241611",
+    "muted": "#654638",
+    "border": "#F0D9C8",
+    "success": "#15803D",
+    "warning": "#B45309",
+    "danger": "#B91C1C",
+    "info": "#0369A1",
+    "data": [
+      "#C2410C",
+      "#DCE94A",
+      "#164E63",
+      "#15803D",
+      "#0369A1",
+      "#762f17",
+      "#73919f",
+      "#8d8d36"
+    ]
+  },
+  "colors": {
+    "brandFg": "#FFFFFF",
+    "borderStrong": "#948176",
+    "focusRing": "#C2410C",
+    "selection": "#F3F2B4",
+    "accent2": "#164E63"
+  }
+}

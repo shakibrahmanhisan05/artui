@@ -12,8 +12,11 @@ Loaded through `@fontsource/*` and `@fontsource-variable/*` packages; each packa
 | IBM Plex Mono | `@fontsource/ibm-plex-mono` | Code |
 | Hind Siliguri | `@fontsource/hind-siliguri` | Bangla UI and body text |
 | Noto Serif Bengali | `@fontsource/noto-serif-bengali` | Bangla headings |
+| Archivo, Atkinson Hyperlegible, DM Serif Display, Fraunces, Instrument Sans, Literata, Nunito, Silkscreen, Syne | `@fontsource/*` (one package each) | Template previews: the families ArtUI's style packs name (`packages/artui/src/core/theme/packs.ts`), loaded by `apps/web/src/styles/template-fonts.css`. A browser downloads a file only when the page uses it. |
 
-Development-only fonts (package galleries, not shipped in the npm packages): Archivo, Atkinson Hyperlegible, DM Serif Display, Literata, Nunito, Silkscreen, Syne (ArtUI gallery) and Schibsted Grotesk (Articon gallery), all via `@fontsource/*` under SIL OFL 1.1.
+The npm packages ship no font files. A starter made with `artui create` lists the `@fontsource/*` packages its style pack needs as its own dependencies.
+
+Development-only: Schibsted Grotesk (Articon gallery), via `@fontsource/schibsted-grotesk` under SIL OFL 1.1.
 
 ## Data
 - **Bangladesh divisions, districts and upazilas** (`packages/artui/src/components/bd-geo.ts`, used by `BDAddressFields`): generated from [nuhil/bangladesh-geocode](https://github.com/nuhil/bangladesh-geocode) at commit `c4b950b5cd2a65d42d75b12f7fad459e12777df6`. MIT licence, Copyright (c) 2014 Nuhil Mehdy. Names and BBS geocodes only. The full licence text ships with `@tarunno/artui` in `docs/BANGLA.md`.

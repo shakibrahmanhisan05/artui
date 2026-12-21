@@ -1,7 +1,7 @@
 // PHASE-7 T6 — S-16 Theme Lab (AC-S16-1…4).
 import { expect, test } from '@playwright/test';
 import { validateTheme } from '../../packages/artui/src/core/theme/validate.ts';
-import { captureClipboard, copied, expectAxeClean, hydrated, watchConsole } from './_helpers.ts';
+import { captureClipboard, copied, expectAxeClean, hydrated, readOut, watchConsole } from './_helpers.ts';
 
 // Every control off its default: palette, mode, pack, personality, intensity, density, sound, volume.
 const CHANGED = { palette: 'dhaka-rickshaw-art', mode: 'dark', pack: 'neo-brutalist', personality: 'playful', intensity: 'expressive', density: 'spacious', sound: 'optional', volume: 0.35 };
@@ -88,6 +88,25 @@ test('S-16 @390: controls live in a bottom sheet, no horizontal scroll', async (
     .filter((el) => el.getBoundingClientRect().right > innerWidth + 1 && !el.closest('[hidden]'))
     .slice(0, 5).map((el) => `${el.tagName.toLowerCase()}.${el.className}`.slice(0, 80)));
   expect(wide).toEqual([]);
+});
+
+test('S-16: "Template" previews a listed template in the lab\'s theme, and only when templates are listed', async ({ page }) => {
+  const list = readOut<{ slug: string; name: string }[]>('templates/index.json');
+  await page.goto(`/theme-lab?t=${b64url(JSON.stringify(CHANGED))}`);
+  await hydrated(page);
+  const option = page.getByRole('radiogroup', { name: 'Preview on' }).getByRole('radio', { name: 'Template' });
+  if (!list.length) { await expect(option).toHaveCount(0); return; }
+  await option.click();
+  const root = page.frameLocator('.lab-frame').locator('[data-template]');
+  await expect(root).toHaveAttribute('data-template', list[0]!.slug, { timeout: 20_000 });
+  await expect(root).toHaveAttribute('data-aui-style', CHANGED.pack); // the lab's theme, not the template's own
+  await expect(root).toHaveAttribute('data-aui-mode', CHANGED.mode);
+  if (list.length > 1) {
+    await page.getByRole('combobox', { name: 'Template' }).click();
+    await page.getByRole('option', { name: list[1]!.name, exact: true }).click();
+    await expect(root).toHaveAttribute('data-template', list[1]!.slug, { timeout: 20_000 });
+    await expect(root).toHaveAttribute('data-aui-style', CHANGED.pack);
+  }
 });
 
 test('axe clean: /theme-lab', async ({ page }) => {
