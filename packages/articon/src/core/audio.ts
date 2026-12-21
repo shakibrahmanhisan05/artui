@@ -5,8 +5,9 @@ import { getConfig, subscribe } from './config';
  * One lazily created, shared AudioContext for every icon. Nothing is constructed during SSR,
  * before the user has interacted with the page, or while sound is disabled. Sounds are never
  * queued: if the context is not running at trigger time the sound is dropped, with one exception.
- * A context that is still starting (Firefox and Safari create it suspended even inside a click) holds
- * the latest sound for up to GRACE_MS so the very first press is not lost.
+ * A context that is still starting (observed in Firefox, which creates it suspended even inside a click;
+ * Safari is expected to behave the same but has not been verified) holds the latest sound for up to
+ * GRACE_MS so the very first press is not lost.
  */
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
@@ -26,7 +27,9 @@ export const AUDIO_LIMITS = { minIntervalMs: 140, windowMs: 700, maxPerWindow: 8
 export const GRACE_MS = 600;
 /** Upper bound on how long a voice's nodes are kept when the audio clock is not advancing (suspended context). */
 const MAX_HOLD_MS = 5000;
-let waiting: { events: SoundEv[]; key: object; panBias: number; at: number } | null = null;
+/** The settings a press was accepted under. A held press plays with these even if the host changes them meanwhile. */
+type PressCfg = { volume: number; spatial: boolean };
+let waiting: { events: SoundEv[]; key: object; panBias: number; at: number; cfg: PressCfg } | null = null;
 const clockMs = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
 
 /** Testing hook: inspect whether a context exists without creating one. */
@@ -330,8 +333,8 @@ const VOICES: Record<Voice, VoiceFn> = {
 /**
  * Play an icon's sound events. `key` identifies the instance for per-icon throttling.
  * Returns true when the sound is scheduled now, or held for up to GRACE_MS while the browser finishes starting
- * audio (then it plays, or is dropped). Returns false when skipped: disabled, no gesture yet, throttled, over the
- * density caps, or no Web Audio.
+ * audio (then it plays with the settings it was accepted under, or is dropped). Returns false when skipped:
+ * disabled, no gesture yet, throttled, over the density caps, or no Web Audio.
  */
 export function playSound(events: SoundEv[], key: object, panBias = 0): boolean {
   const cfg = getConfig().sound;
@@ -346,27 +349,29 @@ export function playSound(events: SoundEv[], key: object, panBias = 0): boolean 
   if (c.state !== 'running') {
     // The browser is still starting audio. Keep only the latest sound, only for GRACE_MS; the promise below
     // plays it if the context gets to "running" in time, otherwise it is dropped, never queued.
-    const mine = (waiting = { events, key, panBias, at: now });
+    // The press was accepted under the current settings, so it keeps them: a host that enables sound for one
+    // explicit preview press and switches it off straight away (the site's icon workbench does) must still hear it.
+    const mine = (waiting = { events, key, panBias, at: now, cfg: { volume: cfg.volume, spatial: cfg.spatial } });
     const done = () => { if (waiting === mine) waiting = null; };
     c.resume().then(
       () => {
         if (waiting !== mine) return;
         done();
-        if (c.state === 'running' && clockMs() - mine.at <= GRACE_MS) start(c, mine.events, mine.key, mine.panBias);
+        if (c.state === 'running' && clockMs() - mine.at <= GRACE_MS) start(c, mine.events, mine.key, mine.panBias, mine.cfg);
       },
       done,
     );
     return true;
   }
-  start(c, events, key, panBias);
+  start(c, events, key, panBias, { volume: cfg.volume, spatial: cfg.spatial });
   return true;
 }
 
 /** Schedule the sound on a running context and keep its nodes only as long as the audio clock needs them. */
-function start(c: AudioContext, events: SoundEv[], key: object, panBias: number): void {
-  const cfg = getConfig().sound;
-  if (!cfg.enabled || cfg.volume <= 0 || !master) return;
+function start(c: AudioContext, events: SoundEv[], key: object, panBias: number, cfg: PressCfg): void {
+  if (!master) return;
   const now = clockMs();
+  while (recent.length && now - recent[0] > AUDIO_LIMITS.windowMs) recent.shift(); // a held press plays up to GRACE_MS later: count only what is recent now
   lastByKey.set(key, now);
   const density = Math.pow(AUDIO_LIMITS.density, recent.length);
   recent.push(now);
