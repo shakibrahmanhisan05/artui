@@ -232,7 +232,9 @@ export function Pagination({ page, defaultPage = 1, count, onPageChange, hrefFor
     const disabled = to < 1 || to > count;
     const cur = to === p && !rel;
     const props = { className: 'aui-page', 'aria-current': cur ? ('page' as const) : undefined, 'aria-label': aria, 'data-rel': rel };
-    if (disabled) return <span {...props} aria-disabled="true" data-disabled="">{children}</span>;
+    // A disabled edge keeps its role, so its label stays allowed (a bare <span aria-label> is prohibited ARIA).
+    if (disabled) return hrefFor ? <a {...props} role="link" aria-disabled="true" data-disabled="">{children}</a>
+      : <button type="button" {...props} disabled data-disabled="">{children}</button>;
     return hrefFor ? <a href={hrefFor(to)} {...props} onClick={(e) => { cue('navigate', e); setP(to); }}>{children}</a>
       : <button type="button" {...props} onClick={(e) => { if (!cur) { cue('navigate', e); setP(to); } }}>{children}</button>;
   };

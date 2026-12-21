@@ -145,8 +145,15 @@ describe('Navigation', () => {
   it('Pagination marks the current page and disables edges', () => {
     wrap(<A.Pagination count={10} page={1} />);
     expect(screen.getByRole('button', { name: 'Page 1' })).toHaveAttribute('aria-current', 'page');
-    expect(screen.getByLabelText('Previous page')).toHaveAttribute('aria-disabled', 'true');
+    expect(screen.getByRole('button', { name: 'Previous page' })).toBeDisabled();
     expect(A.pageRange(5, 10)).toEqual([1, 'gap', 4, 5, 6, 'gap', 10]);
+  });
+  it('Pagination with links keeps a disabled edge a link, with its label', () => {
+    wrap(<A.Pagination count={3} page={3} hrefFor={(p) => `?p=${p}`} />);
+    const next = screen.getByRole('link', { name: 'Next page' });
+    expect(next).toHaveAttribute('aria-disabled', 'true');
+    expect(next).not.toHaveAttribute('href');
+    expect(screen.getByRole('link', { name: 'Previous page' })).toHaveAttribute('href', '?p=2');
   });
   it('NavList dropdown is a disclosure: aria-expanded, Escape returns focus', async () => {
     const user = u();
