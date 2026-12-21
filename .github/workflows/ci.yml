@@ -22,6 +22,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # docs' dateModified comes from git, as in deploy.yml
 
       - uses: pnpm/action-setup@v6 # version comes from "packageManager" in package.json
 
@@ -32,6 +34,13 @@ jobs:
 
       - name: Install
         run: pnpm install --frozen-lockfile
+
+      # OG pictures are rendered only when their data changes (apps/web/scripts/og.mjs keys each by a hash).
+      - uses: actions/cache@v6
+        with:
+          path: apps/web/.og-cache
+          key: og-${{ github.sha }}
+          restore-keys: og-
 
       - name: Build packages
         # A fake Convex URL so the e2e can mock the counter API with page.route (qa/e2e/counter.spec.ts).
@@ -57,6 +66,9 @@ jobs:
 
       - name: "Links (every internal link and #fragment in dist resolves; S-18)"
         run: pnpm links:check
+
+      - name: "SEO (S-36: titles, descriptions, canonicals, JSON-LD, OG, sitemaps, robots, hreflang)"
+        run: pnpm seo:check
 
       - name: CSS layer order (every page declares artui.base → components → recipes → site; ADR-03)
         run: pnpm css:check
@@ -110,4 +122,18 @@ jobs:
         with:
           name: playwright-report
           path: qa/out/playwright-report
+          retention-days: 7
+
+      - name: Lighthouse CI (S-38 budgets, mobile, 5 URLs × 3 runs; AC-S38-1)
+        # lighthouserc.cjs starts the Worker on :8788 and uses the runner's Google Chrome.
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+        run: pnpm lhci autorun
+
+      - name: Upload Lighthouse reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse
+          path: qa/out/lhci
           retention-days: 7
