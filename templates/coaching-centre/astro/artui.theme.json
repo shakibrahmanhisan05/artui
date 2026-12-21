@@ -1,0 +1,44 @@
+{
+  "$schema": "https://artui.dev/schema/theme-1.json",
+  "version": 1,
+  "name": "coaching-centre-jamdani-ivory-indigo",
+  "style": "academic-institutional",
+  "motion": {
+    "personality": "calm"
+  },
+  "typography": {
+    "script": "auto"
+  },
+  "paletteId": "jamdani-ivory-indigo",
+  "mode": "light",
+  "palette": {
+    "brand": "#27356B",
+    "accent": "#B08D3E",
+    "canvas": "#FAF5E9",
+    "surface": "#FFFDF6",
+    "text": "#1B2340",
+    "muted": "#545E7E",
+    "border": "#E4D9BE",
+    "success": "#15803D",
+    "warning": "#B45309",
+    "danger": "#B91C1C",
+    "info": "#0369A1",
+    "data": [
+      "#27356B",
+      "#B08D3E",
+      "#9D4E5A",
+      "#0369A1",
+      "#B45309",
+      "#15803D",
+      "#c79295",
+      "#706249"
+    ]
+  },
+  "colors": {
+    "brandFg": "#FFFFFF",
+    "borderStrong": "#8A8785",
+    "focusRing": "#27356B",
+    "selection": "#E0D1AD",
+    "accent2": "#9D4E5A"
+  }
+}

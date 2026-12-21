@@ -1,0 +1,72 @@
+{
+  "$schema": "https://artui.dev/schema/theme-1.json",
+  "version": 1,
+  "name": "ai-workspace-aubergine-night",
+  "style": "dark-cinematic",
+  "motion": {
+    "personality": "calm"
+  },
+  "paletteId": "aubergine-night",
+  "mode": "dark",
+  "palette": {
+    "brand": "#14635D",
+    "accent": "#C05621",
+    "canvas": "#F8F3E6",
+    "surface": "#FFFDF6",
+    "text": "#1E2E33",
+    "muted": "#55666B",
+    "border": "#E4D9BE",
+    "success": "#15803D",
+    "warning": "#B45309",
+    "danger": "#B91C1C",
+    "info": "#0369A1",
+    "data": [
+      "#14635D",
+      "#C05621",
+      "#D9A404",
+      "#0369A1",
+      "#15803D",
+      "#1d4a4a",
+      "#e9c883",
+      "#7e4931"
+    ]
+  },
+  "colors": {
+    "brandFg": "#FFFFFF",
+    "borderStrong": "#8B8C7F",
+    "focusRing": "#14635D",
+    "selection": "#E4BCA1",
+    "accent2": "#D9A404"
+  },
+  "darkPalette": {
+    "brand": "#C4B5FD",
+    "accent": "#E9C46A",
+    "canvas": "#1C1224",
+    "surface": "#291A36",
+    "text": "#F4EEFA",
+    "muted": "#C8B8DC",
+    "border": "#3E2A52",
+    "success": "#4ADE80",
+    "warning": "#FBBF24",
+    "danger": "#F87171",
+    "info": "#38BDF8",
+    "data": [
+      "#C4B5FD",
+      "#E9C46A",
+      "#38BDF8",
+      "#F2B8C6",
+      "#4ADE80",
+      "#d9cffc",
+      "#9b748a",
+      "#edd6a8"
+    ]
+  },
+  "darkColors": {
+    "brandFg": "#111111",
+    "borderStrong": "#90829E",
+    "focusRing": "#C4B5FD",
+    "selection": "#64503C",
+    "accent2": "#F2B8C6",
+    "surfaceElevated": "#352742"
+  }
+}

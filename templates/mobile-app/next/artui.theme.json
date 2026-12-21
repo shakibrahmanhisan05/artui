@@ -1,0 +1,41 @@
+{
+  "$schema": "https://artui.dev/schema/theme-1.json",
+  "version": 1,
+  "name": "mobile-app-festival-poster",
+  "style": "playful-colorful",
+  "motion": {
+    "personality": "calm"
+  },
+  "paletteId": "festival-poster",
+  "mode": "light",
+  "palette": {
+    "brand": "#B3341F",
+    "accent": "#14635D",
+    "canvas": "#FBF3DF",
+    "surface": "#FFFDF4",
+    "text": "#26200F",
+    "muted": "#655A3A",
+    "border": "#EAD9AE",
+    "success": "#15803D",
+    "warning": "#B45309",
+    "danger": "#B91C1C",
+    "info": "#0369A1",
+    "data": [
+      "#B3341F",
+      "#14635D",
+      "#D9A404",
+      "#0369A1",
+      "#B45309",
+      "#15803D",
+      "#712f19",
+      "#e9c882"
+    ]
+  },
+  "colors": {
+    "brandFg": "#FFFFFF",
+    "borderStrong": "#928666",
+    "focusRing": "#B3341F",
+    "selection": "#AAC1B2",
+    "accent2": "#D9A404"
+  }
+}

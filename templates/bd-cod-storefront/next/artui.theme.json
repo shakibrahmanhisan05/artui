@@ -1,0 +1,75 @@
+{
+  "$schema": "https://artui.dev/schema/theme-1.json",
+  "version": 1,
+  "name": "bd-cod-storefront-dhaka-rickshaw-art",
+  "style": "commerce-conversion",
+  "motion": {
+    "personality": "calm"
+  },
+  "typography": {
+    "script": "auto"
+  },
+  "paletteId": "dhaka-rickshaw-art",
+  "mode": "light",
+  "palette": {
+    "brand": "#C1272D",
+    "accent": "#0E7C6B",
+    "canvas": "#FFF6E5",
+    "surface": "#FFFDF6",
+    "text": "#2B1608",
+    "muted": "#6B4A2E",
+    "border": "#F0DDB8",
+    "success": "#15803D",
+    "warning": "#B45309",
+    "danger": "#B91C1C",
+    "info": "#0369A1",
+    "data": [
+      "#C1272D",
+      "#0E7C6B",
+      "#F2A900",
+      "#0369A1",
+      "#B45309",
+      "#15803D",
+      "#7a241b",
+      "#f9cc85"
+    ]
+  },
+  "colors": {
+    "brandFg": "#FFFFFF",
+    "borderStrong": "#978369",
+    "focusRing": "#C1272D",
+    "selection": "#ABCBBA",
+    "accent2": "#F2A900"
+  },
+  "darkPalette": {
+    "brand": "#F2A900",
+    "accent": "#4ECDC4",
+    "canvas": "#0C2422",
+    "surface": "#14332F",
+    "text": "#F5EFE0",
+    "muted": "#BFD2C8",
+    "border": "#27504A",
+    "success": "#4ADE80",
+    "warning": "#FBBF24",
+    "danger": "#F87171",
+    "info": "#38BDF8",
+    "data": [
+      "#F2A900",
+      "#4ECDC4",
+      "#FF5C34",
+      "#38BDF8",
+      "#4ADE80",
+      "#f5ca85",
+      "#a15339",
+      "#9ddbcf"
+    ]
+  },
+  "darkColors": {
+    "brandFg": "#111111",
+    "borderStrong": "#84988E",
+    "focusRing": "#F2A900",
+    "selection": "#235F5B",
+    "accent2": "#FF5C34",
+    "surfaceElevated": "#223E3A"
+  }
+}

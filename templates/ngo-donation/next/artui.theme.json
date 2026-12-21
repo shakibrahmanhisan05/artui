@@ -1,0 +1,41 @@
+{
+  "$schema": "https://artui.dev/schema/theme-1.json",
+  "version": 1,
+  "name": "ngo-donation-sundarbans-mangrove",
+  "style": "organic-botanical",
+  "motion": {
+    "personality": "calm"
+  },
+  "paletteId": "sundarbans-mangrove",
+  "mode": "light",
+  "palette": {
+    "brand": "#2E5E3A",
+    "accent": "#C98A1B",
+    "canvas": "#F2F5EC",
+    "surface": "#FCFDF7",
+    "text": "#1C2A1E",
+    "muted": "#50604E",
+    "border": "#DCE4CC",
+    "success": "#15803D",
+    "warning": "#B45309",
+    "danger": "#B91C1C",
+    "info": "#0369A1",
+    "data": [
+      "#2E5E3A",
+      "#C98A1B",
+      "#0369A1",
+      "#B45309",
+      "#15803D",
+      "#26462d",
+      "#769e97",
+      "#806226"
+    ]
+  },
+  "colors": {
+    "brandFg": "#FFFFFF",
+    "borderStrong": "#86907E",
+    "focusRing": "#2E5E3A",
+    "selection": "#E4D0A3",
+    "accent2": "#14635D"
+  }
+}

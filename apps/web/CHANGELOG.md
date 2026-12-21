@@ -4,6 +4,8 @@ What changed on the ArtUI site. One section per day, newest first; `/changelog` 
 
 ## 2026-12-22
 
+- [Templates](/templates): complete pages built only from ArtUI and Articon. Preview one in any palette, then start a project with one command for Astro, Next.js or Vite.
+- The [Theme Lab](/theme-lab) can now show your theme on a template.
 - Every card on [Components](/components) now shows a picture of its demo, in light and dark.
 - Component pages keep their place while a demo loads, so nothing jumps.
 - Reduce motion and low-data mode in Display now also still the site's own moving parts, such as scrolling rows.

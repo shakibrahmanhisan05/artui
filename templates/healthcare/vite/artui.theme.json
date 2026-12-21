@@ -1,0 +1,41 @@
+{
+  "$schema": "https://artui.dev/schema/theme-1.json",
+  "version": 1,
+  "name": "healthcare-health-calm-teal-cream",
+  "style": "clinical-trustworthy",
+  "motion": {
+    "personality": "calm"
+  },
+  "paletteId": "health-calm-teal-cream",
+  "mode": "light",
+  "palette": {
+    "brand": "#0F766E",
+    "accent": "#E88CA0",
+    "canvas": "#FBF7EF",
+    "surface": "#FFFFFF",
+    "text": "#1C2B28",
+    "muted": "#52665F",
+    "border": "#E4DCCB",
+    "success": "#15803D",
+    "warning": "#B45309",
+    "danger": "#B91C1C",
+    "info": "#0369A1",
+    "data": [
+      "#0F766E",
+      "#E88CA0",
+      "#7FB069",
+      "#0369A1",
+      "#B45309",
+      "#15803D",
+      "#1e534d",
+      "#b1d0a5"
+    ]
+  },
+  "colors": {
+    "brandFg": "#FFFFFF",
+    "borderStrong": "#8A8C82",
+    "focusRing": "#0F766E",
+    "selection": "#F4D2D3",
+    "accent2": "#7FB069"
+  }
+}
