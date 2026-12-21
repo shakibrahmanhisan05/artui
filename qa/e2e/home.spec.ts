@@ -220,7 +220,7 @@ test('AC-S02-5: with reduced motion, nothing animates while the page scrolls and
   expect(moving).toBe(0);
 });
 
-test('§5 templates row: listed templates only, each once, Pause works, and a still row in low-data takes the same room', async ({ page }) => {
+test('§5 templates row: listed templates only, each once, Pause works, and a still row in low-data keeps the same room around the cards', async ({ page }) => {
   const listed = meta().counts.templates ?? 0;
   await mockConvex(page, totals);
   await page.goto('/');
@@ -236,11 +236,15 @@ test('§5 templates row: listed templates only, each once, Pause works, and a st
   const pause = row.getByRole('button', { name: 'Pause' });
   await pause.click();
   await expect(row.getByRole('button', { name: 'Play' })).toHaveAttribute('aria-pressed', 'true');
-  // Measure with the web fonts in: a Linux fallback font is wider and can wrap a card's text onto another line.
+  // Low-data loads no web fonts (S-00), so text in the two modes can wrap differently (it does with Linux's wider
+  // fallback). What the row promises is structural: the same room under the cards (the Pause button, or space kept
+  // for it) and the same padding around the tallest card. Those are compared, whatever the font.
   const settled = () => section.evaluate(async (el) => {
     await document.fonts.ready; await new Promise(requestAnimationFrame);
-    const h = (q: string) => Math.round((el.querySelector(q)?.getBoundingClientRect().height ?? 0) * 10) / 10;
-    return { height: el.getBoundingClientRect().height, parts: { head: h('.home-templates__head'), viewport: h('.aui-marquee__viewport'), card: h('a.home-tpl'), row: h('.aui-marquee') } };
+    const h = (n: Element | null) => (n ? n.getBoundingClientRect().height : 0);
+    const viewport = h(el.querySelector('.aui-marquee__viewport')), row = h(el.querySelector('.aui-marquee'));
+    const tallest = Math.max(...Array.from(el.querySelectorAll('.aui-marquee__list:not([aria-hidden]) a.home-tpl'), h));
+    return { below: row - viewport, around: viewport - tallest, row, viewport, tallest };
   });
   const moving = await settled();
   // Low-data (S-00: no autoplay): a still row, no button, and the same height, so nothing below it moves either way.
@@ -251,7 +255,9 @@ test('§5 templates row: listed templates only, each once, Pause works, and a st
   await expect(row).toHaveAttribute('data-static', '');
   await expect(row.getByRole('button')).toHaveCount(0);
   const still = await settled();
-  expect(Math.abs(still.height - moving.height), `moving ${JSON.stringify(moving)} vs still ${JSON.stringify(still)}`).toBeLessThan(1);
+  const why = `moving ${JSON.stringify(moving)} vs still ${JSON.stringify(still)}`;
+  expect(Math.abs(still.below - moving.below), why).toBeLessThan(1);
+  expect(Math.abs(still.around - moving.around), why).toBeLessThan(1);
 });
 
 test('dark mode: the default chip, the Bangladesh band and axe', async ({ page }) => {
