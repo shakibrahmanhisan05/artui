@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
-import { cx, revealNearest, useAnchor, useControllable, useLayer, usePresence } from '../react/hooks';
+import { cx, inlineKey, revealNearest, useAnchor, useControllable, useIsoLayout, useLayer, usePresence } from '../react/hooks';
 import { renderIcon, useAnnounce, useCue, type IconSource } from '../react/theme';
 import * as G from '../react/glyphs';
 import { FormField, useField, type Option } from './forms';
@@ -245,12 +245,18 @@ export function Calendar({ value = null, onSelect, range, min, max, isDisabled, 
   const fmtDay = useMemo(() => new Intl.DateTimeFormat(locale, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }), [locale]);
   const weekdays = useMemo(() => Array.from({ length: 7 }, (_, i) => { const d = new Date(2024, 0, 7 + i + weekStartsOn); return { short: new Intl.DateTimeFormat(locale, { weekday: 'narrow' }).format(d), long: new Intl.DateTimeFormat(locale, { weekday: 'long' }).format(d) }; }), [locale, weekStartsOn]);
   const disabled = (d: Date) => (min && d < startOfDay(min)) || (max && d > startOfDay(max)) || !!isDisabled?.(d);
-  const moveFocus = (d: Date) => { setFocus(d); requestAnimationFrame(() => grid.current?.querySelector<HTMLElement>(`[data-date="${toISODate(d)}"]`)?.focus()); };
-  useEffect(() => { if (focusOnMount) moveFocus(focus); }, []); // eslint-disable-line
+  const focusCell = (d: Date) => grid.current?.querySelector<HTMLElement>(`[data-date="${toISODate(d)}"]`)?.focus();
+  // Keyboard moves focus as soon as the new day is rendered, so a quick second key acts on the day just reached.
+  const pending = useRef(false);
+  const moveFocus = (d: Date) => { pending.current = true; setFocus(d); };
+  useIsoLayout(() => { if (pending.current) { pending.current = false; focusCell(focus); } });
+  // On mount, wait a frame: inside a popover the grid may not be visible yet.
+  useEffect(() => { if (focusOnMount) requestAnimationFrame(() => focusCell(focus)); }, []); // eslint-disable-line
   const onKey = (e: React.KeyboardEvent) => {
     const dow = (focus.getDay() - weekStartsOn + 7) % 7;
+    const key = inlineKey(e); // in right-to-left, ArrowLeft is the next day
     const m: Record<string, () => Date> = { ArrowRight: () => addDays(focus, 1), ArrowLeft: () => addDays(focus, -1), ArrowDown: () => addDays(focus, 7), ArrowUp: () => addDays(focus, -7), Home: () => addDays(focus, -dow), End: () => addDays(focus, 6 - dow), PageDown: () => addMonths(focus, e.shiftKey ? 12 : 1), PageUp: () => addMonths(focus, e.shiftKey ? -12 : -1) };
-    if (m[e.key]) { e.preventDefault(); moveFocus(m[e.key]()); }
+    if (m[key]) { e.preventDefault(); moveFocus(m[key]()); }
     else if ((e.key === 'Enter' || e.key === ' ') && !disabled(focus)) { e.preventDefault(); onSelect?.(focus); cue('select', e); }
   };
   const month = (offset: number) => {

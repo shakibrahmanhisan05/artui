@@ -77,6 +77,20 @@ describe('RTL keyboard', () => {
   });
 });
 
+describe('RTL calendar', () => {
+  it('Calendar: in RTL, ArrowLeft is the next day and ArrowRight the previous one; Down is still a week on', async () => {
+    const user = u();
+    const picked: number[] = [];
+    wrap(<A.Calendar value={new Date(2026, 2, 10)} onSelect={(d) => picked.push(d.getDate())} />);
+    (document.querySelector('[data-date="2026-03-10"]') as HTMLElement).focus();
+    await user.keyboard('{ArrowLeft}{Enter}');
+    await user.keyboard('{ArrowRight}{ArrowRight}{Enter}');
+    await user.keyboard('{ArrowDown}{Enter}');
+    expect(picked).toEqual([11, 9, 16]);
+    expect(document.activeElement).toHaveAttribute('data-date', '2026-03-16');
+  });
+});
+
 describe('RTL layout hooks', () => {
   it('Drawer: defaults to the end edge (left in RTL by CSS); start, left and right are kept as given', () => {
     const { rerender } = wrap(<A.Drawer open title="Panel" onOpenChange={() => {}}>Body</A.Drawer>);
