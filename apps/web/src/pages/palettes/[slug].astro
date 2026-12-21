@@ -11,6 +11,7 @@ import PaletteExport from '../../components/PaletteExport.tsx';
 import { t } from '../../i18n/index.ts';
 import { ratioText, wcagLevel } from '../../lib/palette-ui.ts';
 import { palette, paletteGroups, palettes, templates } from '../../lib/registry.ts';
+import { LICENSE, ORG, breadcrumbs, clip, ogImage } from '../../lib/seo.ts';
 import { PALETTE_ROLES } from 'registry/types';
 
 export function getStaticPaths() {
@@ -44,9 +45,14 @@ const exportStrings = {
   tabs: { css: t('pald.export.css'), tailwind: t('pald.export.tailwind'), shadcn: t('pald.export.shadcn'), tokens: t('pald.export.tokens'), themeconfig: t('pald.export.themeconfig'), json: t('pald.export.json') },
 };
 const ratio = p.contrast.text_on_bg;
-const desc = t('seo.desc.palette', { vibe: p.vibe, mode: modeLabel(p.mode), bestFor: p.best_for.toLowerCase(), ratio: ratio.toFixed(1) }).slice(0, 160);
+const desc = clip(t('seo.desc.palette', { vibe: p.vibe, mode: modeLabel(p.mode), bestFor: p.best_for.toLowerCase(), ratio: ratio.toFixed(1) }));
+// SEO-PLAN §3 palette page: CreativeWork (description = vibe + best for, keywords = group + mode) + BreadcrumbList.
+const ld = [
+  { '@type': 'CreativeWork', name: `${p.name} colour palette`, description: `${p.vibe}. ${p.best_for}.`, keywords: [group.title, modeLabel(p.mode)].join(', '), license: LICENSE, creator: ORG },
+  breadcrumbs([{ name: t('shell.nav.palettes'), path: '/palettes' }, { name: group.title, path: `/palettes/group/${group.slug}` }, { name: p.name }]),
+];
 ---
-<Base title={t('seo.title.palette', { name: p.name })} description={desc} current="palettes">
+<Base title={t('seo.title.palette', { name: p.name })} description={desc} current="palettes" ld={ld} image={ogImage('palette', slug)} h1={p.name}>
   <div class="site-container">
     <div class="crumbs-wrap">
       <Breadcrumbs label={t('shell.breadcrumb')} items={[{ label: t('pal.h1'), href: '/palettes' }, { label: group.title, href: `/palettes/group/${group.slug}` }, { label: p.name }]} />

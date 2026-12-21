@@ -19,6 +19,8 @@ import { t } from '../../i18n/index.ts';
 import { recommendedFirst } from '../../lib/palette-ui.ts';
 import { componentPages, paletteGroups, palettes, templates } from '../../lib/registry.ts';
 import { templateShot } from '../../lib/template-shots.ts';
+import { LICENSE, ORG, breadcrumbs, clip, ogImage } from '../../lib/seo.ts';
+import { SITE_URL } from '../../config/site.ts';
 
 export function getStaticPaths() {
   return templates().map((tpl) => ({ params: { slug: tpl.slug } }));
@@ -41,9 +43,15 @@ const s = {
   frame: t('tpld.frame', { name: tpl.name }), error: t('tpld.frame.error'), offline: t('common.offline.banner'), use: t('tpld.use'), hint: t('tpld.use.hint'),
   target: t('tpld.target'), github: t('tpld.github'),
 };
-const description = t('seo.desc.template', { description: tpl.description });
+const description = clip(t('seo.desc.template', { description: tpl.description }));
+// SEO-PLAN §3 template page: SoftwareSourceCode + CreativeWork (image = the screenshot card) + BreadcrumbList.
+const ld = [
+  { '@type': 'SoftwareSourceCode', name: `${tpl.name} template`, description: tpl.description, programmingLanguage: 'TypeScript', runtimePlatform: 'React', codeRepository: github ?? REPO_URL, license: LICENSE },
+  { '@type': 'CreativeWork', name: tpl.name, description: tpl.description, image: SITE_URL + ogImage('template', slug), keywords: tpl.tags.join(', '), license: LICENSE, creator: ORG },
+  breadcrumbs([{ name: t('shell.nav.templates'), path: '/templates' }, { name: tpl.name }]),
+];
 ---
-<Base title={t('seo.title.template', { name: tpl.name })} description={description.length <= 160 ? description : tpl.description} current="templates">
+<Base title={t('seo.title.template', { name: tpl.name })} description={description} current="templates" ld={ld} image={ogImage('template', slug)} h1={tpl.name}>
   <div class="site-container">
     <div class="crumbs-wrap">
       <Breadcrumbs label={t('shell.breadcrumb')} items={[{ label: t('tpl.h1'), href: '/templates' }, { label: tpl.name }]} />

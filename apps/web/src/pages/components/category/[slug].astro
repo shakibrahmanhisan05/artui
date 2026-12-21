@@ -9,6 +9,7 @@ import ComponentFilters from '../../../components/ComponentFilters.tsx';
 import { t } from '../../../i18n/index.ts';
 import { BRAND_NAME } from '../../../config/site.ts';
 import { componentCategories, components } from '../../../lib/registry.ts';
+import { breadcrumbs, clip, ogImage } from '../../../lib/seo.ts';
 
 export function getStaticPaths() {
   return componentCategories().map((c) => ({ params: { slug: c.slug } }));
@@ -28,7 +29,8 @@ const s = {
   empty: t('comps.empty'), request: t('comps.empty.request'),
 };
 ---
-<Base title={t('seo.title.compcat', { category: cat.title })} description={t('seo.desc.compcat', { count: items.length, category }).slice(0, 155)} current="components">
+<Base title={t('seo.title.compcat', { category: cat.title })} description={clip(t('seo.desc.compcat', { count: items.length, category }))} current="components"
+  ld={[breadcrumbs([{ name: t('shell.nav.components'), path: '/components' }, { name: cat.title }])]} image={ogImage('components', slug)} h1={cat.title}>
   <div class="site-container">
     <div class="crumbs-wrap">
       <Breadcrumbs label={t('shell.breadcrumb')} items={[{ label: BRAND_NAME, href: '/' }, { label: t('comps.h1'), href: '/components' }, { label: cat.title }]} />

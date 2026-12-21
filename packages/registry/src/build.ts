@@ -1,6 +1,7 @@
 // pnpm registry:build → packages/registry/out/ (S-34): icons, components, palettes, templates, search and draw data.
 // Reads Articon's dist-data, ArtUI's dist/docs + dist/registry + dist/templates, and the palettes package. Counts are computed, never typed.
 // registryVersion = siteSemver + "+" + first8(sha256 of every out/ file except meta.json, sorted by path).
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -255,6 +256,35 @@ function buildSearch() {
   cpSync(path.join(ARTICON, 'dist-data/search-index.json'), path.join(OUT, 'search/icons.json'));
 }
 
+/** S-36 sitemaps: an item's lastmod is the day its record last changed, not the build time. `lastmod.json` (committed)
+ *  keeps a hash and a date per item; an unchanged hash keeps its date, a new one takes today's (or, in CI, the commit's)
+ *  date. Run `pnpm registry:build` and commit `packages/registry/lastmod.json` to keep the dates honest. */
+type Lastmod = Record<string, { h: string; d: string }>;
+function buildLastmod(): Lastmod {
+  const ledger = path.join(PKG, 'lastmod.json');
+  const old: Lastmod = existsSync(ledger) ? readJson<Lastmod>(ledger) : {};
+  let today = new Date().toLocaleDateString('en-CA');
+  if (process.env.CI) {
+    try { today = execFileSync('git', ['log', '-1', '--format=%cs'], { cwd: ROOT, encoding: 'utf8' }).trim() || today; } catch { /* no git: keep today */ }
+  }
+  const items: [string, string[]][] = [];
+  for (const f of readdirSync(path.join(OUT, 'icons'))) if (f.endsWith('.json') && f !== 'index.json' && f !== 'categories.json') items.push([`icon:${f.slice(0, -5)}`, [`icons/${f}`]]);
+  for (const f of readdirSync(path.join(OUT, 'components'))) if (f.endsWith('.json') && !['index.json', 'aliases.json', 'categories.json'].includes(f)) items.push([`component:${f.slice(0, -5)}`, [`components/${f}`]]);
+  for (const f of readdirSync(path.join(OUT, 'palettes'))) if (f.endsWith('.json') && f !== 'index.json' && f !== 'groups.json') items.push([`palette:${f.slice(0, -5)}`, [`palettes/${f}`]]);
+  for (const t of readJson<TemplateRecord[]>(path.join(OUT, 'templates/index.json'))) {
+    items.push([`template:${t.slug}`, [...readdirSync(path.join(OUT, 'templates', t.slug)).sort().map((f) => `templates/${t.slug}/${f}`)]]);
+  }
+  const next: Lastmod = {};
+  for (const [key, files] of items.sort(([a], [b]) => a.localeCompare(b))) {
+    const h = createHash('sha256');
+    for (const rel of files) h.update(rel).update('\0').update(readFileSync(path.join(OUT, rel)));
+    const hash = h.digest('hex').slice(0, 16);
+    next[key] = { h: hash, d: old[key]?.h === hash ? old[key].d : today };
+  }
+  writeFileSync(ledger, JSON.stringify(next, null, 0).replace(/\},"/g, '},\n"') + '\n');
+  return next;
+}
+
 function main() {
   rmSync(OUT, { recursive: true, force: true });
   mkdirSync(OUT, { recursive: true });
@@ -287,6 +317,8 @@ function main() {
     },
   };
   writeJson('meta.json', meta);
+  // After the registryVersion hash: dates must not change the version.
+  writeJson('lastmod.json', Object.fromEntries(Object.entries(buildLastmod()).map(([k, v]) => [k, v.d])));
   buildDraw(); // S-35.3: out/draw from out/svg (not part of the registryVersion hash: it is derived from files that are)
   console.log(`registry: ${counts.icons} icons (${counts.iconCategories} categories), ${counts.components} components incl. ${counts.presets} presets (${counts.componentPages} pages, ${counts.aliases} aliases, ${counts.componentCategories} categories), ${counts.palettes} palettes (${counts.paletteGroups} groups), ${counts.templates} templates → ${meta.registryVersion}`);
 }
