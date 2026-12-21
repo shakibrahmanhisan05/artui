@@ -65,3 +65,14 @@ export function paletteThemeCSS(slug: string): string {
     `@media (prefers-color-scheme: dark){:root:root[data-mode="system"]{${decl(r.dark)}}}`,
   ].join('\n');
 }
+
+/** The home page's Bangladesh band: the /bn palettes on one block, whatever palette the page around it uses. */
+export function bandCSS(selector: string): string {
+  const light = resolveTheme(withPalette(SITE_THEME_BASE, BN_PALETTE.light, { mode: 'light' })).light;
+  const dark = resolveTheme(withPalette(SITE_THEME_BASE, BN_PALETTE.dark, { mode: 'dark' })).dark;
+  return [
+    `${selector}{${decl(light)}}`,
+    `:root[data-mode="dark"] ${selector}{${decl(dark)}}`,
+    `@media (prefers-color-scheme: dark){:root[data-mode="system"] ${selector}{${decl(dark)}}}`,
+  ].join('\n');
+}

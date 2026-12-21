@@ -20,7 +20,7 @@ if (existsSync(path.join(DIST, '_redirects'))) {
 const WORKER = [/^\/mcp(\/|$)/];
 /** Shell links to pages later phases build (roadmap.md). Remove each one when its page lands: a link to it then has to
  *  resolve like any other. */
-const PENDING = new Set(['/templates', '/bn']);
+const PENDING = new Set(['/templates']);
 
 function resolves(p) {
   if (WORKER.some((re) => re.test(p)) || redirects.has(p) || PENDING.has(p)) return true;

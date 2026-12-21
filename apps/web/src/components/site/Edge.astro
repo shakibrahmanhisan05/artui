@@ -1,0 +1,8 @@
+---
+// The rickshaw-panel border between bands (/bn and the home page's Bangladesh band). Decoration only.
+const id = `edge-${Astro.props.id}`;
+interface Props { id: string }
+---
+<svg class="edge" aria-hidden="true" focusable="false"><defs><pattern {id} width="48" height="24" patternUnits="userSpaceOnUse">
+  <path class="edge__a" d="M24 1 35 12 24 23 13 12Z" /><path class="edge__b" d="M24 7 29 12 24 17 19 12Z" />
+  <path class="edge__c" d="M0 4 8 12 0 20ZM48 4 40 12 48 20Z" /></pattern></defs><rect width="100%" height="24" fill={`url(#${id})`} /></svg>
