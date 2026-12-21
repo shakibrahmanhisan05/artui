@@ -25,6 +25,19 @@ export function motionLevel(el?: Element | null): MotionLevel {
   return systemPrefersReduced() ? 'reduced' : 'full';
 }
 
+/**
+ * Calls `onChange` whenever the effective motion level may have changed: the OS reduced-motion setting, or a
+ * `data-aui-motion` attribute changing on any ArtUI root (a Display-menu toggle mid-session). Returns an unsubscribe.
+ */
+export function watchMotion(onChange: () => void): () => void {
+  if (!isBrowser()) return () => {};
+  const mq = typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  mq?.addEventListener?.('change', onChange);
+  const mo = typeof MutationObserver === 'function' ? new MutationObserver(onChange) : null;
+  mo?.observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ['data-aui-motion'] });
+  return () => { mq?.removeEventListener?.('change', onChange); mo?.disconnect(); };
+}
+
 /** Read a duration token (ms) from the element's theme. */
 export function tokenMs(el: Element, slot: DurationSlot): number {
   if (!isBrowser()) return 0;

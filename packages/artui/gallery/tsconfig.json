@@ -1,1 +1,1 @@
-{ "extends": "../tsconfig.json", "compilerOptions": { "rootDir": "..", "noEmit": true, "declaration": false, "emitDeclarationOnly": false }, "include": ["../src", ".", "../examples"] }
+{ "extends": "../tsconfig.json", "compilerOptions": { "rootDir": "..", "noEmit": true, "declaration": false, "emitDeclarationOnly": false }, "include": ["../src", ".", "../qa/template-preview.tsx"] }

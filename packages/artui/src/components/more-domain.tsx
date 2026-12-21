@@ -437,14 +437,18 @@ export function LessonPlayer({ course, lesson, lessons, videoSrc, poster, captio
 }
 export interface LearningModule { id: string; title: string; lessons: number; completed: number; locked?: boolean; description?: string }
 /** Modules in order with progress, the current one highlighted and locked ones explained. */
-export function LearningPath({ modules, label = 'Learning path' }: { modules: LearningModule[]; label?: string }) {
+export interface LearningPathLabels { continueHere: string; locked: string; progressLabel: (title: string) => string; progress: (completed: number, lessons: number) => string }
+const LPATH_EN: LearningPathLabels = { continueHere: 'Continue here', locked: 'Unlocks when you finish the module before.', progressLabel: (t) => `${t} progress`, progress: (c, n) => `${c} of ${n} lessons` };
+/** `labels` replaces the built-in English text (e.g. for a Bangla page); `formatNumber` the step numbers (e.g. Bangla digits). */
+export function LearningPath({ modules, label = 'Learning path', labels, formatNumber = String }: { modules: LearningModule[]; label?: string; labels?: Partial<LearningPathLabels>; formatNumber?: (n: number) => string }) {
+  const t = { ...LPATH_EN, ...labels };
   const cur = modules.findIndex((m) => !m.locked && m.completed < m.lessons);
   return (
     <ol className="aui-lpath" aria-label={label}>{modules.map((m, i) => { const st = m.locked ? 'locked' : m.completed >= m.lessons ? 'done' : i === cur ? 'current' : 'todo'; return (
       <li key={m.id} data-status={st} aria-current={st === 'current' ? 'step' : undefined}>
-        <span className="aui-lpath__dot" aria-hidden="true">{st === 'done' ? <G.Check size={14} /> : st === 'locked' ? <G.Lock size={12} /> : i + 1}</span>
-        <div className="aui-lpath__body"><p className="aui-lpath__title">{m.title}{st === 'current' && <Badge size="sm" tone="brand">Continue here</Badge>}</p>{m.description && <p className="aui-muted">{m.description}</p>}
-          {st === 'locked' ? <p className="aui-muted">Unlocks when you finish the module before.</p> : <ProgressBar size="sm" hideLabel label={`${m.title} progress`} value={m.completed} max={m.lessons} valueText={`${m.completed} of ${m.lessons} lessons`} />}
+        <span className="aui-lpath__dot" aria-hidden="true">{st === 'done' ? <G.Check size={14} /> : st === 'locked' ? <G.Lock size={12} /> : formatNumber(i + 1)}</span>
+        <div className="aui-lpath__body"><p className="aui-lpath__title">{m.title}{st === 'current' && <Badge size="sm" tone="brand">{t.continueHere}</Badge>}</p>{m.description && <p className="aui-muted">{m.description}</p>}
+          {st === 'locked' ? <p className="aui-muted">{t.locked}</p> : <ProgressBar size="sm" hideLabel label={t.progressLabel(m.title)} value={m.completed} max={m.lessons} valueText={t.progress(m.completed, m.lessons)} />}
         </div>
       </li>
     ); })}</ol>
