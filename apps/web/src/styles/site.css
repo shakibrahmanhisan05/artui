@@ -472,6 +472,19 @@
   .docs-content table { width: 100%; border-collapse: collapse; font-size: var(--aui-fs-sm); display: block; overflow-x: auto; }
   .docs-content th, .docs-content td { text-align: start; vertical-align: top; padding: var(--aui-s-2) var(--aui-s-3); border-bottom: var(--aui-bw) solid var(--aui-c-border); }
   .docs-content th { color: var(--aui-c-text-muted); font-weight: 600; }
+  /* Admin (S-28): compact, one column of rows */
+  .admin-signin { max-width: 420px; }
+  .admin-bar, .admin-actions { display: flex; flex-wrap: wrap; gap: var(--aui-s-3); }
+  .admin-actions { align-self: start; }
+  .admin .board__item { padding: var(--aui-s-5); }
+  .admin-note:empty { display: none; }
+  .admin-note { margin: 0; font-weight: 600; }
+  .admin-message { padding-inline-start: var(--aui-s-5); border-inline-start: 2px solid var(--aui-c-border-strong); }
+  .admin-stack { display: grid; gap: var(--aui-s-6); }
+  .admin-table { border-collapse: collapse; width: 100%; max-width: 720px; }
+  .admin-table :is(th, td) { text-align: start; padding: var(--aui-s-4) var(--aui-s-6) var(--aui-s-4) 0; border-block-end: var(--aui-bw) solid var(--aui-c-border); font-weight: 400; overflow-wrap: anywhere; }
+  .admin-table thead th { font-weight: 600; }
+  .admin-table td:last-child { font-variant-numeric: tabular-nums; }
   /* 404, 500 and offline (S-29) */
   .err[hidden], .err [hidden] { display: none; }
   .err:lang(bn) { font-family: system-ui, sans-serif; }
