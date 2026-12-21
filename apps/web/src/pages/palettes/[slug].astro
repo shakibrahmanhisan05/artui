@@ -10,7 +10,7 @@ import PaletteTry from '../../components/site/PaletteTry.astro';
 import PaletteExport from '../../components/PaletteExport.tsx';
 import { t } from '../../i18n/index.ts';
 import { ratioText, wcagLevel } from '../../lib/palette-ui.ts';
-import { palette, paletteGroups, palettes } from '../../lib/registry.ts';
+import { palette, paletteGroups, palettes, templates } from '../../lib/registry.ts';
 import { PALETTE_ROLES } from 'registry/types';
 
 export function getStaticPaths() {
@@ -22,6 +22,7 @@ const groups = paletteGroups();
 const group = groups.find((g) => g.slug === p.group)!;
 const all = palettes();
 const similar = p.similar.map((s) => all.find((x) => x.slug === s)!).filter(Boolean);
+const suits = templates().filter((tpl) => tpl.recommendedPalettes.includes(slug));
 const partner = partnerOf(getPalette(slug)!).palette;
 const modeLabel = (m: string) => (m === 'dark' ? t('pal.mode.dark') : t('pal.mode.light'));
 const contrastRows = [
@@ -125,6 +126,13 @@ const desc = t('seo.desc.palette', { vibe: p.vibe, mode: modeLabel(p.mode), best
       <h2 id="h-export">{t('pald.export')}</h2>
       <PaletteExport client:visible slug={p.slug} files={files} s={exportStrings} />
     </section>
+
+    {suits.length > 0 && (
+      <section class="comp-block" aria-labelledby="h-templates">
+        <h2 id="h-templates">{t('pald.templates')}</h2>
+        <ul class="chip-list" role="list">{suits.map((tpl) => <li><Tag href={`/templates/${tpl.slug}?palette=${slug}`}>{tpl.name}</Tag></li>)}</ul>
+      </section>
+    )}
 
     {similar.length > 0 && (
       <section class="comp-block" aria-labelledby="h-similar">
