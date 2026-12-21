@@ -3,10 +3,10 @@
 // S-00 form states, and a draft in sessionStorage so nothing typed is lost.
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Alert, Button, ValidationSummary, cue } from '@tarunno/artui';
-import { message, type FieldErrors, type Result } from 'validation';
+import { messageEn, type FieldErrors, type Result } from 'validation';
 import { ConvexCallError, callConvex, isOffline } from '../../lib/convex.ts';
 import { sessionKey } from '../../lib/counter.ts';
-import { mountTurnstile, type Human } from '../../lib/turnstile.ts';
+import type { Human } from '../../lib/turnstile.ts';
 
 export interface FormWords { sending: string; offline: string; turnstile: string; ratelimited: string; server: string }
 type Status = 'idle' | 'sending' | 'offline' | 'turnstile' | 'ratelimited' | 'server';
@@ -59,7 +59,11 @@ export function useForm<F extends string, T extends object>(o: FormOptions<F, T>
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   /** Starts the check when the form is first used, so opening the page alone never contacts Cloudflare's widget. */
-  const wake = () => { if (box.current && !human.current) { human.current = mountTurnstile(box.current); human.current.catch(() => { human.current = null; }); } return human.current; };
+  const wake = () => {
+    const el = box.current;
+    if (el && !human.current) { human.current = import('../../lib/turnstile.ts').then((m) => m.mountTurnstile(el)); human.current.catch(() => { human.current = null; }); }
+    return human.current;
+  };
 
   const set = (patch: Partial<Record<F, Value>>) => {
     const next = { ...values, ...patch };
@@ -116,9 +120,9 @@ export function useForm<F extends string, T extends object>(o: FormOptions<F, T>
     values, set, submit, wake, offline,
     sending: status === 'sending',
     idOf,
-    error: (f: F) => (errors[f] ? message(errors[f]!) : undefined),
+    error: (f: F) => (errors[f] ? messageEn(errors[f]!) : undefined),
     summary: listed.length > 0 && (
-      <ValidationSummary key={attempt} title={message('val.summary', 'en', { n: listed.length })} errors={listed.map((f) => ({ id: idOf(f), message: [o.labels[f], message(errors[f]!)].filter(Boolean).join(' — ') }))} />
+      <ValidationSummary key={attempt} title={messageEn('val.summary', { n: listed.length })} errors={listed.map((f) => ({ id: idOf(f), message: [o.labels[f], messageEn(errors[f]!)].filter(Boolean).join(' — ') }))} />
     ),
     /** The Turnstile box, the state message and the submit button. */
     footer: (label: string, extra?: ReactNode) => (

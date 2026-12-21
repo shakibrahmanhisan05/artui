@@ -1,20 +1,22 @@
 // S-37 validation catalogue. The site forms and the Convex functions import this one module, so a value the browser
 // accepts is a value the server accepts, with the same message (AC-S37-1). Messages come from the S-37 table through
 // `pnpm copy:gen` (messages.gen.ts). No dependencies: it runs in the browser, in Convex and in Node.
-import { messages, type ValKey } from './messages.gen.ts';
+import { bn, en, type ValKey } from './messages.gen.ts';
 
-export { messages, type ValKey };
+export const messages = { en, bn };
+export type { ValKey };
 export type Lang = 'en' | 'bn';
 export type FieldErrors<F extends string = string> = Partial<Record<F, ValKey>>;
 export type Result<T, F extends string = string> = { ok: true; value: T } | { ok: false; errors: FieldErrors<F> };
 
 const BN_DIGITS = '০১২৩৪৫৬৭৮৯';
-export function message(key: ValKey, lang: Lang = 'en', vars: Record<string, string | number> = {}): string {
-  return messages[lang][key].replace(/\{(\w+)\}/g, (m, k: string) => {
-    if (!(k in vars)) return m;
-    const s = String(vars[k]);
-    return lang === 'bn' ? s.replace(/\d/g, (d) => BN_DIGITS[Number(d)]!) : s;
-  });
+type Vars = Record<string, string | number>;
+const fill = (text: string, vars: Vars) => text.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m));
+/** English only: the forms on the site use this one, so the Bangla table stays out of their script (S-38). */
+export const messageEn = (key: ValKey, vars: Vars = {}): string => fill(en[key], vars);
+export function message(key: ValKey, lang: Lang = 'en', vars: Vars = {}): string {
+  if (lang === 'en') return messageEn(key, vars);
+  return fill(bn[key], Object.fromEntries(Object.entries(vars).map(([k, v]) => [k, String(v).replace(/\d/g, (d) => BN_DIGITS[Number(d)]!)])));
 }
 
 // ---- Text rules (S-37 "Rules for all text") -----------------------------------------------------------------------
@@ -160,18 +162,4 @@ export function validateSupporter(input: Partial<Record<SupporterField, unknown>
 
 // ---- S-06 opt-in sketches (no visible message: the canvas cannot produce a bad one, so a failure is a bad caller) --
 
-export const SKETCH_MAX_BYTES = 16 * 1024;
-/** Strokes as JSON: 1–64 strokes of [x, y] points, each 0–1, ≤ 16 KB. Returns the re-serialised JSON or null. */
-export function cleanStrokes(json: unknown): string | null {
-  if (typeof json !== 'string' || json.length > SKETCH_MAX_BYTES) return null;
-  let data: unknown;
-  try { data = JSON.parse(json); } catch { return null; }
-  if (!Array.isArray(data) || data.length < 1 || data.length > 64) return null;
-  for (const stroke of data) {
-    if (!Array.isArray(stroke) || stroke.length < 1) return null;
-    for (const p of stroke) {
-      if (!Array.isArray(p) || p.length !== 2 || !p.every((n) => typeof n === 'number' && n >= 0 && n <= 1)) return null;
-    }
-  }
-  return JSON.stringify(data);
-}
+export * from './sketch.ts';

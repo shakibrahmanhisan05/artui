@@ -1,6 +1,6 @@
 // S-23 lead form. English only for now: the route has no /bn twin (S-01).
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Checkbox, RadioGroup, Select, TextField, Textarea } from '@tarunno/artui';
+import { Checkbox, RadioGroup, RequiredMark, Select, TextField, Textarea } from '@tarunno/artui';
 import { LEAD_BUDGETS, LEAD_FIELDS, LEAD_NEEDS, LEAD_TIMELINES, validateLead, type LeadField } from 'validation';
 import { Anchor, useForm, type FormWords } from './useForm.tsx';
 
@@ -53,7 +53,7 @@ export default function HireForm({ strings: s, countries }: { strings: HireStrin
         <Select label={s.labels.country} options={countries} value={String(f.values.country) || null} placeholder={s.choose} onValueChange={setCountry} error={f.error('country')} />
       </Anchor>
       <Anchor id={f.idOf('need')}>
-        <RadioGroup legend={s.labels.need} options={options(LEAD_NEEDS, s.needs)} value={String(f.values.need)} onValueChange={(need) => f.set({ need })} error={f.error('need')} />
+        <RadioGroup legend={<>{s.labels.need}<RequiredMark /></>} options={options(LEAD_NEEDS, s.needs)} value={String(f.values.need)} onValueChange={(need) => f.set({ need })} error={f.error('need')} />
       </Anchor>
       <Anchor id={f.idOf('budget')}>
         <Select label={s.labels.budget} options={budgets} value={String(f.values.budget) || null} placeholder={s.choose} onValueChange={(budget) => f.set({ budget })} error={f.error('budget')} />

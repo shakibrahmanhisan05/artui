@@ -1,12 +1,12 @@
 // S-24 requests board: approved requests with votes, and the new-request form.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Alert, Badge, Button, EmptyState, RadioGroup, Skeleton, Tabs, TextField, Textarea, cue } from '@tarunno/artui';
+import { Alert, Badge, Button, EmptyState, RadioGroup, RequiredMark, Skeleton, Tabs, TextField, Textarea, cue } from '@tarunno/artui';
 import { REQUEST_FIELDS, REQUEST_TYPES, validateRequest, type RequestField, type RequestType } from 'validation';
 import { ConvexCallError, callConvex } from '../../lib/convex.ts';
 import { sessionKey } from '../../lib/counter.ts';
 import { closest, loadNames, similar, type Named } from '../../lib/closest.ts';
 import { useLiveList } from '../../lib/live-list.ts';
-import { mountTurnstile, type Human } from '../../lib/turnstile.ts';
+import type { Human } from '../../lib/turnstile.ts';
 import { FormDialog } from './FormDialog.tsx';
 import { Anchor, useForm, type FormWords } from './useForm.tsx';
 
@@ -56,7 +56,7 @@ function RequestForm({ s, known, onDone, onClose }: { s: RequestStrings; known: 
     <form className="form" noValidate onSubmit={f.submit} onFocus={() => void f.wake()}>
       {f.summary}
       <Anchor id={f.idOf('type')}>
-        <RadioGroup legend={s.labels.type} orientation="horizontal" options={REQUEST_TYPES.map((value) => ({ value, label: s.types[value] }))} value={type} onValueChange={(v) => f.set({ type: v })} error={f.error('type')} />
+        <RadioGroup legend={<>{s.labels.type}<RequiredMark /></>} orientation="horizontal" options={REQUEST_TYPES.map((value) => ({ value, label: s.types[value] }))} value={type} onValueChange={(v) => f.set({ type: v })} error={f.error('type')} />
       </Anchor>
       <TextField id={f.idOf('title')} label={s.labels.title} required value={title} onChange={(e) => f.set({ title: e.target.value })} error={f.error('title')} autoComplete="off" />
       <div aria-live="polite" className="form-hint">{hint && <p>{before}<a href={hint.href} onClick={hint.onClick}>{hint.title}</a>{after}</p>}</div>
@@ -87,8 +87,9 @@ export default function RequestsBoard({ strings: s }: { strings: RequestStrings 
   useEffect(() => { if (sent) done.current?.focus(); }, [sent]);
 
   const wake = () => {
-    if (box.current && !human.current) {
-      human.current = mountTurnstile(box.current, { quiet: true });
+    const el = box.current;
+    if (el && !human.current) {
+      human.current = import('../../lib/turnstile.ts').then((m) => m.mountTurnstile(el, { quiet: true }));
       human.current.catch(() => { human.current = null; });
     }
     return human.current;

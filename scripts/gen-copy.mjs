@@ -259,24 +259,23 @@ export function renderBn(copy) {
   return out.join('\n');
 }
 
-/** packages/validation/src/messages.gen.ts: only the S-37 `val.*` keys, both languages. */
+/** packages/validation/src/messages.gen.ts: only the S-37 `val.*` keys. One constant per language, so a page ships only its own. */
 export function renderVal(copy) {
   const keys = sortedKeys(copy).filter((k) => k.startsWith('val.'));
-  const table = (lang) => keys.map((k) => `    ${keyLiteral(k)}: ${textLiteral(copy.get(k)[lang] ?? copy.get(k).en)},`);
+  const table = (lang) => keys.map((k) => `  ${keyLiteral(k)}: ${textLiteral(copy.get(k)[lang] ?? copy.get(k).en)},`);
   return [
     HEADER,
     '// Run `node scripts/gen-copy.mjs` to regenerate; `node scripts/gen-copy.mjs --check` fails when out of date.',
     '',
-    'export const messages = {',
-    '  en: {',
+    'export const en = {',
     ...table('en'),
-    '  },',
-    '  bn: {',
-    ...table('bn'),
-    '  },',
     '} as const;',
     '',
-    "export type ValKey = keyof (typeof messages)['en'];",
+    'export type ValKey = keyof typeof en;',
+    '',
+    'export const bn: Record<ValKey, string> = {',
+    ...table('bn'),
+    '};',
     '',
   ].join('\n');
 }
