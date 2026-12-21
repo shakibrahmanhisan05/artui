@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { StrictMode } from 'react';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { renderToString } from 'react-dom/server';
@@ -68,6 +69,11 @@ describe('template content rules', () => {
     expect(src).not.toMatch(/\brating=\{|\breviews=\{/);
   });
 
+  it.each(['bd-cod-storefront', 'coaching-centre'] as const)('%s keeps numbers numeric: no hand-typed Bangla digits (they go through toBanglaDigits / formatBDT)', (slug) => {
+    const lines = sources[slug]!.split('\n').filter((l) => /[০-৯]/.test(l));
+    expect(lines).toEqual([]);
+  });
+
   it.each([...TEMPLATE_SLUGS])('%s uses only placeholder contact details', (slug) => {
     const src = sources[slug]!;
     // Real-looking Bangladeshi mobile numbers (01[3-9] + 8 digits, Latin or Bangla digits) and real-world email domains.
@@ -85,6 +91,20 @@ describe('server render', () => {
     expect(html).toContain(DEMO_LABEL[meta.lang]);
     for (const s of meta.sections) expect(html, `section "${s}"`).toContain(`data-section="${sectionId(s)}"`);
     if (meta.lang === 'bn') expect(html).toMatch(/lang="bn"/);
+  });
+  // Truth rule: no invented social proof or usage figures in any template's rendered text (visible text and labels).
+  const SOCIAL_PROOF = /\b(most|many|thousands of|millions of) (teams|people|customers|users|employers|companies|students|patients)\b|trusted by|loved by|\d[\d,.]*\s*(k|m)?\+?\s*(users|customers|teams|companies|downloads)\b|#1\b|award[- ]winning/i;
+  it.each([...TEMPLATE_SLUGS])('%s makes no invented social-proof or usage claims', (slug) => {
+    const { meta, default: Page } = mods[slug]!;
+    const host = document.createElement('div');
+    host.innerHTML = renderToString(<A.ThemeRoot theme={themeFor(meta)} lang={meta.lang}><Page /></A.ThemeRoot>);
+    const labels = Array.from(host.querySelectorAll('[aria-label],[title],[alt],[placeholder]')).flatMap((el) => ['aria-label', 'title', 'alt', 'placeholder'].map((a) => el.getAttribute(a) ?? ''));
+    const text = [host.textContent ?? '', ...labels].join('\n');
+    expect(text.match(SOCIAL_PROOF)?.[0] ?? null).toBeNull();
+  });
+  it('the social-proof guard catches the phrases it is meant to', () => {
+    for (const bad of ['Most teams pick this', 'Trusted by 2,000 teams', '10k+ users', 'Many employers do.', 'Loved by customers']) expect(bad, bad).toMatch(SOCIAL_PROOF);
+    for (const ok of ['Recommended', 'Some employers do; ask yours.', 'Northfield added 40 seats', 'Team plan']) expect(ok, ok).not.toMatch(SOCIAL_PROOF);
   });
 });
 
@@ -128,6 +148,59 @@ describe('template behaviour', () => {
     fireEvent.click(screen.getByRole('button', { name: 'উত্তর মিলিয়ে দেখুন' }));
     expect(screen.getByText('ঠিক উত্তর!')).toBeTruthy();
     expect(document.body.textContent).not.toMatch(/Continue here|Check answer|Certificate of completion|\bPrint\b/);
+    // Lesson and module numbers, times and the quiz all print Bangla digits; no Latin digit in the page's visible text
+    // except the demo phone mask and the vector letters.
+    const lessons = document.querySelector('.aui-lessons')!;
+    expect(Array.from(lessons.querySelectorAll('.aui-lessons__n')).map((n) => n.textContent).filter(Boolean)).toEqual(['৩', '৪', '৫']);
+    expect(Array.from(document.querySelectorAll('.aui-lpath__dot')).map((n) => n.textContent).some((t) => /[০-৯]/.test(t ?? ''))).toBe(true);
+    expect(screen.getByText('যদি a = ২i + ৩j এবং b = i − j হয়, তবে a · b কত?')).toBeTruthy();
+    const page = document.querySelector('.tpl-cc')!.cloneNode(true) as HTMLElement;
+    page.querySelectorAll('style').forEach((n) => n.remove());
+    // The certificate's credential ID is a code and stays Latin, like the phone mask.
+    expect(page.textContent!.replace('DEMO-2026-0042', '')).not.toMatch(/[0-9]/);
+    expect(screen.getByText(/© ২০\d*|© [০-৯]{4}/)).toBeTruthy();
+    expect(screen.getByRole('list', { name: 'আইনি তথ্য' })).toBeTruthy();
+  });
+
+  describe('ai-workspace stream', () => {
+    beforeEach(() => { vi.useFakeTimers(); });
+    afterEach(() => { vi.useRealTimers(); });
+    const streams = (spy: { mock: { calls: unknown[][] } }) => spy.mock.calls.filter((c) => c[1] === 40).length;
+    it('a second run during the 700 ms tool delay replaces the first: one stream, one reply (StrictMode mounts the effect twice)', () => {
+      const si = vi.spyOn(globalThis, 'setInterval');
+      const { meta, default: Page } = mods['ai-workspace']!;
+      render(<StrictMode><A.ThemeRoot theme={themeFor(meta)}><Page /></A.ThemeRoot></StrictMode>);
+      act(() => { vi.advanceTimersByTime(20_000); });
+      expect(streams(si)).toBe(1);
+      expect(screen.getAllByText(/Here is the overdue-invoice summary/)).toHaveLength(1);
+      expect(screen.queryByRole('button', { name: /stop/i })).toBeNull();
+    });
+    it('unmounting during the tool delay clears it: the stream never starts afterwards', () => {
+      const si = vi.spyOn(globalThis, 'setInterval');
+      const r = mount('ai-workspace');
+      act(() => { vi.advanceTimersByTime(300); });
+      r.unmount();
+      act(() => { vi.advanceTimersByTime(20_000); });
+      expect(streams(si)).toBe(0);
+    });
+    it('Stop during the tool delay stops for good (the delayed stream never starts)', () => {
+      const si = vi.spyOn(globalThis, 'setInterval');
+      mount('ai-workspace');
+      fireEvent.click(screen.getByRole('button', { name: /stop/i }));
+      act(() => { vi.advanceTimersByTime(20_000); });
+      expect(streams(si)).toBe(0);
+      expect(screen.queryByText(/Here is the overdue-invoice summary/)).toBeNull();
+    });
+    it('under reduced motion the reply appears at once, with no typing timer', () => {
+      (globalThis as any).__reduced = true;
+      const si = vi.spyOn(globalThis, 'setInterval');
+      try {
+        mount('ai-workspace');
+        expect(screen.getByText(/Here is the overdue-invoice summary/)).toBeTruthy();
+        expect(streams(si)).toBe(0);
+        expect(screen.queryByRole('button', { name: /stop/i })).toBeNull();
+      } finally { (globalThis as any).__reduced = false; }
+    });
   });
 
   it('restaurant: a dish goes through the modifier dialog into the order with its price', () => {
@@ -226,6 +299,54 @@ describe('education component labels', () => {
     expect(screen.getByText('ঠিক')).toBeTruthy();
     for (const t of ['সনদ', 'প্রত্যয়ন', 'শেষ করেছেন']) expect(screen.getByText(t)).toBeTruthy();
     expect(screen.getByText('আইডি X1')).toBeTruthy();
+  });
+});
+
+describe('LessonList and LearningPath behaviour', () => {
+  const lessons = [
+    { id: 'a', title: 'Intro', duration: '5m', status: 'done' as const, href: '#a' },
+    { id: 'b', title: 'Vectors', duration: '9m', status: 'current' as const, href: '#b' },
+    { id: 'c', title: 'Quiz', duration: '4m', status: 'locked' as const, href: '#c' },
+    { id: 'd', title: 'Review', duration: '6m', status: 'todo' as const },
+  ];
+  it('LessonList: an ordered list; only the current lesson is aria-current="step"; locked lessons are not links; status is in text, numbers are decorative', () => {
+    render(<A.LessonList lessons={lessons} />);
+    const list = screen.getByRole('list');
+    expect(list.tagName).toBe('OL');
+    expect(within(list).getAllByRole('listitem')).toHaveLength(4);
+    const links = within(list).getAllByRole('link');
+    expect(links.map((a) => a.textContent)).toEqual(['Intro', 'Vectors']);
+    expect(screen.getByRole('link', { name: 'Vectors' })).toHaveAttribute('aria-current', 'step');
+    expect(screen.getByRole('link', { name: 'Intro' })).not.toHaveAttribute('aria-current');
+    expect(screen.queryByRole('link', { name: 'Quiz' })).toBeNull();
+    const items = within(list).getAllByRole('listitem');
+    expect(items[2]!.textContent).toContain('(locked)');
+    expect(items[1]!.querySelector('.aui-lessons__n')).toHaveAttribute('aria-hidden', 'true');
+  });
+  it('formatNumber prints lesson and module numbers in another digit set (Latin by default)', () => {
+    const { container, rerender } = render(<><A.LessonList lessons={lessons} /><A.LearningPath modules={[{ id: 'x', title: 'X', lessons: 2, completed: 0 }, { id: 'y', title: 'Y', lessons: 2, completed: 0 }]} /></>);
+    expect(Array.from(container.querySelectorAll('.aui-lessons__n')).map((n) => n.textContent)).toEqual(['', '2', '3', '4']);
+    expect(Array.from(container.querySelectorAll('.aui-lpath__dot')).map((n) => n.textContent)).toEqual(['1', '2']);
+    rerender(<><A.LessonList lessons={lessons} formatNumber={A.toBanglaDigits} /><A.LearningPath formatNumber={A.toBanglaDigits} modules={[{ id: 'x', title: 'X', lessons: 2, completed: 0 }, { id: 'y', title: 'Y', lessons: 2, completed: 0 }]} /></>);
+    expect(Array.from(container.querySelectorAll('.aui-lessons__n')).map((n) => n.textContent)).toEqual(['', '২', '৩', '৪']);
+    expect(Array.from(container.querySelectorAll('.aui-lpath__dot')).map((n) => n.textContent)).toEqual(['১', '২']);
+  });
+});
+
+describe('CertificatePreview behaviour', () => {
+  it('is a labelled landscape sheet; Print marks only this sheet for printing, calls print, and cleans up after printing', () => {
+    const print = vi.spyOn(window, 'print').mockImplementation(() => {});
+    render(<A.CertificatePreview recipient="Tasnim" title="Vectors" issuer="Demo school" date={new Date(2026, 0, 2)} credentialId="X1" verifyUrl="https://example.com/v/X1" />);
+    const sheet = screen.getByRole('article', { name: 'Certificate: Vectors' });
+    expect(sheet).toHaveAttribute('data-orientation', 'landscape');
+    expect(screen.getByRole('img', { name: 'Verify at https://example.com/v/X1' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Print' }));
+    expect(print).toHaveBeenCalledTimes(1);
+    expect(sheet).toHaveAttribute('data-print-target');
+    expect(document.documentElement).toHaveAttribute('data-aui-print');
+    act(() => { window.dispatchEvent(new Event('afterprint')); });
+    expect(sheet).not.toHaveAttribute('data-print-target');
+    expect(document.documentElement).not.toHaveAttribute('data-aui-print');
   });
 });
 
