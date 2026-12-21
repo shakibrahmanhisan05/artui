@@ -22,7 +22,8 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "mcp-core": "workspace:*",
-    "registry": "workspace:*"
+    "registry": "workspace:*",
+    "validation": "workspace:*"
   },
   "devDependencies": {
     "@playwright/test": "1.66.1",
