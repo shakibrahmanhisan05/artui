@@ -8,7 +8,11 @@ import Footer from '../components/Footer.astro';
 import Offline from '../components/site/Offline.astro';
 import { siteThemeCSS } from '../theme/site-theme.ts';
 import { t, type Key, type Lang } from '../i18n/index.ts';
-import { SITE_URL } from '../config/site.ts';
+import { ANALYTICS_ON, CF_ANALYTICS_TOKEN, SITE_URL } from '../config/site.ts';
+import { canonical, clip, fitTitle, graph, ogImage, pageSlug } from '../lib/seo.ts';
+import { INDEXING } from '../lib/indexing.ts';
+import { palette } from '../lib/registry.ts';
+import { BN_PALETTE, SITE_PALETTE } from '../theme/site-theme.ts';
 
 export interface Props {
   title: string; description?: string; lang?: Lang;
@@ -19,9 +23,27 @@ export interface Props {
   noindex?: boolean;
   /** Font files to fetch early, so headings don't re-wrap when they arrive (S-38 CLS). Skipped in low-data mode. */
   fonts?: string[];
+  /** JSON-LD nodes (SEO-PLAN §3), written as one `@graph` script. */
+  ld?: object[];
+  /** OG image path (S-35.4, `lib/seo.ts` ogImage). Defaults to this page's own card, `/og/page/{path}.png`. */
+  image?: string;
+  /** The page's H1, used as og:image:alt (SEO-PLAN §5). Defaults to the title without "| ArtUI". */
+  h1?: string;
+  ogType?: 'website' | 'article';
+  /** Also fetch the code font early (Base.astro): only pages whose LCP on phones is a code box (S-38; OPEN-QUESTIONS
+   *  `code_font_preload`). */
+  codeFont?: boolean;
 }
-const { title, description, current, lang = 'en', pair, noindex = false, fonts = [] } = Astro.props;
-const indexing = (import.meta.env.INDEXING ?? process.env.INDEXING ?? 'off') === 'on';
+const { title: fullTitle, description: fullDescription, current, lang = 'en', pair, noindex = false, fonts = [], ld, image, h1, ogType = 'website' } = Astro.props;
+// AC-S36-1: title ≤ 60, description ≤ 155 on every page, whatever the template gives.
+const title = fitTitle(fullTitle);
+const description = fullDescription ? clip(fullDescription) : fullDescription;
+const url = canonical(Astro.url.pathname);
+const og = SITE_URL + (image ?? ogImage('page', pageSlug(Astro.url.pathname)));
+// S-36 theme-color: the active palette's background, light and dark.
+const pal = lang === 'bn' ? BN_PALETTE : SITE_PALETTE;
+const themeColor = { light: palette(pal.light).colors.bg, dark: palette(pal.dark).colors.bg };
+const indexing = INDEXING;
 const theme = siteThemeCSS(lang);
 const tl = (key: Key) => t(key, {}, lang);
 const items = [
@@ -61,6 +83,20 @@ const strings = {
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     {(noindex || !indexing) && <meta name="robots" content="noindex, nofollow" />}
+    {!noindex && <link rel="canonical" href={url} />}
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="ArtUI" />
+    <meta property="og:locale" content={lang === 'bn' ? 'bn_BD' : 'en_US'} />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={h1 ?? fullTitle.replace(/\s*[|·]\s*ArtUI$/, '')} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content={themeColor.light} />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content={themeColor.dark} />
     {pair && <link rel="alternate" hreflang="en" href={SITE_URL + pair.en} />}
     {pair && <link rel="alternate" hreflang="bn" href={SITE_URL + pair.bn} />}
     {pair && <link rel="alternate" hreflang="x-default" href={SITE_URL + pair.en} />}
@@ -93,7 +129,10 @@ const strings = {
       if (document.documentElement.dataset.lowdata !== 'true') for (const href of fonts) document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'font', type: 'font/woff2', crossOrigin: '', href }));
     </script>}
     <style is:inline set:html={theme.css}></style>
+    {ld && ld.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(graph(ld))} />}
     <slot name="head" />
+    {/* ADR-12 / S-39: page views come from Cloudflare Web Analytics only (no cookies); off until the token is set. */}
+    {ANALYTICS_ON && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: CF_ANALYTICS_TOKEN })} />}
   </head>
   <body>
     <a class="aui-skip" href="#main">{tl('common.skip')}</a>

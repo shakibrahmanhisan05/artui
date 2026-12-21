@@ -26,7 +26,8 @@ test('AC-S02-1: the hero shows only counts the library really has; one H1; axe',
   await mockConvex(page, totals);
   await page.goto('/');
   await expect(page).toHaveTitle(meta().counts.templates ? 'ArtUI — free animated icons, UI components & templates' : 'ArtUI — free animated icons & UI components');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Your AI can build this. We already did.');
+  // C-05 (benchmark not run): the alternative H1 (S-02 hero rule, PX-053).
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Stop prompting buttons from scratch.');
   const sub = await page.locator('.home-hero__sub').innerText();
   const { counts } = meta();
   const real: Record<string, number> = { 'hand-animated icons': counts.icons!, components: counts.components!, palettes: counts.palettes! };
