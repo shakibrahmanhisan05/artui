@@ -1,13 +1,186 @@
 ---
-// Phase 1: minimal home (full S-02 home is Phase 11).
+// S-02 Home. Static HTML; lib/home.ts adds the behaviour. Two sections wait for Phase 9 (PR #13): the templates row, and
+// ArtUI's StickyStorySection, Marquee and NumberTicker, which the static versions here stand in for.
 import Base from '../layouts/Base.astro';
-import { t } from '../i18n/index.ts';
-import { BRAND_NAME } from '../config/site.ts';
+import '@tarunno/artui/styles/surfaces.css'; // Card, PricingCard
+import '../styles/landing.css';
+import { NativeSelect, withPalette } from '@tarunno/artui';
+import { AGENT_CLIENTS, INSTALL } from 'registry/install';
+import { PACKS } from 'registry/theme-state';
+import Edge from '../components/site/Edge.astro';
+import { StoryCard, ThemeStack } from '../components/home/HomeSamples.tsx';
+import { t, type Key } from '../i18n/index.ts';
+import { realCounts } from '../lib/counts.ts';
+import { iconCategories, iconSvg, icons, meta, palette, palettes } from '../lib/registry.ts';
+import { SITE_PALETTE, bandCSS } from '../theme/site-theme.ts';
+
+// Numbers from the benchmark appear only once it has been run (S-19, PX-053).
+interface Benchmark { status: string; time?: string; cost?: string; rounds?: string }
+const bench = Object.values(import.meta.glob<{ default: Benchmark }>('../content/benchmark.json', { eager: true }))[0]?.default;
+const measured = bench?.status === 'measured' ? { time: bench.time!, cost: bench.cost!, rounds: bench.rounds! } : null;
+const { counts } = meta();
+
+// The first 20 show on phones (4 × 5), all 28 from 1024 px (7 × 4).
+const FIELD = ['bell', 'heart', 'rocket', 'camera', 'coffee', 'gift', 'lock', 'mail', 'map-pin', 'moon', 'sun', 'star', 'cloud', 'key', 'search', 'calendar', 'shopping-cart', 'truck', 'palette', 'lightbulb', 'mic', 'headphones', 'plane', 'flame', 'leaf', 'compass', 'trophy', 'clock'];
+const names = Object.fromEntries(palettes().map((p) => [p.slug, p.name]));
+
+const story = ([1, 2, 3, 4] as const).map((n) => ({
+  left: n === 4 ? (measured ? t('home.story.s4.left.measured', measured) : t('home.story.s4.left.unmeasured')) : t(`home.story.s${n}.left`),
+  right: t(`home.story.s${n}.right`),
+}));
+
+// The two one-line commands take the wide first row, then the config files and the local server.
+const ORDER = ['claude-code', 'codex', 'cursor', 'generic', 'local'];
+const CODE: Record<string, string> = { 'claude-code': INSTALL.claudeCode, cursor: INSTALL.cursorJson, codex: INSTALL.codex, generic: INSTALL.otherRemoteJson, local: INSTALL.local };
+const agents = AGENT_CLIENTS.filter((c) => c.shown && CODE[c.id])
+  .sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id))
+  .map((c) => ({ id: c.id, code: CODE[c.id]!, name: c.id === 'generic' ? t('home.agents.generic') : t(`agents.tab.${c.tab}` as Key) }));
+
+const LAB = [SITE_PALETTE.light, 'jamdani-ivory-indigo', SITE_PALETTE.dark].map((slug) => palette(slug));
+const packName = (p: string) => p.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
+const stack = {
+  title: t('home.stack.title'), status: t('home.stack.status'), button: t('home.stack.button'), second: t('home.stack.second'),
+  lines: [[t('home.stack.l1'), '৳1,250'], [t('home.stack.l2'), '৳60']] as [string, string][],
+  field: t('home.stack.field'), value: t('home.stack.value'), note: t('home.stack.note'),
+};
+
+const hasPack = iconCategories().some((c) => c.slug === 'bangladesh'); // the Bangladesh icon pack (Phase 5, skipped for now)
+const bdIcons = hasPack ? icons().filter((i) => i.category === 'bangladesh').slice(0, 8).map((i) => i.name) : ['store', 'truck', 'map-pin-house', 'phone', 'banknote', 'receipt', 'graduation-cap', 'fish'];
+const words = (name: string) => name.replace(/-/g, ' ');
 ---
-<Base title={BRAND_NAME} current="home">
+<Base title={t('seo.title.home')} description={realCounts(t('seo.desc.home'))} current="home" pair={{ en: '/', bn: '/bn' }}>
+  <Fragment slot="head"><style is:inline set:html={bandCSS('.home-bd')}></style></Fragment>
+
   <section class="site-container home-hero">
-    <p class="muted">{t('home.hero.eyebrow')}</p>
-    <h1>{t('home.hero.h1')}</h1>
-    <p><a class="aui-btn" data-variant="solid" data-tone="brand" data-size="lg" href="/icons">{t('home.hero.cta1')}</a></p>
+    <div class="home-hero__text">
+      <p class="home-hero__eyebrow">{t('home.hero.eyebrow')}</p>
+      <h1>{t('home.hero.h1')}</h1>
+      <p class="home-hero__sub">{realCounts(measured ? t('home.hero.sub.measured', measured) : t('home.hero.sub.unmeasured'))}</p>
+      <p class="home-hero__cta">
+        <a class="aui-btn" data-variant="solid" data-tone="brand" data-size="lg" href="/icons"><span class="aui-btn__content">{t('home.hero.cta1')}</span></a>
+        <a class="aui-btn" data-variant="outline" data-tone="neutral" data-size="lg" href="/agents"><span class="aui-btn__content">{t('home.hero.cta2')}</span></a>
+      </p>
+    </div>
+    <div class="home-hero__side">
+      <div class="home-field" role="toolbar" aria-label={t('home.hero.icons')}>
+        {FIELD.map((name, i) => <a href={`/icons/${name}`} data-icon={name} aria-label={words(name)} tabindex={i ? -1 : 0} set:html={iconSvg(name, 32)} />)}
+      </div>
+      <div class="home-palette" data-palettes={JSON.stringify(names)}>
+        <span class="home-swatch" aria-hidden="true">{['canvas', 'surface', 'brand', 'accent'].map((c) => <span style={`background:var(--aui-c-${c})`} />)}</span>
+        <span class="home-palette__name">
+          <a class="home-chip home-chip--light" href={`/palettes/${SITE_PALETTE.light}`}>{names[SITE_PALETTE.light]}</a>
+          <a class="home-chip home-chip--dark" href={`/palettes/${SITE_PALETTE.dark}`}>{names[SITE_PALETTE.dark]}</a>
+          <a class="home-chip home-chip--tried" href="/palettes">{t('shell.nav.palettes')}</a>
+        </span>
+        <button class="aui-btn" data-variant="outline" data-tone="neutral" data-size="sm" type="button" data-shuffle><span class="aui-btn__content">{t('home.hero.shuffle')}</span></button>
+        <button class="aui-btn" data-variant="ghost" data-tone="neutral" data-size="sm" type="button" data-reset hidden><span class="aui-btn__content">{t('lab.site.reset')}</span></button>
+        <span class="aui-vh" role="status" data-text={t('home.hero.shuffle.live', { paletteName: '{paletteName}' })}></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-band" aria-labelledby="story">
+    <div class="site-container home-story">
+      <h2 id="story">{t('home.story.title')}</h2>
+      <div class="home-story__loop">
+        <h3>{t('home.story.left')}</h3>
+        <ol>{story.map((s) => <li>{s.left}</li>)}</ol>
+      </div>
+      <div class="home-story__steps">
+        <h3>{t('home.story.right')}</h3>
+        <ol>{story.map((s) => <li>{s.right}</li>)}</ol>
+      </div>
+      <div class="home-story__card">
+        <StoryCard name={t('home.card.name')} price="$0" period={t('home.card.period')} cta={t('home.card.cta')} href="/components/pricing-card"
+          features={[t('home.card.icons', { n: counts.icons }), t('home.card.components', { n: counts.components }), t('home.card.palettes', { n: counts.palettes }), t('home.card.licence')]} />
+      </div>
+    </div>
+  </section>
+
+  <section class="site-container home-draw" aria-labelledby="draw" data-hint={t('home.draw.hint')} data-loading={t('draw.loading')} data-err-features={t('home.draw.error')} data-err-worker={t('home.draw.worker')} data-live={t('draw.live', { n: '{n}', name: '{name}' })}>
+    <div class="home-draw__text">
+      <h2 id="draw">{t('home.draw.title')}</h2>
+      <p data-note>{t('home.draw.hint')}</p>
+      <p><a class="aui-link" href="/draw">{t('home.draw.open')}</a></p>
+    </div>
+    <div class="home-draw__pad">
+      <canvas role="img" aria-label={t('draw.canvas.label')} width="280" height="280"></canvas>
+      <button class="aui-btn" data-variant="ghost" data-tone="neutral" data-size="sm" type="button" disabled><span class="aui-btn__content">{t('draw.clear')}</span></button>
+    </div>
+    <ul aria-label={t('draw.results.title')}>{Array.from({ length: 6 }, () => <li class="home-draw__slot" aria-hidden="true"></li>)}</ul>
+    <div class="aui-vh" aria-live="polite"></div>
+  </section>
+
+  <section class="home-band" aria-labelledby="agents">
+    <div class="site-container home-agents" data-copied={t('common.copy.done')} data-failed={t('common.copy.fail')}>
+      <h2 id="agents">{t('home.agents.title')}</h2>
+      <p class="home-sub">{t('home.agents.sub')}</p>
+      <ul>
+        {agents.map((a) => (
+          <li>
+            <h3>{a.name}</h3>
+            <pre><code>{a.code}</code></pre>
+            <button class="aui-btn" data-variant="outline" data-tone="neutral" data-size="sm" type="button" data-client={a.id}><span class="aui-btn__content">{t('docs.code.copy')}</span><span class="aui-vh">: {a.name}</span></button>
+          </li>
+        ))}
+      </ul>
+      <p><a class="aui-link" href="/agents">{t('home.agents.more')}</a></p>
+      <span class="aui-vh" role="status"></span>
+    </div>
+  </section>
+
+  <section class="site-container home-lab" aria-labelledby="lab">
+    <div class="home-lab__text">
+      <h2 id="lab">{t('home.themelab.title')}</h2>
+      <p class="home-sub">{t('home.themelab.sub')}</p>
+      <fieldset>
+        <legend>{t('home.lab.palette')}</legend>
+        {LAB.map((p, i) => (
+          <label class="home-lab__chip">
+            <input type="radio" name="home-palette" value={p.slug} data-mode={p.mode} checked={i === 0} />
+            <span class="home-swatch" aria-hidden="true">{(['bg', 'surface_raised', 'primary', 'accent'] as const).map((c) => <span style={`background:${p.colors[c]}`} />)}</span>
+            {p.name}
+          </label>
+        ))}
+      </fieldset>
+      <NativeSelect id="home-pack" label={t('home.lab.pack')} options={PACKS.map((p) => ({ value: p, label: packName(p) }))} />
+      <p><a class="aui-btn" data-variant="outline" data-tone="neutral" data-lab href="/theme-lab"><span class="aui-btn__content">{t('home.themelab.cta')}</span></a></p>
+    </div>
+    <ThemeStack theme={withPalette({ style: 'clean-minimal' }, SITE_PALETTE.light, { mode: 'light' })} s={stack} />
+  </section>
+
+  <section class="home-bd" data-palette="dhaka-rickshaw-art" aria-labelledby="bd">
+    <Edge id="bd-top" />
+    <div class="site-container home-bd__in">
+      <h2 id="bd" lang="bn">{t('home.bd.title')}</h2>
+      <p>{hasPack ? t('home.bd.sub') : t('home.bd.sub.nopack')}</p>
+      <ul>{bdIcons.map((name) => <li><a href={`/icons/${name}`} aria-label={words(name)} set:html={iconSvg(name, 32)} /></li>)}</ul>
+      <p class="home-bd__links">
+        <a href="/palettes/group/bangladesh">{t('home.bd.links.palettes')}</a>
+        {hasPack && <a href="/icons/category/bangladesh">{t('home.bd.links.icons')}</a>}
+        <a href="/bn" hreflang="bn">{t('home.bd.links.bn')}</a>
+      </p>
+    </div>
+    <Edge id="bd-end" />
+  </section>
+
+  <section class="site-container home-live" aria-labelledby="live">
+    <h2 id="live">{t('home.live.title')}</h2>
+    <dl>
+      {([['all:copy', 'home.live.copies'], ['all:install_copy', 'home.live.installs'], ['all:mcp_call', 'home.live.mcp']] as const).map(([key, label]) => (
+        <div><dt>{t(label)}</dt><dd class="tabular" data-count={key} aria-busy="true"></dd></div>
+      ))}
+    </dl>
+    <p class="muted" data-down hidden>{t('common.live.unavailable')}</p>
+  </section>
+
+  <section class="site-container home-support">
+    <p lang="bn" class="home-support__bn">{t('home.support.bn')}</p>
+    <p><a class="aui-btn" data-variant="solid" data-tone="brand" data-size="lg" href="/support"><span class="aui-btn__content">{t('home.support.button')}</span></a></p>
+    <p class="muted">{t('home.support.sub')}</p>
   </section>
 </Base>
+
+<script>
+  import '../lib/home.ts';
+</script>
