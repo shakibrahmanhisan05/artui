@@ -60,7 +60,8 @@ const DEMO_H: Record<string, number[] | undefined> = demoHeights.heights;
       <Breadcrumbs label={t('shell.breadcrumb')} items={[{ label: t('comps.h1'), href: '/components' }, { label: c.category, href: `/components/category/${c.categorySlug}` }, { label: c.name }]} />
     </div>
     <header class="comp-head">
-      <h1>{c.name}</h1>
+      {/* Long names (MediaUploadPreview) may break between their capitalised parts on phones; same text, same name. */}
+      <h1>{c.name.split(/(?=[A-Z][a-z])/).map((part, i) => <>{i > 0 && <wbr />}{part}</>)}</h1>
       <p class="comp-head__desc">{c.description}</p>
       <div class="comp-head__badges">
         <StatusBadge status={badge[c.status][0]}>{badge[c.status][1]}</StatusBadge>

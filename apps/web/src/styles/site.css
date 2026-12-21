@@ -109,7 +109,7 @@
   .docs-nav__list a { display: block; padding: var(--aui-s-1) var(--aui-s-2); border-radius: var(--aui-r-sm, 6px); color: var(--aui-c-text-muted); text-decoration: none; }
   .docs-nav__list a:hover { color: var(--aui-c-text); background: var(--aui-c-surface); }
   .docs-nav__list a[aria-current='page'] { color: var(--aui-c-text); font-weight: 600; background: var(--aui-c-surface); box-shadow: inset 2px 0 0 var(--aui-c-accent); }
-  .docs-content { min-width: 0; max-width: 720px; }
+  .docs-content { min-width: 0; max-width: 720px; overflow-wrap: break-word; } /* long URLs (e.g. /license) wrap on phones */
   .docs-content h1 { font-size: 40px; line-height: 44px; }
   .docs-content h2 { font-size: 28px; line-height: 34px; margin-block: var(--aui-s-8) var(--aui-s-3); scroll-margin-top: 88px; }
   .docs-content h3 { font-size: 20px; line-height: 28px; margin-block: var(--aui-s-6) var(--aui-s-2); scroll-margin-top: 88px; }

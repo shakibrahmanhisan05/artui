@@ -211,7 +211,7 @@
   .comp-card__desc { font-size: var(--aui-fs-sm); color: var(--aui-c-text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .chip-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--aui-s-2) var(--aui-s-4); }
   .comp-head { padding-block: var(--aui-s-6) var(--aui-s-4); display: grid; gap: var(--aui-s-3); }
-  .comp-head h1 { margin: 0; }
+  .comp-head h1 { margin: 0; overflow-wrap: anywhere; } /* last resort after the <wbr> breaks */
   .comp-head__desc { margin: 0; max-width: 70ch; color: var(--aui-c-text-muted); }
   .comp-head__badges { display: flex; flex-wrap: wrap; gap: var(--aui-s-2); align-items: center; }
   .comp-block { padding-block: var(--aui-s-5); border-top: var(--aui-bw) solid var(--aui-c-border); }
