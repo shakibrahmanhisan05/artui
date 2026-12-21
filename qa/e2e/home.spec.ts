@@ -236,7 +236,13 @@ test('§5 templates row: listed templates only, each once, Pause works, and a st
   const pause = row.getByRole('button', { name: 'Pause' });
   await pause.click();
   await expect(row.getByRole('button', { name: 'Play' })).toHaveAttribute('aria-pressed', 'true');
-  const moving = await section.evaluate((el) => el.getBoundingClientRect().height);
+  // Measure with the web fonts in: a Linux fallback font is wider and can wrap a card's text onto another line.
+  const settled = () => section.evaluate(async (el) => {
+    await document.fonts.ready; await new Promise(requestAnimationFrame);
+    const h = (q: string) => Math.round((el.querySelector(q)?.getBoundingClientRect().height ?? 0) * 10) / 10;
+    return { height: el.getBoundingClientRect().height, parts: { head: h('.home-templates__head'), viewport: h('.aui-marquee__viewport'), card: h('a.home-tpl'), row: h('.aui-marquee') } };
+  });
+  const moving = await settled();
   // Low-data (S-00: no autoplay): a still row, no button, and the same height, so nothing below it moves either way.
   await page.evaluate(() => localStorage.setItem('artui:prefs', JSON.stringify({ lowData: true })));
   await page.reload();
@@ -244,7 +250,8 @@ test('§5 templates row: listed templates only, each once, Pause works, and a st
   await page.waitForTimeout(500);
   await expect(row).toHaveAttribute('data-static', '');
   await expect(row.getByRole('button')).toHaveCount(0);
-  expect(Math.abs(await section.evaluate((el) => el.getBoundingClientRect().height) - moving)).toBeLessThan(1);
+  const still = await settled();
+  expect(Math.abs(still.height - moving.height), `moving ${JSON.stringify(moving)} vs still ${JSON.stringify(still)}`).toBeLessThan(1);
 });
 
 test('dark mode: the default chip, the Bangladesh band and axe', async ({ page }) => {
