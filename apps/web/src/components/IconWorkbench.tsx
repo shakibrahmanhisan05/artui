@@ -33,7 +33,6 @@ function Workbench({ name, facts, version, svgs, s, children }: Props) {
   const [colour, setColour] = useState<'theme' | 'custom'>('theme');
   const [hex, setHex] = useState('');
   const [tab, setTab] = useState<Tab>('react');
-  const [narrow, setNarrow] = useState(false);
   const [live, setLive] = useState<{ m: Live; def: import('./icons/live.ts').IconDef } | null>(null);
   const [count, setCount] = useState<number | null>(null);
   const [countState, setCountState] = useState<'loading' | 'ok' | 'down'>('loading');
@@ -61,14 +60,11 @@ function Workbench({ name, facts, version, svgs, s, children }: Props) {
     const v = new URLSearchParams(location.search).get('variant') as IconVariant | null;
     if (v && VARIANTS.includes(v)) setVariant(v);
     ready.current = true;
-    const mq = matchMedia('(max-width: 600px)');
-    const f = () => setNarrow(mq.matches);
-    f(); mq.addEventListener('change', f);
     import('./icons/live.ts').then((m) => m.loadIcon(name).then((def) => { if (alive && def) setLive({ m, def }); })).catch(() => {});
     const refresh = () => getCount(key).then((n) => { if (alive) { setCount(n); setCountState('ok'); } }).catch(() => alive && setCountState('down'));
     void refresh();
     const off = onFlushed(() => void refresh());
-    return () => { alive = false; off(); mq.removeEventListener('change', f); };
+    return () => { alive = false; off(); };
   }, [name, key]);
 
   useEffect(() => {
@@ -187,17 +183,15 @@ function Workbench({ name, facts, version, svgs, s, children }: Props) {
       </div>
       <div className="icon-detail__copy">
         <div className="icon-copy">
-          {narrow ? (
-            <>
-              <Select label={s.formats} hideLabel value={tab} onValueChange={(v) => setTab(v as Tab)} options={tabLabels} />
-              {panel}
-            </>
-          ) : (
-            <Tabs value={tab} onValueChange={(v) => setTab(v as Tab)}>
-              <Tabs.List label={s.formats}>{tabLabels.map((x) => <Tabs.Trigger key={x.value} value={x.value}>{x.label}</Tabs.Trigger>)}</Tabs.List>
-              {TABS.map((v) => <Tabs.Panel key={v} value={v}>{v === tab ? panel : null}</Tabs.Panel>)}
-            </Tabs>
-          )}
+          {/* Phones get the format Select, wider screens the tab list; CSS picks one (library.css, ≤ 600 px). Both are in the
+              server HTML so hydration never re-creates the code box, which is the page's LCP element on phones (S-38). */}
+          <div className="icon-copy__select">
+            <Select label={s.formats} hideLabel value={tab} onValueChange={(v) => setTab(v as Tab)} options={tabLabels} />
+          </div>
+          <Tabs value={tab} onValueChange={(v) => setTab(v as Tab)}>
+            <Tabs.List label={s.formats}>{tabLabels.map((x) => <Tabs.Trigger key={x.value} value={x.value}>{x.label}</Tabs.Trigger>)}</Tabs.List>
+            {TABS.map((v) => <Tabs.Panel key={v} value={v}>{v === tab ? panel : null}</Tabs.Panel>)}
+          </Tabs>
           <div className="icon-actions">
             <Button onClick={onCopy} data-testid="icon-copy">{s.copy} {s.tabs[tab]}</Button>
             <Button variant="outline" tone="neutral" onClick={download} data-testid="icon-download">{s.download}</Button>

@@ -7,6 +7,10 @@ import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import display from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url';
 import ui from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
+import code from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url';
 import Shell, { type Props } from './Shell.astro';
+// Icon pages: the code box is the LCP element on phones and Chrome counts it only once IBM Plex Mono has loaded, so the
+// code font is fetched early there too (2.96 s → 1.10 s lab LCP; PHASE-13 T4).
+const fonts = Astro.props.codeFont ? [display, ui, code] : [display, ui];
 ---
-<Shell {...Astro.props} fonts={[display, ui]}><slot name="head" slot="head" /><slot /></Shell>
+<Shell {...Astro.props} fonts={fonts}><slot name="head" slot="head" /><slot /></Shell>

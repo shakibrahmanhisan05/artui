@@ -124,6 +124,11 @@
   }
   .icon-actions__hint { margin: calc(-1 * var(--aui-s-2)) 0 var(--aui-s-4); font-size: var(--aui-fs-xs); color: var(--aui-c-text-muted); }
   .icon-copy .aui-tabpanel { padding-top: var(--aui-s-3); }
+  .icon-copy__select { display: none; }
+  @media (max-width: 600px) {
+    .icon-copy__select { display: block; }
+    .icon-copy .aui-tablist { display: none; }
+  }
   .icon-code { display: grid; gap: var(--aui-s-2); }
   .icon-code .code-box { max-height: 320px; overflow: auto; }
   .icon-code__note { margin: 0; font-size: var(--aui-fs-sm); color: var(--aui-c-text-muted); }
