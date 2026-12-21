@@ -1,10 +1,12 @@
 // S-13 / S-14 / S-15 templates. The site lists what the registry lists: templates with qa "pass", which needs Hisan's
 // approval in packages/artui/templates/review.json. With none listed, /templates shows its empty state and the
 // per-template tests have nothing to check (they say so as skips).
+import { existsSync } from 'node:fs';
+import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 import { cliCreate } from '../../packages/registry/src/install.ts';
 import { mockConvex } from './_convex.ts';
-import { captureClipboard, copied, expectAxeClean, hydrated, meta, readOut, watchConsole } from './_helpers.ts';
+import { ROOT, captureClipboard, copied, expectAxeClean, hydrated, meta, readOut, watchConsole } from './_helpers.ts';
 
 interface Tpl { slug: string; name: string; recommendedPalettes: string[]; targets: string[]; tags: string[] }
 const list = readOut<Tpl[]>('templates/index.json');
@@ -81,6 +83,10 @@ test('S-14: the exact start command per target, copied; the frame stays embedded
     await block.getByRole('button', { name: /copy/i }).click();
     await expect.poll(() => copied(page)).toContain(cliCreate(t.slug, target as 'astro' | 'next' | 'vite'));
   }
+  // The GitHub link shows only when the repo has the template's folder (scripts/sync-templates.mjs).
+  const github = use.getByRole('link', { name: 'Use the GitHub template' });
+  if (existsSync(path.join(ROOT, 'templates', t.slug))) await expect(github).toHaveAttribute('href', new RegExp(`/tree/main/templates/${t.slug}$`));
+  else await expect(github).toHaveCount(0);
   await expect(page.locator('.tpl-stage')).toHaveAttribute('data-state', 'ready', { timeout: 20_000 });
   const frame = page.frameLocator('.tpl-stage__frame');
   await expect(frame.locator('[data-template]')).toBeVisible();

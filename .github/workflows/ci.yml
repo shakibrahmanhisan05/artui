@@ -49,6 +49,9 @@ jobs:
       - name: Component card pictures and demo heights (S-07, S-35.5)
         run: node scripts/shots-components.mjs --check
 
+      - name: Template folders (templates/{slug} = the registry's listed starters; S-14)
+        run: node scripts/sync-templates.mjs --check
+
       - name: Copy check (en/bn tables = specs.md)
         run: pnpm copy:check
 
