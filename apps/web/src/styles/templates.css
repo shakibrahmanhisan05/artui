@@ -46,5 +46,5 @@
   .tpl-use__more { margin: var(--aui-s-5) 0 0; }
   .tpl-sections { margin: 0; padding-inline-start: 1.4em; columns: 2 220px; }
   .tpl-sections li { padding-block: var(--aui-s-1); }
-  .tpl-icon { flex: none; }
+  .tpl-icon { flex: none; margin-inline-end: var(--aui-s-1); vertical-align: -3px; }
 }
