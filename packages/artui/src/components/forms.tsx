@@ -1,6 +1,6 @@
 'use client';
 import { createContext, forwardRef, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from 'react';
-import { cx, useControllable, useEvent, useRoving } from '../react/hooks';
+import { cx, inlineKey, isRtl, useControllable, useEvent, useRoving } from '../react/hooks';
 import { renderIcon, useAnnounce, useCue, type IconSource } from '../react/theme';
 import * as G from '../react/glyphs';
 import { isColor, onColor } from '../core/theme/color';
@@ -305,7 +305,7 @@ export function OtpInput({ length = 6, value, defaultValue = '', onValueChange, 
   const set = (next: string) => { const s = next.slice(0, length); setV(s); if (s.length === length) onComplete?.(s); };
   const f = useField();
   return (
-    <div role="group" aria-label={label} className="aui-otp" data-invalid={invalid || f?.invalid || undefined}>
+    <div role="group" aria-label={label} className="aui-otp" dir="ltr" data-invalid={invalid || f?.invalid || undefined}>
       {Array.from({ length }, (_, i) => (
         <input key={i} ref={(el) => { refs.current[i] = el; }} className="aui-otp__cell" inputMode={alphanumeric ? 'text' : 'numeric'} autoComplete={i === 0 ? 'one-time-code' : 'off'}
           aria-label={`${label}, character ${i + 1} of ${length}`} id={i === 0 ? f?.id : undefined} maxLength={i === 0 ? length : 1} type={mask ? 'password' : 'text'} disabled={disabled}
@@ -561,7 +561,7 @@ function SliderImpl({ label, min = 0, max = 100, step = 1, largeStep, disabled, 
     if (n.length === 2) { if (i === 0) n[0] = Math.min(n[0], n[1] - minGap); else n[1] = Math.max(n[1], n[0] + minGap); }
     if (n.some((y, k) => y !== values[k])) onValues(n);
   };
-  const fromPointer = (e: React.PointerEvent) => { const b = track.current!.getBoundingClientRect(); return min + ((e.clientX - b.left) / b.width) * (max - min); };
+  const fromPointer = (e: React.PointerEvent) => { const b = track.current!.getBoundingClientRect(); return min + ((isRtl(track.current) ? b.right - e.clientX : e.clientX - b.left) / b.width) * (max - min); };
   const onDown = (e: React.PointerEvent) => {
     if (disabled) return;
     const x = fromPointer(e);
@@ -579,20 +579,20 @@ function SliderImpl({ label, min = 0, max = 100, step = 1, largeStep, disabled, 
       <div ref={track} className="aui-slider__track" onPointerDown={onDown} onPointerMove={(e) => active !== null && setAt(active, fromPointer(e))} onPointerUp={() => setActive(null)} onPointerCancel={() => setActive(null)}
         style={{ ['--a' as any]: values.length === 2 ? pct(values[0]) + '%' : '0%', ['--b' as any]: pct(values[values.length - 1]) + '%' }}>
         <span className="aui-slider__rail" /><span className="aui-slider__fill" />
-        {marks?.map((m) => <span key={m.value} className="aui-slider__mark" style={{ left: pct(m.value) + '%' }} data-on={(values.length === 2 ? m.value >= values[0] && m.value <= values[1] : m.value <= values[0]) || undefined} />)}
+        {marks?.map((m) => <span key={m.value} className="aui-slider__mark" style={{ insetInlineStart: pct(m.value) + '%' }} data-on={(values.length === 2 ? m.value >= values[0] && m.value <= values[1] : m.value <= values[0]) || undefined} />)}
         {values.map((x, i) => (
-          <span key={i} role="slider" tabIndex={disabled ? -1 : 0} className="aui-slider__thumb" data-dragging={active === i || undefined} style={{ left: pct(x) + '%' }}
+          <span key={i} role="slider" tabIndex={disabled ? -1 : 0} className="aui-slider__thumb" data-dragging={active === i || undefined} style={{ insetInlineStart: pct(x) + '%' }}
             aria-labelledby={thumbLabels ? undefined : id} aria-label={thumbLabels?.[i]} aria-valuemin={i === 1 ? values[0] + minGap : min} aria-valuemax={i === 0 && values.length === 2 ? values[1] - minGap : max}
             aria-valuenow={x} aria-valuetext={format(x)} aria-disabled={disabled || undefined} aria-orientation="horizontal"
             onKeyDown={(e) => {
               const big = largeStep ?? Math.max(step, (max - min) / 10);
               const d: Record<string, number> = { ArrowRight: step, ArrowUp: step, ArrowLeft: -step, ArrowDown: -step, PageUp: big, PageDown: -big };
-              if (d[e.key] !== undefined) { e.preventDefault(); setAt(i, x + d[e.key]); }
+              const k = inlineKey(e); if (d[k] !== undefined) { e.preventDefault(); setAt(i, x + d[k]); }
               else if (e.key === 'Home') { e.preventDefault(); setAt(i, min); } else if (e.key === 'End') { e.preventDefault(); setAt(i, max); }
             }} />
         ))}
       </div>
-      {marks?.some((m) => m.label) && <div className="aui-slider__labels" aria-hidden="true">{marks.filter((m) => m.label).map((m) => <span key={m.value} style={{ left: pct(m.value) + '%' }}>{m.label}</span>)}</div>}
+      {marks?.some((m) => m.label) && <div className="aui-slider__labels" aria-hidden="true">{marks.filter((m) => m.label).map((m) => <span key={m.value} style={{ insetInlineStart: pct(m.value) + '%' }}>{m.label}</span>)}</div>}
     </div>
   );
 }

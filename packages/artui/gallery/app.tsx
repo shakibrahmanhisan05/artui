@@ -351,7 +351,7 @@ export function App() {
             {page && !['lab', 'coverage', 'cat', 'c', 'showcase', 'showcases', 'palettes'].includes(page) && <NotFound />}
           </div>
         </A.DashboardShell>
-        <A.Drawer open={nav} onOpenChange={setNav} side="left" size="sm" title="Navigation" className="g-navdrawer">{sidebar}</A.Drawer>
+        <A.Drawer open={nav} onOpenChange={setNav} side="start" size="sm" title="Navigation" className="g-navdrawer">{sidebar}</A.Drawer>
         <A.CommandPalette open={cmd} onOpenChange={setCmd} commands={cmds} placeholder="Search 850+ components, showcases…" title="Find in gallery" />
       </A.ToastProvider>
     </A.ThemeRoot>

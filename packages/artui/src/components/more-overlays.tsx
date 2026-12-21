@@ -4,7 +4,7 @@
  * Every gesture has a visible button equivalent.
  */
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
-import { cx, revealNearest, useControllable } from '../react/hooks';
+import { cx, inlineKey, isRtl, revealNearest, useControllable, useDir } from '../react/hooks';
 import { useAnnounce, useCue, renderIcon, type IconSource } from '../react/theme';
 import * as G from '../react/glyphs';
 import { Button, IconButton } from './buttons';
@@ -221,8 +221,8 @@ export function ResizablePanels({ panels, orientation = 'horizontal', sizes: siz
     s[k] += d; s[k + 1] -= d; setSizes(s.map((x) => Math.round(x * 10) / 10));
   };
   const drag = (k: number, e: React.PointerEvent) => {
-    const el = root.current!; const r = el.getBoundingClientRect(); const total = horiz ? r.width : r.height; const start = horiz ? e.clientX : e.clientY; const s0 = [...sizes];
-    const move = (ev: PointerEvent) => { const d = (((horiz ? ev.clientX : ev.clientY) - start) / total) * 100; const a = panels[k], b = panels[k + 1]; const dd = Math.max((a.min ?? 10) - s0[k], Math.min(s0[k + 1] - (b.min ?? 10), d)); const s = [...s0]; s[k] += dd; s[k + 1] -= dd; setSizes(s); };
+    const el = root.current!; const r = el.getBoundingClientRect(); const flip = horiz && isRtl(el) ? -1 : 1; const total = horiz ? r.width : r.height; const start = horiz ? e.clientX : e.clientY; const s0 = [...sizes];
+    const move = (ev: PointerEvent) => { const d = (((horiz ? ev.clientX : ev.clientY) - start) / total) * 100 * flip; const a = panels[k], b = panels[k + 1]; const dd = Math.max((a.min ?? 10) - s0[k], Math.min(s0[k + 1] - (b.min ?? 10), d)); const s = [...s0]; s[k] += dd; s[k + 1] -= dd; setSizes(s); };
     const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); };
     window.addEventListener('pointermove', move); window.addEventListener('pointerup', up);
   };
@@ -237,7 +237,7 @@ export function ResizablePanels({ panels, orientation = 'horizontal', sizes: siz
               onKeyDown={(e) => {
                 const step = e.shiftKey ? 10 : 2;
                 const m: Record<string, number> = horiz ? { ArrowLeft: -step, ArrowRight: step } : { ArrowUp: -step, ArrowDown: step };
-                if (m[e.key] !== undefined) { e.preventDefault(); resize(i, m[e.key]); }
+                const mk = inlineKey(e); if (m[mk] !== undefined) { e.preventDefault(); resize(i, m[mk]); }
                 else if (e.key === 'Home') { e.preventDefault(); resize(i, -1000); }
                 else if (e.key === 'End') { e.preventDefault(); resize(i, 1000); }
                 else if (e.key === 'Enter' && p.collapsible) { e.preventDefault(); const s = [...sizes]; if (s[i] > 0) { memo.current[i] = s[i]; s[i + 1] += s[i]; s[i] = 0; } else { const back = memo.current[i] ?? p.defaultSize ?? 25; s[i] = back; s[i + 1] -= back; } setSizes(s); }
@@ -259,17 +259,20 @@ export function SwipeActions({ children, actions, label }: { children: ReactNode
   const [x, setX] = useState(0);
   const [open, setOpen] = useState(false);
   const start = useRef<{ x: number; base: number } | null>(null);
+  const box = useRef<HTMLDivElement>(null);
+  // x is measured towards the start of the line; right-to-left mirrors it on screen (actions sit at the end).
+  const sg = useDir(box) === 'rtl' ? -1 : 1;
   const width = actions.length * 76;
   const announce = useAnnounce();
   const set = (o: boolean) => { setOpen(o); setX(o ? -width : 0); };
   return (
-    <div className="aui-swipe" data-open={open || undefined} role="group" aria-label={label}>
+    <div ref={box} className="aui-swipe" data-open={open || undefined} role="group" aria-label={label}>
       <div className="aui-swipe__actions" style={{ width }} hidden={!open && x === 0}>
         {actions.map((a) => <button key={a.label} type="button" className="aui-swipe__action" data-tone={a.tone ?? 'neutral'} onClick={() => { a.onSelect(); set(false); announce(`${a.label}: ${label}`); }} tabIndex={open ? 0 : -1}>{renderIcon(a.icon, { size: 18 })}<span>{a.label}</span></button>)}
       </div>
-      <div className="aui-swipe__row" style={{ transform: `translateX(${x}px)` }}
+      <div className="aui-swipe__row" style={{ transform: `translateX(${x * sg}px)` }}
         onPointerDown={(e) => { if (e.pointerType !== 'touch') return; start.current = { x: e.clientX, base: x }; }}
-        onPointerMove={(e) => { const s = start.current; if (!s) return; setX(Math.max(-width - 24, Math.min(0, s.base + e.clientX - s.x))); }}
+        onPointerMove={(e) => { const s = start.current; if (!s) return; setX(Math.max(-width - 24, Math.min(0, s.base + (e.clientX - s.x) * sg))); }}
         onPointerUp={() => { if (!start.current) return; start.current = null; set(x < -width / 2); }}
         onPointerCancel={() => { start.current = null; set(open); }}>
         <div className="aui-swipe__content">{children}</div>

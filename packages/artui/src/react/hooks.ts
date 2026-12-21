@@ -4,6 +4,24 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObje
 export const useIsoLayout = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 export const cx = (...c: unknown[]) => c.filter((x) => typeof x === 'string' && x).join(' ');
 
+// ── direction (RTL) ──────────────────────────────────────────────────────────
+/** Right-to-left? Follows the nearest `dir` attribute, as CSS `:dir()` and the logical properties do. */
+export const isRtl = (el: Element | null | undefined): boolean => (el?.closest('[dir]')?.getAttribute('dir') ?? '').toLowerCase() === 'rtl';
+/**
+ * The arrow key in reading order. A right-to-left row is mirrored, so ArrowLeft moves forward there and is
+ * read as ArrowRight (and the reverse). Vertical keys are unchanged.
+ */
+export function inlineKey(e: { key: string; currentTarget: EventTarget | null }): string {
+  if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && isRtl(e.currentTarget as Element | null)) return e.key === 'ArrowLeft' ? 'ArrowRight' : 'ArrowLeft';
+  return e.key;
+}
+/** The direction an element is laid out in, read after layout (for labels and transforms that depend on it). */
+export function useDir(ref: RefObject<HTMLElement | null>): 'ltr' | 'rtl' {
+  const [d, setD] = useState<'ltr' | 'rtl'>('ltr');
+  useIsoLayout(() => { const n = isRtl(ref.current) ? 'rtl' : 'ltr'; if (n !== d) setD(n); });
+  return d;
+}
+
 /** Controlled/uncontrolled state with one API. */
 export function useControllable<T>(value: T | undefined, defaultValue: T, onChange?: (v: T) => void): [T, (v: T | ((p: T) => T)) => void] {
   const [inner, setInner] = useState(defaultValue);
@@ -131,11 +149,12 @@ export function useRoving(ref: RefObject<HTMLElement | null>, opts: { selector: 
     const list = items();
     const i = list.indexOf(document.activeElement as HTMLElement);
     if (i < 0) return;
+    const key = orientation === 'vertical' ? e.key : inlineKey(e);
     const prevKeys = orientation === 'vertical' ? ['ArrowUp'] : orientation === 'horizontal' ? ['ArrowLeft'] : ['ArrowLeft', 'ArrowUp'];
     const nextKeys = orientation === 'vertical' ? ['ArrowDown'] : orientation === 'horizontal' ? ['ArrowRight'] : ['ArrowRight', 'ArrowDown'];
     let j = -1;
-    if (nextKeys.includes(e.key)) j = i + 1 >= list.length ? (loop ? 0 : i) : i + 1;
-    else if (prevKeys.includes(e.key)) j = i - 1 < 0 ? (loop ? list.length - 1 : i) : i - 1;
+    if (nextKeys.includes(key)) j = i + 1 >= list.length ? (loop ? 0 : i) : i + 1;
+    else if (prevKeys.includes(key)) j = i - 1 < 0 ? (loop ? list.length - 1 : i) : i - 1;
     else if (e.key === 'Home') j = 0;
     else if (e.key === 'End') j = list.length - 1;
     else if (opts.typeahead && e.key.length === 1 && /\S/.test(e.key)) {
@@ -215,7 +234,9 @@ export function useAnchor(anchor: RefObject<HTMLElement | null>, floating: RefOb
     let top = 0, left = 0;
     if (side === 'bottom' || side === 'top') {
       top = side === 'bottom' ? r.bottom + offset : r.top - offset - fh;
-      left = align === 'end' ? r.right - fw : align === 'start' ? r.left : r.left + r.width / 2 - fw / 2;
+      // start/end follow the reading direction: in right-to-left, "start" lines up with the anchor's right edge.
+      const al = align && isRtl(a) ? (align === 'start' ? 'end' : 'start') : align;
+      left = al === 'end' ? r.right - fw : al === 'start' ? r.left : r.left + r.width / 2 - fw / 2;
     } else {
       left = side === 'right' ? r.right + offset : r.left - offset - fw;
       top = align === 'start' ? r.top : r.top + r.height / 2 - fh / 2;

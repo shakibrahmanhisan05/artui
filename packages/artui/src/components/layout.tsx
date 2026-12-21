@@ -1,6 +1,6 @@
 'use client';
 import { forwardRef, useEffect, useRef, useState, type CSSProperties, type ElementType, type HTMLAttributes, type ReactNode } from 'react';
-import { cx, useControllable, useEvent } from '../react/hooks';
+import { cx, inlineKey, isRtl, useControllable, useEvent } from '../react/hooks';
 import { motionLevel, watchMotion } from '../core/motion/runtime';
 
 type Space = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13;
@@ -190,12 +190,13 @@ export function SplitPane({ start, end, orientation = 'horizontal', value, defau
   const onPointerMove = useEvent((e: React.PointerEvent) => {
     if (!drag || !root.current) return;
     const b = root.current.getBoundingClientRect();
-    setV(clamp(orientation === 'horizontal' ? ((e.clientX - b.left) / b.width) * 100 : ((e.clientY - b.top) / b.height) * 100));
+    setV(clamp(orientation === 'horizontal' ? ((isRtl(root.current) ? b.right - e.clientX : e.clientX - b.left) / b.width) * 100 : ((e.clientY - b.top) / b.height) * 100));
   });
   const onKey = (e: React.KeyboardEvent) => {
     const dec = orientation === 'horizontal' ? 'ArrowLeft' : 'ArrowUp', inc = orientation === 'horizontal' ? 'ArrowRight' : 'ArrowDown';
     let n: number | null = null;
-    if (e.key === dec) n = v - step; else if (e.key === inc) n = v + step;
+    const k = inlineKey(e);
+    if (k === dec) n = v - step; else if (k === inc) n = v + step;
     else if (e.key === 'Home') { last.current = v; n = min; } else if (e.key === 'End') { last.current = v; n = max; }
     else if (e.key === 'Enter') n = last.current;
     if (n === null) return;

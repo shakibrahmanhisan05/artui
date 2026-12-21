@@ -1,6 +1,6 @@
 'use client';
 import { Fragment, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
-import { cx, useControllable, useWidth } from '../react/hooks';
+import { cx, inlineKey, useControllable, useWidth } from '../react/hooks';
 import { renderIcon, useAnnounce, useCue, type IconSource } from '../react/theme';
 import * as G from '../react/glyphs';
 import { DropdownMenu } from './overlays';
@@ -225,7 +225,7 @@ export function KanbanBoard({ columns, onChange, label = 'Board', renderCard }: 
                     onKeyDown={(e) => {
                       if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (held) { setHeld(null); cue('drop', e); announce(`${k.textValue} dropped in ${col.title}`); } else { setHeld({ id: k.id, origin: columns }); cue('tap', e); announce(`${k.textValue} picked up in ${col.title}. Use arrow keys to move.`); } }
                       else if (held?.id === k.id) {
-                        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); const to = ci + (e.key === 'ArrowRight' ? 1 : -1); if (to >= 0 && to < columns.length) moveTo(k.id, to, Math.min(i, columns[to].cards.length)); }
+                        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); const to = ci + (inlineKey(e) === 'ArrowRight' ? 1 : -1); if (to >= 0 && to < columns.length) moveTo(k.id, to, Math.min(i, columns[to].cards.length)); }
                         else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); moveTo(k.id, ci, i + (e.key === 'ArrowDown' ? 1 : -1)); }
                         else if (e.key === 'Escape') { e.preventDefault(); onChange(held.origin); setHeld(null); announce('Move cancelled'); }
                       }
@@ -291,7 +291,7 @@ export const ScheduleGrid = WeekCalendar; export const AvailabilityCalendar = We
 // ── JSON / diff viewers ────────────────────────────────────────────────────
 /** Collapsible JSON tree (keyboard: buttons toggle nodes), type-coloured values, copy path on demand. */
 export function JsonViewer({ value, label = 'JSON', defaultDepth = 1 }: { value: unknown; label?: string; defaultDepth?: number }) {
-  return <div className="aui-json" role="region" aria-label={label} tabIndex={0}><JsonNode k={null} v={value} depth={0} open={defaultDepth} /></div>;
+  return <div className="aui-json" dir="ltr" role="region" aria-label={label} tabIndex={0}><JsonNode k={null} v={value} depth={0} open={defaultDepth} /></div>;
 }
 function JsonNode({ k, v, depth, open, label }: { k: string | null; v: unknown; depth: number; open: number; label?: string }) {
   const [o, setO] = useState(depth < open);
@@ -315,7 +315,7 @@ export function DiffViewer({ before, after, label = 'Changes' }: { before: strin
   return (
     <figure className="aui-diff aui-code" aria-label={label}>
       <figcaption className="aui-code__bar"><span>{label}</span><span className="aui-num"><span className="aui-diff__add">+{add}</span> <span className="aui-diff__del">−{del}</span></span></figcaption>
-      <pre className="aui-code__pre" tabIndex={0} role="region" aria-label="Changes" data-lines=""><code>{rows.map((r, i) => <span key={i} className="aui-code__line aui-diff__line" data-t={r.t}><span className="aui-code__ln" aria-hidden="true">{r.t === ' ' ? '' : r.t}</span><span className="aui-vh">{r.t === '+' ? 'added: ' : r.t === '-' ? 'removed: ' : ''}</span>{r.s}{'\n'}</span>)}</code></pre>
+      <pre className="aui-code__pre" dir="ltr" tabIndex={0} role="region" aria-label="Changes" data-lines=""><code>{rows.map((r, i) => <span key={i} className="aui-code__line aui-diff__line" data-t={r.t}><span className="aui-code__ln" aria-hidden="true">{r.t === ' ' ? '' : r.t}</span><span className="aui-vh">{r.t === '+' ? 'added: ' : r.t === '-' ? 'removed: ' : ''}</span>{r.s}{'\n'}</span>)}</code></pre>
     </figure>
   );
 }

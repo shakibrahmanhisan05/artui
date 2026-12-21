@@ -46,12 +46,12 @@
   .aui-prose :is(h2, h3, h4) { margin-top: 1.8em; }
   .aui-prose h2 { font-size: var(--aui-fs-2xl); } .aui-prose h3 { font-size: var(--aui-fs-xl); } .aui-prose h4 { font-size: var(--aui-fs-lg); }
   .aui-prose :is(h2, h3, h4) + * { margin-top: 0.6em; }
-  .aui-prose :is(ul, ol) { padding-left: 1.4em; } .aui-prose li + li { margin-top: 0.4em; } .aui-prose li::marker { color: var(--aui-c-text-muted); }
-  .aui-prose blockquote { margin-inline: 0; padding-left: 1.2em; border-left: 3px solid var(--aui-c-brand-mark); color: var(--aui-c-text-muted); font-style: italic; }
+  .aui-prose :is(ul, ol) { padding-inline-start: 1.4em; } .aui-prose li + li { margin-top: 0.4em; } .aui-prose li::marker { color: var(--aui-c-text-muted); }
+  .aui-prose blockquote { margin-inline: 0; padding-inline-start: 1.2em; border-inline-start: 3px solid var(--aui-c-brand-mark); color: var(--aui-c-text-muted); font-style: italic; }
   .aui-prose :not(pre) > code { padding: 0.1em 0.35em; border-radius: var(--aui-r-xs); background: var(--aui-c-surface-sunken); font-size: 0.88em; }
   .aui-prose hr { border: 0; border-top: var(--aui-bw) solid var(--aui-c-divider); margin-block: 2em; }
   .aui-prose table { width: 100%; border-collapse: collapse; font-size: var(--aui-fs-sm); }
-  .aui-prose :is(th, td) { padding: 0.6em 0.8em; border-bottom: var(--aui-bw) solid var(--aui-c-divider); text-align: left; }
+  .aui-prose :is(th, td) { padding: 0.6em 0.8em; border-bottom: var(--aui-bw) solid var(--aui-c-divider); text-align: start; }
   .aui-prose figure { margin-inline: 0; } .aui-prose figcaption { font-size: var(--aui-fs-sm); color: var(--aui-c-text-muted); margin-top: 0.5em; }
   .aui-prose img { border-radius: var(--aui-r-md); }
 
@@ -67,7 +67,7 @@
   .aui-pullquote { margin: var(--aui-s-8) 0; padding: var(--aui-s-5) 0; border-block: var(--aui-bw-strong) solid var(--aui-c-text); }
   .aui-pullquote blockquote { margin: 0; font: var(--aui-fw-display) var(--aui-fs-2xl) / 1.3 var(--aui-font-display); letter-spacing: var(--aui-tracking-display); text-wrap: balance; }
   .aui-pullquote figcaption { margin-top: var(--aui-s-4); font: var(--aui-fw-strong) var(--aui-fs-ui-sm) / 1.3 var(--aui-font-ui); color: var(--aui-c-text-muted); }
-  .aui-blockquote { margin: 0; padding-left: var(--aui-s-5); border-left: 3px solid var(--aui-c-border-strong); }
+  .aui-blockquote { margin: 0; padding-inline-start: var(--aui-s-5); border-inline-start: 3px solid var(--aui-c-border-strong); }
   .aui-blockquote blockquote { margin: 0; font-style: italic; }
   .aui-blockquote figcaption { margin-top: var(--aui-s-2); font-size: var(--aui-fs-sm); color: var(--aui-c-text-muted); }
   .aui-fnref a { text-decoration: none; padding: 0 2px; font-weight: var(--aui-fw-strong); }
@@ -76,7 +76,7 @@
   .aui-citation { font-style: normal; color: var(--aui-c-text-muted); }
 
   .aui-code { margin: 0; border: var(--aui-bw) solid var(--aui-c-border); border-radius: var(--aui-r-md); background: var(--aui-c-surface-sunken); overflow: hidden; min-width: 0; }
-  .aui-code__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--aui-s-3); min-height: 38px; padding: 0 var(--aui-s-2) 0 var(--aui-s-4); border-bottom: var(--aui-bw) solid var(--aui-c-divider); font: var(--aui-fw-ui) var(--aui-fs-ui-sm) / 1 var(--aui-font-ui); color: var(--aui-c-text-muted); }
+  .aui-code__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--aui-s-3); min-height: 38px; padding-block: 0; padding-inline: var(--aui-s-4) var(--aui-s-2); border-bottom: var(--aui-bw) solid var(--aui-c-divider); font: var(--aui-fw-ui) var(--aui-fs-ui-sm) / 1 var(--aui-font-ui); color: var(--aui-c-text-muted); }
   .aui-code__pre { margin: 0; padding: var(--aui-s-4) var(--aui-s-5); overflow: auto; font: 400 var(--aui-fs-sm) / 1.65 var(--aui-font-code); tab-size: 2; color: var(--aui-c-text); }
   .aui-code__pre:focus-visible { outline: 2px solid var(--aui-c-focus-ring); outline-offset: -2px; }
   .aui-code[data-wrap] .aui-code__pre { white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -87,12 +87,12 @@
   .aui-tk-k { color: var(--aui-c-brand-ink); font-weight: 600; } .aui-tk-s { color: var(--aui-c-success-text); } .aui-tk-c { color: var(--aui-c-text-muted); font-style: italic; } .aui-tk-n { color: var(--aui-c-warning-text); } .aui-tk-t { color: var(--aui-c-info-text); }
   .aui-codetabs { border: var(--aui-bw) solid var(--aui-c-border); border-radius: var(--aui-r-md); background: var(--aui-c-surface-sunken); overflow: hidden; }
   .aui-codetabs .aui-tabs { gap: 0; } .aui-codetabs .aui-tablist { padding: 0 var(--aui-s-3); }
-  .aui-codetabs .aui-code { border: 0; border-radius: 0; } .aui-codetabs .aui-code__bar { justify-content: flex-end; border: 0; min-height: 0; position: absolute; right: 0; top: 6px; }
+  .aui-codetabs .aui-code { border: 0; border-radius: 0; } .aui-codetabs .aui-code__bar { justify-content: flex-end; border: 0; min-height: 0; position: absolute; inset-inline-end: 0; top: 6px; }
   .aui-codetabs .aui-tabpanel { position: relative; }
 
   .aui-disclosure + .aui-disclosure { border-top: var(--aui-bw) solid var(--aui-c-divider); }
   .aui-disclosure__h { margin: 0; font: inherit; }
-  .aui-disclosure__btn { all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: var(--aui-s-4); width: 100%; min-height: 56px; padding: var(--aui-s-3) 0; cursor: pointer; font: var(--aui-fw-strong) var(--aui-fs-md) / 1.35 var(--aui-font-ui); text-align: left; }
+  .aui-disclosure__btn { all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: var(--aui-s-4); width: 100%; min-height: 56px; padding: var(--aui-s-3) 0; cursor: pointer; font: var(--aui-fw-strong) var(--aui-fs-md) / 1.35 var(--aui-font-ui); text-align: start; }
   .aui-disclosure__btn:hover > span:first-child { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
   .aui-disclosure__btn:focus-visible { outline: 2px solid var(--aui-c-focus-ring); outline-offset: 2px; border-radius: var(--aui-r-xs); }
   .aui-disclosure__btn:disabled { color: var(--aui-c-text-subtle); cursor: not-allowed; }

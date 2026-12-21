@@ -1,6 +1,6 @@
 'use client';
 import { createContext, forwardRef, useCallback, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type HTMLAttributes, type ReactNode } from 'react';
-import { cx, fixedOrigin, revealNearest, useControllable, useLayer, useRoving, useWidth, useAnchor, usePresence } from '../react/hooks';
+import { cx, fixedOrigin, inlineKey, revealNearest, useControllable, useLayer, useRoving, useWidth, useAnchor, usePresence } from '../react/hooks';
 import { renderIcon, useAnnounce, useCue, type IconSource } from '../react/theme';
 import * as G from '../react/glyphs';
 import { useIndicator } from './forms';
@@ -26,7 +26,7 @@ export const NavLink = forwardRef<HTMLAnchorElement, HTMLAttributes<HTMLAnchorEl
       {renderIcon(it.icon, { size: 18, className: 'aui-navlink__icon' })}
       <span className="aui-navlink__label">{children ?? it.label}</span>
       {it.badge != null && <NavBadge>{it.badge}</NavBadge>}
-      {it.external && <G.External size={14} aria-label="(opens in a new tab)" />}
+      {it.external && <><G.External size={14} /><span className="aui-vh"> (opens in a new tab)</span></>}
     </a>
   );
 });
@@ -215,14 +215,14 @@ export function Breadcrumbs({ items, maxItems = 4, label = 'Breadcrumb', separat
 
 // ── Pagination ─────────────────────────────────────────────────────────────
 export function pageRange(page: number, count: number, siblings = 1): (number | 'gap')[] {
-  const out: (number | 'gap')[] = [];
-  const lo = Math.max(2, page - siblings), hi = Math.min(count - 1, page + siblings);
-  out.push(1);
-  if (lo > 2) out.push(lo === 3 ? 2 : 'gap');
-  for (let i = lo; i <= hi; i++) out.push(i);
-  if (hi < count - 1) out.push(hi === count - 2 ? count - 1 : 'gap');
-  if (count > 1) out.push(count);
-  return out;
+  // Always the same number of slots (first, last, the window around the page, and a gap or page on each side),
+  // so the row keeps its width as the page changes and a gap always stands for two or more pages.
+  const n = Math.max(1, count), slots = 2 * siblings + 5;
+  const run = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+  if (n <= slots) return run(1, n);
+  if (page <= siblings + 3) return [...run(1, slots - 2), 'gap', n];
+  if (page >= n - siblings - 2) return [1, 'gap', ...run(n - slots + 3, n)];
+  return [1, 'gap', ...run(page - siblings, page + siblings), 'gap', n];
 }
 /** Pagination: prev/next + numbered pages with gaps; compact "Page x of y" in narrow containers. */
 export function Pagination({ page, defaultPage = 1, count, onPageChange, hrefFor, label = 'Pagination', siblings = 1, variant = 'numbers' }: { page?: number; defaultPage?: number; count: number; onPageChange?: (p: number) => void; hrefFor?: (p: number) => string; label?: string; siblings?: number; variant?: 'numbers' | 'simple' }) {
@@ -516,7 +516,7 @@ export function TreeView({ nodes, label, expanded, defaultExpanded = [], onExpan
   const onKey = (e: React.KeyboardEvent) => {
     const i = visible.findIndex((v) => v.n.id === focus); if (i < 0) return;
     const v = visible[i];
-    const k = e.key;
+    const k = inlineKey(e);
     if (k === 'ArrowDown' && i < visible.length - 1) focusId(visible[i + 1].n.id);
     else if (k === 'ArrowUp' && i > 0) focusId(visible[i - 1].n.id);
     else if (k === 'ArrowRight') { if (v.n.children) { if (!exp.includes(v.n.id)) toggle(v.n.id, true); else focusId(v.n.children[0].id); } }
@@ -601,7 +601,7 @@ export function SidebarGroup({ label, children }: { label?: ReactNode; children:
 }
 export function SidebarItem({ item, onClick }: { item: NavItem; onClick?: () => void }) {
   const { collapsed } = useContext(SidebarContext);
-  const link = <NavLink item={item} className="aui-sidebar__link" onClick={onClick} aria-label={collapsed ? item.label + (item.badge != null ? `, ${item.badge}` : '') : undefined} />;
+  const link = <NavLink item={item} className="aui-sidebar__link" onClick={onClick} aria-label={collapsed ? item.label + (item.badge != null ? `, ${item.badge}` : '') + (item.external ? ' (opens in a new tab)' : '') : undefined} />;
   return <li>{collapsed ? <Tooltip content={item.label} placement="right" asLabel={false}>{link}</Tooltip> : link}</li>;
 }
 export function SidebarSubmenu({ item, onNavigate }: { item: NavItem; onNavigate?: () => void }) {

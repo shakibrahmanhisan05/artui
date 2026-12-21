@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import { cx, useControllable, useEvent } from '../react/hooks';
+import { cx, inlineKey, isRtl, useControllable, useEvent } from '../react/hooks';
 import { useCue } from '../react/theme';
 import * as G from '../react/glyphs';
 import { Slider } from './forms';
@@ -116,13 +116,15 @@ export function Carousel({ label, slides, perView = 1, autoplay = false, loop = 
     const k = loop ? (n + max + 1) % (max + 1) : Math.max(0, Math.min(max, n));
     setI(k);
     const el = track.current?.children[k] as HTMLElement | undefined;
-    if (el && track.current) track.current.scrollTo({ left: el.offsetLeft - track.current.offsetLeft, behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
+    const t = track.current;
+    // Measured on screen so it works both ways: right-to-left scrolls towards negative scrollLeft.
+    if (el && t) t.scrollTo({ left: t.scrollLeft + (isRtl(t) ? el.getBoundingClientRect().right - t.getBoundingClientRect().right : el.getBoundingClientRect().left - t.getBoundingClientRect().left), behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
   });
   useEffect(() => { if (!playing || hold || !autoplay || matchMedia('(prefers-reduced-motion: reduce)').matches) return; const t = setInterval(() => go(i + 1 > max ? 0 : i + 1), autoplay); return () => clearInterval(t); }, [playing, hold, autoplay, i, max, go]);
   useEffect(() => {
     const el = track.current; if (!el) return;
     let raf = 0;
-    const on = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { const w = (el.firstElementChild as HTMLElement)?.offsetWidth || 1; const k = Math.round(el.scrollLeft / (w + parseFloat(getComputedStyle(el).columnGap || '0'))); if (k !== i) setI(Math.max(0, Math.min(max, k))); }); };
+    const on = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { const w = (el.firstElementChild as HTMLElement)?.offsetWidth || 1; const k = Math.round(Math.abs(el.scrollLeft) / (w + parseFloat(getComputedStyle(el).columnGap || '0'))); if (k !== i) setI(Math.max(0, Math.min(max, k))); }); };
     el.addEventListener('scroll', on, { passive: true });
     return () => el.removeEventListener('scroll', on);
   }, [i, max, setI]);
@@ -134,7 +136,7 @@ export function Carousel({ label, slides, perView = 1, autoplay = false, loop = 
         <button type="button" className="aui-carousel__btn" aria-controls={id} aria-label="Next slide" disabled={!loop && i >= max} onClick={(e) => { go(i + 1); cue('navigate', e); }}><G.ChevronRight size={18} /></button>
       </div>
       <div id={id} ref={track} className="aui-carousel__track" tabIndex={0} role="group" aria-label={`${label}: slides`} aria-live={playing && !hold ? 'off' : 'polite'} style={{ ['--per' as any]: perView }}
-        onKeyDown={(e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(i + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(i - 1); } }}>
+        onKeyDown={(e) => { const k = inlineKey(e); if (k === 'ArrowRight') { e.preventDefault(); go(i + 1); } if (k === 'ArrowLeft') { e.preventDefault(); go(i - 1); } }}>
         {slides.map((s, k) => <div key={s.id} role="group" aria-roledescription="slide" aria-label={s.label ?? `${k + 1} of ${slides.length}`} className="aui-carousel__slide" inert={k < i || k >= i + perView ? true : undefined}>{s.content}</div>)}
       </div>
       {showDots && !thumbnails && max > 0 && <div className="aui-carousel__dots" role="group" aria-label="Choose slide">{Array.from({ length: max + 1 }, (_, k) => <button key={k} type="button" aria-label={`Slide ${k + 1}`} aria-current={k === i || undefined} onClick={() => go(k)} />)}</div>}
