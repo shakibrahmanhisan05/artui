@@ -2,7 +2,7 @@
 import * as esbuild from 'esbuild'; import fs from 'node:fs'; import path from 'node:path'; import { execSync, execFileSync } from 'node:child_process';
 const root = path.resolve(import.meta.dirname, '..');
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
-export const CSS_ORDER = ['base', 'controls', 'pickers', 'nav', 'surfaces', 'feedback', 'overlays', 'data', 'charts', 'content', 'media', 'domain', 'more'];
+export const CSS_ORDER = ['base', 'controls', 'pickers', 'nav', 'surfaces', 'feedback', 'overlays', 'data', 'charts', 'content', 'media', 'domain', 'more', 'marketing'];
 const only = process.argv[2];
 if (!only || only === 'lib') {
   fs.rmSync(path.join(root, 'dist'), { recursive: true, force: true });
