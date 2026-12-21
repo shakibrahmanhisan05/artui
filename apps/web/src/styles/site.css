@@ -17,13 +17,7 @@
   main { flex: 1; }
   :lang(bn) { line-height: 1.7; letter-spacing: 0; }
 
-  /* Low-data mode (S-00): system font stacks, so no web fonts download. */
-  :root[data-lowdata='true'] {
-    --aui-font-display: ui-serif, Georgia, serif;
-    --aui-font-body: system-ui, sans-serif;
-    --aui-font-ui: system-ui, sans-serif;
-    --aui-font-code: ui-monospace, monospace;
-  }
+  /* Low-data mode's system fonts are set with the theme tokens (theme/site-theme.ts), which are unlayered. */
 
   :focus-visible { outline: 2px solid var(--aui-c-focus-ring); outline-offset: 2px; }
 
@@ -492,7 +486,47 @@
   @media (max-width: 1023px) {
     .docs-nav__list, .docs-toc { display: none; }
   }
+
+  /* Phase 11 — shared page parts (support, hire, requests, supporters, legal, changelog, admin). */
+  .page { padding-block: var(--aui-s-8) var(--aui-s-12); display: grid; gap: var(--aui-s-8); }
+  .page > * { min-width: 0; }
+  .page-head { max-width: 68ch; }
+  .page-head > :last-child { margin-bottom: 0; }
+  .page-lede { font-size: var(--aui-fs-lg); margin: 0 0 var(--aui-s-3); }
+  .page-cols { display: grid; gap: var(--aui-s-6); }
+  @media (min-width: 768px) { .page-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--aui-s-8); } }
+  .page h2 { font-size: 28px; line-height: 1.2; margin: 0 0 var(--aui-s-3); }
+  .page h3 { font-size: var(--aui-fs-lg); line-height: 1.3; margin: 0 0 var(--aui-s-2); }
+  @media (min-width: 1024px) { .page h1 { font-size: 56px; line-height: 1.1; } }
+  :lang(bn) :is(h1, h2, h3) { line-height: 1.45; } /* conjuncts and vowel signs need the room (AC-S21-2) */
+  :lang(bn).aui-root main h1, :lang(bn) .page h1 { line-height: 1.35; }
+
+  /* S-20 support */
+  .support-tea { font-family: system-ui, sans-serif; } /* Bangla on an English page: no Bengali web font (ADR-17) */
+  .support-tabs > .aui-tablist { align-self: stretch; }
+  .support-tabs .aui-tab { flex: 1 1 0; min-width: 0; padding-inline: var(--aui-s-2); }
+  .support-tab__short { display: none; }
+  @media (max-width: 767px) { .support-tab__long { display: none; } .support-tab__short { display: inline; } }
+  .support-panel { display: grid; gap: var(--aui-s-4); padding-block: var(--aui-s-5); max-width: 760px; }
+  .support-panel > p, .support-coin p { margin: 0; }
+  .support-pending { padding: var(--aui-s-5); margin: var(--aui-s-5) 0 0; border: var(--aui-bw) dashed var(--aui-c-border-strong); border-radius: var(--aui-r-card); max-width: 760px; }
+  .support-coin { display: grid; gap: var(--aui-s-4); padding: var(--aui-s-5); border: var(--aui-bw) solid var(--aui-c-border); border-radius: var(--aui-r-card); background: var(--aui-c-surface); }
+  .support-coin__text { display: grid; gap: var(--aui-s-3); min-width: 0; align-content: start; }
+  @media (min-width: 768px) { .support-coin { grid-template-columns: minmax(0, 1fr) auto; } }
+  .support-value { display: grid; gap: var(--aui-s-2); justify-items: start; }
+  .support-value__label { margin: 0; }
+  .support-value__code { display: block; width: 100%; box-sizing: border-box; padding: var(--aui-s-3); border-radius: var(--aui-r-control); background: var(--aui-c-surface-sunken); overflow-wrap: anywhere; }
+  .support-value__code[data-big] { font-size: 24px; line-height: 1.4; }
+  .support-value__code b { font-weight: 700; }
+  /* A QR must keep dark modules on a light ground in every palette and mode, so scanners can read it. */
+  .support-qr { width: 200px; height: 200px; display: block; }
+  .support-qr__quiet { fill: white; }
+  .support-qr__dark { fill: black; }
+  @media (max-width: 480px) { .support-qr { width: 180px; height: 180px; } }
+  .support-steps { margin: 0; padding-inline-start: 1.4em; display: grid; gap: var(--aui-s-2); }
+  .support-presets { display: flex; flex-wrap: wrap; gap: var(--aui-s-2); }
 }
+
 
 
 /* View Transitions (S-01); off in reduced motion. */

@@ -7,6 +7,9 @@ export const pending = {
   'seo.title.page': '{title} | ArtUI',
   'shell.breadcrumb': 'Breadcrumb', // a11y label for breadcrumbs (S-05 layout names breadcrumbs; no key)
   'shell.lang.bn': 'বাংলা', // S-01 Header: the `বাংলা` link (same text in both languages)
+  'shell.lang.en': 'English', // the header/footer language link on Bangla pages
+  'shell.menu': 'Menu', // header menu button label @390
+  'shell.nav.label': 'Main', // a11y label of the main navigation
   'shell.footer.library': 'Library', // S-01 Footer @1440 column titles
   'shell.footer.build': 'Build',
   'shell.footer.tarunno': 'Tarunno',
@@ -169,4 +172,16 @@ export const pending = {
   'draw.live': '{n} matches, top: {name}', // S-06 Accessibility: the live announcement, exact
   'draw.tools': 'Drawing tools', // toolbar a11y label
   'draw.stroke.label': 'Stroke width', // the Thin/Bold SegmentedControl's a11y label
+  // Phase 11 (S-20 support): text the layout lines or states name with no copy-table key ⟦ASK: copy_keys_missing⟧.
+  'support.tabs': 'Ways to support', // a11y label of the three tabs
+  'support.card.pack': 'a supporter wallpaper and icon-badge pack, and your name on the supporters wall if you want', // interim ⟦ASK: supporter_pack⟧
+  'support.card.refund': 'Digital product; refunds follow Gumroad’s policy.', // MONEY.md §2.1 interim ⟦ASK: refund_wording⟧
+  'support.card.pending': 'The card option is being set up. Please check back soon.', // empty gumroad.url
+  'support.bkash.pending': 'The bKash number is being added. Please check back soon.', // empty bkash.number
+  'support.bkash.qr': 'bKash QR code',
+  'support.crypto.payid.qr': 'QR code for this Binance Pay ID',
+  'support.crypto.copy.payid': 'Copy Pay ID',
+  'support.crypto.copy.address': 'Copy address',
+  'support.crypto.copy.memo': 'Copy memo / tag',
+  'support.other.contribute': 'Contribute an icon or a fix', // S-20 "Other ways to help": contribute
 } as const;

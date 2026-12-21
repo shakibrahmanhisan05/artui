@@ -1,0 +1,10 @@
+---
+// S-20 /bn/support: always starts on bKash.
+import BaseBn from '../../layouts/BaseBn.astro';
+import SupportPage from '../../components/site/SupportPage.astro';
+import { t } from '../../i18n/index.ts';
+const tb = (k: Parameters<typeof t>[0], v = {}) => t(k, v, 'bn');
+---
+<BaseBn title={tb('seo.title.page', { title: tb('support.h1') })} description={tb('support.intro')} pair={{ en: '/support', bn: '/bn/support' }}>
+  <SupportPage lang="bn" />
+</BaseBn>

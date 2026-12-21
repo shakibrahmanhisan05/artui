@@ -10,7 +10,7 @@ import { DEFAULT_VOLUME, followDisplay } from '../lib/display.ts';
 import { BRAND_NAME } from '../config/site.ts';
 
 export interface HeaderStrings {
-  brandBy: string; cta: string; bangla: string;
+  brandBy: string; cta: string; other: { label: string; href: string; lang: string }; menu: string; nav: string;
   display: string; sound: string; soundHint: string; volume: string; motion: string; motionAuto: string; motionReduce: string;
   theme: string; light: string; dark: string; system: string; lowData: string; lowDataHint: string; themeReset: string;
 }
@@ -62,7 +62,7 @@ export default function Header({ items, s }: { items: NavItem[]; s: HeaderString
     });
   };
   const reset = () => resetSitePalette();
-  const lang = <a className="site-lang aui-link" href="/bn" lang="bn">{s.bangla}</a>;
+  const lang = <a className="site-lang aui-link" href={s.other.href} lang={s.other.lang} hrefLang={s.other.lang}>{s.other.label}</a>;
   const display = (
     <Popover label={s.display} placement="bottom-end" width={300} trigger={<Button variant="ghost" size="sm" className="site-display">{s.display}</Button>}>
       <DisplayControls s={s} st={st} set={set} reset={reset} />
@@ -77,6 +77,8 @@ export default function Header({ items, s }: { items: NavItem[]; s: HeaderString
         </a>
       }
       items={items}
+      label={s.nav}
+      menuLabel={s.menu}
       actions={<>{display}{lang}<Button href="/agents" size="sm">{s.cta}</Button></>}
       menuFooter={
         <div style={{ display: 'grid', gap: 'var(--aui-s-4)' }}>

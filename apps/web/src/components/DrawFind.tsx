@@ -6,9 +6,9 @@
 // Offline: /sw.js (scope /draw, written at build by integrations/draw-sw.mjs) keeps the page, its scripts and the
 // features; this island registers it and hands it the fonts and other files the page loaded.
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
-import { Button, SearchField, SegmentedControl, ToastProvider, configureSound, cue, useToast } from '@tarunno/artui';
-import { DEFAULT_VOLUME, followDisplay } from '../lib/display.ts';
-import { PREFS_EVENT, readPrefs } from '../lib/prefs.ts';
+import { Button, SearchField, SegmentedControl, ToastProvider, cue, useToast } from '@tarunno/artui';
+import { followDisplay } from '../lib/display.ts';
+import { followSound } from '../lib/sound-cues.ts';
 import type { DrawNames } from 'registry/draw';
 import type { FromWorker, ToWorker } from './draw/draw.worker.ts';
 // The bundled worker's URL only: the page fetches it and starts the worker from a Blob. Chrome did not send a
@@ -36,14 +36,6 @@ const DATA = '/data/registry/draw/';
 let searchP: Promise<SearchFn> | undefined;
 const loadSearch = () => (searchP ??= import('@tarunno/articon/search').then((m) => m.searchIcons as SearchFn));
 const isTyping = (el: EventTarget | null) => el instanceof HTMLElement && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
-
-/** The site's Sound setting drives ArtUI's cue bus here (S-06 sound-on: one `select` cue per drawing). */
-function followSound() {
-  const apply = () => { const p = readPrefs(); configureSound({ enabled: p.sound === true, volume: (p.volume ?? DEFAULT_VOLUME) / 100 }); };
-  apply();
-  window.addEventListener(PREFS_EVENT, apply);
-  return () => window.removeEventListener(PREFS_EVENT, apply);
-}
 
 export default function DrawFind(props: { s: DrawStrings }) {
   return <ToastProvider label={props.s.notifications}><Draw {...props} /></ToastProvider>;

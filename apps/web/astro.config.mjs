@@ -50,13 +50,29 @@ function registryAssets() {
   };
 }
 
+// AC-S20-3 needs support values to test the QR codes, and config/support.ts is Hisan's alone. So the Playwright dev server
+// (never a build) can read qa/fixtures/support.ts instead: SUPPORT_FIXTURE=1 pnpm --filter web dev.
+function supportFixture() {
+  const FIXTURE = fileURLToPath(new URL('../../qa/fixtures/support.ts', import.meta.url));
+  return {
+    name: 'artui-support-fixture',
+    hooks: {
+      'astro:config:setup': ({ command, updateConfig }) => {
+        if (!process.env.SUPPORT_FIXTURE) return;
+        if (command !== 'dev') throw new Error('SUPPORT_FIXTURE is for the test dev server only; a build must use config/support.ts');
+        updateConfig({ vite: { plugins: [{ name: 'support-fixture', enforce: 'pre', resolveId: (id) => (/config\/support\.ts$/.test(id) ? FIXTURE : undefined) }] } });
+      },
+    },
+  };
+}
+
 export default defineConfig({
   site: 'https://artui.tarunno.tech',
   output: 'static',
   trailingSlash: 'never',
   build: { format: 'file' },
   // drawServiceWorker after registryAssets: it checks the draw features copied into dist/data/registry.
-  integrations: [react(), mdx(), registryAssets(), drawServiceWorker({ registryOut: REGISTRY_OUT })],
+  integrations: [react(), mdx(), registryAssets(), drawServiceWorker({ registryOut: REGISTRY_OUT }), supportFixture()],
   // S-18 docs code: Shiki's css-variables theme, mapped to --aui-* tokens in site.css, so code follows all 68 palettes.
   markdown: { shikiConfig: { theme: 'css-variables' } },
   vite: { ssr: { noExternal: ['@tarunno/artui', '@tarunno/articon'] } },
