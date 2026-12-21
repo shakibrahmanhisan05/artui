@@ -22,6 +22,7 @@
     "test:convex": "vitest run",
     "budgets": "node scripts/check-budgets.mjs",
     "shots:components": "node scripts/shots-components.mjs",
+    "templates:create-check": "node scripts/check-template-create.mjs",
     "docs:check": "node scripts/check-doc-snippets.mjs",
     "links:check": "node scripts/check-links.mjs",
     "css:check": "node scripts/check-css-layers.mjs",

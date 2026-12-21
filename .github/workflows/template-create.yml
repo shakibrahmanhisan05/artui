@@ -1,0 +1,72 @@
+# AC-S14-1: the command each template page copies (`artui create {slug} --target astro|next|vite`) makes a project that
+# runs `npm run dev` and `npm run build`. The built CLI runs against this commit's registry, with ArtUI and Articon packed
+# from this commit, so it proves the release before anything is published. Only listed templates (qa "pass", approved in
+# packages/artui/templates/review.json) are created; with none listed the job says so and passes.
+# Separate from ci.yml because it installs from the npm registry and builds up to 14 projects per target.
+name: template-create
+
+on:
+  pull_request:
+    paths:
+      - 'packages/artui/**'
+      - 'packages/cli/**'
+      - 'packages/registry/**'
+      - 'scripts/check-template-create.mjs'
+      - '.github/workflows/template-create.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'packages/artui/**'
+      - 'packages/cli/**'
+      - 'packages/registry/**'
+      - 'scripts/check-template-create.mjs'
+      - '.github/workflows/template-create.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: template-create-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  create:
+    name: artui create (${{ matrix.target }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [astro, next, vite]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build ArtUI and Articon (library, templates)
+        run: pnpm --filter "@tarunno/artui..." build
+
+      - name: Build the registry and the CLI
+        run: |
+          pnpm registry:build
+          pnpm --filter @tarunno/artui-cli build
+
+      - name: Create, build and serve each listed template
+        run: node scripts/check-template-create.mjs --targets ${{ matrix.target }} --dir "${{ runner.temp }}/template-create"
+
+      - name: Keep the logs
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: template-create-${{ matrix.target }}-logs
+          path: ${{ runner.temp }}/template-create/logs
+          retention-days: 7
