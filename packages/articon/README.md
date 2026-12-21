@@ -272,7 +272,7 @@ pnpm --filter @tarunno/articon run sound:sheet      # rebuild the listening shee
 
 ## Platform notes
 
-- **Browsers.** Rendering, motion and sound unlock are verified in desktop Chromium, desktop Firefox and a Chromium 360×800 Android profile (`qa/crossbrowser.md`). WebKit/Safari is configured in the same suite but could not be run on the machine that built 1.0.0; the Linux CI job in `qa/ci/` runs it. Where the Web Animations API is missing, icons stay static.
+- **Browsers.** Rendering, motion and reduced motion are verified in desktop Chromium, desktop Firefox, Playwright's WebKit build and a Chromium 360×800 Android profile; sound unlock with real input is verified in Chromium, Firefox and the Android profile (`qa/crossbrowser.md`). Playwright's WebKit build for Windows has no Web Audio, and it is not Safari: real Safari is not verified. Where the Web Animations API is missing, icons stay static.
 - **React Native / Expo.** Not included. The `IconDef` data and renderer logic port to react-native-svg, but Web Audio and the Web Animations API don't exist natively. A native port needs Reanimated and a native audio module; don't expect identical sound behaviour.
 
 ## License

@@ -31,6 +31,7 @@ test.describe('listening sheet', () => {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(String(e)));
     await page.goto(URL);
+    test.skip(!(await page.evaluate(() => typeof (window as any).AudioContext !== 'undefined' || typeof (window as any).webkitAudioContext !== 'undefined')), 'this browser build has no Web Audio API (Playwright WebKit on Windows); not a verdict on real Safari');
     await expect(page.locator('#voices .row')).toHaveCount(17);
     const rows = await page.locator('details').count();
     const icons = await page.evaluate(() => (window as any).SOUND_DATA.icons.length);

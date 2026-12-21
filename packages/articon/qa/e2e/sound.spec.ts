@@ -13,18 +13,23 @@ import { record } from './helpers';
 
 const instrument = () => {
   const AC: typeof AudioContext | undefined = (window as any).AudioContext || (window as any).webkitAudioContext;
-  const log: any = ((window as any).__aud = { available: !!AC, ctxCreated: 0, states: [] as string[], resumeCalls: 0, oscillators: 0, sources: 0, peak: 0 });
+  const log: any = ((window as any).__aud = { available: !!AC, ctxCreated: 0, states: [] as string[], resumeCalls: 0, oscillators: 0, sources: 0, peak: 0, createdAt: 0, runningAfterMs: null as number | null, firstVoiceAfterMs: null as number | null });
   if (!AC) return;
   (window as any).AudioContext = class extends (AC as any) {
     constructor(...a: any[]) {
       super(...a);
       log.ctxCreated++;
+      log.createdAt = performance.now();
       log.states.push('init:' + (this as any).state);
-      (this as any).addEventListener('statechange', () => log.states.push((this as any).state));
+      if ((this as any).state === 'running') log.runningAfterMs = 0;
+      (this as any).addEventListener('statechange', () => {
+        log.states.push((this as any).state);
+        if ((this as any).state === 'running' && log.runningAfterMs === null) log.runningAfterMs = Math.round(performance.now() - log.createdAt);
+      });
       const self = this as any;
       const proto = AC.prototype as any;
       const co = proto.createOscillator, cb = proto.createBufferSource, cc = proto.createDynamicsCompressor, rs = proto.resume;
-      self.createOscillator = (...x: any[]) => (log.oscillators++, co.apply(self, x));
+      self.createOscillator = (...x: any[]) => (log.oscillators++, log.firstVoiceAfterMs === null && (log.firstVoiceAfterMs = Math.round(performance.now() - log.createdAt)), co.apply(self, x));
       self.createBufferSource = (...x: any[]) => (log.sources++, cb.apply(self, x));
       self.resume = (...x: any[]) => (log.resumeCalls++, rs.apply(self, x));
       self.createDynamicsCompressor = (...x: any[]) => {
@@ -54,6 +59,11 @@ async function open(page: Page, query = '') {
   await page.goto(PAGE + query, { waitUntil: 'load' });
   await page.waitForTimeout(150); // no Playwright script call: the fixture wires itself during parse
 }
+/** Playwright's WebKit build for Windows has no Web Audio at all; real Safari does. Skip, and say so, rather than fail. */
+const needAudio = async (page: Page) => {
+  const ok = await page.evaluate(() => !!(window as any).__aud?.available);
+  test.skip(!ok, 'this browser build has no Web Audio API (Playwright WebKit on Windows); not a verdict on real Safari');
+};
 const press = (page: Page, p: { x: number; y: number }, touch = false) => (touch ? page.touchscreen.tap(p.x, p.y) : page.mouse.click(p.x, p.y));
 const settle = (page: Page, ms = 700) => page.waitForTimeout(ms);
 /** Wait (up to 5 s) for real signal at the output stage. A fixed wait is wrong: a new AudioContext's clock can start 20 to 700 ms late on a busy machine. */
@@ -63,6 +73,7 @@ const read = (page: Page) => page.evaluate(() => ({ ...(window as any).__aud, st
 test.describe('sound unlock', () => {
   test('is off by default: no AudioContext and nothing plays, even after a real click', async ({ page, hasTouch }, info) => {
     await open(page);
+    await needAudio(page);
     await press(page, DIRECT, hasTouch);
     await settle(page, 200);
     const a = await read(page);
@@ -74,6 +85,7 @@ test.describe('sound unlock', () => {
 
   test('sound enabled at load (saved preference) but no gesture yet: no context, playSound refused', async ({ page }, info) => {
     await open(page, '?enabled=1');
+    await needAudio(page);
     const a = await read(page);
     record(info, 'sound-no-gesture', { id: 'no-gesture', hasBeenActiveAtLoad: a.cold.hasBeenActive, playSound: a.cold.playSoundBeforeGesture, ctxCreated: a.ctxCreated });
     expect(a.cold.hasBeenActive, 'precondition: cold page').not.toBe(true);
@@ -83,6 +95,7 @@ test.describe('sound unlock', () => {
 
   test('saved "sound on" + first real press: context runs, playSound true, signal at the output', async ({ page, hasTouch }, info) => {
     await open(page, '?enabled=1');
+    await needAudio(page);
     await press(page, DIRECT, hasTouch);
     await waitSignal(page);
     const first = await read(page);
@@ -97,6 +110,8 @@ test.describe('sound unlock', () => {
       ctxCreated: second.ctxCreated,
       states: second.states.join('>'),
       resumeCalls: second.resumeCalls,
+      runningAfterMs: second.runningAfterMs,
+      firstVoiceAfterMs: second.firstVoiceAfterMs,
       finalState: second.state.state,
       peakAfterFirst: +first.peak.toFixed(4),
       peakAfterSecond: +second.peak.toFixed(4),
@@ -110,6 +125,7 @@ test.describe('sound unlock', () => {
 
   test('site-style switch: one click turns sound on, the next press plays', async ({ page, hasTouch }, info) => {
     await open(page);
+    await needAudio(page);
     await press(page, SWITCH, hasTouch); // setSoundEnabled(true) runs inside this gesture
     await page.waitForFunction(() => (window as any).Articon.audioState().state === 'running', null, { timeout: 5000, polling: 25 }).catch(() => {});
     const afterSwitch = await read(page);
@@ -133,6 +149,7 @@ test.describe('sound unlock', () => {
 
   test('attached icon: a real press on the host button plays through attach() -> play() -> playSound', async ({ page, hasTouch }, info) => {
     await open(page, '?enabled=1');
+    await needAudio(page);
     await press(page, HOST, hasTouch);
     await waitSignal(page);
     const a = await read(page);
@@ -145,6 +162,7 @@ test.describe('sound unlock', () => {
   test('keyboard: Tab to the icon button then Enter plays', async ({ page, hasTouch }, info) => {
     test.skip(hasTouch, 'no hardware keyboard on the touch project');
     await open(page, '?enabled=1');
+    await needAudio(page);
     await page.keyboard.press('Tab'); // direct
     await page.keyboard.press('Tab'); // host (icon button)
     await page.keyboard.press('Enter');
@@ -161,6 +179,7 @@ test.describe('sound unlock', () => {
 
   test('workbench preview pattern: one press plays once while global Sound stays off (first press, cold page)', async ({ page, hasTouch }, info) => {
     await open(page); // global Sound is off; nobody turned it on
+    await needAudio(page);
     await press(page, PREVIEW, hasTouch);
     await waitSignal(page);
     const a = await read(page);
@@ -182,6 +201,7 @@ test.describe('sound unlock', () => {
 
   test('turning sound off again silences the next press', async ({ page, hasTouch }, info) => {
     await open(page, '?enabled=1');
+    await needAudio(page);
     await press(page, DIRECT, hasTouch);
     await settle(page, 300);
     await page.evaluate(() => (window as any).Articon.setSoundEnabled(false));

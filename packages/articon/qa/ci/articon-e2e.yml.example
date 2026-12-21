@@ -2,9 +2,10 @@
 # Proposed by the ARTICON track. `.github/**` belongs to the SITE track, so this file lives next to the checks and
 # is NOT active: SITE copies it to .github/workflows/articon-e2e.yml (action versions below match ci.yml).
 #
-# Why a separate job: Playwright's WebKit build runs on a Linux runner. On the Windows 11 machine that built
-# Phase 10 it cannot launch (Smart App Control blocks the unsigned binaries), so WebKit is only verified here.
-# Firefox did run on that machine and is also covered here.
+# Why a separate job: a Linux runner is the reference environment for Playwright's three engines. On the Windows 11
+# machine that built Phase 10, WebKit would not launch in the first runs and launched later (cause not established);
+# that Windows WebKit build has no Web Audio, so its sound checks report NOT TESTABLE. Firefox ran there throughout.
+# None of these is real Safari: Safari's audio start-up stays unverified until it is checked on a Mac or iPhone.
 name: articon-e2e
 
 on:

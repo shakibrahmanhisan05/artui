@@ -23,7 +23,7 @@ const walk = (suite, trail) => {
   const t = suite.title && !suite.title.endsWith('.ts') ? [...trail, suite.title] : trail;
   for (const spec of suite.specs ?? []) for (const test of spec.tests ?? []) {
     const last = test.results?.[test.results.length - 1];
-    tests.push({ project: test.projectName, file: spec.file, path: [...t, spec.title], status: test.status, error: String(last?.error?.message ?? '').split('\n')[0] });
+    tests.push({ project: test.projectName, file: spec.file, path: [...t, spec.title], status: test.status, error: String(last?.error?.message ?? '').split('\n')[0], skipReason: (test.annotations ?? []).find((a) => a.type === 'skip')?.description ?? '' });
   }
   for (const s of suite.suites ?? []) walk(s, t);
 };
@@ -44,7 +44,7 @@ const GROUPS = [
   ['reduced', 'Reduced motion (system preference + overrides, icons page, gallery, element)'],
   ['gallery', 'Gallery smoke (597 cells, animates, inspector, no console errors)'],
   ['element', 'Element snippet from a second origin (S-05 HTML copy template)'],
-  ['sound', 'Sound unlock with real user input (7 checks, keyboard skipped on touch)'],
+  ['sound', 'Sound unlock with real user input (8 checks, keyboard skipped on touch)'],
   ['sheet', 'Listening sheet (qa/sheets/sound-listening.html): Play sounds only on press, ticks and notes export (desktop)'],
   ['ssr', 'SSR import in plain Node (browser independent)'],
 ];
@@ -54,7 +54,7 @@ const cell = (project, group) => {
   if (!tests.some((t) => t.project === project)) return 'NOT RUN: project not selected in this run';
   if (!ts.length) return group === 'ssr' && project !== 'chromium' ? 'n/a (runs once)' : 'no result';
   const run = ts.filter((t) => t.status !== 'skipped');
-  if (!run.length) return 'skipped';
+  if (!run.length) return ts.some((t) => /no Web Audio/.test(t.skipReason)) ? 'NOT TESTABLE: this build has no Web Audio API' : 'skipped';
   const notLaunched = run.filter((t) => t.status === 'unexpected' && NOT_LAUNCHED.test(t.error));
   if (notLaunched.length === run.length) return 'NOT RUN: browser would not launch on this host';
   const pass = run.filter((t) => t.status === 'expected' || t.status === 'flaky').length;
@@ -135,14 +135,17 @@ P('## Sound unlock (real user input, headless)');
 P();
 P('Playwright `evaluate` and locator calls grant user activation, so the fixture page wires itself and presses are raw mouse, touch and keyboard events at fixed coordinates. "Output signal" is the peak sample on an AnalyserNode tapped after the master compressor (full scale = 1). A headless browser has no speakers, so this is the strongest objective evidence available.');
 P();
-P('| Project | Cold page (no activation at load) | Enabled, no gesture: playSound | First real press: playSound | Context states | Output peak after first press | Switch then press: playSound | Keyboard Enter: peak | Touch tap |');
-P('|---|---|---|---|---|---|---|---|---|');
+P('| Project | Cold page (no activation at load) | Enabled, no gesture: playSound | First real press: playSound | Context states | Context running after creation (ms) | Output peak after first press | Switch then press: playSound | Keyboard Enter: peak | Workbench preview, Sound off: playSound / peak | Touch tap |');
+P('|---|---|---|---|---|---|---|---|---|---|---|');
 for (const p of PROJECTS) {
   const g = (c) => rowsOf(p, c)[0];
-  const ng = g('sound-no-gesture'), fp = g('sound-first-press'), sw = g('sound-switch-then-press'), kb = g('sound-keyboard'), tc = g('sound-touch');
-  if (!fp) { P(`| ${LABEL[p]} | no result | | | | | | | |`); continue; }
-  P(`| ${LABEL[p]} | ${ng ? (ng.hasBeenActiveAtLoad === false ? 'yes' : 'no') : '-'} | ${ng ? ng.playSound : '-'} | ${fp.firstPress} | ${fp.states} | ${fp.peakAfterFirst} | ${sw ? sw.firstPress : '-'} | ${kb ? kb.afterEnter : 'n/a'} | ${tc ? tc.firstPress : 'n/a'} |`);
+  const ng = g('sound-no-gesture'), fp = g('sound-first-press'), sw = g('sound-switch-then-press'), kb = g('sound-keyboard'), tc = g('sound-touch'), pv = g('sound-preview');
+  if (!fp) { P(`| ${LABEL[p]} | ${cell(p, 'sound').startsWith('NOT TESTABLE') ? cell(p, 'sound') : 'no result'} | | | | | | | | | |`); continue; }
+  P(`| ${LABEL[p]} | ${ng ? (ng.hasBeenActiveAtLoad === false ? 'yes' : 'no') : '-'} | ${ng ? ng.playSound : '-'} | ${fp.firstPress} | ${fp.states} | ${fp.runningAfterMs ?? '-'} | ${fp.peakAfterFirst} | ${sw ? sw.firstPress : '-'} | ${kb ? kb.afterEnter : 'n/a'} | ${pv ? `${pv.firstPreview} / ${pv.peak}` : '-'} | ${tc ? tc.firstPress : 'n/a'} |`);
 }
+
+P();
+P('A press held while a context starts is dropped, by design, if the context needs more than 600 ms (`GRACE_MS`). Known flake: in one full run of all four projects at once on the build machine, a single Firefox "first press" check saw no signal although `playSound` returned true. Its start-up time was not recorded in that run, so the cause (a start-up slower than 600 ms under load) is a hypothesis. It did not repeat in 48 Firefox sound runs on 8 parallel workers (context running after about 300 ms there) or in the full runs that followed, which record the start-up time in the column above.');
 
 // ---- sample list
 const sampleRows = rowsOf('chromium', 'sample').length ? rowsOf('chromium', 'sample') : rowsOf(PROJECTS.find((p) => rowsOf(p, 'sample').length) ?? 'chromium', 'sample');
