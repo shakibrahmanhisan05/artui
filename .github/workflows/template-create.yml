@@ -52,13 +52,8 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
 
-      - name: Build ArtUI and Articon (library, templates)
-        run: pnpm --filter "@tarunno/artui..." build
-
-      - name: Build the registry and the CLI
-        run: |
-          pnpm registry:build
-          pnpm --filter @tarunno/artui-cli build
+      - name: Build the registry, the CLI and the packages they read (Articon, ArtUI with its templates, palettes)
+        run: pnpm --filter "registry..." --filter "@tarunno/artui-cli..." build
 
       - name: Create, build and serve each listed template
         run: node scripts/check-template-create.mjs --targets ${{ matrix.target }} --dir "${{ runner.temp }}/template-create"
