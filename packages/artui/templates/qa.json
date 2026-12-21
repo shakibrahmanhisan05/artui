@@ -13,7 +13,9 @@
     "reducedHidden": 0,
     "screenshots": true,
     "exportBuilds": {
-      "vite": true
+      "vite": true,
+      "next": true,
+      "astro": true
     }
   },
   "ai-workspace": {
@@ -30,7 +32,9 @@
     "reducedHidden": 0,
     "screenshots": true,
     "exportBuilds": {
-      "vite": true
+      "vite": true,
+      "next": true,
+      "astro": true
     }
   },
   "bd-cod-storefront": {
@@ -68,7 +72,9 @@
     "bengaliFonts": true,
     "screenshots": true,
     "exportBuilds": {
-      "vite": true
+      "vite": true,
+      "next": true,
+      "astro": true
     }
   },
   "editorial": {
@@ -85,7 +91,9 @@
     "reducedHidden": 0,
     "screenshots": true,
     "exportBuilds": {
-      "vite": true
+      "vite": true,
+      "next": true,
+      "astro": true
     }
   },
   "healthcare": {
@@ -102,7 +110,9 @@
     "reducedHidden": 0,
     "screenshots": true,
     "exportBuilds": {
-      "vite": true
+      "vite": true,
+      "next": true,
+      "astro": true
     }
   },
   "mobile-app": {
@@ -138,7 +148,9 @@
     "reducedHidden": 0,
     "screenshots": true,
     "exportBuilds": {
-      "vite": true
+      "vite": true,
+      "next": true,
+      "astro": true
     }
   },
   "portfolio": {
@@ -155,7 +167,9 @@
     "reducedHidden": 0,
     "screenshots": true,
     "exportBuilds": {
-      "vite": true
+      "vite": true,
+      "next": true,
+      "astro": true
     }
   },
   "restaurant": {
@@ -172,7 +186,9 @@
     "reducedHidden": 0,
     "screenshots": true,
     "exportBuilds": {
-      "vite": true
+      "vite": true,
+      "next": true,
+      "astro": true
     }
   },
   "saas-dashboard": {
@@ -227,7 +243,9 @@
     "reducedHidden": 0,
     "screenshots": true,
     "exportBuilds": {
-      "vite": true
+      "vite": true,
+      "next": true,
+      "astro": true
     }
   },
   "university": {
@@ -244,7 +262,9 @@
     "reducedHidden": 0,
     "screenshots": true,
     "exportBuilds": {
-      "vite": true
+      "vite": true,
+      "next": true,
+      "astro": true
     }
   }
 }

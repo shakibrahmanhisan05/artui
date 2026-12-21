@@ -4,6 +4,7 @@
 //   npx tsx qa/template-exports.ts [--targets vite,next,astro] [--slugs a,b] [--dir <tmp>]
 // Records { exportBuilds: { vite: true, ... } } per template in templates/qa.json; logs go to <dir>/logs/.
 import { execFileSync, execSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -45,7 +46,22 @@ deps['@tarunno/artui'] = `file:./${artuiTgz}`;
 deps['@tarunno/articon'] = `file:./${articonTgz}`;
 fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ name: 'artui-template-exports', private: true, dependencies: deps }, null, 2));
 console.log(`installing in ${dir} …`);
+// The tarballs keep their name and version between runs, so npm would keep an older install (and its lock entry) and the
+// starters would build against yesterday's library. Drop both, then check that what got installed is what was packed.
+fs.rmSync(path.join(dir, 'package-lock.json'), { force: true });
+fs.rmSync(path.join(dir, 'node_modules', '@tarunno'), { recursive: true, force: true });
+fs.rmSync(path.join(dir, 'node_modules', '.package-lock.json'), { force: true });
 execSync('npm install --no-audit --no-fund --loglevel=error', { cwd: dir, stdio: 'inherit' });
+const lock = JSON.parse(fs.readFileSync(path.join(dir, 'package-lock.json'), 'utf8')) as { packages: Record<string, { integrity?: string }> };
+for (const [name, tgz, pkgDir] of [['@tarunno/artui', artuiTgz, root], ['@tarunno/articon', articonTgz, path.join(root, '../articon')]] as const) {
+  const packed = 'sha512-' + createHash('sha512').update(fs.readFileSync(path.join(dir, tgz))).digest('base64');
+  if (lock.packages[`node_modules/${name}`]?.integrity !== packed) throw new Error(`${name}: npm locked another build than the one just packed`);
+  const installed = path.join(dir, 'node_modules', name, 'dist');
+  const files = (d: string) => fs.readdirSync(d, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => path.join(e.parentPath, e.name));
+  const stale = files(installed).filter((f) => { const src = path.join(pkgDir, 'dist', path.relative(installed, f)); return !fs.existsSync(src) || !fs.readFileSync(src).equals(fs.readFileSync(f)); });
+  if (stale.length || !files(installed).length) throw new Error(`${name}: ${stale.length} installed files differ from the local dist, e.g. ${stale[0]}`);
+  console.log(`${name}: installed build matches the local dist`);
+}
 
 // 3. Build each starter with its own script (binaries resolve from the shared node_modules above it).
 const qaFile = path.join(root, 'templates/qa.json');

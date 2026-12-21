@@ -121,7 +121,7 @@ async function main() {
       const shots = { desktop: `templates/screenshots/${slug}-desktop.png`, phone: `templates/screenshots/${slug}-phone.png` };
       const hasShots = fs.existsSync(path.join(root, shots.desktop)) && fs.existsSync(path.join(root, shots.phone));
       const q = qa[slug];
-      const checks = !!q && q.axe?.light === 0 && q.axe?.dark === 0 && hasShots && TARGETS.every((t) => q.exportBuilds?.[t] !== false) && !!q.exportBuilds?.vite;
+      const checks = !!q && q.axe?.light === 0 && q.axe?.dark === 0 && hasShots && TARGETS.every((t) => q.exportBuilds?.[t] === true);
       const { lang: _l, layout: _y, theme: _t, ...rest } = meta;
       index.push({ ...rest, lang: meta.lang, layout: meta.layout, targets: [...TARGETS], screenshots: shots, qa: checks && review.approved.includes(slug) ? 'pass' : 'fail' });
     }
