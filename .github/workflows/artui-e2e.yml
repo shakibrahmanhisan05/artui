@@ -44,7 +44,8 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @tarunno/artui run build
+      # "..." builds ArtUI and the workspace packages it imports (Articon for the templates) in order.
+      - run: pnpm --filter "@tarunno/artui..." run build
       - name: Install browser
         run: pnpm exec playwright install --with-deps ${{ matrix.project }}
       - name: Gallery in ${{ matrix.project }}
