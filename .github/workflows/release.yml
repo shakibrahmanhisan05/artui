@@ -83,9 +83,12 @@ jobs:
         env:
           PUBLIC_CONVEX_URL: https://convex-mock.invalid
         run: pnpm build
-      # pnpm -r publish skips private packages and versions already on npm.
+      # pnpm -r publish skips private packages and versions already on npm. pnpm 10 does not pass --provenance on to
+      # npm (1.0.0 of artui-cli and artui-mcp shipped without it); each package's publishConfig.provenance and
+      # NPM_CONFIG_PROVENANCE do reach it.
       - run: pnpm -r publish --access public --provenance --no-git-checks
         env:
+          NPM_CONFIG_PROVENANCE: 'true'
           # First release only: replaced by trusted publishing per package, then the token is deleted (PROGRESS §2 A5).
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
       - name: Tag the release
