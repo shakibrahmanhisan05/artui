@@ -1,7 +1,9 @@
 'use client';
-import { forwardRef, useEffect, useRef, useState, type CSSProperties, type ElementType, type HTMLAttributes, type ReactNode } from 'react';
+import { forwardRef, useEffect, useMemo, useRef, useState, type CSSProperties, type ElementType, type HTMLAttributes, type ReactNode } from 'react';
 import { cx, inlineKey, isRtl, useControllable, useEvent } from '../react/hooks';
 import { motionLevel, watchMotion } from '../core/motion/runtime';
+import { ShellNav } from '../react/shell';
+import { Drawer } from './overlays';
 
 type Space = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13;
 const sp = (n?: Space | string) => (n === undefined ? undefined : typeof n === 'number' ? (n === 0 ? '0px' : `var(--aui-s-${n})`) : n);
@@ -156,13 +158,27 @@ export function AppShell({ header, footer, children, className, height, ...r }: 
   return <div className={cx('aui-appshell', className)} style={vars({ '--shell-h': height })} {...r}>{header ?? <span />}<main id="main" tabIndex={-1} style={{ minWidth: 0 }}>{children}</main>{footer ?? <span />}</div>;
 }
 export const SiteShell = AppShell;
+/**
+ * App frame: sidebar, top bar and the page. On a narrow screen the sidebar leaves the frame and opens as a drawer
+ * from the top bar's menu key (DashboardTopbar; a topbar `onMenu` handler takes over instead when given).
+ */
 export function DashboardShell({ sidebar, topbar, children, className, height, ...r }: HTMLAttributes<HTMLDivElement> & { sidebar?: ReactNode; topbar?: ReactNode; height?: string }) {
+  const [nav, setNav] = useState(false);
+  const has = !!sidebar;
+  const ctx = useMemo(() => ({ openNav: has ? () => setNav(true) : undefined }), [has]);
   return (
-    <div className={cx('aui-dashshell', className)} style={vars({ '--shell-h': height })} {...r}>
-      <div className="aui-dashshell__side">{sidebar}</div>
-      <div className="aui-dashshell__top">{topbar}</div>
-      <main id="main" tabIndex={-1} className="aui-dashshell__main">{children}</main>
-    </div>
+    <ShellNav.Provider value={ctx}>
+      <div className={cx('aui-dashshell', className)} style={vars({ '--shell-h': height })} {...r}>
+        <div className="aui-dashshell__side">{sidebar}</div>
+        <div className="aui-dashshell__top">{topbar}</div>
+        <main id="main" tabIndex={-1} className="aui-dashshell__main">{children}</main>
+      </div>
+      {has && (
+        <Drawer open={nav} onOpenChange={setNav} title="Navigation" hideTitle side="start" size="sm" className="aui-dashshell__drawer">
+          <div className="aui-dashshell__drawerbody" onClick={(e) => { if ((e.target as Element).closest('a[href]')) setNav(false); }}>{sidebar}</div>
+        </Drawer>
+      )}
+    </ShellNav.Provider>
   );
 }
 export function SidebarLayout({ side, children, sideWidth, position = 'start', gap, className, style, ...r }: HTMLAttributes<HTMLDivElement> & { side: ReactNode; sideWidth?: string; position?: 'start' | 'end'; gap?: Space }) {
