@@ -1,11 +1,19 @@
-// PHASE-11 T4/T8: S-02 home (AC-S02-1 to AC-S02-5 and its states). AC-S02-6 (Lighthouse) runs in Lighthouse CI.
+// S-02 home, v2 "Press it" (PRESS-IT.md §6.2; AC-S02-1 to AC-S02-5 and its states). AC-S02-6 (Lighthouse) runs in
+// Lighthouse CI. The page is laid out twice (phones / 960 px and up); tests that need one layout set its size.
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 import { INSTALL } from '../../packages/registry/src/install.ts';
 import { mockConvex } from './_convex.ts';
-import { captureClipboard, copied, expectAxeClean, meta, watchConsole } from './_helpers.ts';
+import { ROOT, captureClipboard, copied, expectAxeClean, meta, readOut, watchConsole } from './_helpers.ts';
 
+/** The one limit the live numbers wait for (apps/web/src/config/site.ts), read rather than copied. */
+const FROM = Number(/LIVE_NUMBERS_FROM = (\d+)/.exec(readFileSync(path.join(ROOT, 'apps/web/src/config/site.ts'), 'utf8'))![1]);
 const TOTALS = { 'all:copy': 1234, 'all:install_copy': 5, 'all:mcp_call': 0 };
 const totals = { 'counters:totals': () => ({ value: TOTALS }) };
+const WIDE = { width: 1440, height: 900 };
+const PHONE = { width: 390, height: 844 };
+const isWide = (page: Page) => page.viewportSize()!.width >= 960;
 /** The icon's own outline, as the strokes a careful visitor would draw. */
 const strokesOf = (page: Page, name: string) => page.evaluate(async (slug) => {
   const xml = new DOMParser().parseFromString(await (await fetch('/sprites/outline.svg')).text(), 'image/svg+xml');
@@ -20,87 +28,223 @@ const strokesOf = (page: Page, name: string) => page.evaluate(async (slug) => {
   svg.remove();
   return out;
 }, name);
+/** The board keys a visitor can see now, with each one's grey cover (1 = grey, 0 = in colour) and spread delay. */
+const boardState = (page: Page) => page.evaluate(() => {
+  const press = document.querySelector('[data-press-me]')!.getBoundingClientRect();
+  const [px, py] = [press.left + press.width / 2, press.top + press.height / 2];
+  return [...document.querySelectorAll<HTMLElement>('.hm-k')]
+    .filter((k) => k.offsetParent !== null && !k.hasAttribute('data-under') && getComputedStyle(k).visibility === 'visible')
+    .map((k) => {
+      const r = k.getBoundingClientRect();
+      return {
+        name: k.dataset.n!, cover: Number(getComputedStyle(k.querySelector('.key__top')!, '::after').opacity),
+        d: parseFloat(k.style.getPropertyValue('--d') || '0'), far: Math.hypot(r.left + r.width / 2 - px, r.top + r.height / 2 - py),
+      };
+    });
+});
 
-test('AC-S02-1: the hero shows only counts the library really has; one H1; axe', async ({ page }) => {
+test('AC-S02-1: one H1 "Press it.", only counts the library really has, nothing sideways, axe', async ({ page }) => {
   const errors = watchConsole(page);
   await mockConvex(page, totals);
   await page.goto('/');
   await expect(page).toHaveTitle(meta().counts.templates ? 'ArtUI — free animated icons, UI components & templates' : 'ArtUI — free animated icons & UI components');
-  // C-05 (benchmark not run): the alternative H1 (S-02 hero rule, PX-053).
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Stop prompting buttons from scratch.');
-  const sub = await page.locator('.home-hero__sub').innerText();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Press it.');
+  const line = await page.locator('.hm-line').innerText();
   const { counts } = meta();
-  const real: Record<string, number> = { 'hand-animated icons': counts.icons!, components: counts.components!, palettes: counts.palettes! };
-  for (const [what, n] of Object.entries(real)) {
-    const shown = sub.match(new RegExp(`(\\d+)\\+? ${what}`))?.[1];
-    expect(Number(shown), what).toBeGreaterThan(0);
-    expect(Number(shown), what).toBeLessThanOrEqual(n);
-  }
-  expect(sub).not.toMatch(/\$|token|minutes|rounds|\{|⟦/);
-  if (!counts.templates) expect(sub).not.toContain('templates');
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  expect(Number(/(\d+) icons that move and make sounds/.exec(line)?.[1]), 'icons').toBe(counts.icons);
+  const comps = Number(/(\d+)\+ components/.exec(line)?.[1]);
+  expect(comps, 'components').toBeGreaterThan(0);
+  expect(comps, 'components').toBeLessThanOrEqual(counts.components!);
+  expect(line).not.toMatch(/\$|token|minutes|\{|⟦/);
+  const sideways = () => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  expect(await sideways()).toBeLessThanOrEqual(0);
+  await page.getByRole('button', { name: 'Press me' }).click();
+  expect(await sideways()).toBeLessThanOrEqual(0); // the lit board still runs off the sides without a scrollbar
   await expectAxeClean(page);
   expect(errors()).toEqual([]);
 });
 
-test('AC-S02-2: Shuffle changes the palette, says so, repeats nothing, stays in light palettes in light mode, and can be undone', async ({ page }) => {
+test('the board: eight keys in colour, one tab stop, arrow keys, and Press me lights it from the pressed key outward', async ({ page }) => {
+  await mockConvex(page, totals);
+  await page.goto('/');
+  const board = page.getByRole('toolbar', { name: 'Icon keys' });
+  await expect(board).not.toHaveAttribute('inert');
+  const before = await boardState(page);
+  expect(before.filter((k) => k.cover === 0), JSON.stringify(before.filter((k) => k.cover === 0))).toHaveLength(8);
+  expect(before.length).toBeGreaterThan(16);
+  // The eight in colour are the eight nearest Press me.
+  const nearest = [...before].sort((a, b) => a.far - b.far).slice(0, 8).map((k) => k.name).sort();
+  expect(before.filter((k) => k.cover === 0).map((k) => k.name).sort()).toEqual(nearest);
+
+  // One tab stop; the arrows move to the nearest key that way; Home and End.
+  await expect(board.locator('[tabindex="0"]')).toHaveCount(1);
+  const press = board.getByRole('button', { name: 'Press me' });
+  await press.focus();
+  const at = () => page.evaluate(() => { const r = document.activeElement!.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, key: document.activeElement!.matches('.hm-k') }; });
+  const a = await at();
+  await page.keyboard.press('ArrowRight');
+  const b = await at();
+  expect(b.key).toBe(true);
+  expect(b.x).toBeGreaterThan(a.x);
+  await page.keyboard.press('ArrowDown');
+  expect((await at()).y).toBeGreaterThan(b.y);
+  await expect(board.locator('[tabindex="0"]')).toHaveCount(1);
+  await page.keyboard.press('Home');
+  await expect(press).toBeFocused();
+  await page.keyboard.press('End');
+  expect((await at()).key).toBe(true);
+
+  // The press: colour spreads outward (nearer keys start sooner), about 12 icons play, and it is remembered.
+  await press.click();
+  await expect(board).toHaveAttribute('data-lit', '');
+  await expect(page.locator('html')).toHaveAttribute('data-pressed', '');
+  expect(await page.evaluate(() => localStorage.getItem('artui:pressed'))).toBe('1');
+  const spread = await boardState(page);
+  const byDistance = [...spread].sort((x, y) => x.far - y.far);
+  expect(byDistance[0]!.d).toBeLessThan(byDistance.at(-1)!.d);
+  for (let i = 1; i < byDistance.length; i++) expect(byDistance[i]!.d).toBeGreaterThanOrEqual(byDistance[i - 1]!.d - 0.001);
+  await expect.poll(async () => (await boardState(page)).filter((k) => k.cover > 0.01).length, { timeout: 5000 }).toBe(0);
+  const playing = () => page.locator('.hm-board .hm-ico svg[style*="pointer-events"]').count(); // re-rendered by Articon
+  await expect.poll(playing).toBeGreaterThan(0);
+  expect(await playing()).toBeLessThanOrEqual(12);
+
+  // A live key plays and names itself, with a link to its page.
+  const key = board.locator('.hm-k:visible').filter({ hasNot: page.locator('[data-under]') }).nth(4);
+  const name = (await key.getAttribute('data-n'))!;
+  const label = (await key.getAttribute('aria-label'))!;
+  await key.click();
+  const chip = page.locator('.hm-name');
+  await expect(chip).toBeVisible();
+  await expect(chip.getByRole('link')).toHaveText(`${label}: open its page`);
+  await expect(chip.getByRole('link')).toHaveAttribute('href', `/icons/${name}`);
+  await expect(key.locator('.hm-ico svg[style*="pointer-events"]')).toHaveCount(1);
+
+  // A returning visitor sees the board in colour from the first paint, and Press me never dips.
+  await page.reload();
+  expect(await page.evaluate(() => document.documentElement.hasAttribute('data-pressed'))).toBe(true);
+  expect((await boardState(page)).filter((k) => k.cover > 0.01)).toEqual([]);
+  await page.waitForTimeout(1800);
+  await expect(press).not.toHaveAttribute('data-dip');
+});
+
+test('nobody presses: Press me dips once by itself after 1.5 s', async ({ page }) => {
+  await mockConvex(page, totals);
+  await page.goto('/');
+  const press = page.locator('[data-press-me]');
+  await page.waitForTimeout(1000);
+  await expect(press).not.toHaveAttribute('data-dip');
+  await expect(press).toHaveAttribute('data-dip', '', { timeout: 2000 });
+  await expect(press).not.toHaveAttribute('data-dip', { timeout: 2000 }); // once: the dip clears itself
+});
+
+test('"Send this to my computer" copies the link and says what to do with it when the device cannot share', async ({ page }) => {
+  await captureClipboard(page);
+  await page.addInitScript(() => Object.defineProperty(navigator, 'share', { configurable: true, value: undefined }));
+  await mockConvex(page, totals);
+  await page.setViewportSize(PHONE);
+  await page.goto('/');
+  const hero = page.locator('.hm-hero');
+  await hero.getByRole('button', { name: 'Send this to my computer' }).click();
+  await expect.poll(async () => (await copied(page)).at(-1)).toBe(new URL('/', page.url()).href);
+  await expect(hero.locator('[data-hero-live]')).toHaveText('Link copied. Paste it into a message to yourself.');
+});
+
+test('AC-S02-2: a palette key re-skins the page, says so and lasts; "ArtUI\'s own" takes it off; light keys in light mode', async ({ page }) => {
   await mockConvex(page, totals);
   await page.goto('/');
   const html = page.locator('html');
-  const start = await html.getAttribute('data-palette');
-  const status = page.locator('.home-palette [role="status"]');
-  const chip = page.locator('.home-chip:visible');
-  const reset = page.locator('.home-palette [data-reset]');
-  await expect(chip).toHaveText('Cobalt Citrus');
-  await expect(reset).toBeHidden();
-  const dark = JSON.parse((await page.locator('.home-palette').getAttribute('data-dark'))!) as string[];
-  expect(dark.length).toBeGreaterThan(0);
-  const seen = new Set<string>();
-  for (let i = 0; i < 6; i++) {
-    const before = await status.textContent();
-    await page.getByRole('button', { name: 'Shuffle palette' }).click();
-    await expect(status).not.toHaveText(before!);
-    const slug = (await html.getAttribute('data-palette'))!;
-    const name = await chip.innerText();
-    await expect(chip).toHaveAttribute('href', `/palettes/${slug}`);
-    await expect(status).toHaveText(`Now showing ${name}`);
-    expect(dark, `${slug} is a dark palette, shown in light mode`).not.toContain(slug);
-    seen.add(slug);
+  const pals = page.getByRole('group', { name: 'Palettes' });
+  const status = pals.locator('[data-pal-live]');
+  const own = pals.getByRole('button', { name: "ArtUI's own" });
+  const keys = pals.locator('[data-pal]:visible');
+  await expect(keys).toHaveCount(5);
+  await expect(own).toHaveAttribute('aria-pressed', 'true');
+  await expect(pals.getByRole('link', { name: `All ${meta().counts.palettes}` })).toHaveAttribute('href', '/palettes');
+  const floor = () => page.locator('.hm-hero').evaluate((el) => getComputedStyle(el).backgroundColor);
+  const start = await floor();
+  const slugs = (await keys.evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.pal!))).filter(Boolean);
+  expect(slugs).toHaveLength(4);
+  for (const slug of slugs) {
+    const pal = readOut<{ name: string; mode: string }>(`palettes/${slug}.json`);
+    expect(pal.mode, `${slug} is offered in light mode`).toBe('light');
+    const key = pals.locator(`[data-pal="${slug}"]`);
+    await key.click();
+    await expect(html).toHaveAttribute('data-palette', slug);
+    await expect(status).toHaveText(`Now showing ${pal.name}`);
+    await expect(key).toHaveAttribute('aria-pressed', 'true');
+    await expect(pals.locator('[aria-pressed="true"]')).toHaveCount(1);
+    await expect.poll(floor).not.toBe(start); // the hero floor follows the palette
   }
-  expect(seen.size).toBe(6);
   await page.reload();
-  await expect(chip).toHaveAttribute('href', `/palettes/${[...seen].at(-1)}`); // it lasts
-  await reset.click();
-  await expect(chip).toHaveText('Cobalt Citrus');
-  await expect(reset).toBeHidden();
-  if (start) await expect(html).toHaveAttribute('data-palette', start);
+  await expect(html).toHaveAttribute('data-palette', slugs.at(-1)!); // it lasts
+  await expect(pals.locator(`[data-pal="${slugs.at(-1)}"]`)).toHaveAttribute('aria-pressed', 'true');
+  await own.click();
+  await expect(html).not.toHaveAttribute('data-palette');
+  await expect(status).toHaveText("Now showing ArtUI's own");
+  await expect(own).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(floor).toBe(start);
 });
 
-test('the icon field: one tab stop, arrow keys, and icons that load and play on focus', async ({ page }) => {
+test('offline: a palette fetched before still works, and one never fetched says so', async ({ page, context }) => {
   await mockConvex(page, totals);
   await page.goto('/');
-  const field = page.getByRole('toolbar', { name: 'Sample icons' });
-  await expect(field.locator('a[tabindex="0"]')).toHaveCount(1);
-  const first = field.locator('a').first();
-  await first.focus();
-  await page.keyboard.press('ArrowRight');
-  await expect(field.locator('a').nth(1)).toBeFocused();
-  await expect(field.locator('a[tabindex="0"]')).toHaveCount(1);
-  await page.keyboard.press('ArrowDown');
-  const cols = await field.evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length);
-  await expect(field.locator('a').nth(1 + cols)).toBeFocused();
-  await expect(field.locator('a').nth(1 + cols)).toHaveAttribute('data-live', '');
-  await expect(field.locator('a').nth(1 + cols).locator('svg')).toBeVisible();
-  await page.keyboard.press('End');
-  await page.keyboard.press('ArrowRight'); // past the end: stays
-  await expect(field.locator('a:focus')).toBeVisible();
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+  const pals = page.getByRole('group', { name: 'Palettes' });
+  const keys = pals.locator('[data-pal]:visible:not([data-pal=""])');
+  const [first, second] = await keys.evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.pal!));
+  const palette = () => page.evaluate(() => document.documentElement.dataset.palette ?? '');
+  await pals.locator(`[data-pal="${first}"]`).click();
+  await expect.poll(palette).toBe(first);
+  const saved = () => page.evaluate(async () => (await Promise.all((await caches.keys()).map(async (k) => (await (await caches.open(k)).keys()).map((r) => r.url)))).flat().filter((u) => u.includes('/theme/palette/')).length);
+  await expect.poll(saved).toBeGreaterThan(0);
+  await context.setOffline(true);
+  await pals.getByRole('button', { name: "ArtUI's own" }).click();
+  await expect.poll(palette).toBe('');
+  await pals.locator(`[data-pal="${first}"]`).click();
+  await expect.poll(palette).toBe(first);
+  await page.evaluate(async () => { for (const k of await caches.keys()) { const c = await caches.open(k); for (const r of await c.keys()) if (r.url.includes('/theme/palette/')) await c.delete(r); } });
+  await pals.locator(`[data-pal="${second}"]`).click();
+  await expect(pals.locator('[data-pal-live]')).toHaveText("You're offline. Everything you've opened still works; live counts and forms will wait.");
+  expect(await palette()).toBe(first);
 });
 
-test('AC-S02-3: drawing a bell in the teaser shows bell among the six results', async ({ page }) => {
+test('the dashboard draws itself once, when it is first seen, and ends on its real figures', async ({ page }) => {
   await mockConvex(page, totals);
   await page.goto('/');
+  const dash = page.locator('[data-dash]');
+  await expect(dash).not.toHaveAttribute('data-seen');
+  const values = dash.locator('.aui-stat__value');
+  const finals = await values.allInnerTexts();
+  expect(finals.length).toBe(3);
+  await dash.scrollIntoViewIfNeeded();
+  await expect(dash).toHaveAttribute('data-seen', '');
+  await expect(values).toHaveText(finals, { timeout: 3000 }); // counted up to exactly the figures in the HTML
+  // Once: when its drawing has ended, a tile that the narrow layout hides and shows again (a phone turned, a window
+  // resized) comes back drawn, with nothing rising or wiping in a second time.
+  await expect(dash).toHaveAttribute('data-drawn', '', { timeout: 5000 });
+  const size = page.viewportSize()!;
+  await page.setViewportSize(size.width < 960 ? WIDE : PHONE);
+  await page.setViewportSize(size);
+  expect(await dash.evaluate((d) => d.getAnimations({ subtree: true }).length)).toBe(0);
+  for (const op of await dash.locator('.hd-tile:visible').evaluateAll((ts) => ts.map((t) => getComputedStyle(t).opacity))) expect(op).toBe('1');
+  await expect(dash.locator('.hm-dash__frame')).toHaveAttribute('inert', ''); // a picture: nothing in it takes focus
+});
+
+test('AC-S02-3: drawing a bell on the pad shows bell among the matches; Clear brings back the sample', async ({ page }) => {
+  await page.setViewportSize(WIDE); // the live pad is the wide-screen layout; phones get the snap (next test)
+  await mockConvex(page, totals);
+  await page.goto('/');
+  const pad = page.locator('[data-live-pad]');
+  const head = pad.locator('[data-matches-head]');
+  const matches = pad.locator('[data-matches] a');
+  await expect(head).toHaveText('Matches for a sample rocket. Draw on the pad to find yours.');
+  await expect(matches).toHaveCount(12);
+  const sample = await matches.evaluateAll((els) => els.map((e) => e.getAttribute('href')));
   const strokes = await strokesOf(page, 'bell');
-  const canvas = page.locator('.home-draw canvas');
+  const canvas = pad.locator('canvas');
+  await canvas.scrollIntoViewIfNeeded();
   await canvas.hover(); // waits until it stands still
   const box = (await canvas.boundingBox())!;
   for (const s of strokes) {
@@ -109,109 +253,164 @@ test('AC-S02-3: drawing a bell in the teaser shows bell among the six results', 
     for (const [x, y] of s.slice(1)) await page.mouse.move(box.x + x * box.width, box.y + y * box.height);
     await page.mouse.up();
   }
-  const tiles = page.locator('.home-draw__tile');
-  await expect(tiles).toHaveCount(6);
-  await expect(page.locator('.home-draw__tile[href="/icons/bell"]')).toBeVisible();
-  await expect(page.locator('.home-draw [aria-live]')).toHaveText(/^6 matches, top: /);
+  await expect(head).toHaveText('Matches for your drawing');
+  await expect(pad.locator('[data-matches] a[href="/icons/bell"]')).toBeVisible();
+  await expect(matches).toHaveCount(12);
+  await expect(pad.locator('[data-pad-live]')).toHaveText(/^12 matches, top: /);
+  await expect(pad.locator('.hm-pad__sample')).toBeHidden();
   expect((await canvas.boundingBox())!.y).toBe(box.y); // it doesn't move while someone draws
   await expectAxeClean(page);
-  await page.locator('.home-draw').getByRole('button', { name: 'Clear' }).click();
-  await expect(tiles).toHaveCount(0);
+  await pad.getByRole('button', { name: 'Clear' }).click();
+  await expect(head).toHaveText('Matches for a sample rocket. Draw on the pad to find yours.');
+  expect(await matches.evaluateAll((els) => els.map((e) => e.getAttribute('href')))).toEqual(sample);
+  await expect(pad.locator('.hm-pad__sample')).toBeVisible();
 });
 
 test.describe(() => {
   test.use({ serviceWorkers: 'block' }); // the worker's own requests would skip the delay below
-  test('draw teaser: a stroke made before the drawing code has loaded still counts', async ({ page }) => {
+  test('the pad: a stroke made before the drawing code has loaded still counts', async ({ page }) => {
+    await page.setViewportSize(WIDE);
     await mockConvex(page, totals);
     await page.route(/draw-pad[^/]*\.js/, async (r) => { await new Promise((ok) => setTimeout(ok, 1500)); await r.continue(); });
     await page.goto('/');
-    const canvas = page.locator('.home-draw canvas');
+    const pad = page.locator('[data-live-pad]');
+    const canvas = pad.locator('canvas');
+    await canvas.scrollIntoViewIfNeeded();
     await canvas.hover();
     const box = (await canvas.boundingBox())!;
     await page.mouse.move(box.x + 40, box.y + 40);
     await page.mouse.down();
     for (const [x, y] of [[240, 40], [240, 240], [40, 240], [40, 40]] as const) await page.mouse.move(box.x + x, box.y + y, { steps: 4 });
     await page.mouse.up();
-    await expect(page.locator('.home-draw').getByRole('button', { name: 'Clear' })).toBeEnabled();
-    await expect(page.locator('.home-draw__tile')).toHaveCount(6);
+    await expect(pad.getByRole('button', { name: 'Clear' })).toBeVisible();
+    await expect(pad.locator('[data-matches-head]')).toHaveText('Matches for your drawing');
+    await expect(pad.locator('[data-matches] a')).toHaveCount(12);
   });
 });
 
-test('offline: Shuffle still works from the palettes it fetched ahead, and says so when it has none', async ({ page, context }) => {
+test('phones: the bad rocket snaps into its icon when seen, and again on request', async ({ page }) => {
+  await page.setViewportSize(PHONE);
   await mockConvex(page, totals);
   await page.goto('/');
-  await page.evaluate(() => navigator.serviceWorker.ready);
-  await page.waitForFunction(() => !!navigator.serviceWorker.controller);
-  const button = page.getByRole('button', { name: 'Shuffle palette' });
-  const palette = () => page.evaluate(() => document.documentElement.dataset.palette);
-  await button.click();
-  await expect.poll(palette).toBeTruthy();
-  const first = await palette();
-  const saved = () => page.evaluate(async () => (await Promise.all((await caches.keys()).map(async (k) => (await (await caches.open(k)).keys()).map((r) => r.url)))).flat().filter((u) => u.includes('/theme/palette/')).length);
-  await expect.poll(saved).toBeGreaterThan(3);
-  await context.setOffline(true);
-  await button.click();
-  await expect.poll(palette).not.toBe(first);
-  await page.evaluate(async () => { for (const k of await caches.keys()) { const c = await caches.open(k); for (const r of await c.keys()) if (r.url.includes('/theme/palette/')) await c.delete(r); } });
-  await button.click();
-  await expect(page.locator('.home-palette [role="status"]')).toHaveText("You're offline. Everything you've opened still works; live counts and forms will wait.");
+  const snap = page.locator('[data-snap]');
+  const art = snap.getByRole('img');
+  await expect(art).toHaveAttribute('aria-label', /^A rocket, drawn badly, snapping into the (.+) icon$/);
+  const label = /into the (.+) icon$/.exec((await art.getAttribute('aria-label'))!)![1];
+  await expect(snap).toHaveAttribute('data-armed', '');
+  await expect(snap).not.toHaveAttribute('data-play');
+  await snap.scrollIntoViewIfNeeded();
+  await expect(snap).toHaveAttribute('data-play', '');
+  await expect(snap.locator('.hm-snap__found')).toHaveText(`Found it: ${label}`);
+  const again = snap.getByRole('button', { name: 'Snap it again' });
+  await expect(again).toBeVisible();
+  // "Snap it again" takes data-play off and puts it back (restarting the animation): two changes, in that order.
+  const changes = await snap.evaluate((el) => new Promise<(string | null)[]>((done) => {
+    const mo = new MutationObserver((records) => { mo.disconnect(); done(records.map((r) => r.oldValue)); });
+    mo.observe(el, { attributes: true, attributeFilter: ['data-play'], attributeOldValue: true });
+    el.querySelector<HTMLButtonElement>('[data-again]')!.click();
+  }));
+  expect(changes).toEqual(['', null]);
+  await expect(snap).toHaveAttribute('data-play', '');
+  await expect(page.getByRole('link', { name: 'Draw your own' })).toHaveAttribute('href', '/draw');
 });
 
-test('AC-S02-4: each agent card copies its exact command', async ({ page }) => {
+test('sound keys: with sound off, the first tap asks once, in place; yes turns sound on', async ({ page }) => {
+  await mockConvex(page, totals);
+  await page.goto('/');
+  const drums = page.locator('[data-drums]');
+  const ask = page.locator('[data-ask]');
+  await expect(drums.getByRole('button')).toHaveText(['Package', 'Hammer', 'Camera', 'Bell']);
+  await drums.getByRole('button', { name: 'Package' }).click();
+  await expect(ask).toBeVisible();
+  await expect(ask).toContainText('Turn sound on?');
+  await ask.getByRole('button', { name: 'Not now' }).click();
+  await expect(ask).toBeHidden();
+  await expect(drums.getByRole('button', { name: 'Package' })).toBeFocused();
+  await drums.getByRole('button', { name: 'Hammer' }).click();
+  await expect(ask).toBeHidden(); // asked once
+  // The key plays its icon and keeps its name.
+  await expect(drums.getByRole('button', { name: 'Hammer' }).locator('.hm-ico svg[style*="pointer-events"]')).toHaveCount(1);
+  await expect(drums.getByRole('button', { name: 'Hammer' })).toHaveText('Hammer');
+  await page.reload();
+  await drums.getByRole('button', { name: 'Bell' }).click();
+  await ask.getByRole('button', { name: 'Turn it on' }).click();
+  await expect(ask).toBeHidden();
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('artui:prefs') ?? '{}').sound)).toBe(true);
+  await expect(page.locator('.hm-soundkey')).toHaveAttribute('aria-pressed', 'true');
+  await drums.getByRole('button', { name: 'Camera' }).click();
+  await expect(ask).toBeHidden(); // sound is on: nothing to ask
+});
+
+test('AC-S02-4: every client tab copies its exact command, and the arrow keys move between tabs', async ({ page }) => {
   await captureClipboard(page);
   await mockConvex(page, totals);
   await page.goto('/');
+  const block = page.locator('[data-agent]:visible');
+  await expect(block).toHaveCount(1);
   const want: Record<string, string> = {
     'Claude Code': INSTALL.claudeCode, Codex: INSTALL.codex, Cursor: INSTALL.cursorJson, 'Any MCP client': INSTALL.otherRemoteJson, 'Local (npx)': INSTALL.local,
   };
-  await expect(page.locator('.home-agents li')).toHaveCount(5);
+  const tabs = block.getByRole('tab');
+  await expect(tabs).toHaveText(Object.keys(want));
   for (const [name, text] of Object.entries(want)) {
-    await page.locator('.home-agents li').filter({ has: page.getByRole('heading', { name, exact: true }) }).getByRole('button').click();
+    await block.getByRole('tab', { name, exact: true }).click();
+    await expect(block.getByRole('tab', { name, exact: true })).toHaveAttribute('aria-selected', 'true');
+    const panel = block.getByRole('tabpanel');
+    await expect(panel).toHaveCount(1);
+    await expect(panel).toHaveAccessibleName(name);
+    await expect(panel.locator('code')).toHaveText(text);
+    await panel.getByRole('button', { name: `Copy (${name})` }).click();
     await expect.poll(async () => (await copied(page)).at(-1)).toBe(text);
-    await expect(page.locator('.home-agents [role="status"]')).toHaveText('Copied');
+    await expect(block.locator('[data-copy-live]')).toHaveText('Copied');
+  }
+  await tabs.first().click();
+  await page.keyboard.press('ArrowRight');
+  await expect(tabs.nth(1)).toBeFocused();
+  await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
+  await page.keyboard.press('End');
+  await expect(tabs.last()).toBeFocused();
+  await page.keyboard.press('ArrowRight'); // wraps
+  await expect(tabs.first()).toBeFocused();
+  if (isWide(page)) { // the hero's own command
+    await page.locator('.hm-cmd').getByRole('button', { name: 'Copy (Claude Code)' }).click();
+    await expect.poll(async () => (await copied(page)).at(-1)).toBe(INSTALL.claudeCode);
   }
 });
 
-test('Theme Lab teaser: a palette and a pack re-theme the sample, and the link carries them', async ({ page }) => {
-  await mockConvex(page, totals);
-  await page.goto('/');
-  const lab = page.locator('.home-lab');
-  const bg = () => lab.locator('.home-stack').evaluate((el) => getComputedStyle(el).backgroundColor);
-  const before = await bg();
-  await expect(lab.getByRole('radio')).toHaveCount(3); // three different palettes, no repeat
-  await lab.getByRole('radio', { name: 'Midnight Ink Sky' }).check();
-  await expect.poll(bg).not.toBe(before);
-  await lab.getByRole('combobox', { name: 'Style pack' }).selectOption('neo-brutalist');
-  await expect(lab.getByRole('link', { name: 'Open Theme Lab' })).toHaveAttribute('href', /\/theme-lab\?t=/);
-  const dark = await bg();
-  await lab.getByRole('link', { name: 'Open Theme Lab' }).click();
-  await expect(page).toHaveURL(/\/theme-lab/);
-  expect(dark).not.toBe(before);
+test(`live numbers: shown only once copies and MCP calls have each passed ${FROM}, exact; out when the server is`, async ({ page }) => {
+  const section = page.locator('[data-live-numbers]');
+  const show = async (value: unknown) => {
+    await page.unrouteAll();
+    await mockConvex(page, { 'counters:totals': () => (value === 'abort' ? 'abort' : { value }) });
+    await page.goto('/');
+    await page.locator('.hm-end').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(800);
+  };
+  await show(TOTALS); // MCP calls at 0: no section, not a small number
+  await expect(section).toBeHidden();
+  await show({ 'all:copy': FROM - 1, 'all:install_copy': 5, 'all:mcp_call': FROM + 500 });
+  await expect(section).toBeHidden();
+  await show({ 'all:copy': FROM + 234, 'all:install_copy': 5, 'all:mcp_call': FROM });
+  await expect(section).toBeVisible();
+  await expect(section.locator('dd')).toHaveText([(FROM + 234).toLocaleString('en'), '5', FROM.toLocaleString('en')]);
+  await show('abort');
+  await expect(section).toBeHidden();
 });
 
-test('live numbers: real totals, a real 0, and one quiet line when the server is out', async ({ page }) => {
-  await mockConvex(page, totals);
-  await page.goto('/');
-  const live = page.locator('.home-live');
-  await expect(live.locator('dd').first()).toHaveAttribute('aria-busy', 'true');
-  await live.scrollIntoViewIfNeeded();
-  await expect(live.locator('dd')).toHaveText(['1,234', '5', '0']);
-  await expect(live).not.toContainText('tokens'); // the estimate waits for the benchmark
-  await page.unrouteAll();
-  await mockConvex(page, { 'counters:totals': () => 'abort' });
-  await page.reload();
-  await live.scrollIntoViewIfNeeded();
-  await expect(live.getByText('Live numbers are resting right now. Everything else works.')).toBeVisible();
-  await expect(live.locator('dl')).toBeHidden();
-});
-
-test('AC-S02-5: with reduced motion, nothing animates while the page scrolls and icons stay still', async ({ page }) => {
+test('AC-S02-5: with reduced motion the press lights the board at once, nothing moves on scroll, and figures are final', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await mockConvex(page, totals);
   await page.goto('/');
-  await page.locator('.home-field a').first().focus();
+  await page.waitForTimeout(1800);
+  await expect(page.locator('[data-press-me]')).not.toHaveAttribute('data-dip');
+  await page.getByRole('button', { name: 'Press me' }).click();
+  const state = await boardState(page);
+  expect(state.every((k) => k.d === 0)).toBe(true); // no spread
+  await expect.poll(async () => (await boardState(page)).filter((k) => k.cover > 0.01).length, { timeout: 400 }).toBe(0); // a fade of 150 ms at most
   await page.waitForTimeout(300);
-  await expect(page.locator('.home-field a[data-live]')).toHaveCount(0);
+  await expect(page.locator('.hm-board .hm-ico svg[style*="pointer-events"]')).toHaveCount(0); // icons stay still
+  const values = page.locator('[data-dash] .aui-stat__value');
+  const finals = await values.allInnerTexts();
   const moving = await page.evaluate(async () => {
     let n = 0;
     for (let y = 0; y < document.body.scrollHeight; y += innerHeight / 2) {
@@ -223,66 +422,68 @@ test('AC-S02-5: with reduced motion, nothing animates while the page scrolls and
     return n;
   });
   expect(moving).toBe(0);
+  await expect(values).toHaveText(finals);
+  await expect(page.locator('[data-snap]')).not.toHaveAttribute('data-armed'); // the snapped end state stays
 });
 
-test('§5 templates row: listed templates only, each once, Pause works, and a still row in low-data keeps the same room around the cards', async ({ page }) => {
+test('templates: listed ones only, each once, with a link to all of them', async ({ page, request }) => {
   const listed = meta().counts.templates ?? 0;
   await mockConvex(page, totals);
   await page.goto('/');
-  const section = page.locator('.home-templates');
+  const section = page.locator('.hm-tpl');
   if (!listed) { await expect(section).toHaveCount(0); return; } // no approved templates yet: no row, no claim
+  await expect(section.getByRole('link', { name: `See all ${listed} templates` })).toHaveAttribute('href', '/templates');
+  const items = section.locator('.hm-tpl__item:visible a');
+  await expect(items).toHaveCount(isWide(page) ? 3 : 2);
+  const hrefs = await items.evaluateAll((els) => els.map((e) => e.getAttribute('href')!));
+  expect(new Set(hrefs).size).toBe(hrefs.length);
+  for (const href of hrefs) {
+    expect(href).toMatch(/^\/templates\/[a-z0-9-]+$/);
+    expect((await request.get(href)).status(), href).toBe(200);
+  }
   await section.scrollIntoViewIfNeeded();
-  const row = section.locator('.aui-marquee');
-  await expect(row).not.toHaveAttribute('data-static'); // moving once hydrated
-  const own = row.locator('.aui-marquee__list:not([aria-hidden]) a.home-tpl');
-  await expect(own).toHaveCount(listed);
-  await expect(own.first()).toHaveAttribute('href', /^\/templates\/[a-z0-9-]+$/);
-  await expect(row.locator('.aui-marquee__list[aria-hidden="true"]')).toHaveAttribute('inert', '');
-  const pause = row.getByRole('button', { name: 'Pause' });
-  await pause.click();
-  await expect(row.getByRole('button', { name: 'Play' })).toHaveAttribute('aria-pressed', 'true');
-  // Low-data loads no web fonts (S-00), so text in the two modes can wrap differently (it does with Linux's wider
-  // fallback). What the row promises is structural: the same room under the cards (the Pause button, or space kept
-  // for it) and the same padding around the tallest card. Those are compared, whatever the font.
-  const settled = () => section.evaluate(async (el) => {
-    await document.fonts.ready; await new Promise(requestAnimationFrame);
-    const h = (n: Element | null) => (n ? n.getBoundingClientRect().height : 0);
-    const viewport = h(el.querySelector('.aui-marquee__viewport')), row = h(el.querySelector('.aui-marquee'));
-    const tallest = Math.max(...Array.from(el.querySelectorAll('.aui-marquee__list:not([aria-hidden]) a.home-tpl'), h));
-    return { below: row - viewport, around: viewport - tallest, row, viewport, tallest };
-  });
-  const moving = await settled();
-  // Low-data (S-00: no autoplay): a still row, no button, and the same height, so nothing below it moves either way.
-  await page.evaluate(() => localStorage.setItem('artui:prefs', JSON.stringify({ lowData: true })));
-  await page.reload();
-  await section.scrollIntoViewIfNeeded();
-  await page.waitForTimeout(500);
-  await expect(row).toHaveAttribute('data-static', '');
-  await expect(row.getByRole('button')).toHaveCount(0);
-  const still = await settled();
-  const why = `moving ${JSON.stringify(moving)} vs still ${JSON.stringify(still)}`;
-  expect(Math.abs(still.below - moving.below), why).toBeLessThan(1);
-  expect(Math.abs(still.around - moving.around), why).toBeLessThan(1);
+  for (const img of await section.locator('.hm-tpl__item:visible img').all()) {
+    await expect(img).toHaveAttribute('alt', ''); // the name beside it says what it is
+    await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
+  }
 });
 
-test('dark mode: the default chip, no Bangla (PRESS-IT.md §7) and axe', async ({ page }) => {
+test('dark mode: dark palette keys, no Bangla (PRESS-IT.md §7) and axe', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
   await mockConvex(page, totals);
   await page.goto('/');
-  await expect(page.locator('.home-chip:visible')).toHaveText('Cobalt Citrus');
-  await expect(page.locator('.home-bd')).toHaveCount(0);
-  // PRESS-IT.md §4.1: in dark mode Shuffle walks the dark palettes.
-  const dark = JSON.parse((await page.locator('.home-palette').getAttribute('data-dark'))!) as string[];
-  const status = page.locator('.home-palette [role="status"]');
-  for (let i = 0; i < 3; i++) {
-    const before = await status.textContent();
-    await page.getByRole('button', { name: 'Shuffle palette' }).click();
-    await expect(status).not.toHaveText(before!); // the new palette is on
-    const slug = await page.locator('html').getAttribute('data-palette');
-    expect(slug).not.toBeNull();
-    expect(dark, `${slug} is a light palette, shown in dark mode`).toContain(slug!);
-  }
-  await page.locator('.home-palette [data-reset]').click();
+  const pals = page.getByRole('group', { name: 'Palettes' });
+  const slugs = (await pals.locator('[data-pal]:visible').evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.pal!))).filter(Boolean);
+  expect(slugs).toHaveLength(4);
+  for (const slug of slugs) expect(readOut<{ mode: string }>(`palettes/${slug}.json`).mode, `${slug} is offered in dark mode`).toBe('dark');
+  await pals.locator(`[data-pal="${slugs[0]}"]`).click();
+  await expect(page.locator('html')).toHaveAttribute('data-palette', slugs[0]!);
+  await pals.getByRole('button', { name: "ArtUI's own" }).click();
+  await page.getByRole('button', { name: 'Press me' }).click();
   expect(await page.evaluate(() => /[\u0980-\u09F2\u09F4-\u09FF]/.test(document.documentElement.outerHTML))).toBe(false);
   await expectAxeClean(page);
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('the page reads as it is: the board as a picture, the dashboard and the snap at their end, one command shown', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Press it.');
+    await expect(page.locator('[data-board]')).toHaveAttribute('inert', ''); // keys that would do nothing don't take focus
+    await expect(page.locator('[data-press-me]')).toBeVisible();
+    // Nothing that needs JavaScript is shown.
+    for (const sel of ['[data-send]', '.hm-soundkey', '[data-pal]', '[data-tabs]', '[data-again]', '[data-live-numbers]']) {
+      await expect(page.locator(sel).first(), sel).toBeHidden();
+    }
+    if (isWide(page)) await expect(page.locator('.hm-sheet').getByRole('link', { name: 'Browse components' })).toHaveAttribute('href', '/components');
+    else await expect(page.locator('.hm-acts').getByRole('link', { name: 'See the icons' })).toHaveAttribute('href', '/icons');
+    const dash = page.locator('[data-dash]');
+    await dash.scrollIntoViewIfNeeded();
+    expect(await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' || a.playState === 'paused')
+      .filter((a) => ((a as CSSAnimation).effect as KeyframeEffect | null)?.target instanceof Element && ((a as CSSAnimation).effect as KeyframeEffect).target!.closest('.hm-dash')).length)).toBe(0);
+    await expect(page.locator('[data-agent]:visible').locator('code').filter({ visible: true })).toHaveText([INSTALL.claudeCode]);
+    await expect(page.getByRole('link', { name: 'All install options' }).filter({ visible: true })).toHaveAttribute('href', '/agents');
+    if (isWide(page)) await expect(page.locator('[data-live-pad] .hm-pad__sample')).toBeVisible(); // the sample sketch and its matches
+    else await expect(page.locator('[data-snap] .hm-snap__icon')).toBeVisible(); // the icon the sketch snapped into
+  });
 });
