@@ -4,9 +4,11 @@ import '../styles/shell.css'; // stays first, see the file
 import '../styles/fonts.css'; // v2 type: Mona Sans + Martian Mono, Latin, weight axis (PRESS-IT.md §4.2)
 import ui from '@fontsource-variable/mona-sans/files/mona-sans-latin-wght-normal.woff2?url';
 import code from '@fontsource-variable/martian-mono/files/martian-mono-latin-wght-normal.woff2?url';
+import draw from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
 import Shell, { type Props } from './Shell.astro';
 // One family for headings, body and UI now, so one preload; pages whose LCP on phones is a code box also fetch the code
 // font early (PHASE-13 T4). At most two preloads per page (PRESS-IT.md §4.2).
-const fonts = Astro.props.codeFont ? [ui, code] : [ui];
+// `/draw` sets its dare in Bricolage Grotesque (PRESS-IT.md §4.2), so that face comes second there.
+const fonts = Astro.props.codeFont ? [ui, code] : Astro.props.drawFont ? [ui, draw] : [ui];
 ---
 <Shell {...Astro.props} fonts={fonts}><slot name="head" slot="head" /><slot /></Shell>

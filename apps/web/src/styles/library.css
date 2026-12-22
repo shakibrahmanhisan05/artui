@@ -343,49 +343,6 @@
   .agents-disclaimer { padding-block: var(--aui-s-6) var(--aui-s-10); font-size: var(--aui-fs-sm); }
   .agents-disclaimer p { margin: 0 0 var(--aui-s-1); }
 
-  /* Phase 8 — draw to find (S-06). @1440: canvas left; text field over the results on the right.
-     @390: text field, canvas (full width), tools sticky to the viewport bottom while the canvas is in view, results 3 across. */
-  .draw-head { padding-block: var(--aui-s-8) var(--aui-s-5); }
-  .draw-head h1 { margin: 0 0 var(--aui-s-2); }
-  .draw-app { display: grid; gap: var(--aui-s-5); grid-template-areas: 'text' 'pad' 'results'; padding-block-end: var(--aui-s-10); }
-  @media (min-width: 1024px) {
-    .draw-app { grid-template-columns: 480px minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: 'pad text' 'pad results'; column-gap: var(--aui-s-8); align-items: start; }
-  }
-  .draw-text { grid-area: text; max-inline-size: 480px; }
-  .draw-pad { grid-area: pad; display: grid; gap: var(--aui-s-3); }
-  .draw-canvas {
-    display: block; inline-size: 100%; max-inline-size: 480px; aspect-ratio: 1; touch-action: none; cursor: crosshair;
-    color: var(--aui-c-text); background: var(--aui-c-surface); border: var(--aui-bw) solid var(--aui-c-border-strong); border-radius: var(--aui-r-surface);
-  }
-  .draw-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--aui-s-2); }
-  @media (max-width: 1023px) {
-    .draw-tools { position: sticky; bottom: 0; z-index: 1; padding-block: var(--aui-s-2); background: var(--aui-c-canvas); }
-  }
-  .draw-share { display: grid; justify-items: start; gap: var(--aui-s-3); max-inline-size: 480px; font-size: var(--aui-fs-ui); }
-  .draw-share > .form-human:empty { display: none; }
-  .draw-share > .form-human, .draw-share > .aui-alert { inline-size: 100%; }
-  .draw-results { grid-area: results; display: grid; gap: var(--aui-s-3); align-content: start; min-block-size: 240px; }
-  main .draw-results h2 { font-size: 24px; line-height: 30px; margin: 0; }
-  .draw-message { margin: 0; color: var(--aui-c-text-muted); }
-  .draw-weak { margin: 0; padding: var(--aui-s-2) var(--aui-s-3); border-inline-start: 2px solid var(--aui-c-accent); background: var(--aui-c-surface); }
-  .draw-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--aui-s-2); }
-  @media (min-width: 1024px) { .draw-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-  .draw-tile {
-    display: grid; justify-items: center; align-content: start; gap: var(--aui-s-1); min-block-size: 132px; padding: var(--aui-s-3) var(--aui-s-2);
-    border: var(--aui-bw) solid var(--aui-c-border); border-radius: var(--aui-r-surface); background: var(--aui-c-surface); color: var(--aui-c-text); text-decoration: none;
-  }
-  .draw-tile:hover { border-color: var(--aui-c-border-strong); }
-  .draw-tile:focus-visible { outline: 2px solid var(--aui-c-focus-ring); outline-offset: 2px; }
-  .draw-tile__name { font-size: var(--aui-fs-sm); text-align: center; overflow-wrap: anywhere; }
-  .draw-tile__match { display: grid; gap: 2px; inline-size: 100%; font-size: var(--aui-fs-xs); color: var(--aui-c-text-muted); text-align: center; }
-  .draw-tile__bar { display: block; block-size: 4px; border-radius: 2px; background: var(--aui-c-surface-sunken); overflow: hidden; }
-  .draw-tile__bar > span { display: block; block-size: 100%; background: var(--aui-c-accent); }
-  .draw-none { display: flex; flex-wrap: wrap; align-items: center; gap: var(--aui-s-2); margin: 0; font-size: var(--aui-fs-sm); color: var(--aui-c-text-muted); }
-  /* Tiles fade in; in reduced motion (OS or Display menu) they just appear (S-06 reduced-motion). */
-  @media (prefers-reduced-motion: no-preference) {
-    :root:not([data-motion='reduce']) .draw-grid > li { animation: draw-in var(--aui-d-micro, 120ms) var(--aui-ease, ease-out) both; }
-  }
-  @keyframes draw-in { from { opacity: 0; } }
 
   /* Touch screens (design-reference §9.1, see site.css): rows of tags and buttons sit 44 px apart centre to centre,
      so each control's 44 px area is its own. The icon grid takes the desktop tile width (3 columns at 390): the copy

@@ -36,6 +36,8 @@ export interface Props {
   /** Also fetch the code font early (Base.astro): only pages whose LCP on phones is a code box (S-38; OPEN-QUESTIONS
    *  `code_font_preload`). */
   codeFont?: boolean;
+  /** Also fetch the `/draw` heading face early (Base.astro). */
+  drawFont?: boolean;
 }
 const { title: fullTitle, description: fullDescription, current, lang = 'en', pair, noindex = false, fonts = [], ld, image, h1, ogType = 'website' } = Astro.props;
 // AC-S36-1: title ≤ 60, description ≤ 155 on every page, whatever the template gives.
