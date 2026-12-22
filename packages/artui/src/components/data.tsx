@@ -33,7 +33,7 @@ export function ListItem({ item }: { item: ListItemData }) {
 export const ContactList = List; export const ConversationList = List; export const MilestoneList = List; export const HistoryList = List;
 
 // ── DataTable ──────────────────────────────────────────────────────────────
-export interface Column<T> { id: string; header: ReactNode; cell: (row: T) => ReactNode; sortValue?: (row: T) => string | number | Date; align?: 'start' | 'end' | 'center'; width?: string; hideable?: boolean; defaultHidden?: boolean; isRowHeader?: boolean; numeric?: boolean; mobileLabel?: string }
+export interface Column<T> { id: string; header: ReactNode; cell: (row: T) => ReactNode; sortValue?: (row: T) => string | number | Date; align?: 'start' | 'end' | 'center'; width?: string; hideable?: boolean; defaultHidden?: boolean; isRowHeader?: boolean; numeric?: boolean; mobileLabel?: string; /** Below this table width (px) the column leaves the row; tapping the row (or its button) shows it. */ hideBelow?: number }
 export type SortState = { id: string; dir: 'asc' | 'desc' } | null;
 export interface DataTableProps<T> {
   columns: Column<T>[]; rows: T[]; getRowId: (r: T) => string; caption: ReactNode; hideCaption?: boolean;
@@ -77,7 +77,11 @@ export function DataTable<T>(p: DataTableProps<T>) {
     setSort(next); cue('select', e);
     announce(next ? `Sorted by ${typeof c.header === 'string' ? c.header : c.id}, ${next.dir === 'asc' ? 'ascending' : 'descending'}` : 'Sort cleared');
   };
-  const colCount = vis.length + (selectable ? 1 : 0) + (expandable ? 1 : 0);
+  // Columns that leave the row on a narrow table; the row then opens to show them (with any expandable content).
+  const narrow = width > 0 ? vis.filter((c) => c.hideBelow && width < c.hideBelow && !c.isRowHeader) : [];
+  const cols = narrow.length ? vis.filter((c) => !narrow.includes(c)) : vis;
+  const more = narrow.length ? (r: T) => <><dl className="aui-kv">{narrow.map((c) => <div key={c.id}><dt>{c.mobileLabel ?? c.header}</dt><dd>{c.cell(r)}</dd></div>)}</dl>{expandable?.(r)}</> : expandable;
+  const colCount = cols.length + (selectable ? 1 : 0) + (more ? 1 : 0);
   const state = loading ? 'loading' : error ? 'error' : !rows.length ? 'empty' : 'ok';
   return (
     <div className="aui-datatable" data-density={density}>
@@ -106,8 +110,8 @@ export function DataTable<T>(p: DataTableProps<T>) {
             <caption className={hideCaption ? 'aui-vh' : undefined}>{caption}</caption>
             <thead><tr>
               {selectable && <th scope="col" className="aui-table__check"><Checkbox label={<span className="aui-vh">Select all rows on this page</span>} checked={allSel} indeterminate={someSel && !allSel} onCheckedChange={(c) => setSel(c ? [...new Set([...sel, ...ids])] : sel.filter((x) => !ids.includes(x)))} /></th>}
-              {expandable && <th scope="col" className="aui-table__exp"><span className="aui-vh">Expand</span></th>}
-              {vis.map((c) => {
+              {more && <th scope="col" className="aui-table__exp"><span className="aui-vh">Expand</span></th>}
+              {cols.map((c) => {
                 const s = sort?.id === c.id ? sort.dir : null;
                 return (
                   <th key={c.id} scope="col" style={{ width: c.width }} data-align={c.align ?? (c.numeric ? 'end' : 'start')} aria-sort={c.sortValue ? (s === 'asc' ? 'ascending' : s === 'desc' ? 'descending' : 'none') : undefined}>
@@ -120,16 +124,18 @@ export function DataTable<T>(p: DataTableProps<T>) {
               {state === 'loading' && <tr><td colSpan={colCount} className="aui-table__state"><SkeletonTable rows={Math.min(5, pageSize ?? 5)} cols={Math.min(4, vis.length)} /></td></tr>}
               {state === 'error' && <tr><td colSpan={colCount} className="aui-table__state"><ErrorState size="sm" title="Couldn't load this data" description={error} actions={onRetry && <Button variant="outline" tone="neutral" onClick={onRetry}>Try again</Button>} /></td></tr>}
               {state === 'empty' && <tr><td colSpan={colCount} className="aui-table__state">{empty ?? <EmptyState size="sm" title="Nothing here yet" description="Rows you add will appear here." />}</td></tr>}
-              {state === 'ok' && shown.map((r) => {
+              {state === 'ok' && shown.map((r, n) => {
                 const id = getRowId(r); const isSel = sel.includes(id); const isOpen = open.includes(id);
+                const toggle = () => setOpen(isOpen ? open.filter((x) => x !== id) : [...open, id]);
+                const rowClick = onRowClick ?? (narrow.length ? toggle : undefined);
                 return (
                   <Fragment key={id}>
-                    <tr data-selected={isSel || undefined} aria-selected={selectable ? isSel : undefined} data-clickable={onRowClick ? '' : undefined} onClick={onRowClick ? (e) => { if (!(e.target as Element).closest('button,a,input,label')) onRowClick(r); } : undefined}>
+                    <tr data-selected={isSel || undefined} aria-selected={selectable ? isSel : undefined} data-clickable={rowClick ? '' : undefined} style={{ ['--i' as any]: Math.min(n, 12) }} onClick={rowClick ? (e) => { if (!(e.target as Element).closest('button,a,input,label')) (onRowClick ? onRowClick(r) : toggle()); } : undefined}>
                       {selectable && <td className="aui-table__check"><Checkbox label={<span className="aui-vh">Select row</span>} checked={isSel} onCheckedChange={(c) => setSel(c ? [...sel, id] : sel.filter((x) => x !== id))} /></td>}
-                      {expandable && <td className="aui-table__exp"><button type="button" className="aui-table__expbtn" aria-expanded={isOpen} aria-controls={`${id}-x`} aria-label={isOpen ? 'Collapse row details' : 'Expand row details'} onClick={() => setOpen(isOpen ? open.filter((x) => x !== id) : [...open, id])}><G.ChevronRight size={16} /></button></td>}
-                      {vis.map((c) => c.isRowHeader ? <th key={c.id} scope="row" data-align={c.align ?? 'start'}>{c.cell(r)}</th> : <td key={c.id} data-align={c.align ?? (c.numeric ? 'end' : 'start')} className={c.numeric ? 'aui-num' : undefined}>{c.cell(r)}</td>)}
+                      {more && <td className="aui-table__exp"><button type="button" className="aui-table__expbtn" aria-expanded={isOpen} aria-controls={`${id}-x`} aria-label={isOpen ? 'Collapse row details' : 'Expand row details'} onClick={toggle}><G.ChevronRight size={16} /></button></td>}
+                      {cols.map((c) => c.isRowHeader ? <th key={c.id} scope="row" data-align={c.align ?? 'start'}>{c.cell(r)}</th> : <td key={c.id} data-align={c.align ?? (c.numeric ? 'end' : 'start')} className={c.numeric ? 'aui-num' : undefined}>{c.cell(r)}</td>)}
                     </tr>
-                    {expandable && isOpen && <tr id={`${id}-x`} className="aui-table__detail"><td colSpan={colCount}><div className="aui-table__detailbody">{expandable(r)}</div></td></tr>}
+                    {more && isOpen && <tr id={`${id}-x`} className="aui-table__detail"><td colSpan={colCount}><div className="aui-table__detailbody">{more(r)}</div></td></tr>}
                   </Fragment>
                 );
               })}
