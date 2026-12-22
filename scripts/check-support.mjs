@@ -14,6 +14,8 @@
 //
 // Usage: node scripts/check-support.mjs            (all checks)
 //        node scripts/check-support.mjs --scan-only (only check 3)
+//        node scripts/check-support.mjs --print-hashes (for Hisan, after typing the values: prints the content of the
+//          SUPPORT_SHA256 secret, one hash per line, and nothing else)
 // Never prints values; only positions and counts.
 
 import { createHash } from 'node:crypto';
@@ -149,6 +151,20 @@ function scanRepo() {
     }
   }
   console.log(`check-support: address scan read ${scanned} files.`);
+}
+
+// `--print-hashes`: the Pay ID's hash, then each crypto address's hash, exactly as the hash check reads them. Hashes
+// only, never a value; nothing else on stdout, so the output can be pasted into the secret as it is.
+if (process.argv.includes('--print-hashes')) {
+  const support = await loadSupport();
+  const crypto = Array.isArray(support?.crypto) ? support.crypto : [];
+  const hashes = [String(support?.binance?.payId ?? ''), ...crypto.map((c) => String(c?.address ?? ''))].filter(Boolean).map(sha256);
+  if (!hashes.length) {
+    console.error(`check-support: ${SUPPORT_REL} has no Pay ID or address yet, so there is nothing to hash.`);
+    process.exit(1);
+  }
+  console.log(hashes.join('\n'));
+  process.exit(0);
 }
 
 const scanOnly = process.argv.includes('--scan-only');

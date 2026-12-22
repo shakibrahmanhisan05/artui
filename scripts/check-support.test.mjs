@@ -407,3 +407,23 @@ writeFileSync(
     });
   });
 });
+
+describe('check-support.mjs --print-hashes', () => {
+  it('prints exactly the hash list the check accepts, and never a value', () => {
+    const f = filledFixture();
+    const dir = sandbox({ support: f.source });
+    const r = run(dir, {}, ['--print-hashes']);
+    assertExit(r, 0, 'print-hashes');
+    assert.equal(r.stdout.trim(), hashList(f.hashes));
+    assertNoLeak(r, [f.payId, f.address]);
+    assertExit(run(dir, { SUPPORT_SHA256: r.stdout, SUPPORT_REQUIRED: 'true' }), 0, 'full check with the printed list');
+  });
+
+  it('fails with nothing on stdout while support.ts is still empty', () => {
+    const dir = sandbox({ support: supportSource() });
+    const r = run(dir, {}, ['--print-hashes']);
+    assertExit(r, 1, 'empty shape');
+    assert.equal(r.stdout.trim(), '');
+    assert.match(r.stderr, /nothing to hash/);
+  });
+});
