@@ -97,12 +97,18 @@ test('S-29 offline: visited pages still open, others show the offline page with 
   expect(await links.evaluateAll((els) => els.map((a) => a.getAttribute('href')))).toEqual(['/draw', '/palettes', '/icons/bell', '/changelog', '/license', '/privacy']);
   await expect(links.nth(5)).toHaveText('Privacy');
   expect(await page.evaluate(() => getComputedStyle(document.querySelector('.site-container')!).paddingLeft)).not.toBe('0px'); // styled
+  // A /bn address gets the Bangla offline page; the English one has no Bangla (PRESS-IT.md §7). A fresh tab: Chromium
+  // drops a navigation that starts in the first milliseconds after a view-transitioned offline page (people never do).
+  const bn = await context.newPage();
+  await bn.goto('/bn/support');
+  await expect(bn.locator('html')).toHaveAttribute('lang', 'bn');
+  await expect(bn.locator('h1')).toHaveText('আপনি অফলাইনে আছেন');
   await context.setOffline(false);
 });
 
 test('the service worker leaves /admin and the demo frames alone', () => {
   const sw = readFileSync(path.join(DIST, 'sw.js'), 'utf8');
   const never = new RegExp(/const NEVER = \/(.+)\/;/.exec(sw)![1]!);
-  for (const p of ['/admin', '/frame/component', '/mcp', '/offline']) expect(never.test(p), p).toBe(true);
+  for (const p of ['/admin', '/frame/component', '/mcp', '/offline', '/bn/offline', '/bn/404']) expect(never.test(p), p).toBe(true);
   for (const p of ['/', '/icons', '/administrator', '/bn/support']) expect(never.test(p), p).toBe(false);
 });

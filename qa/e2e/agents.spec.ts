@@ -120,15 +120,20 @@ test('layout: no sideways scroll; code blocks styled; the header CTA keeps its c
   await page.goto('/agents');
   const code = page.locator('.aui-code').first();
   expect(await code.evaluate((el) => getComputedStyle(el).borderStyle)).not.toBe('none'); // content.css loaded
-  const cta = page.locator('header .aui-btn').filter({ hasText: /agent/i }).first();
+  // The v2 primary key (PRESS-IT.md §6.1): its label against the key top, at both ends of the top's light gradient.
+  const cta = page.locator('header .sh-cta').filter({ hasText: /agent/i }).first();
   if (await cta.isVisible()) {
     const ratio = await cta.evaluate((el) => {
-      const lum = (c: string) => {
-        const [r, g, b] = (c.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number).map((v) => v / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+      const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+      const rgb = (css: string) => { ctx.clearRect(0, 0, 1, 1); ctx.fillStyle = css; ctx.fillRect(0, 0, 1, 1); return [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+      const lum = (c: number[]) => {
+        const [r, g, b] = c.map((v) => v / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
         return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
       };
-      const [a, b] = [lum(getComputedStyle(el).color), lum(getComputedStyle(el).backgroundColor)];
-      return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+      const at = (css: string) => { const probe = document.createElement('span'); probe.style.color = css; el.append(probe); const c = getComputedStyle(probe).color; probe.remove(); return rgb(c); };
+      const text = lum(rgb(getComputedStyle(el.querySelector('.key__label')!).color));
+      return Math.min(...[at('var(--top)'), at('color-mix(in oklab, var(--top) 86%, white)')].map(lum)
+        .map((bg) => (Math.max(text, bg) + 0.05) / (Math.min(text, bg) + 0.05)));
     });
     expect(ratio, 'header CTA text contrast').toBeGreaterThanOrEqual(4.5);
   }
