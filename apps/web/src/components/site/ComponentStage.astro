@@ -1,0 +1,175 @@
+---
+// The component page's stage (PRESS-IT.md §6.5, S-08 v2): the component's static picture on the exact pixels the live
+// demo then takes (scripts/shots-components.mjs: crop and heights), so nothing grey and nothing moves while it loads;
+// then the shared demo frame (DemoFrame) over postMessage. Palette keys (the site's and four of each mode), light or
+// dark, phone or desktop width, and the variant chips, which change the stage. Static HTML; the keys need JS and stay
+// hidden without it, the chips are links to each variant's page.
+import Key from './Key.astro';
+import { t } from '../../i18n/index.ts';
+import { palette as paletteOf } from '../../lib/registry.ts';
+import { PALETTE_KEYS } from '../../lib/home-data.ts';
+import { SITE_SWATCH } from '../../theme/site-theme.ts';
+import type { Shot } from '../../lib/shelves.ts';
+
+export interface StageItem { name: string; slug: string; demo: string; label: string; shot: Shot | null; heights?: number[] }
+interface Props { item: StageItem; variants: StageItem[] }
+const { item, variants } = Astro.props;
+
+type Pal = { slug: string; name: string; mode: 'light' | 'dark'; colors: readonly string[] };
+const swatch = (slug: string, mode: 'light' | 'dark'): Pal => {
+  const p = paletteOf(slug);
+  return { slug, name: p.name, mode, colors: [p.colors.bg, p.colors.surface_raised, p.colors.primary, p.colors.accent] };
+};
+const pals: Pal[] = [
+  { slug: 'site', name: t('home.looks.site'), mode: 'light', colors: SITE_SWATCH.light },
+  ...PALETTE_KEYS.light.slice(1).map((s) => swatch(s, 'light')),
+  { slug: 'site', name: t('home.looks.site'), mode: 'dark', colors: SITE_SWATCH.dark },
+  ...PALETTE_KEYS.dark.slice(1).map((s) => swatch(s, 'dark')),
+];
+const vars = (v: StageItem) => {
+  const h = v.heights ?? [240, 240];
+  const s = v.shot;
+  return [`--h-s:${h[0]}px`, `--h-m:${h[1] ?? h[0]}px`, ...(s ? [`--x:${s.x}px`, `--y:${s.y}px`] : [])].join(';');
+};
+const data = variants.map((v) => ({ name: v.name, demo: v.demo, slug: v.slug, shot: v.shot, heights: v.heights }));
+---
+<div class="cs" data-cs data-name={item.name} data-demo={item.demo} data-variants={JSON.stringify(data)} data-frame={t('comp.demo.frame', { Name: '{Name}' })}>
+  <div class="cs__stage">
+    <div class="cs__view" data-view style={vars(item)}>
+      <span class="cs__pic" data-pic data-exact={item.shot?.sw === 702 ? '' : undefined}>
+        {item.shot && (
+          <Fragment>
+            <img class="cs__img cs__img--light" src={item.shot.light} srcset={item.shot.lightSet} sizes={item.shot.sizes} width={item.shot.w} height={item.shot.h} alt="" fetchpriority="high" decoding="async" />
+            <img class="cs__img cs__img--dark" src={item.shot.dark} srcset={item.shot.darkSet} sizes={item.shot.sizes} width={item.shot.w} height={item.shot.h} alt="" loading="lazy" decoding="async" />
+          </Fragment>
+        )}
+      </span>
+    </div>
+    <p class="cs__error" role="status" hidden>{t('comp.demo.error')}</p>
+  </div>
+
+  <div class="cs__keys" data-keys hidden>
+    <div class="cs__group cs__pals" role="group" aria-label={t('lab.palette')}>
+      {pals.map((p) => (
+        <button type="button" class="key cs__pal" data-tone="plain" data-wide data-pal={p.slug} data-mode-only={p.mode} aria-pressed="false" style="--size:40px">
+          <span class="key__top"><span class="cs__swatch" aria-hidden="true">{p.colors.map((c) => <span style={`background:${c}`} />)}</span><span class="key__label">{p.name}</span></span>
+        </button>
+      ))}
+    </div>
+    <div class="cs__group" role="group" aria-label={t('lab.mode')}>
+      <Key size={40} wide tone="plain" data-smode="light" aria-pressed="false"><span class="key__label">{t('pal.mode.light')}</span></Key>
+      <Key size={40} wide tone="plain" data-smode="dark" aria-pressed="false"><span class="key__label">{t('pal.mode.dark')}</span></Key>
+    </div>
+    <div class="cs__group" data-widths role="group" aria-label={t('comp.stage.width')}>
+      <Key size={40} wide tone="plain" data-width="phone" aria-pressed="false"><span class="key__label">{t('comp.stage.phone')}</span></Key>
+      <Key size={40} wide tone="plain" data-width="desktop" aria-pressed="true"><span class="key__label">{t('comp.stage.desktop')}</span></Key>
+    </div>
+  </div>
+
+  {variants.length > 1 && (
+    <div class="cs__variants" id="variants">
+      <h2 class="cs__label" id="cs-variants">{t('comp.variants')}</h2>
+      <ul class="cs__chips" role="list" aria-labelledby="cs-variants">
+        {variants.map((v) => (
+          <li><Key href={`/components/${v.slug}`} size={36} wide tone="plain" class="cs__chip" data-variant={v.name} aria-current={v.name === item.name ? 'true' : undefined}>
+            <span class="key__label">{v.label}</span>
+          </Key></li>
+        ))}
+      </ul>
+    </div>
+  )}
+</div>
+
+<script>
+  import { readPrefs } from '../../lib/prefs.ts';
+
+  type Shot = { light: string; dark: string; lightSet: string; darkSet: string; sizes: string; x: number; y: number; w: number; h: number; sw: number } | null;
+  type Variant = { name: string; demo: string; slug: string; shot: Shot; heights?: number[] };
+  const root = document.querySelector<HTMLElement>('[data-cs]');
+  if (root) {
+    const view = root.querySelector<HTMLElement>('[data-view]')!;
+    const pic = root.querySelector<HTMLElement>('[data-pic]')!;
+    const err = root.querySelector<HTMLElement>('.cs__error')!;
+    const keys = root.querySelector<HTMLElement>('[data-keys]')!;
+    const variants = JSON.parse(root.dataset.variants ?? '[]') as Variant[];
+    const html = document.documentElement;
+    const shown = (): 'light' | 'dark' => html.dataset.mode === 'dark' || (html.dataset.mode !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    // Starts as the site looks: the visitor's tried palette if it fits the mode, else the site's own colours.
+    const tried = readPrefs().theme?.palette;
+    const st = { mode: shown(), palette: tried ?? 'site', demo: root.dataset.demo!, name: root.dataset.name! };
+    let frame: HTMLIFrameElement | null = null;
+    let ready = false;
+
+    const send = () => { if (ready) frame?.contentWindow?.postMessage({ type: 'artui-demo', palette: st.palette, mode: st.mode, pack: 'clean-minimal' }, location.origin); };
+    const press = (sel: string, on: (b: HTMLElement) => boolean) => root.querySelectorAll<HTMLElement>(sel).forEach((b) => b.setAttribute('aria-pressed', String(on(b))));
+    const paint = () => {
+      press('[data-pal]', (b) => b.dataset.pal === st.palette && b.dataset.modeOnly === st.mode);
+      root.querySelectorAll<HTMLElement>('[data-pal]').forEach((b) => { b.hidden = b.dataset.modeOnly !== st.mode; });
+      press('[data-smode]', (b) => b.dataset.smode === st.mode);
+    };
+    function load(): void {
+      ready = false;
+      frame?.remove();
+      frame = document.createElement('iframe');
+      frame.className = 'cs__frame';
+      frame.title = (root!.dataset.frame ?? '').replace('{Name}', st.name);
+      frame.src = `/frame/component?${new URLSearchParams({ name: st.demo, palette: st.palette, mode: st.mode, pack: 'clean-minimal' })}`;
+      view.append(frame);
+    }
+    function picture(v: Variant): void {
+      const imgs = pic.querySelectorAll('img');
+      if (v.shot && imgs.length === 2) {
+        const [l, d] = [imgs[0]!, imgs[1]!];
+        // 1× and 2× files (lib/shelves.ts shotOf); sizes also sets the picture's size in CSS px.
+        l.sizes = d.sizes = v.shot.sizes; l.srcset = v.shot.lightSet; d.srcset = v.shot.darkSet; l.src = v.shot.light; d.src = v.shot.dark;
+        for (const i of [l, d]) { i.width = v.shot.w; i.height = v.shot.h; }
+        view.style.setProperty('--x', `${v.shot.x}px`); view.style.setProperty('--y', `${v.shot.y}px`);
+        pic.toggleAttribute('data-exact', v.shot.sw === 702);
+      }
+      const h = v.heights ?? [240, 240];
+      view.style.setProperty('--h-s', `${h[0]}px`); view.style.setProperty('--h-m', `${h[1] ?? h[0]}px`);
+      view.removeAttribute('data-sized');
+      view.style.removeProperty('--live-h');
+      pic.hidden = false;
+    }
+    addEventListener('message', (e) => {
+      if (e.origin !== location.origin || !frame || e.source !== frame.contentWindow) return;
+      const m = e.data as { type?: string; h?: number };
+      if (m.type === 'artui-demo-ready') { ready = true; send(); frame.dataset.on = ''; pic.hidden = true; err.hidden = true; }
+      else if (m.type === 'artui-demo-size' && typeof m.h === 'number') { view.style.setProperty('--live-h', `${Math.max(240, m.h)}px`); view.dataset.sized = ''; }
+      else if (m.type === 'artui-demo-error') { err.hidden = false; frame.remove(); frame = null; pic.hidden = false; }
+    });
+
+    root.addEventListener('click', (e) => {
+      const b = (e.target as Element).closest<HTMLElement>('[data-pal],[data-smode],[data-width],[data-variant]');
+      if (!b || !root.contains(b)) return;
+      if (b.dataset.pal !== undefined) { st.palette = b.dataset.pal; paint(); send(); }
+      else if (b.dataset.smode) {
+        st.mode = b.dataset.smode as 'light' | 'dark';
+        if (st.palette !== 'site' && !root.querySelector(`[data-pal="${CSS.escape(st.palette)}"][data-mode-only="${st.mode}"]`)) st.palette = 'site';
+        view.dataset.shotMode = st.mode;
+        paint(); send();
+      } else if (b.dataset.width) {
+        view.dataset.width = b.dataset.width;
+        press('[data-width]', (k) => k.dataset.width === b.dataset.width);
+      } else if (b.dataset.variant) {
+        const me = e as MouseEvent;
+        if (me.metaKey || me.ctrlKey || me.shiftKey || me.button !== 0) return; // a new tab still opens the variant's page
+        e.preventDefault();
+        const v = variants.find((x) => x.name === b.dataset.variant);
+        if (!v || v.name === st.name) return;
+        st.name = v.name; st.demo = v.demo;
+        root.querySelectorAll<HTMLElement>('[data-variant]').forEach((k) => (k === b ? k.setAttribute('aria-current', 'true') : k.removeAttribute('aria-current')));
+        document.querySelectorAll<HTMLElement>('[data-cs-name]').forEach((n) => { n.textContent = v.name; });
+        picture(v);
+        load();
+      }
+    });
+
+    view.dataset.shotMode = st.mode;
+    paint();
+    keys.hidden = false;
+    // The first screen: start the live demo once the browser has painted the picture.
+    if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 1200 }); else setTimeout(load, 200);
+  }
+</script>

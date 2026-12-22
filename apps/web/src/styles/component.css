@@ -1,0 +1,87 @@
+/* The component page's first screen (PRESS-IT.md §6.5): stage (7 columns) | name, sentence, install line, code (5).
+   The stage's desktop width is the 702 px the pictures were taken at (scripts/shots-components.mjs), so the picture and
+   the live demo sit on the same pixels. Phone: name, stage, keys, then install and code. */
+@layer site {
+  .cp { display: grid; gap: var(--aui-s-5); padding-block: var(--aui-s-5) var(--aui-s-8); grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 1280px) {
+    .cp[data-stage] { grid-template-columns: 704px minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: 'stage head' 'stage code'; column-gap: var(--aui-s-8); align-items: start; align-content: start; }
+    .cp[data-stage] > .cp__head { grid-area: head; }
+    .cp[data-stage] > .cp__stage { grid-area: stage; }
+    .cp[data-stage] > .cp__code { grid-area: code; }
+  }
+  .cp__head { display: grid; gap: var(--aui-s-3); align-content: start; }
+  .cp__head h1 { margin: 0; overflow-wrap: anywhere; }
+  .cp__line { margin: 0; font-size: var(--aui-fs-md); max-width: 60ch; }
+  .cp__of { margin: 0; font-size: var(--aui-fs-sm); }
+  .cp__label, .cs__label { margin: 0 0 var(--aui-s-2); font-size: var(--aui-fs-sm); font-family: var(--aui-font-ui); font-weight: 640; color: var(--aui-c-text-muted); letter-spacing: 0; }
+  .cp__code { min-inline-size: 0; display: grid; gap: var(--aui-s-3); align-content: start; }
+  .cp__code .cp__label { margin: 0; }
+  .cp__sheet { border: var(--aui-bw) solid var(--aui-c-border); border-radius: 12px; background: var(--aui-c-surface); overflow: hidden; }
+  .cp__sheet pre, .cp__smaller pre { margin: 0; padding: var(--aui-s-3) var(--aui-s-4); overflow-x: auto; font-family: var(--aui-font-code); font-size: 13px; line-height: 1.7; }
+  .cp__pkg { border-block-end: var(--aui-bw) solid var(--aui-c-border); }
+  .cp__copy { display: flex; align-items: center; gap: var(--aui-s-3); }
+  .cp__copied { font-size: var(--aui-fs-sm); color: var(--aui-c-text-muted); }
+  .cp__smaller summary, .cp__more summary { cursor: pointer; font-weight: 640; inline-size: fit-content; }
+  .cp__smaller p { margin: var(--aui-s-2) 0; font-size: var(--aui-fs-sm); color: var(--aui-c-text-muted); }
+  .cp__smaller pre { border: var(--aui-bw) solid var(--aui-c-border); border-radius: 12px; background: var(--aui-c-surface); }
+  .cp__more { margin-block-start: var(--aui-s-5); border-block-start: var(--aui-bw) solid var(--aui-c-border); padding-block-start: var(--aui-s-4); }
+  .cp__more[open] summary { margin-block-end: var(--aui-s-3); }
+  .cp__more h3 { font-size: var(--aui-fs-md); margin: var(--aui-s-4) 0 var(--aui-s-2); }
+  .cp__more p { margin: 0 0 var(--aui-s-2); max-width: 70ch; }
+  .cp__tested { font-weight: 600; }
+
+  /* The stage: the picture, then the live frame on the same box. */
+  .cs { display: grid; gap: var(--aui-s-4); grid-template-columns: minmax(0, 1fr); }
+  .cs__stage { border: var(--aui-bw) solid var(--aui-c-border); border-radius: 16px; overflow: hidden; background: var(--site-shot-canvas); }
+  .cs__view { --h: var(--h-m, 240px); position: relative; container: csview / inline-size; margin-inline: auto; inline-size: 100%; max-inline-size: 702px; block-size: var(--live-h, var(--h)); }
+  @media (max-width: 767.98px) { .cs__view { --h: var(--h-s, 240px); } }
+  .cs__view[data-width='phone'] { max-inline-size: 356px; --h: var(--h-s, 240px); }
+  .cs__pic { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; padding: var(--aui-s-2); box-sizing: border-box; background: var(--site-shot-canvas); }
+  .cs__img { display: block; inline-size: auto; block-size: auto; max-inline-size: 100%; max-block-size: 100%; }
+  /* At the width it was taken, the picture sits where the demo will draw itself. */
+  @container csview (min-width: 702px) {
+    .cs__pic[data-exact] { display: block; padding: 0; }
+    .cs__pic[data-exact] .cs__img { position: absolute; left: var(--x); top: var(--y); max-inline-size: none; max-block-size: none; }
+  }
+  /* After the container rule, which would otherwise show a hidden picture over the live demo. */
+  .cs__pic[hidden], .cs__pic[hidden][data-exact] { display: none; }
+  .cs__img--dark { display: none; }
+  :root[data-mode='dark'] .cs__view:not([data-shot-mode]) .cs__img--light { display: none; }
+  :root[data-mode='dark'] .cs__view:not([data-shot-mode]) .cs__img--dark { display: block; }
+  @media (prefers-color-scheme: dark) {
+    :root[data-mode='system'] .cs__view:not([data-shot-mode]) .cs__img--light { display: none; }
+    :root[data-mode='system'] .cs__view:not([data-shot-mode]) .cs__img--dark { display: block; }
+  }
+  .cs__view[data-shot-mode='dark'] .cs__img--light { display: none; }
+  .cs__view[data-shot-mode='dark'] .cs__img--dark { display: block; }
+  .cs__frame { display: block; inline-size: 100%; block-size: 100%; border: 0; visibility: hidden; }
+  .cs__frame[data-on] { visibility: visible; }
+  .cs__error { margin: 0; padding: var(--aui-s-4); color: var(--aui-c-text-muted); }
+  .cs__error[hidden] { display: none; }
+
+  .cs__keys { display: flex; flex-wrap: wrap; gap: var(--aui-s-3) var(--aui-s-5); align-items: end; }
+  .cs__keys[hidden] { display: none; }
+  /* JS on: the keys hold their place until the stage script shows them, so the code below doesn't move (CLS).
+     Until then CSS hides the other mode's palette keys the way paint() does. */
+  :root[data-js] .cs__keys[hidden] { display: flex; visibility: hidden; }
+  :root[data-mode='dark'] .cs__keys[hidden] .cs__pal[data-mode-only='light'],
+  :root[data-mode='light'] .cs__keys[hidden] .cs__pal[data-mode-only='dark'] { display: none; }
+  @media (prefers-color-scheme: dark) { :root:not([data-mode='light'], [data-mode='dark']) .cs__keys[hidden] .cs__pal[data-mode-only='light'] { display: none; } }
+  @media not (prefers-color-scheme: dark) { :root:not([data-mode='light'], [data-mode='dark']) .cs__keys[hidden] .cs__pal[data-mode-only='dark'] { display: none; } }
+  .cs__group { display: flex; flex-wrap: wrap; gap: var(--aui-s-2); }
+  .cs__pals { flex-basis: 100%; min-inline-size: 0; }
+  /* Phone: the palette keys are one sideways row, and the width keys go (the stage already is a phone's width). */
+  @media (max-width: 767.98px) {
+    .cs__pals { flex-basis: calc(100% + 2 * var(--aui-s-4)); flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--aui-s-4)); padding: var(--aui-s-1) var(--aui-s-4); }
+    .cs__pals::-webkit-scrollbar { display: none; }
+    .cs__pal { flex: none; }
+    .cs__group[data-widths] { display: none; }
+  }
+  .cs__pal[hidden] { display: none; }
+  .cs__swatch { display: flex; inline-size: 32px; block-size: 14px; border-radius: 4px; overflow: hidden; box-shadow: 0 0 0 1px var(--aui-c-border); }
+  .cs__swatch span { flex: 1; }
+  .cs__pal .key__label, .cs__group .key__label { font-size: 13px; }
+  .cs__variants { display: grid; gap: var(--aui-s-2); scroll-margin-top: 80px; }
+  .cs__chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--aui-s-2); }
+  .cs__chip[aria-current='true'] { --top: var(--aui-c-brand); --ink: var(--aui-c-brand-fg); }
+}

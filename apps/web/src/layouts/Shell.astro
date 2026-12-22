@@ -109,6 +109,8 @@ const search = {
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script is:inline>
       // Apply saved theme/motion before first paint (S-00 prefs; no flash).
+      // data-js: scripts will run, so controls they reveal can hold their place now (no layout shift when they appear).
+      document.documentElement.dataset.js = '';
       try {
         var p = JSON.parse(localStorage.getItem('artui:prefs') || '{}');
         if (p.theme && p.theme.mode) document.documentElement.dataset.mode = p.theme.mode;
