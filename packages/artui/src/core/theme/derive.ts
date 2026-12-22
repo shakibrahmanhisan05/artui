@@ -127,6 +127,7 @@ export function deriveRoles(input: PaletteInput, mode: 'light' | 'dark'): Deriva
     border, borderStrong, divider, focusRing, hover, pressed, scrim,
     ...(sem as any),
     data,
+    dataFill: dataIn.slice(),
   };
 
   const chk = (pair: string, fg: string, bg: string, target: number) => {

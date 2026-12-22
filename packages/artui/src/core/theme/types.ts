@@ -54,6 +54,8 @@ export interface ColorRoles {
   danger: string; dangerFg: string; dangerSubtle: string; dangerStrong: string; dangerBorder: string; dangerText: string;
   info: string; infoFg: string; infoSubtle: string; infoStrong: string; infoBorder: string; infoText: string;
   data: string[];
+  /** The palette's own data colours, unadjusted: fills for bars, slices and areas, each edged in the matching `data` colour (3:1). */
+  dataFill?: string[];
 }
 
 /** Component recipes: how a style pack expresses each structural component. Independent of colour. */

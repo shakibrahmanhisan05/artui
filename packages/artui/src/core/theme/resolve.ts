@@ -61,8 +61,9 @@ export function mergeConfig(input: ThemeConfig): ThemeConfig & { style: StylePac
 
 function colorVars(r: ColorRoles, depth: Required<NonNullable<ThemeConfig['depth']>>, mode: 'light' | 'dark'): Vars {
   const v: Vars = {};
-  for (const [k, val] of Object.entries(r)) if (k !== 'data') v[`--aui-c-${kebab(k)}`] = val as string;
+  for (const [k, val] of Object.entries(r)) if (k !== 'data' && k !== 'dataFill') v[`--aui-c-${kebab(k)}`] = val as string;
   r.data.forEach((c, i) => (v[`--aui-c-data-${i + 1}`] = c));
+  (r.dataFill ?? r.data).forEach((c, i) => (v[`--aui-c-data-${i + 1}-fill`] = c));
   // 0 in light, 1 in dark: lets components pick between two precomputed inks with color-mix().
   v['--aui-dark'] = mode === 'dark' ? '1' : '0';
   v['--aui-c-brand-ink'] = r.brandSubtleFg;
