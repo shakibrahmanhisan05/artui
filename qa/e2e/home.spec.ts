@@ -406,22 +406,34 @@ test('AC-S02-5: with reduced motion the press lights the board at once, nothing 
   await page.getByRole('button', { name: 'Press me' }).click();
   const state = await boardState(page);
   expect(state.every((k) => k.d === 0)).toBe(true); // no spread
-  await expect.poll(async () => (await boardState(page)).filter((k) => k.cover > 0.01).length, { timeout: 400 }).toBe(0); // a fade of 150 ms at most
+  // A fade of 150 ms at most, with no delay: read from each key's cover itself, so a busy machine (whose clock runs past
+  // 400 ms while the fade is drawn) can't fail it; then the covers must be gone.
+  const fades = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('.hm-k')].filter((k) => k.offsetParent !== null).map((k) => {
+    const c = getComputedStyle(k.querySelector('.key__top')!, '::after');
+    const ms = (v: string) => Math.max(...v.split(',').map((x) => parseFloat(x) * (x.trim().endsWith('ms') ? 1 : 1000)));
+    return { duration: ms(c.transitionDuration), delay: ms(c.transitionDelay) };
+  }));
+  expect(fades.length).toBeGreaterThan(0);
+  expect(fades.filter((f) => f.duration > 150 || f.delay > 0)).toEqual([]);
+  await expect.poll(async () => (await boardState(page)).filter((k) => k.cover > 0.01).length, { timeout: 3_000 }).toBe(0);
   await page.waitForTimeout(300);
   await expect(page.locator('.hm-board .hm-ico svg[style*="pointer-events"]')).toHaveCount(0); // icons stay still
   const values = page.locator('[data-dash] .aui-stat__value');
   const finals = await values.allInnerTexts();
   const moving = await page.evaluate(async () => {
-    let n = 0;
+    const seen: string[] = [];
     for (let y = 0; y < document.body.scrollHeight; y += innerHeight / 2) {
       scrollTo(0, y);
       await new Promise((r) => setTimeout(r, 60));
-      n += document.getAnimations().filter((a) => a.playState === 'running' && Number(a.effect?.getComputedTiming().duration) > 1)
-        .filter((a) => !/^(box-shadow|opacity|.*color)$/.test((a as CSSTransition).transitionProperty ?? '')).length; // a fade in place is not motion
+      for (const a of document.getAnimations().filter((a) => a.playState === 'running' && Number(a.effect?.getComputedTiming().duration) > 1)
+        .filter((a) => !/^(box-shadow|opacity|.*color)$/.test((a as CSSTransition).transitionProperty ?? ''))) { // a fade in place is not motion
+        const t = (a.effect as KeyframeEffect | null)?.target as Element | null;
+        seen.push(`${(a as CSSAnimation).animationName ?? (a as CSSTransition).transitionProperty ?? 'script'} on ${t?.tagName.toLowerCase()}.${String(t?.getAttribute('class') ?? '').split(' ')[0]}`);
+      }
     }
-    return n;
+    return seen;
   });
-  expect(moving).toBe(0);
+  expect(moving.length, `still moving: ${[...new Set(moving)].slice(0, 8).join(', ')}`).toBe(0);
   await expect(values).toHaveText(finals);
   await expect(page.locator('[data-snap]')).not.toHaveAttribute('data-armed'); // the snapped end state stays
 });
