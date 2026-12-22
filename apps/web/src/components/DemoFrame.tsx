@@ -5,14 +5,18 @@
 // Protocol (same origin only): parent → frame {type:'artui-demo', palette, mode, pack} or {type:'artui-theme', config}
 // (Theme Lab: a full ThemeConfig); frame → parent {type:'artui-demo-ready'|'artui-demo-size'|'artui-demo-error', h?}.
 // `?sheet=1` renders the Theme Lab component sheet (S-16: a fixed page of 24 components) instead of one demo.
+// `?set=<shelf>` (PRESS-IT.md §6.4, the /components live moment): several demos in this one frame, each laid exactly over
+// its tile's picture. The parent sends {type:'artui-set', boxes} (demo name, the picture's crop x/y/w/h in a stage sw px
+// wide, where it sits in the frame, its scale) and gets {type:'artui-set-ready'} once they are painted.
 import { Component, startTransition, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { DEMOS } from '../../../../packages/artui/gallery/demos.tsx';
 import { ThemeRoot, withPalette, type ThemeConfig } from '../../../../packages/artui/src/index.ts';
-import { SITE_THEME_BASE } from '../theme/site-theme.ts';
+import { SITE_THEME_BASE, siteConfig } from '../theme/site-theme.ts';
 import { readPrefs } from '../lib/prefs.ts';
 
 type Pack = NonNullable<ThemeConfig['style']>;
-interface State { name: string; palette: string; mode: 'light' | 'dark'; pack: Pack; config?: ThemeConfig }
+interface State { name: string; palette: string; mode: 'light' | 'dark'; pack: Pack; config?: ThemeConfig; boxes?: SetBox[] }
+interface SetBox { name: string; x: number; y: number; w: number; h: number; sw: number; left: number; top: number; scale: number }
 const SHEET = ['Button', 'IconButton', 'TextField', 'Select', 'Combobox', 'Checkbox', 'Switch', 'RadioGroup', 'Slider', 'SegmentedControl',
   'Tabs', 'Badge', 'Tag', 'Alert', 'ProgressBar', 'Avatar', 'Card', 'StatCard', 'Breadcrumbs', 'Pagination', 'Accordion', 'DataTable', 'PricingCard', 'Toast'];
 const post = (msg: Record<string, unknown>) => parent !== window && parent.postMessage(msg, location.origin);
@@ -33,9 +37,10 @@ export default function DemoFrame({ errorText }: { errorText: string }) {
     // a transition React renders it in short slices and lets the browser in between, so the page stays responsive while
     // the demo appears or a Theme Lab slider moves (S-38 TBT: unsliced, the first demo was one 110 ms task at a 6× CPU
     // slowdown).
-    startTransition(() => setSt({ name: q.get('name') ?? '', palette: q.get('palette') ?? 'cloud-dancer-persimmon', mode: q.get('mode') === 'dark' ? 'dark' : 'light', pack: (q.get('pack') ?? 'clean-minimal') as Pack }));
+    startTransition(() => setSt({ name: q.get('name') ?? '', palette: q.get('palette') ?? 'site', mode: q.get('mode') === 'dark' ? 'dark' : 'light', pack: (q.get('pack') ?? 'clean-minimal') as Pack }));
     const on = (e: MessageEvent) => {
       if (e.origin !== location.origin) return;
+      if (e.data?.type === 'artui-set') { const boxes = e.data.boxes as SetBox[]; startTransition(() => setSt((s) => (s ? { ...s, boxes } : s))); return; }
       if (e.data?.type === 'artui-theme') { const config = e.data.config as ThemeConfig; startTransition(() => setSt((s) => (s ? { ...s, config } : s))); return; }
       if (e.data?.type !== 'artui-demo') return;
       const { palette, mode, pack } = e.data as Partial<State>;
@@ -62,21 +67,43 @@ export default function DemoFrame({ errorText }: { errorText: string }) {
     }));
     return () => { live = false; ro?.disconnect(); };
   }, [st?.name]);
+  // Set mode: tell the parent once the boxes it sent are painted in their fonts, so it can show the frame over them.
+  const names = st?.boxes?.map((b) => b.name).join() ?? '';
+  useEffect(() => {
+    if (!names) return;
+    let live = true;
+    void document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(() => { if (live) post({ type: 'artui-set-ready' }); })));
+    return () => { live = false; };
+  }, [names]);
   if (!st) return null;
+  const set = new URLSearchParams(location.search).get('set');
   const sheet = st.name === '' && new URLSearchParams(location.search).get('sheet') === '1';
   const demo = DEMOS[st.name];
   const prefs = readPrefs();
   // S-08 states: reduced-motion → motion.preference 'reduced'; sound-on → policy 'optional', otherwise 'silent'.
+  // palette 'site': the site's own colours (cobalt-citrus with the v2 light and dark sets, site-theme.ts), which no
+  // registry palette gives in dark mode; any other slug is that palette as it ships.
+  const base = { ...SITE_THEME_BASE, style: st.pack };
   const theme: ThemeConfig = st.config ?? {
-    ...withPalette({ ...SITE_THEME_BASE, style: st.pack }, st.palette, { mode: st.mode }),
+    ...(st.palette === 'site' ? siteConfig(base, st.mode) : withPalette(base, st.palette, { mode: st.mode })),
     mode: st.mode,
     motion: { ...SITE_THEME_BASE.motion!, preference: prefs.motion === 'reduce' ? 'reduced' : 'auto' },
     sound: { policy: prefs.sound ? 'optional' : 'silent' },
   } as ThemeConfig;
   return (
     <div ref={box} className="demo-frame">
-      <ThemeRoot theme={theme} mode={st.config?.mode ?? st.mode} className={`demo-frame__root${sheet ? ' demo-frame__root--sheet' : ''}`}>
-        {sheet ? (
+      <ThemeRoot theme={theme} mode={st.config?.mode ?? st.mode} className={`demo-frame__root${sheet ? ' demo-frame__root--sheet' : ''}${set ? ' demo-frame__root--set' : ''}`}>
+        {set ? (
+          (st.boxes ?? []).filter((b) => DEMOS[b.name]).map((b) => (
+            <div key={b.name} className="demo-set__clip" style={{ left: b.left, top: b.top, width: b.w * b.scale, height: b.h * b.scale }}>
+              <div className="demo-set__one" style={{ width: b.sw, transform: `scale(${b.scale}) translate(${-b.x}px, ${-b.y}px)` }}>
+                <Boundary fallback={errorText}>
+                  <div className={`demo-frame__stage${DEMOS[b.name]!.wide ? ' demo-frame__stage--wide' : ''}`}>{DEMOS[b.name]!.render()}</div>
+                </Boundary>
+              </div>
+            </div>
+          ))
+        ) : sheet ? (
           <div className="demo-sheet">
             {SHEET.filter((n) => DEMOS[n]).map((n) => (
               <section key={n} className={`demo-sheet__cell${DEMOS[n]!.wide ? ' demo-sheet__cell--wide' : ''}`} aria-label={n}>

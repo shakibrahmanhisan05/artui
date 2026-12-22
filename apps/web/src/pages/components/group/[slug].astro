@@ -1,0 +1,48 @@
+---
+// PRESS-IT.md §6.4 "See all": every item of one shelf in static HTML under its category headings, lazy pictures,
+// `content-visibility: auto`, no pagination; "Only behaviour-tested" as a small switch (AC-S07-2).
+import { Breadcrumbs } from '@tarunno/artui';
+import Base from '../../../layouts/Base.astro';
+import '../../../styles/components.css';
+import ComponentTile from '../../../components/site/ComponentTile.astro';
+import TestedSwitch from '../../../components/site/TestedSwitch.astro';
+import { t } from '../../../i18n/index.ts';
+import { BRAND_NAME } from '../../../config/site.ts';
+import { isBehaviourTested } from '../../../lib/registry.ts';
+import { SHELVES, shelfSections, tilesOf } from '../../../lib/shelves.ts';
+import { breadcrumbs, clip } from '../../../lib/seo.ts';
+
+export function getStaticPaths() {
+  return SHELVES.map((s) => ({ params: { slug: s.slug } }));
+}
+const { slug } = Astro.params as { slug: string };
+const shelf = SHELVES.find((s) => s.slug === slug)!;
+const name = t(shelf.key);
+const sections = shelfSections(shelf).map(({ cat, items }) => ({ cat, tiles: tilesOf(items) }));
+const list = sections.map((s) => s.cat.title.charAt(0).toLowerCase() + s.cat.title.slice(1));
+const categories = new Intl.ListFormat('en', { type: 'conjunction' }).format(list);
+---
+<Base title={t('seo.title.compgroup', { shelf: name })} description={clip(t('seo.desc.compgroup', { shelf: name, categories }))} current="components"
+  ld={[breadcrumbs([{ name: t('shell.nav.components'), path: '/components' }, { name }])]} h1={name}>
+  <div class="site-container">
+    <div class="crumbs-wrap">
+      <Breadcrumbs label={t('shell.breadcrumb')} items={[{ label: BRAND_NAME, href: '/' }, { label: t('comps.h1'), href: '/components' }, { label: name }]} />
+    </div>
+    <header class="cw-head">
+      <h1>{name}</h1>
+    </header>
+    <div class="cw-tools">
+      <TestedSwitch />
+    </div>
+    <div class="cw-cats" data-cw-list>
+      {sections.map(({ cat, tiles }, i) => (
+        <section class="cw-cat" aria-labelledby={`${cat.slug}-h`} data-has-tested={tiles.some((x) => isBehaviourTested(x.item) || x.chips.some((c) => c.tested)) ? '1' : '0'}>
+          <h2 id={`${cat.slug}-h`}><a href={`/components/category/${cat.slug}`}>{cat.title}</a></h2>
+          <ul class="tiles" role="list">
+            {tiles.map((tile, j) => <ComponentTile tile={tile} eager={i === 0 && j < 2} first={i === 0 && j === 0} chipsMax={Infinity} />)}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
+</Base>

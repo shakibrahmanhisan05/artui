@@ -1,0 +1,27 @@
+---
+// "Only behaviour-tested" (AC-S07-2, PRESS-IT.md §6.4): a small switch on group and category pages that hides every
+// tile and chip whose item has no passing behaviour tests. Kept in the address as ?tested=1. Without JS it stays hidden.
+import { t } from '../../i18n/index.ts';
+---
+<label class="cw-tested" hidden data-cw-tested>
+  <input type="checkbox" role="switch" />
+  <span>{t('comps.tested.only')}</span>
+</label>
+
+<script>
+  const label = document.querySelector<HTMLElement>('[data-cw-tested]');
+  const list = document.querySelector<HTMLElement>('[data-cw-list]');
+  if (label && list) {
+    const box = label.querySelector('input')!;
+    const set = (on: boolean) => {
+      box.checked = on;
+      list.toggleAttribute('data-only-tested', on);
+      const url = new URL(location.href);
+      if (on) url.searchParams.set('tested', '1'); else url.searchParams.delete('tested');
+      history.replaceState(history.state, '', url);
+    };
+    box.addEventListener('change', () => set(box.checked));
+    set(new URLSearchParams(location.search).get('tested') === '1');
+    label.hidden = false;
+  }
+</script>

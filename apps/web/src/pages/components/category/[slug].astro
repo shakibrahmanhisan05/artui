@@ -1,14 +1,15 @@
 ---
-// S-09 Component category: S-07 filtered to one category, intro, breadcrumbs, related categories; unique metadata (AC-S09-1).
+// S-09 v2 (PRESS-IT.md §6.4): one category with the shop-window tiles, intro, breadcrumbs (Components › its shelf ›
+// category), related categories, the "Only behaviour-tested" switch; unique metadata (AC-S09-1).
 import { Breadcrumbs } from '@tarunno/artui';
 import Base from '../../../layouts/Base.astro';
-import '../../../styles/library.css';
-import '@tarunno/artui/styles/surfaces.css';
-import ComponentCards from '../../../components/site/ComponentCards.astro';
-import ComponentFilters from '../../../components/ComponentFilters.tsx';
+import '../../../styles/components.css';
+import ComponentTile from '../../../components/site/ComponentTile.astro';
+import TestedSwitch from '../../../components/site/TestedSwitch.astro';
 import { t } from '../../../i18n/index.ts';
 import { BRAND_NAME } from '../../../config/site.ts';
 import { componentCategories, components } from '../../../lib/registry.ts';
+import { shelfOf, tilesOf } from '../../../lib/shelves.ts';
 import { breadcrumbs, clip, ogImage } from '../../../lib/seo.ts';
 
 export function getStaticPaths() {
@@ -19,36 +20,40 @@ const cats = componentCategories();
 const i = cats.findIndex((c) => c.slug === slug);
 const cat = cats[i]!;
 const items = components().filter((c) => c.categorySlug === slug);
+const tiles = tilesOf(items);
+const shelf = shelfOf(slug)!;
+const shelfName = t(shelf.key);
 const category = cat.title.charAt(0).toLowerCase() + cat.title.slice(1);
 const intro = t('compcat.intro', { count: items.length, category });
-// Related categories: the neighbours in catalogue order (no invented relation data).
-const related = [cats[i - 1], cats[i + 1], cats[i + 2]].filter((c): c is NonNullable<typeof c> => !!c && c.slug !== slug).slice(0, 3);
-const s = {
-  search: t('comps.search.placeholder'), kindLabel: t('comps.kind.label'), all: t('comps.kind.all'), components: t('comps.kind.components'),
-  presets: t('comps.kind.presets'), tested: t('comps.tested.only'), filters: t('comps.filters'), results: t('comps.results'),
-  empty: t('comps.empty'), request: t('comps.empty.request'),
-};
+// Related categories: the others on the same shelf, then the catalogue neighbours (no invented relation data).
+const related = [...shelf.categories.filter((c) => c !== slug), ...[cats[i - 1], cats[i + 1]].map((c) => c?.slug)]
+  .filter((c, j, a): c is string => !!c && c !== slug && a.indexOf(c) === j).slice(0, 3)
+  .map((s) => cats.find((c) => c.slug === s)!);
 ---
 <Base title={t('seo.title.compcat', { category: cat.title })} description={clip(t('seo.desc.compcat', { count: items.length, category }))} current="components"
-  ld={[breadcrumbs([{ name: t('shell.nav.components'), path: '/components' }, { name: cat.title }])]} image={ogImage('components', slug)} h1={cat.title}>
+  ld={[breadcrumbs([{ name: t('shell.nav.components'), path: '/components' }, { name: shelfName, path: `/components/group/${shelf.slug}` }, { name: cat.title }])]}
+  image={ogImage('components', slug)} h1={cat.title}>
   <div class="site-container">
     <div class="crumbs-wrap">
-      <Breadcrumbs label={t('shell.breadcrumb')} items={[{ label: BRAND_NAME, href: '/' }, { label: t('comps.h1'), href: '/components' }, { label: cat.title }]} />
+      <Breadcrumbs label={t('shell.breadcrumb')} items={[{ label: BRAND_NAME, href: '/' }, { label: t('comps.h1'), href: '/components' },
+        { label: shelfName, href: `/components/group/${shelf.slug}` }, { label: cat.title }]} />
     </div>
-    <header class="icons-head">
+    <header class="cw-head">
       <h1>{cat.title}</h1>
       <p class="muted">{intro}</p>
     </header>
-    <ComponentFilters client:idle s={s} />
-    <div class="icons-empty" id="comps-empty" hidden>
-      <p data-empty-text></p>
-      <p><a data-empty-request href="/requests?type=component">{t('comps.empty.request')}</a></p>
+    <div class="cw-tools">
+      <TestedSwitch />
     </div>
-    <ComponentCards categories={[cat]} items={items} linkCategory={false} />
-    <section class="section" aria-labelledby="related-cats">
+    <div data-cw-list>
+      <ul class="tiles" role="list">
+        {tiles.map((tile, j) => <ComponentTile tile={tile} eager={j < 2} first={j === 0} chipsMax={Infinity} />)}
+      </ul>
+    </div>
+    <section class="cw-related" aria-labelledby="related-cats">
       <h2 id="related-cats">{t('compcat.related')}</h2>
-      <ul class="chip-list" role="list">
-        {related.map((c) => <li><a class="aui-link" href={`/components/category/${c.slug}`}>{c.title}</a> <span class="muted tabular">{c.count}</span></li>)}
+      <ul role="list">
+        {related.map((c) => <li><a class="aui-link" href={`/components/category/${c.slug}`}>{c.title}</a></li>)}
       </ul>
     </section>
   </div>
