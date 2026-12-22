@@ -227,6 +227,9 @@
 
   /* ── sidebar & rails ───────────────────────────────────────────────────── */
   .aui-sidebar { --sb-w: 264px; display: flex; flex-direction: column; width: var(--sb-w); height: 100%; min-height: 0; background: var(--aui-c-surface); border-inline-end: var(--aui-bw) solid var(--aui-c-border); transition: width var(--aui-d-spatial) var(--aui-ease); overflow: hidden; }
+  /* In DashboardShell's phone drawer the sidebar fills the panel and cannot collapse. */
+  .aui-dashshell__drawerbody .aui-sidebar { width: 100%; border-inline-end: 0; }
+  .aui-dashshell__drawerbody .aui-sidebar__toggle { display: none; }
   .aui-sidebar[data-collapsed] { width: 72px; }
   .aui-sidebar[data-variant='floating'] { margin: var(--aui-s-4); height: calc(100% - 2 * var(--aui-s-4)); border: var(--aui-bw) solid var(--aui-c-border); border-radius: var(--aui-r-overlay); box-shadow: var(--aui-sh-lg); }
   .aui-sidebar[data-variant='inset'] { background: transparent; border: 0; }

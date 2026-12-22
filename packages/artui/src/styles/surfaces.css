@@ -104,6 +104,10 @@
   @container (max-width: 240px) { .aui-stat[data-trend] .aui-stat__value { font-size: var(--aui-fs-xl); } .aui-stat[data-trend] .aui-stat__label { font-size: var(--aui-fs-md); } }
   .aui-stat__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--aui-s-3) var(--aui-s-4); }
   .aui-stat__pill .aui-delta { padding: 3px 9px 3px 7px; border-radius: var(--aui-r-pill); background: color-mix(in oklab, currentColor 16%, transparent); font-size: var(--aui-fs-xs); }
+  /* On its own 16 % tint the role colour loses contrast: lean it toward the text colour (darker in light mode, lighter in dark). */
+  .aui-stat__pill .aui-delta[data-good='true'] { color: color-mix(in oklab, var(--aui-c-success-text) 68%, var(--aui-c-text)); }
+  .aui-stat__pill .aui-delta[data-good='false'] { color: color-mix(in oklab, var(--aui-c-danger-text) 68%, var(--aui-c-text)); }
+  .aui-stat__pill .aui-delta:not([data-good]) { color: var(--aui-c-text); }
   .aui-stat__pill .aui-delta__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .aui-stat__trend { position: relative; flex: 1 0 96px; min-height: 96px; margin: var(--aui-s-2) calc(var(--pad) * -1) calc(var(--pad) * -1); }
   .aui-stat__chart { margin-top: var(--aui-s-3); height: 48px; }
