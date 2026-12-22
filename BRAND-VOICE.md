@@ -28,7 +28,7 @@
 The Bangla tea line and BD line are Hisan's own words `[FACT §4.3]`; the other Bangla lines are drafts. "Buy me a Claude" stays a sub-line only — never a button, heading or logo (LEGAL-CHECKLIST §3).
 
 ## 2b. v2 lines ("Press it", 22 Dec 2026, `PRESS-IT.md` §6, §7)
-These replace the v1 home copy (S-02 story, Bangladesh band, tea line, "Refill my tokens" band). The S-02 copy table in `specs.md` is rewritten with them in the Home phase, then `pnpm copy:gen`.
+These replace the v1 home copy (S-02 story, Bangladesh band, tea line, "Refill my tokens" band). The S-02 copy tables here and in `specs.md` carry them (Home phase, 23 Dec 2026).
 | Where | en |
 |---|---|
 | Home H1 (never changes) | Press it. |
@@ -109,53 +109,47 @@ These replace the v1 home copy (S-02 story, Bangladesh band, tea line, "Refill m
 ### S-02 Home `/`
 | key | en | bn |
 |---|---|---|
-| home.hero.eyebrow | Free · Open source · MCP-ready | ফ্রি · ওপেন সোর্স · MCP-রেডি |
-| home.hero.h1 | Your AI can build this. We already did. | আপনার AI এটা বানাতে পারে। আমরা আগেই বানিয়ে রেখেছি। |
-| home.hero.h1.alt | Stop prompting buttons from scratch. | শূন্য থেকে বাটন প্রম্পট করা বন্ধ করুন। |
-| home.hero.sub.measured | Prompting one animated pricing card from scratch took {time}, {cost} in tokens and {rounds} rounds of "no, fix that". Here it's one click: 600+ hand-animated icons, 650+ components, 68 palettes and full templates, free forever, and your agent can pull them over MCP. | শূন্য থেকে একটি অ্যানিমেটেড প্রাইসিং কার্ড প্রম্পট করতে লেগেছে {time}, টোকেনে {cost} আর {rounds} বার "না, এটা ঠিক করো"। এখানে এক ক্লিক: ৬০০+ হাতে অ্যানিমেট করা আইকন, ৬৫০+ কম্পোনেন্ট, ৬৮টি প্যালেট আর পূর্ণ টেমপ্লেট — চিরকাল ফ্রি, আর আপনার এজেন্ট MCP দিয়ে নিতে পারে। |
-| home.hero.sub.unmeasured | Every icon, component and palette here is already built, animated and accessible. Copy it in one click, or let your agent pull it over MCP: 600+ hand-animated icons, 650+ components, 68 palettes and full templates, free forever. | এখানকার প্রতিটি আইকন, কম্পোনেন্ট আর প্যালেট আগেই বানানো, অ্যানিমেটেড আর অ্যাক্সেসিবল। এক ক্লিকে কপি করুন, অথবা আপনার এজেন্টকে MCP দিয়ে নিতে দিন: ৬০০+ হাতে অ্যানিমেট করা আইকন, ৬৫০+ কম্পোনেন্ট, ৬৮টি প্যালেট আর পূর্ণ টেমপ্লেট — চিরকাল ফ্রি। |
-| home.hero.cta1 | Browse icons | আইকন দেখুন |
-| home.hero.cta2 | Add to my AI agent | আমার AI এজেন্টে যোগ করুন |
-| home.hero.shuffle | Shuffle palette | প্যালেট বদলান |
-| home.hero.shuffle.live | Now showing {paletteName} | এখন দেখাচ্ছে {paletteName} |
-| home.story.title | Prompting vs. copying | প্রম্পট বনাম কপি |
-| home.story.left | Prompting from scratch | শূন্য থেকে প্রম্পট |
-| home.story.right | With ArtUI | ArtUI দিয়ে |
-| home.story.s1.left | "Build an animated pricing card." | "একটা অ্যানিমেটেড প্রাইসিং কার্ড বানাও।" |
-| home.story.s1.right | Search "pricing". | "pricing" লিখে খুঁজুন। |
-| home.story.s2.left | Round 1: the spacing is off. Fix that. | প্রথম দফা: স্পেসিং ঠিক নেই। ঠিক করো। |
-| home.story.s2.right | Pick a palette. | একটা প্যালেট বাছুন। |
-| home.story.s3.left | Round 2: it ignores dark mode and reduced motion. | দ্বিতীয় দফা: ডার্ক মোড আর রিডিউসড মোশন মানছে না। |
-| home.story.s3.right | Copy the component. | কম্পোনেন্ট কপি করুন। |
-| home.story.s4.left.measured | After {rounds} rounds: {time} and {cost}. | {rounds} দফা পরে: {time} আর {cost}। |
-| home.story.s4.left.unmeasured | …and the loop keeps going. | …আর চক্র চলতেই থাকে। |
-| home.story.s4.right | Done. It's already accessible, themed and animated. | শেষ। এটা আগেই অ্যাক্সেসিবল, থিমড আর অ্যানিমেটেড। |
-| home.draw.title | Can't name it? Draw it. | নাম মনে নেই? এঁকে ফেলুন। |
-| home.draw.hint | Sketch any icon here. Matches update as you draw. | এখানে যেকোনো আইকন আঁকুন। আঁকার সঙ্গে সঙ্গে মিল দেখাবে। |
-| home.draw.open | Open full draw | পুরো ড্র খুলুন |
-| home.agents.title | Your agent can use all of it | আপনার এজেন্ট সবকিছু ব্যবহার করতে পারে |
-| home.agents.sub | One remote MCP server, no key, no sign-up. Or run it locally. | একটি রিমোট MCP সার্ভার — কোনো কী নেই, সাইন-আপ নেই। অথবা নিজের কম্পিউটারে চালান। |
-| home.agents.generic | Any MCP client | যেকোনো MCP ক্লায়েন্ট |
-| home.agents.more | All install options | সব ইনস্টল অপশন |
+| home.hero.h1 | Press it. | চাপ দিন। |
+| home.hero.line | {iconCount} icons that move and make sounds. 650+ components. Free forever. | {iconCount}টি আইকন, যেগুলো নড়ে আর শব্দ করে। ৬৫০+ কম্পোনেন্ট। চিরকাল ফ্রি। |
+| home.press | Press me | আমাকে চাপুন |
+| home.board.label | Icon keys | আইকনের কি |
+| home.board.open | {name}: open its page | {name}: এর পাতা খুলুন |
+| home.see | See the icons | আইকনগুলো দেখুন |
+| home.send | Send this to my computer | এটা আমার কম্পিউটারে পাঠান |
+| home.send.copied | Link copied. Paste it into a message to yourself. | লিংক কপি হয়েছে। নিজেকে একটা মেসেজে পেস্ট করে পাঠান। |
+| home.send.fail | Couldn't copy. The address is {url} | কপি করা গেল না। ঠিকানা: {url} |
+| home.browse | Browse components | কম্পোনেন্ট দেখুন |
+| home.looks.title | Looks like yours. | আপনার মতো দেখতে। |
+| home.looks.caption | A dashboard made only of ArtUI components. Press a palette to re-skin the whole page. | শুধু ArtUI কম্পোনেন্ট দিয়ে বানানো একটা ড্যাশবোর্ড। একটা প্যালেট চাপুন, পুরো পাতার রং বদলে যাবে। |
+| home.looks.palettes | Palettes | প্যালেট |
+| home.looks.site | ArtUI's own | ArtUI-এর নিজের |
+| home.looks.all | All {n} | সব {n}টি |
+| home.looks.live | Now showing {paletteName} | এখন দেখাচ্ছে {paletteName} |
+| home.draw.title | Draw something terrible. | যা-তা কিছু আঁকুন। |
+| home.draw.cta | Draw your own | নিজে আঁকুন |
+| home.draw.sample | A rocket, drawn badly, snapping into the {name} icon | যেমন-তেমন করে আঁকা একটা রকেট, যা {name} আইকনে বদলে যায় |
+| home.draw.again | Snap it again | আবার দেখুন |
+| home.draw.sampleNote | Matches for a sample rocket. Draw on the pad to find yours. | একটা নমুনা রকেটের মিল। নিজেরটা খুঁজতে প্যাডে আঁকুন। |
+| home.draw.yours | Matches for your drawing | আপনার আঁকার মিল |
+| home.draw.error | Shapes couldn't load. Check your connection and reload. | আকারগুলো লোড হয়নি। ইন্টারনেট দেখে রিলোড করুন। |
+| home.draw.worker | Your browser blocked the matching engine. | আপনার ব্রাউজার ম্যাচিং ইঞ্জিন চালাতে দেয়নি। |
+| home.sound.title | Every icon has a sound. | প্রতিটি আইকনের নিজের শব্দ আছে। |
+| home.sound.ask | Turn sound on? | শব্দ চালু করবেন? |
+| home.sound.yes | Turn it on | চালু করুন |
+| home.sound.no | Not now | এখন না |
 | home.templates.title | Whole pages, ready to ship | পুরো পাতা, ব্যবহারের জন্য তৈরি |
-| home.templates.cta | See all templates | সব টেমপ্লেট দেখুন |
-| home.themelab.title | Make it yours in seconds | কয়েক সেকেন্ডে নিজের মতো করুন |
-| home.themelab.sub | 68 palettes × 15 style packs × 8 motion personalities. Export as CSS, Tailwind or JSON. | ৬৮ প্যালেট × ১৫ স্টাইল প্যাক × ৮ মোশন পার্সোনালিটি। CSS, Tailwind বা JSON হিসেবে নিন। |
-| home.themelab.cta | Open Theme Lab | থিম ল্যাব খুলুন |
-| home.bd.title | বাংলাদেশে তৈরি, পৃথিবীর প্রতিটি স্ক্রিনের জন্য। | বাংলাদেশে তৈরি, পৃথিবীর প্রতিটি স্ক্রিনের জন্য। |
-| home.bd.sub | Bangla fonts, taka formatting, BD phone and address fields, cash-on-delivery checkout, and a Bangladesh icon pack — built in. | বাংলা ফন্ট, টাকার ফরম্যাট, বাংলাদেশি ফোন ও ঠিকানার ফিল্ড, ক্যাশ-অন-ডেলিভারি চেকআউট আর বাংলাদেশ আইকন প্যাক — সব আগে থেকেই আছে। |
-| home.bd.links.palettes | Bangladesh palettes | বাংলাদেশ প্যালেট |
-| home.bd.links.icons | Bangladesh icon pack | বাংলাদেশ আইকন প্যাক |
-| home.bd.links.bn | Read in Bangla | বাংলায় পড়ুন |
+| home.templates.cta | See all {n} templates | সব {n}টি টেমপ্লেট দেখুন |
+| home.agent.title | Tell your AI agent. | আপনার AI এজেন্টকে বলুন। |
+| home.agent.clients | Choose your agent | এজেন্ট বাছুন |
+| home.agent.generic | Any MCP client | যেকোনো MCP ক্লায়েন্ট |
+| home.agent.more | All install options | সব ইনস্টল অপশন |
 | home.live.title | Real numbers, counted live | আসল সংখ্যা, লাইভ গোনা |
 | home.live.copies | copies | কপি |
 | home.live.installs | install commands copied | ইনস্টল কমান্ড কপি |
 | home.live.mcp | MCP tool calls | MCP টুল কল |
-| home.live.tokens | tokens saved (estimate) | টোকেন বাঁচানো (আনুমানিক) |
-| home.live.tokens.how | How we estimate | কীভাবে হিসাব করি |
-| home.support.button | Refill my tokens | আমার টোকেন রিফিল করুন |
-| home.support.sub | (a.k.a. buy me a Claude — every new icon here was paid for in tokens.) | (মানে, আমাকে একটা Claude কিনে দিন — এখানকার প্রতিটি নতুন আইকন টোকেন দিয়ে কেনা।) |
-| home.support.bn | এক কাপ চায়ের দামে আমাকে কিছু টোকেন কিনে দিন — নতুন আইকন সবার জন্য ফ্রি থাকবে। | এক কাপ চায়ের দামে আমাকে কিছু টোকেন কিনে দিন — নতুন আইকন সবার জন্য ফ্রি থাকবে। |
+| home.logo.label | ArtUI, one key per letter | ArtUI, প্রতিটি অক্ষর একটা কি |
+| home.end | Handcrafted once. Free forever. One command away. | একবার হাতে বানানো। চিরকাল ফ্রি। মাত্র এক কমান্ড দূরে। |
+| home.support | Support ArtUI | ArtUI-কে সমর্থন করুন |
 
 ### S-03 Icons index `/icons`
 | key | en | bn |
