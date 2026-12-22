@@ -23,7 +23,7 @@
   // Errors and console output are logged, requests are not: Cloudflare's invocation logs can keep a visitor's IP address
   // (cf-connecting-ip), and /privacy says we don't store it.
   "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } }
-  // Custom domain (T9): once tarunno.tech is Active on Cloudflare, add
-  //   "routes": [{ "pattern": "artui.tarunno.tech", "custom_domain": true }]
-  // (Hisan approves attaching it).
+  // Custom domain: artui.tarunno.tech is attached to this Worker in the dashboard (Workers & Pages → artui → Domains,
+  // 22 Dec), not here. `wrangler deploy` only touches custom domains listed in this file, so deploys keep it; listing it
+  // here would need Zone DNS rights the CI token (Edit Workers template) doesn't have.
 }

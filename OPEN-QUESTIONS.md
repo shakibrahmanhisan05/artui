@@ -8,7 +8,7 @@ Agents append new items at the bottom (same format) and continue with the interi
 |---|---|---|---|---|---|---|
 | `npm_org` | 🛑 launch blocker | Create the npm org `tarunno` and enable trusted publishing (or `NPM_TOKEN`). | None — packages can't publish without it; site can still launch with install lines hidden behind the release. | Day 6 | P14 | |
 | `github_repo` | 🛑 launch blocker | GitHub org/repo name and Hisan's GitHub handle (for CODEOWNERS). | `tarunno/artui`, public. | Day 1 (before P0) | P0 | |
-| `dns_option` | 🛑 launch blocker | DNS Option A (move tarunno.tech DNS to Cloudflare) or Option B (Pages + CNAME). | Option A, with the record table Hisan approves (PX-004). | Day 1 | P0 | |
+| `dns_option` | 🛑 launch blocker | DNS Option A (move tarunno.tech DNS to Cloudflare) or Option B (Pages + CNAME). | Option A, with the record table Hisan approves (PX-004). | Day 1 | P0 | **Option A**, done 22 Dec: 17 records copied, Hisan OK'd the name-server switch in chat; artui.tarunno.tech live. |
 | `cloudflare_account` | 🛑 launch blocker | Cloudflare account + API token + Account ID. | None. | Day 1 | P0–P1 | |
 | `convex_account` | 🛑 launch blocker | Convex project + deploy key. | None. | Day 1 | P1 | |
 | `crypto_addresses` | 🛑 launch blocker | Binance Pay ID and the coin/network/address list, typed by Hisan into `support.ts`, plus `SUPPORT_SHA256` and `SUPPORT_REQUIRED=true`. | None — crypto is mandatory; `/support` shows its empty state until then and P14 won't release. | Day 5 | P11, P14 | |
