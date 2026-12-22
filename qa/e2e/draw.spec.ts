@@ -10,7 +10,10 @@ const tiles = (page: Page) => page.locator('.draw-grid .draw-tile__name');
 
 /** Draw strokes given in the 480 × 480 sketch space onto the canvas with the mouse. */
 async function draw(page: Page, strokes: [number, number][][]) {
-  const box = (await page.locator('.draw-canvas').boundingBox())!;
+  // Centre the canvas first: at its top edge, the sticky header (65 px at 390) would take the strokes that start there.
+  const canvas = page.locator('.draw-canvas');
+  await canvas.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  const box = (await canvas.boundingBox())!;
   const at = ([x, y]: [number, number]) => [box.x + (x * box.width) / 480, box.y + (y * box.height) / 480] as const;
   for (const s of strokes) {
     await page.mouse.move(...at(s[0]!));
