@@ -20,7 +20,8 @@
     "./readmes": "./src/readmes.ts",
     "./licences": "./src/licences.ts",
     "./integrations": "./src/integrations.ts",
-    "./draw": "./src/draw.ts"
+    "./draw": "./src/draw.ts",
+    "./draw-dares": "./src/draw-dares.ts"
   },
   "scripts": {
     "build": "tsx src/build.ts",

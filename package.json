@@ -16,6 +16,7 @@
     "registry:build": "pnpm --filter registry run build",
     "draw:build": "pnpm --filter registry run draw:build",
     "draw:eval": "pnpm --filter registry exec tsx ../../qa/draw/eval.ts",
+    "draw:dares": "pnpm --filter registry exec tsx ../../qa/draw/dares.ts",
     "check:support": "node scripts/check-support.mjs",
     "copy:gen": "node scripts/gen-copy.mjs",
     "og:build": "pnpm --filter web run og",
