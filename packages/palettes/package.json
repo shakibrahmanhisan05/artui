@@ -19,11 +19,11 @@
   "author": "The ArtUI authors",
   "homepage": "https://artui.tarunno.tech/palettes",
   "bugs": {
-    "url": "https://github.com/tarunno/artui/issues"
+    "url": "https://github.com/shakibrahmanhisan05/artui/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/tarunno/artui.git",
+    "url": "git+https://github.com/shakibrahmanhisan05/artui.git",
     "directory": "packages/palettes"
   },
   "type": "module",
