@@ -7,7 +7,9 @@ import { join } from 'node:path';
 const ROOT = 'apps/web/src';
 const HEX = /#[0-9a-fA-F]{3,8}\b/g;
 const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
-const SPACED = /letter-spacing\s*:(?!\s*(?:0(?:px|em|rem)?\s*(?:[;}!]|$)|normal\b))/;
+// The theme's tracking tokens are allowed: they are 0em in Bangla themes, and ArtUI's base layer forces `normal !important`
+// on every :lang(bn) element (packages/artui/src/styles/base.css), so they never reach Bangla text (v2 type, PRESS-IT.md §4.2).
+const SPACED = /letter-spacing\s*:(?!\s*(?:0(?:px|em|rem)?\s*(?:[;}!]|$)|normal\b|(?:calc\(\s*)?var\(--aui-tracking-(?:display|ui)\)))/;
 const bad = [];
 const spaced = [];
 for (const file of walk(ROOT)) {
@@ -27,7 +29,8 @@ if (bad.length) {
   process.exit(1);
 }
 
-// AC-S21-1: Bangla text is never letter-spaced. The same classes style English and Bangla pages, so no site rule sets it.
+// AC-S21-1: Bangla text is never letter-spaced. The same classes style English and Bangla pages, so no site rule sets a
+// fixed value (only the theme's tracking tokens, above).
 if (spaced.length) {
   console.error(`::error::letter-spacing in site CSS (it breaks Bangla text):\n${spaced.join('\n')}`);
   process.exit(1);
@@ -36,7 +39,7 @@ if (spaced.length) {
 // site.css and the page groups beside it: every class rule sits inside `@layer site` (ADR-03 layer order). A rule appended after the layer's
 // closing brace can land in a trailing @media block and silently apply only there (PHASE 8: /agents, /docs and
 // /draw were unstyled unless reduced motion was on).
-for (const name of ['site.css', 'library.css', 'landing.css', 'forms.css', 'templates.css', 'template-preview.css']) {
+for (const name of ['site.css', 'library.css', 'landing.css', 'forms.css', 'templates.css', 'template-preview.css', 'keys.css', 'chrome.css', 'docs.css']) {
   const file = join(ROOT, 'styles', name);
   const site = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
   const outside = [];

@@ -1,5 +1,6 @@
 ---
 // Text pages (S-26, S-27): one column of docs-style prose under the page title.
+import '../../styles/docs.css'; // docs and text pages (kept out of site.css)
 import { t, toBnDigits, type Lang } from '../../i18n/index.ts';
 interface Props { h1: string; intro?: string; updated?: string; lang?: Lang }
 const { h1, intro, updated, lang = 'en' } = Astro.props;

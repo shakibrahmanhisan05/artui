@@ -7,9 +7,10 @@ Loaded through `@fontsource/*` and `@fontsource-variable/*` packages; each packa
 
 | Font | Package | Used for | Source |
 |---|---|---|---|
-| Fraunces | `@fontsource-variable/fraunces` | Site display headings | https://fonts.google.com/specimen/Fraunces |
-| Instrument Sans | `@fontsource-variable/instrument-sans` | Site UI and body text | https://fonts.google.com/specimen/Instrument+Sans |
-| IBM Plex Mono | `@fontsource/ibm-plex-mono` | Code | https://fonts.google.com/specimen/IBM+Plex+Mono |
+| Mona Sans | `@fontsource-variable/mona-sans` | Site headings, UI and body text (v2, PRESS-IT.md §4.2) | https://github.com/github/mona-sans |
+| Martian Mono | `@fontsource-variable/martian-mono` | Code and the numbers on keys | https://github.com/evilmartians/mono |
+| Bricolage Grotesque | `@fontsource-variable/bricolage-grotesque` | `/draw` headings only | https://fonts.google.com/specimen/Bricolage+Grotesque |
+| Fraunces, Instrument Sans, IBM Plex Mono | `@fontsource-variable/fraunces`, `@fontsource-variable/instrument-sans`, `@fontsource/ibm-plex-mono` | v1 site fonts; now only the social preview pictures (until they are drawn again) | https://fonts.google.com/ |
 | Hind Siliguri | `@fontsource/hind-siliguri` | Bangla UI and body text | https://fonts.google.com/specimen/Hind+Siliguri |
 | Noto Serif Bengali | `@fontsource/noto-serif-bengali` | Bangla headings | https://fonts.google.com/specimen/Noto+Serif+Bengali |
 | Archivo, Atkinson Hyperlegible, DM Serif Display, Fraunces, Instrument Sans, Literata, Nunito, Silkscreen, Syne | `@fontsource/*` (one package each) | Template previews: the families ArtUI's style packs name (`packages/artui/src/core/theme/packs.ts`), loaded by `apps/web/src/styles/template-fonts.css`. A browser downloads a file only when the page uses it. |

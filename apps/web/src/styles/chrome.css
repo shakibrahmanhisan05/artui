@@ -1,0 +1,134 @@
+/* v2 header, phone menu, display panel and footer (PRESS-IT.md §6.1). Markup: components/site/SiteHeader.astro and
+   components/Footer.astro; behaviour: lib/header.ts. Keys come from keys.css.
+   Phone (< 72em): logo, sound key, search key, menu key. Desktop: logo, six links, search, sound, Display, one primary key. */
+@layer site {
+  .sh { position: sticky; top: 0; z-index: 40; background: var(--aui-c-canvas); border-block-end: 1px solid var(--aui-c-border); }
+  .sh__bar {
+    display: flex; align-items: center; gap: 12px;
+    max-width: 1264px; min-block-size: 64px; margin-inline: auto; padding: 6px 16px; box-sizing: border-box;
+  }
+  @media (min-width: 768px) { .sh__bar { padding-inline: 32px; } }
+
+  /* Logo: five small keys, A r t U I, the last two in citrus. */
+  .sh-logo { display: inline-flex; align-items: flex-end; gap: 3px; flex: none; padding-block: 7px; border-radius: 8px; text-decoration: none; }
+  .sh-logo .key { --size: 26px; cursor: inherit; }
+  .sh-logo .key__top { padding: 0; font: 800 15px/1 var(--aui-font-display); }
+  @media (min-width: 72em) {
+    .sh-logo { gap: 4px; }
+    .sh-logo .key { --size: 30px; }
+    .sh-logo .key__top { font-size: 17px; }
+  }
+
+  .sh-nav { display: none; }
+  .sh-nav ul { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
+  .sh-nav a {
+    display: inline-flex; align-items: center; min-block-size: 44px; padding-inline: 9px; border-radius: 8px;
+    color: var(--aui-c-text); font: 560 15px/1 var(--aui-font-ui); text-decoration: none; white-space: nowrap;
+  }
+  .sh-nav a:hover { color: var(--aui-c-brand); }
+  .sh-nav a[aria-current='page'] { color: var(--aui-c-brand); text-decoration: underline 3px var(--aui-c-accent); text-underline-offset: 9px; }
+
+  .sh-actions { display: flex; align-items: center; gap: 8px; margin-inline-start: auto; }
+  .sh-actions .key, .sh-sheet__bar .key { --size: 40px; }
+  .sh-actions .key__top { padding-inline: 10px; }
+  .sh-actions .sh-sound { order: -1; } /* phone: logo, sound, search, menu */
+  .sh-actions :is(.sh-cta, .sh-display) { display: none; }
+  .sh-search .key__top, .sh-display .key__top { grid-auto-flow: column; gap: 8px; }
+  .sh-search .site-search__keys { display: none; }
+  /* The label is the key's name (axe label-content-name-mismatch): hidden from sight on narrow screens, never removed. */
+  .sh-search__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .sh-search .aui-kbd { font-size: 11px; white-space: nowrap; }
+  .sh__bar .key__label { white-space: nowrap; } /* a header key never grows a second line (it would spill below the bar) */
+  .sh-display__label { font: 600 14px/1 var(--aui-font-ui); }
+  .sh-cta .key__top { padding-inline: 16px; }
+  .sh-cta .key__label { font-size: 15px; }
+
+  /* The sound key: a clear on state (citrus top, the sound-on glyph), remembered across pages. */
+  .sh-sound__on { display: none; }
+  .key.sh-sound[aria-pressed='true'] { --top: var(--aui-c-accent); --ink: var(--aui-c-accent-fg); }
+  .sh-sound[aria-pressed='true'] .sh-sound__on { display: contents; }
+  .sh-sound[aria-pressed='true'] .sh-sound__off { display: none; }
+
+  @media (min-width: 72em) {
+    .sh__bar { gap: 20px; }
+    .sh-nav { display: block; }
+    .sh-actions .sh-sound { order: 0; }
+    .sh-actions :is(.sh-cta, .sh-display) { display: inline-grid; }
+    .sh-actions .sh-menu-open { display: none; }
+  }
+  @media (min-width: 80em) {
+    .sh-search__label { position: static; width: auto; height: auto; overflow: visible; clip-path: none; font: 560 14px/1 var(--aui-font-ui); color: var(--aui-c-text-muted); }
+    .sh-search .site-search__keys { display: inline-block; }
+    .sh-search .key__top { padding-inline: 12px 8px; }
+  }
+  /* Bangla labels run longer: on /bn the search key stays the glass alone (its label is still its name) so the bar fits. */
+  .sh-actions > * { flex: none; }
+  .sh:lang(bn) .sh-search__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sh:lang(bn) .sh-search .site-search__keys { display: none; }
+  .sh:lang(bn) .sh-search .key__top { padding-inline: 10px; }
+
+  /* Display panel: an overlay, so it may cast a shadow. Popovers keep the browser's display:none while closed. */
+  .sh-pop {
+    position: fixed; inset: 72px max(16px, calc((100vw - 1264px) / 2 + 32px)) auto auto; margin: 0;
+    inline-size: min(320px, calc(100vw - 32px)); max-block-size: calc(100dvh - 88px); box-sizing: border-box; overflow: auto;
+    padding: 12px; border: var(--aui-bw) solid var(--aui-c-border-strong); border-radius: var(--aui-r-overlay);
+    background: var(--aui-c-surface-elevated); color: var(--aui-c-text); box-shadow: var(--aui-sh-xl);
+  }
+  .display-controls:empty { min-block-size: 280px; } /* React arrives on first open: hold the room */
+
+  /* Phone menu: a full sheet. The page behind is inert while it is open (lib/header.ts). */
+  :root[data-menu-open] { overflow: hidden; }
+  .sh-sheet {
+    position: fixed; inset: 0; inline-size: auto; block-size: auto; max-inline-size: none; max-block-size: none; margin: 0;
+    box-sizing: border-box; padding: 6px 16px 40px; border: 0; overflow-y: auto; overscroll-behavior: contain;
+    background: var(--aui-c-canvas); color: var(--aui-c-text);
+  }
+  .sh-sheet:popover-open { display: flex; flex-direction: column; gap: 20px; animation: sh-in 180ms var(--aui-ease-enter, ease-out); }
+  @keyframes sh-in { from { opacity: 0; transform: translateY(12px); } }
+  .sh-sheet__bar { display: flex; align-items: center; justify-content: space-between; min-block-size: 52px; }
+  .sh-sheet__title { font: 740 20px/1 var(--aui-font-display); letter-spacing: var(--aui-tracking-display); }
+  .sh-rows { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+  .sh-row {
+    display: flex; align-items: center; gap: 16px; min-block-size: 68px; padding-inline: 2px; border-radius: 14px;
+    color: var(--aui-c-text); font: 740 26px/1.1 var(--aui-font-display); letter-spacing: var(--aui-tracking-display); text-decoration: none;
+  }
+  .sh-row[aria-current='page'] { color: var(--aui-c-brand); }
+  .sh-row .key { --size: 50px; pointer-events: none; }
+  .sh-row:active .key__top { transform: translateY(var(--travel)); transition: transform 55ms ease-in; }
+  .sh-sheet__cta { --size: 54px; }
+  .sh-sheet__cta .key__label { font-size: 17px; }
+  .sh-more { border-block: 1px solid var(--aui-c-border); }
+  .sh-more summary { display: flex; align-items: center; min-block-size: 52px; font: 640 17px/1.2 var(--aui-font-ui); cursor: pointer; }
+  .sh-more .display-controls { padding-block-end: 16px; }
+  .sh-sheet__lang { align-self: flex-start; display: inline-flex; align-items: center; min-block-size: 44px; font-size: 17px; }
+  @media (min-width: 72em) { .sh-sheet:popover-open { display: none; } }
+  /* Bangla labels run longer: /bn keeps the phone header below 80em, where the full bar would not fit (measured at 1152 px). */
+  @media (min-width: 72em) and (max-width: 79.99em) {
+    .sh:lang(bn) .sh-nav, .sh:lang(bn) .sh-actions :is(.sh-cta, .sh-display) { display: none; }
+    .sh:lang(bn) .sh-actions .sh-sound { order: -1; }
+    .sh:lang(bn) .sh-actions .sh-menu-open { display: inline-grid; }
+    .sh:lang(bn) .sh-sheet:popover-open { display: flex; }
+  }
+
+  /* Footer: flat, four short link lists, three lines. No build number (counts and versions live on /changelog). */
+  .sf { margin-block-start: 96px; border-block-start: 1px solid var(--aui-c-border); }
+  .sf__in { display: grid; gap: 32px; max-width: 1264px; margin-inline: auto; padding: 40px 16px 32px; box-sizing: border-box; }
+  @media (min-width: 768px) { .sf__in { padding-inline: 32px; } }
+  .sf__groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
+  @media (min-width: 1024px) {
+    .sf__in { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); align-items: start; }
+    .sf__groups { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .sf__logo .key { --size: 24px; }
+  .sf__logo .key__top { font-size: 14px; }
+  .sf__title { margin: 0 0 6px; font: 700 15px/1.3 var(--aui-font-ui); color: var(--aui-c-text); }
+  .sf ul { display: grid; margin: 0; padding: 0; list-style: none; }
+  .sf__groups a { display: inline-flex; align-items: center; min-block-size: 36px; color: var(--aui-c-text-muted); font-size: 15px; text-decoration: none; }
+  .sf__groups a:hover { color: var(--aui-c-brand); text-decoration: underline; text-underline-offset: 0.2em; }
+  @media (pointer: coarse) { .sf__groups a { min-block-size: 44px; } }
+  .sf__lines { grid-column: 1 / -1; display: grid; gap: 6px; padding-block-start: 20px; border-block-start: 1px solid var(--aui-c-border); font-size: 14px; color: var(--aui-c-text-muted); }
+  .sf__lines p { margin: 0; }
+
+  @media (prefers-reduced-motion: reduce) { .sh-sheet:popover-open { animation: none; } }
+  :root:is([data-motion='reduce'], [data-lowdata='true']) .sh-sheet:popover-open { animation: none; }
+}

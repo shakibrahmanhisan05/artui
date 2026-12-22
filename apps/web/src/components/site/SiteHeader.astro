@@ -1,0 +1,85 @@
+---
+// v2 header, phone menu and display panel (PRESS-IT.md §6.1): static HTML, so a page with no islands ships no React.
+// lib/header.ts adds the behaviour: the sound key, search (React, loaded on first use), the display settings (React,
+// loaded when first opened) and the menu's icons. Without JS the menu still opens (popover attribute) and every
+// link works; search and display stay hidden because they need JS.
+import { iconSvg } from '../../lib/registry.ts';
+import type { SearchStrings } from '../SearchDialog.tsx';
+import type { DisplayStrings } from '../header/display-mount.tsx';
+
+export interface NavItem { label: string; href: string; icon: string; current: boolean }
+export interface Props {
+  items: NavItem[];
+  s: {
+    logo: string; nav: string; menu: string; close: string; cta: string; sound: string; display: string; displayMore: string;
+    searchButton: string; other: { label: string; href: string; lang: string };
+  };
+  search: SearchStrings;
+  display: DisplayStrings;
+}
+const { items, s, search, display } = Astro.props;
+const LOGO = ['A', 'r', 't', 'U', 'I'];
+const glyph = (name: string, size: number) => iconSvg(name, size).replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
+---
+<header class="sh" data-header data-search={JSON.stringify(search)} data-display={JSON.stringify(display)}>
+  <div class="sh__bar">
+    <a class="sh-logo" href="/" aria-label={s.logo}>
+      {LOGO.map((c, i) => <span class="key" data-tone={i > 2 ? 'accent' : 'surface'} aria-hidden="true"><span class="key__top">{c}</span></span>)}
+    </a>
+    <nav class="sh-nav" aria-label={s.nav}>
+      <ul>{items.map((i) => <li><a href={i.href} aria-current={i.current ? 'page' : undefined}>{i.label}</a></li>)}</ul>
+    </nav>
+    <div class="sh-actions">
+      <button type="button" class="key sh-search site-search" data-tone="plain" data-search-open hidden aria-haspopup="dialog"
+        aria-keyshortcuts="Meta+K Control+K /">
+        <span class="key__top"><Fragment set:html={glyph('search', 20)} /><span class="sh-search__label">{s.searchButton}</span><kbd class="aui-kbd site-search__keys" aria-hidden="true" hidden></kbd></span>
+      </button>
+      <button type="button" class="key sh-sound" data-tone="plain" data-sound-key aria-pressed="false" aria-label={s.sound} title={s.sound} hidden>
+        <span class="key__top"><span class="sh-sound__off"><Fragment set:html={glyph('volume-x', 20)} /></span><span class="sh-sound__on"><Fragment set:html={glyph('volume-2', 20)} /></span></span>
+      </button>
+      <button type="button" class="key sh-display" data-tone="plain" popovertarget="sh-display" hidden>
+        <span class="key__top"><Fragment set:html={glyph('sliders-horizontal', 20)} /><span class="sh-display__label">{s.display}</span></span>
+      </button>
+      <a class="key sh-cta" data-tone="primary" href="/agents"><span class="key__top"><span class="key__label">{s.cta}</span></span></a>
+      <button type="button" class="key sh-menu-open" data-tone="plain" popovertarget="sh-menu" aria-label={s.menu}>
+        <span class="key__top"><Fragment set:html={glyph('menu', 22)} /></span>
+      </button>
+    </div>
+  </div>
+
+  <div id="sh-display" class="sh-pop" popover role="dialog" aria-label={s.display}>
+    <div class="display-controls" data-display-root></div>
+  </div>
+
+  <div id="sh-menu" class="sh-sheet" popover role="dialog" aria-label={s.menu}>
+    <div class="sh-sheet__bar">
+      <span class="sh-sheet__title" aria-hidden="true">{s.menu}</span>
+      <button type="button" class="key" data-tone="plain" popovertarget="sh-menu" popovertargetaction="hide" aria-label={s.close}>
+        <span class="key__top"><Fragment set:html={glyph('x', 22)} /></span>
+      </button>
+    </div>
+    <nav aria-label={s.nav}>
+      <ul class="sh-rows">
+        {items.map((i) => (
+          <li><a class="sh-row" href={i.href} aria-current={i.current ? 'page' : undefined} data-icon={i.icon}>
+            <span class="key sh-row__key" data-tone={i.current ? 'accent' : 'surface'} aria-hidden="true"><span class="key__top" set:html={glyph(i.icon, 28)} /></span>
+            <span class="sh-row__label">{i.label}</span>
+          </a></li>
+        ))}
+      </ul>
+    </nav>
+    <a class="key sh-sheet__cta" data-tone="primary" data-wide href="/agents"><span class="key__top"><span class="key__label">{s.cta}</span></span></a>
+    <details class="sh-more" data-display-more hidden>
+      <summary>{s.displayMore}</summary>
+      <div class="display-controls" data-display-root></div>
+    </details>
+    <a class="sh-sheet__lang aui-link" href={s.other.href} hreflang={s.other.lang} lang={s.other.lang === 'en' ? 'en' : undefined}>{s.other.label}</a>
+  </div>
+
+  <div class="search-fail" role="alert" data-search-fail hidden>
+    <p>{search.error}</p>
+    <button type="button" class="aui-btn" data-variant="outline" data-size="sm" data-search-retry>{search.retry}</button>
+    <button type="button" class="aui-btn" data-variant="ghost" data-size="sm" data-search-close>{search.close}</button>
+  </div>
+  <div data-search-host></div>
+</header>

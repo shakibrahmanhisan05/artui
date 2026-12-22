@@ -1,0 +1,93 @@
+/* Docs and text pages: /docs, the prose pages (about, privacy, licence, changelog) and /bn/guide. Kept out of site.css,
+   which every page loads (S-38). The order statement makes this file safe wherever Astro places it. */
+@layer artui.base, artui.components, artui.recipes, site;
+@layer site {
+  /* Phase 8 — docs (S-18). Shiki css-variables theme → ArtUI tokens (same roles as ArtUI's CodeBlock). */
+  :root {
+    --astro-code-foreground: var(--aui-c-text);
+    --astro-code-background: var(--aui-c-surface-sunken);
+    --astro-code-token-keyword: var(--aui-c-brand-ink);
+    --astro-code-token-string: var(--aui-c-success-text);
+    --astro-code-token-string-expression: var(--aui-c-success-text);
+    --astro-code-token-comment: var(--aui-c-text-muted);
+    --astro-code-token-constant: var(--aui-c-warning-text);
+    --astro-code-token-function: var(--aui-c-info-text);
+    --astro-code-token-parameter: var(--aui-c-text);
+    --astro-code-token-punctuation: var(--aui-c-text-muted);
+    --astro-code-token-link: var(--aui-c-brand-ink);
+  }
+  .docs-layout { display: grid; gap: var(--aui-s-6); padding-block: var(--aui-s-6) var(--aui-s-10); }
+  .docs-nav__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--aui-s-1); font-size: var(--aui-fs-sm); }
+  .docs-nav__list a { display: block; padding: var(--aui-s-1) var(--aui-s-2); border-radius: var(--aui-r-sm, 6px); color: var(--aui-c-text-muted); text-decoration: none; }
+  .docs-nav__list a:hover { color: var(--aui-c-text); background: var(--aui-c-surface); }
+  .docs-nav__list a[aria-current='page'] { color: var(--aui-c-text); font-weight: 600; background: var(--aui-c-surface); box-shadow: inset 2px 0 0 var(--aui-c-accent); }
+  .docs-content { min-width: 0; max-width: 720px; overflow-wrap: break-word; } /* long URLs (e.g. /license) wrap on phones */
+  .docs-content h1 { font-size: 40px; line-height: 44px; }
+  .docs-content h2 { font-size: 28px; line-height: 34px; margin-block: var(--aui-s-8) var(--aui-s-3); scroll-margin-top: 8px; }
+  .docs-content h3 { font-size: 20px; line-height: 28px; margin-block: var(--aui-s-6) var(--aui-s-2); scroll-margin-top: 8px; }
+  .docs-content p, .docs-content li { max-width: 70ch; }
+  .docs-content > * + :is(p, ul, ol, table, .stored, .docs-code) { margin-top: var(--aui-s-6); }
+  .docs-content li + li { margin-top: var(--aui-s-3); }
+  .docs-content > :is(h1, h2, h3) + * { margin-top: 0; }
+  .docs-content :not(pre) > code { font-size: 0.9em; padding: 0.1em 0.3em; border-radius: 4px; background: var(--aui-c-surface-sunken); overflow-wrap: anywhere; }
+  .docs-content a { color: var(--aui-c-brand-ink); text-underline-offset: 0.2em; }
+  .docs-content table { width: 100%; border-collapse: collapse; font-size: var(--aui-fs-sm); display: block; overflow-x: auto; }
+  .docs-content th, .docs-content td { text-align: start; vertical-align: top; padding: var(--aui-s-2) var(--aui-s-3); border-bottom: var(--aui-bw) solid var(--aui-c-border); }
+  .docs-content th { color: var(--aui-c-text-muted); font-weight: 600; }
+  /* Text pages (S-26, S-27): docs prose without the side columns. */
+  .prose-page { padding-block: var(--aui-s-9) var(--aui-s-12); }
+  .prose-page .docs-content > :is(h1, .docs-lede) { max-width: none; }
+  .prose-page__date { margin-top: var(--aui-s-9); font-size: var(--aui-fs-sm); }
+  .license-text { margin: 0; padding: var(--aui-s-6); border: var(--aui-bw) solid var(--aui-c-border); border-radius: var(--aui-r-md); background: var(--aui-c-surface); font: 400 var(--aui-fs-sm) / 1.65 var(--aui-font-code); white-space: pre-wrap; }
+  .log-day + .log-day { margin-top: var(--aui-s-11); }
+  .log-entry + .log-entry { margin-top: var(--aui-s-8); }
+  .docs-content .log-entry h3 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--aui-s-4); margin-block: 0 var(--aui-s-3); font: 600 var(--aui-fs-md, 16px) / 1.4 var(--aui-font-ui); }
+  .log-entry__v { font-family: var(--aui-font-code); font-weight: 500; }
+  .log-entry ul { margin-block: 0; }
+  .stored { display: grid; gap: var(--aui-s-6); }
+  .stored > section { padding-top: var(--aui-s-5); border-top: var(--aui-bw) solid var(--aui-c-border); }
+  .docs-content .stored h3 { margin-block: 0 var(--aui-s-3); }
+  .stored dl { margin: 0; display: grid; gap: var(--aui-s-2); }
+  .stored dl > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: var(--aui-s-5); }
+  .stored dt { color: var(--aui-c-text-muted); }
+  .stored dd { margin: 0; }
+  .docs-lede { font-size: var(--aui-fs-lg, 1.125rem); color: var(--aui-c-text-muted); margin-top: 0; }
+  .docs-code { position: relative; margin-block: var(--aui-s-4); }
+  .docs-code pre { margin: 0; padding: var(--aui-s-4) var(--aui-s-5); padding-inline-end: 84px; border: var(--aui-bw) solid var(--aui-c-border); border-radius: var(--aui-r-md); overflow-x: auto; font: 400 var(--aui-fs-sm) / 1.65 var(--aui-font-code); scrollbar-width: thin; }
+  .docs-code pre:focus-visible { outline: 2px solid var(--aui-c-focus-ring); outline-offset: 2px; }
+  .docs-code__copy { position: absolute; top: var(--aui-s-2); inset-inline-end: var(--aui-s-2); min-height: 28px; padding: 0 var(--aui-s-3); border: var(--aui-bw) solid var(--aui-c-border); border-radius: var(--aui-r-sm, 6px); background: var(--aui-c-surface); color: var(--aui-c-text); font: var(--aui-fw-ui, 500) var(--aui-fs-ui-sm, 13px) / 1 var(--aui-font-ui); cursor: pointer; }
+  .docs-code__copy:hover { border-color: var(--aui-c-border-strong); }
+  .docs-foot { display: grid; gap: var(--aui-s-5); margin-top: var(--aui-s-10); padding-top: var(--aui-s-5); border-top: var(--aui-bw) solid var(--aui-c-border); }
+  .docs-pager { display: grid; grid-template-columns: 1fr 1fr; gap: var(--aui-s-4); }
+  .docs-pager__link { display: grid; gap: var(--aui-s-1); padding: var(--aui-s-3) var(--aui-s-4); border: var(--aui-bw) solid var(--aui-c-border); border-radius: var(--aui-r-surface); color: var(--aui-c-text); text-decoration: none; font-weight: 600; }
+  .docs-pager__link span { font-size: var(--aui-fs-sm); font-weight: 400; }
+  .docs-pager__link:hover { border-color: var(--aui-c-border-strong); }
+  .docs-pager__link--next { grid-column: 2; text-align: end; }
+  .docs-toc h2 { font-family: var(--aui-font-ui); font-size: var(--aui-fs-sm); font-weight: 600; margin: 0 0 var(--aui-s-2); }
+  .docs-toc ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--aui-s-1); font-size: var(--aui-fs-sm); }
+  .docs-toc li[data-depth='3'] { padding-inline-start: var(--aui-s-3); }
+  .docs-toc a { color: var(--aui-c-text-muted); text-decoration: none; }
+  .docs-toc a:hover { color: var(--aui-c-text); text-decoration: underline; }
+  .docs-index { list-style: none; margin: 0; padding: 0 0 var(--aui-s-10); display: grid; gap: var(--aui-s-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .docs-index__card { display: grid; gap: var(--aui-s-2); height: 100%; box-sizing: border-box; padding: var(--aui-s-4); border: var(--aui-bw) solid var(--aui-c-border); border-radius: var(--aui-r-surface); background: var(--aui-c-surface); color: var(--aui-c-text); text-decoration: none; }
+  .docs-index__card:hover { border-color: var(--aui-c-border-strong); }
+  .docs-index__title { font-weight: 600; }
+  .docs-index__desc { font-size: var(--aui-fs-sm); color: var(--aui-c-text-muted); }
+  @media (min-width: 1024px) {
+    .docs-layout { grid-template-columns: 200px minmax(0, 720px) 200px; justify-content: space-between; }
+    .docs-nav, .docs-toc { position: sticky; top: 88px; align-self: start; max-height: calc(100vh - 104px); overflow: auto; }
+    .docs-nav__select { display: none; }
+  }
+  @media (max-width: 1023px) {
+    .docs-nav__list, .docs-toc { display: none; }
+  }
+
+  /* S-22 /bn/guide: the docs layout with the steps as its left column */
+  .guide .guide-toc a { display: grid; grid-template-columns: 1.6em minmax(0, 1fr); }
+  .guide-no { color: var(--aui-c-brand-ink); margin-inline-end: 0.2em; }
+  .guide { padding-top: var(--aui-s-10); }
+  .guide .docs-content h1 { line-height: 1.35; margin-top: 0; }
+  .guide .docs-content :is(h2, h3) { line-height: 1.45; }
+  .guide-prompt code { white-space: pre-wrap; font: 400 var(--aui-fs-md, 16px) / 1.7 var(--aui-font-ui); }
+
+}

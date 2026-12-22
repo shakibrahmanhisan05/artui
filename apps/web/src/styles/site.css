@@ -32,17 +32,17 @@
   }
   @media (min-width: 768px) { .site-container { --site-margin: 32px; } }
 
-  /* Page headings only: ArtUI components (footer, cards) keep their own heading styles. */
+  /* Page headings only: ArtUI components (cards, panels) keep their own heading styles. v2 type (PRESS-IT.md §4.2):
+     Mona Sans, heavy and slightly tight; the tracking token is 0 in Bangla themes and forced off for :lang(bn). */
   main :is(h1, h2, h3) {
     font-family: var(--aui-font-display);
-    font-weight: 560;
-    letter-spacing: 0;
+    font-weight: 700;
+    letter-spacing: var(--aui-tracking-display);
     line-height: var(--aui-lh-display);
-    font-variation-settings: 'SOFT' 0;
   }
-  main h1 { font-size: 40px; line-height: 44px; margin: 0 0 var(--aui-s-4); }
-  @media (min-width: 1024px) { main h1 { font-size: 72px; line-height: 76px; } }
-  main h2 { font-size: 28px; line-height: 32px; }
+  main h1 { font-size: 36px; line-height: 40px; font-weight: 760; margin: 0 0 var(--aui-s-4); }
+  @media (min-width: 1024px) { main h1 { font-size: 56px; line-height: 60px; } }
+  main h2 { font-size: 30px; line-height: 34px; font-weight: 740; }
   @media (min-width: 1024px) { main h2 { font-size: 44px; line-height: 48px; } }
   code, pre, kbd { font-family: var(--aui-font-code); }
 
@@ -51,21 +51,7 @@
   .muted { color: var(--aui-c-text-muted); }
   .tabular { font-variant-numeric: tabular-nums; }
 
-  /* Header brand (S-01) */
-  .site-brand { display: inline-flex; align-items: baseline; gap: var(--aui-s-2); color: var(--aui-c-text); text-decoration: none; }
-  .site-brand__word { font-family: var(--aui-font-display); font-size: 22px; font-weight: 600; }
-  .site-brand__by { font-family: var(--aui-font-ui); font-size: 12px; color: var(--aui-c-text-muted); }
-  .aui-footer .aui-container { max-width: 1264px; } /* the same left edge as the header and .site-container */
-  .site-lang { font-family: system-ui, sans-serif; color: var(--aui-c-text); text-decoration: none; padding-inline: var(--aui-s-2); }
-  .site-lang:hover { text-decoration: underline; text-underline-offset: 0.2em; } /* never pulls a Bengali web font on Latin pages */
-  /* ≤480 px the header bar only fits brand + menu; the Display controls and বাংলা link live in the menu footer too. */
-  @media (max-width: 480px) { .aui-header__end > :is(.site-display, .site-lang) { display: none; } }
-  /* Search button (S-01): icon only until the header has room for the word and the ⌘K hint. */
-  .site-search__keys { margin-inline-start: var(--aui-s-3); }
-  @media (max-width: 1279px) {
-    .site-search__keys { display: none; }
-    .site-search__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* still the button's name */
-  }
+  /* The header, menu and footer are in chrome.css (v2). */
   .search-swatch { display: inline-flex; width: 18px; height: 18px; border-radius: var(--aui-r-xs); overflow: hidden; box-shadow: 0 0 0 1px var(--aui-c-border); }
   .search-swatch > span { flex: 1; }
   .search-loading { display: grid; gap: var(--aui-s-4); }
@@ -74,54 +60,10 @@
   /* The search window itself could not load */
   .search-fail { position: fixed; inset: 72px var(--aui-s-7) auto auto; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; gap: var(--aui-s-4); max-width: min(420px, calc(100vw - 2 * var(--aui-s-7))); padding: var(--aui-s-5) var(--aui-s-6); border: var(--aui-bw) solid var(--aui-c-border-strong); border-radius: var(--aui-r-surface); background: var(--aui-c-surface-elevated); font-size: var(--aui-fs-ui); }
   .search-fail p { margin: 0; flex: 1 1 100%; }
-  /* Display menu (S-01): one column of labelled controls, in the popover and inline in the mobile drawer. */
+  .search-fail[hidden] { display: none; } /* display: flex above would beat the browser's [hidden] */
+  /* Display settings (S-01): one column of labelled controls, in the header panel and the phone menu. */
   .display-controls { display: grid; gap: var(--aui-s-4); padding: var(--aui-s-2); }
-  .display-controls__title { margin: 0; font-weight: 600; }
 
-  /* Footer lines (S-01) */
-  .site-footer-lines { display: grid; gap: var(--aui-s-2); padding-block: var(--aui-s-5); font-size: var(--aui-fs-sm); color: var(--aui-c-text-muted); }
-  .site-footer-lines p { margin: 0; }
-
-  /* S-22 /bn/guide: the docs layout with the steps as its left column */
-  .guide .guide-toc a { display: grid; grid-template-columns: 1.6em minmax(0, 1fr); }
-  .guide-no { color: var(--aui-c-brand-ink); margin-inline-end: 0.2em; }
-  .guide { padding-top: var(--aui-s-10); }
-  .guide .docs-content h1 { line-height: 1.35; margin-top: 0; }
-  .guide .docs-content :is(h2, h3) { line-height: 1.45; }
-  .guide-prompt code { white-space: pre-wrap; font: 400 var(--aui-fs-md, 16px) / 1.7 var(--aui-font-ui); }
-
-  /* Phase 8 — docs (S-18). Shiki css-variables theme → ArtUI tokens (same roles as ArtUI's CodeBlock). */
-  :root {
-    --astro-code-foreground: var(--aui-c-text);
-    --astro-code-background: var(--aui-c-surface-sunken);
-    --astro-code-token-keyword: var(--aui-c-brand-ink);
-    --astro-code-token-string: var(--aui-c-success-text);
-    --astro-code-token-string-expression: var(--aui-c-success-text);
-    --astro-code-token-comment: var(--aui-c-text-muted);
-    --astro-code-token-constant: var(--aui-c-warning-text);
-    --astro-code-token-function: var(--aui-c-info-text);
-    --astro-code-token-parameter: var(--aui-c-text);
-    --astro-code-token-punctuation: var(--aui-c-text-muted);
-    --astro-code-token-link: var(--aui-c-brand-ink);
-  }
-  .docs-layout { display: grid; gap: var(--aui-s-6); padding-block: var(--aui-s-6) var(--aui-s-10); }
-  .docs-nav__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--aui-s-1); font-size: var(--aui-fs-sm); }
-  .docs-nav__list a { display: block; padding: var(--aui-s-1) var(--aui-s-2); border-radius: var(--aui-r-sm, 6px); color: var(--aui-c-text-muted); text-decoration: none; }
-  .docs-nav__list a:hover { color: var(--aui-c-text); background: var(--aui-c-surface); }
-  .docs-nav__list a[aria-current='page'] { color: var(--aui-c-text); font-weight: 600; background: var(--aui-c-surface); box-shadow: inset 2px 0 0 var(--aui-c-accent); }
-  .docs-content { min-width: 0; max-width: 720px; overflow-wrap: break-word; } /* long URLs (e.g. /license) wrap on phones */
-  .docs-content h1 { font-size: 40px; line-height: 44px; }
-  .docs-content h2 { font-size: 28px; line-height: 34px; margin-block: var(--aui-s-8) var(--aui-s-3); scroll-margin-top: 88px; }
-  .docs-content h3 { font-size: 20px; line-height: 28px; margin-block: var(--aui-s-6) var(--aui-s-2); scroll-margin-top: 88px; }
-  .docs-content p, .docs-content li { max-width: 70ch; }
-  .docs-content > * + :is(p, ul, ol, table, .stored, .docs-code) { margin-top: var(--aui-s-6); }
-  .docs-content li + li { margin-top: var(--aui-s-3); }
-  .docs-content > :is(h1, h2, h3) + * { margin-top: 0; }
-  .docs-content :not(pre) > code { font-size: 0.9em; padding: 0.1em 0.3em; border-radius: 4px; background: var(--aui-c-surface-sunken); overflow-wrap: anywhere; }
-  .docs-content a { color: var(--aui-c-brand-ink); text-underline-offset: 0.2em; }
-  .docs-content table { width: 100%; border-collapse: collapse; font-size: var(--aui-fs-sm); display: block; overflow-x: auto; }
-  .docs-content th, .docs-content td { text-align: start; vertical-align: top; padding: var(--aui-s-2) var(--aui-s-3); border-bottom: var(--aui-bw) solid var(--aui-c-border); }
-  .docs-content th { color: var(--aui-c-text-muted); font-weight: 600; }
   /* 404, 500 and offline (S-29) */
   .err[hidden], .err [hidden] { display: none; }
   .err:lang(bn) { font-family: system-ui, sans-serif; }
@@ -133,54 +75,6 @@
   .err__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--aui-s-2); font-size: var(--aui-fs-lg); }
   .err__list a, .err__links a { display: inline-flex; align-items: center; min-height: 32px; }
   .err__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--aui-s-4) var(--aui-s-7); }
-  /* Text pages (S-26, S-27): docs prose without the side columns. */
-  .prose-page { padding-block: var(--aui-s-9) var(--aui-s-12); }
-  .prose-page .docs-content > :is(h1, .docs-lede) { max-width: none; }
-  .prose-page__date { margin-top: var(--aui-s-9); font-size: var(--aui-fs-sm); }
-  .license-text { margin: 0; padding: var(--aui-s-6); border: var(--aui-bw) solid var(--aui-c-border); border-radius: var(--aui-r-md); background: var(--aui-c-surface); font: 400 var(--aui-fs-sm) / 1.65 var(--aui-font-code); white-space: pre-wrap; }
-  .log-day + .log-day { margin-top: var(--aui-s-11); }
-  .log-entry + .log-entry { margin-top: var(--aui-s-8); }
-  .docs-content .log-entry h3 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--aui-s-4); margin-block: 0 var(--aui-s-3); font: 600 var(--aui-fs-md, 16px) / 1.4 var(--aui-font-ui); }
-  .log-entry__v { font-family: var(--aui-font-code); font-weight: 500; }
-  .log-entry ul { margin-block: 0; }
-  .stored { display: grid; gap: var(--aui-s-6); }
-  .stored > section { padding-top: var(--aui-s-5); border-top: var(--aui-bw) solid var(--aui-c-border); }
-  .docs-content .stored h3 { margin-block: 0 var(--aui-s-3); }
-  .stored dl { margin: 0; display: grid; gap: var(--aui-s-2); }
-  .stored dl > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: var(--aui-s-5); }
-  .stored dt { color: var(--aui-c-text-muted); }
-  .stored dd { margin: 0; }
-  .docs-lede { font-size: var(--aui-fs-lg, 1.125rem); color: var(--aui-c-text-muted); margin-top: 0; }
-  .docs-code { position: relative; margin-block: var(--aui-s-4); }
-  .docs-code pre { margin: 0; padding: var(--aui-s-4) var(--aui-s-5); padding-inline-end: 84px; border: var(--aui-bw) solid var(--aui-c-border); border-radius: var(--aui-r-md); overflow-x: auto; font: 400 var(--aui-fs-sm) / 1.65 var(--aui-font-code); scrollbar-width: thin; }
-  .docs-code pre:focus-visible { outline: 2px solid var(--aui-c-focus-ring); outline-offset: 2px; }
-  .docs-code__copy { position: absolute; top: var(--aui-s-2); inset-inline-end: var(--aui-s-2); min-height: 28px; padding: 0 var(--aui-s-3); border: var(--aui-bw) solid var(--aui-c-border); border-radius: var(--aui-r-sm, 6px); background: var(--aui-c-surface); color: var(--aui-c-text); font: var(--aui-fw-ui, 500) var(--aui-fs-ui-sm, 13px) / 1 var(--aui-font-ui); cursor: pointer; }
-  .docs-code__copy:hover { border-color: var(--aui-c-border-strong); }
-  .docs-foot { display: grid; gap: var(--aui-s-5); margin-top: var(--aui-s-10); padding-top: var(--aui-s-5); border-top: var(--aui-bw) solid var(--aui-c-border); }
-  .docs-pager { display: grid; grid-template-columns: 1fr 1fr; gap: var(--aui-s-4); }
-  .docs-pager__link { display: grid; gap: var(--aui-s-1); padding: var(--aui-s-3) var(--aui-s-4); border: var(--aui-bw) solid var(--aui-c-border); border-radius: var(--aui-r-surface); color: var(--aui-c-text); text-decoration: none; font-weight: 600; }
-  .docs-pager__link span { font-size: var(--aui-fs-sm); font-weight: 400; }
-  .docs-pager__link:hover { border-color: var(--aui-c-border-strong); }
-  .docs-pager__link--next { grid-column: 2; text-align: end; }
-  .docs-toc h2 { font-family: var(--aui-font-ui); font-size: var(--aui-fs-sm); font-weight: 600; margin: 0 0 var(--aui-s-2); }
-  .docs-toc ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--aui-s-1); font-size: var(--aui-fs-sm); }
-  .docs-toc li[data-depth='3'] { padding-inline-start: var(--aui-s-3); }
-  .docs-toc a { color: var(--aui-c-text-muted); text-decoration: none; }
-  .docs-toc a:hover { color: var(--aui-c-text); text-decoration: underline; }
-  .docs-index { list-style: none; margin: 0; padding: 0 0 var(--aui-s-10); display: grid; gap: var(--aui-s-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
-  .docs-index__card { display: grid; gap: var(--aui-s-2); height: 100%; box-sizing: border-box; padding: var(--aui-s-4); border: var(--aui-bw) solid var(--aui-c-border); border-radius: var(--aui-r-surface); background: var(--aui-c-surface); color: var(--aui-c-text); text-decoration: none; }
-  .docs-index__card:hover { border-color: var(--aui-c-border-strong); }
-  .docs-index__title { font-weight: 600; }
-  .docs-index__desc { font-size: var(--aui-fs-sm); color: var(--aui-c-text-muted); }
-  @media (min-width: 1024px) {
-    .docs-layout { grid-template-columns: 200px minmax(0, 720px) 200px; justify-content: space-between; }
-    .docs-nav, .docs-toc { position: sticky; top: 88px; align-self: start; max-height: calc(100vh - 104px); overflow: auto; }
-    .docs-nav__select { display: none; }
-  }
-  @media (max-width: 1023px) {
-    .docs-nav__list, .docs-toc { display: none; }
-  }
-
   /* Phase 11 — shared page parts (support, hire, requests, supporters, legal, changelog, admin). */
   .page { padding-block: var(--aui-s-9) var(--aui-s-12); display: grid; gap: var(--aui-s-9); }
   .page > * { min-width: 0; }
@@ -195,6 +89,9 @@
   :lang(bn) :is(h1, h2, h3) { line-height: 1.45; } /* conjuncts and vowel signs need the room (AC-S21-2) */
   :lang(bn).aui-root main h1, :lang(bn) .page h1 { line-height: 1.35; }
 }
+
+/* The sticky header (65 px) never covers what the page scrolls to: anchors, focus, find (WCAG 2.2 focus not obscured). */
+html { scroll-padding-top: 80px; }
 
 /* The page behind an open dialog holds still. The empty gutter keeps it from jumping sideways. */
 html:has(dialog:modal) { overflow: hidden; scrollbar-gutter: stable; }
@@ -211,10 +108,10 @@ html:has(dialog:modal) { overflow: hidden; scrollbar-gutter: stable; }
    edges, so on touch screens they really grow to 44 px. */
 @layer site {
   @media (pointer: coarse) {
-    :is(.site-brand, .aui-chip, a.aui-tag, .aui-tag > a, .aui-link, .aui-crumbs__back, .aui-segmented__item,
-      :is(h2, h3) > a, .home-bd__links a, .bn-parts a, .bn-end a, .home-lab__chip, .crumbs a, .icon-usedin a):not(.aui-card__link, p .aui-link) { position: relative; }
-    :is(.aui-btn:not([data-variant='link']), .aui-navlink, .icon-tile__copy, .site-brand, .aui-chip, a.aui-tag, .aui-tag > a,
-      .aui-link, .aui-crumbs__back, .aui-segmented__item, :is(h2, h3) > a, .home-bd__links a, .bn-parts a, .bn-end a,
+    :is(.aui-chip, a.aui-tag, .aui-tag > a, .aui-link, .aui-crumbs__back, .aui-segmented__item,
+      :is(h2, h3) > a, .bn-parts a, .bn-end a, .home-lab__chip, .crumbs a, .icon-usedin a):not(.aui-card__link, p .aui-link) { position: relative; }
+    :is(.aui-btn:not([data-variant='link']), .aui-navlink, .icon-tile__copy, .aui-chip, a.aui-tag, .aui-tag > a,
+      .aui-link, .aui-crumbs__back, .aui-segmented__item, :is(h2, h3) > a, .bn-parts a, .bn-end a,
       .home-lab__chip, .crumbs a, .icon-usedin a):not(.aui-card__link, p .aui-link)::after {
       content: ''; position: absolute;
       inset-block: min(0px, calc((100% - 44px) / 2)); inset-inline: min(0px, calc((100% - 44px) / 2));
