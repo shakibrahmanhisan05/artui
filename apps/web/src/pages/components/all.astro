@@ -1,0 +1,41 @@
+---
+// PRESS-IT.md §6.4 `/components/all`: every component and preset by name, A to Z, text only, so nothing is more than two
+// clicks away and search engines find every page. The no-JS components search lands here (?q= is ignored).
+import { Breadcrumbs } from '@tarunno/artui';
+import Base from '../../layouts/Base.astro';
+import '../../styles/components.css';
+import { t } from '../../i18n/index.ts';
+import { BRAND_NAME } from '../../config/site.ts';
+import { componentPages } from '../../lib/registry.ts';
+import { breadcrumbs } from '../../lib/seo.ts';
+
+const items = [...componentPages()].sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
+const letters = [...new Set(items.map((c) => c.name[0]!.toUpperCase()))];
+const groups = letters.map((l) => ({ l, items: items.filter((c) => c.name[0]!.toUpperCase() === l) }));
+const title = t('comps.az');
+---
+<Base title={t('seo.title.compall')} description={t('seo.desc.compall')} current="components"
+  ld={[breadcrumbs([{ name: t('shell.nav.components'), path: '/components' }, { name: title }])]} h1={title}>
+  <div class="site-container">
+    <div class="crumbs-wrap">
+      <Breadcrumbs label={t('shell.breadcrumb')} items={[{ label: BRAND_NAME, href: '/' }, { label: t('comps.h1'), href: '/components' }, { label: title }]} />
+    </div>
+    <header class="cw-head">
+      <h1>{title}</h1>
+      <p class="muted">{t('comps.az.intro')}</p>
+    </header>
+    <div class="az">
+      <nav aria-label={title}>
+        <ul class="az__letters" role="list">{letters.map((l) => <li><a href={`#az-${l}`}>{l}</a></li>)}</ul>
+      </nav>
+      {groups.map((g) => (
+        <section id={`az-${g.l}`} aria-labelledby={`az-${g.l}-h`}>
+          <h2 id={`az-${g.l}-h`}>{g.l}</h2>
+          <ul role="list">
+            {g.items.map((c) => <li><a href={`/components/${c.slug}`}>{c.name}</a>{c.presetOf && <span> · {t('comp.preset.of', { Base: c.presetOf })}</span>}</li>)}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,74 @@
+---
+// The components search (PRESS-IT.md §6.4): finds every component and preset by name with the site's shared scorer
+// (ADR-05) over search/all.json, loaded on the first keystroke. Matches are plain links. Without JS the form opens the
+// A to Z list, where every name is a link.
+import Key from './Key.astro';
+import { t } from '../../i18n/index.ts';
+import { componentCategories } from '../../lib/registry.ts';
+
+const cats = Object.fromEntries(componentCategories().map((c) => [c.slug, c.title]));
+---
+<form class="cw-search" role="search" action="/components/all" method="get" data-cw-search
+  data-found={t('comps.search.found')} data-empty={t('comps.empty')} data-cats={JSON.stringify(cats)}>
+  <input class="cw-search__field" type="search" name="q" autocomplete="off" spellcheck="false"
+    placeholder={t('comps.search.placeholder')} aria-label={t('comps.search.placeholder')} aria-controls="cw-found" />
+  <Key size={48} wide tone="primary" class="cw-search__go" type="submit"><span class="key__label">{t('shell.search.button')}</span></Key>
+</form>
+<div class="cw-found" id="cw-found" hidden aria-live="polite">
+  <p class="cw-found__count" data-count></p>
+  <ul role="list"></ul>
+  <p data-none hidden><a href="/requests?type=component">{t('comps.empty.request')}</a></p>
+</div>
+
+<script>
+  import type { SearchAll, SearchFn } from 'registry/search-all';
+
+  const form = document.querySelector<HTMLFormElement>('[data-cw-search]')!;
+  const field = form.querySelector<HTMLInputElement>('input')!;
+  const box = document.getElementById('cw-found')!;
+  const list = box.querySelector('ul')!;
+  const count = box.querySelector<HTMLElement>('[data-count]')!;
+  const none = box.querySelector<HTMLElement>('[data-none]')!;
+  const cats = JSON.parse(form.dataset.cats ?? '{}') as Record<string, string>;
+  const MAX = 40;
+  let search: Promise<SearchFn> | undefined;
+  const load = () => (search ??= Promise.all([
+    import('registry/search-all'),
+    fetch('/data/registry/search/all.json').then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<SearchAll>; }),
+  ]).then(([m, all]) => m.createSearch({ ...all, docs: all.docs.filter((d) => d.t === 'c') })));
+
+  let seq = 0;
+  async function run(): Promise<void> {
+    const q = field.value.trim();
+    const mine = ++seq;
+    if (!q) { box.hidden = true; return; }
+    let fn: SearchFn;
+    try { fn = await load(); } catch { search = undefined; return; } // offline: the form still opens the A to Z list
+    if (mine !== seq) return;
+    const group = fn(q, MAX).find((g) => g.kind === 'c');
+    const docs = group?.docs ?? [];
+    list.replaceChildren(...docs.map((d) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = `/components/${d.id}`;
+      a.textContent = d.n ?? d.id;
+      li.append(a);
+      const cat = d.cat?.[0] && cats[d.cat[0]];
+      if (cat) { const s = document.createElement('span'); s.className = 'cw-found__cat'; s.textContent = ` ${cat}`; li.append(s); }
+      return li;
+    }));
+    count.textContent = docs.length ? (form.dataset.found ?? '').replace('{n}', String(group!.total)) : (form.dataset.empty ?? '').replace('{q}', q);
+    none.hidden = docs.length > 0;
+    const req = none.querySelector('a')!;
+    req.href = `/requests?type=component&q=${encodeURIComponent(q)}`;
+    box.hidden = false;
+  }
+
+  let timer = 0;
+  field.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(run, 120); });
+  field.addEventListener('focus', () => void load().catch(() => { search = undefined; }), { once: true });
+  form.addEventListener('submit', (e) => { e.preventDefault(); clearTimeout(timer); void run(); });
+  // A query in the address (?q=, e.g. from the header search) fills the field.
+  const q0 = new URLSearchParams(location.search).get('q');
+  if (q0) { field.value = q0; void run(); }
+</script>

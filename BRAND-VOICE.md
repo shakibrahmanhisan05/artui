@@ -261,26 +261,34 @@ These replace the v1 home copy (S-02 story, Bangladesh band, tea line, "Refill m
 | key | en | bn |
 |---|---|---|
 | comps.h1 | UI components | UI কম্পোনেন্ট |
-| comps.count | {components} components and {presets} ready-made presets, themed by one config. | {components}টি কম্পোনেন্ট আর {presets}টি রেডিমেড প্রিসেট, একটি কনফিগে থিম করা। |
+| comps.count | 650+ components, each themed by one config. Press one to open it. | ৬৫০+ কম্পোনেন্ট, প্রতিটি একটি কনফিগে থিম করা। যেকোনোটি চাপলে খুলবে। |
 | comps.search.placeholder | Search components | কম্পোনেন্ট খুঁজুন |
-| comps.kind.all | All | সব |
-| comps.kind.components | Components | কম্পোনেন্ট |
-| comps.kind.presets | Presets | প্রিসেট |
 | comps.tested.only | Only behaviour-tested | শুধু টেস্ট করা |
-| comps.badge.tested | Tested | টেস্টেড |
-| comps.badge.documented | Documented | ডকুমেন্টেড |
-| comps.badge.implemented | Implemented | ইমপ্লিমেন্টেড |
-| comps.badge.help | Tested means keyboard and ARIA behaviour tests pass in CI. Implemented means it renders, hydrates and passes axe, without its own behaviour tests yet. | টেস্টেড মানে কিবোর্ড আর ARIA টেস্ট CI-তে পাস করে। ইমপ্লিমেন্টেড মানে এটি রেন্ডার হয়, হাইড্রেট হয় আর axe পাস করে, তবে নিজস্ব টেস্ট এখনো নেই। |
 | comps.empty | No component called "{q}". Try a shorter word or a category. | "{q}" নামে কোনো কম্পোনেন্ট নেই। ছোট শব্দ বা ক্যাটাগরি দিয়ে চেষ্টা করুন। |
 | comps.empty.request | Request this component | এই কম্পোনেন্টটি চান |
+| comps.az | Every component, A to Z | সব কম্পোনেন্ট, A থেকে Z |
+| comps.az.intro | Every component and preset by name. Each one opens its own page. | প্রতিটি কম্পোনেন্ট আর প্রিসেট, নাম ধরে। প্রতিটি নিজের পেজ খোলে। |
+| comps.shelves | Groups | গ্রুপ |
+| shelf.dashboards | Dashboards | ড্যাশবোর্ড |
+| shelf.ai-and-chat | AI and chat | AI আর চ্যাট |
+| shelf.shop-and-accounts | Shop and accounts | শপ আর অ্যাকাউন্ট |
+| shelf.forms-and-buttons | Forms and buttons | ফর্ম আর বাটন |
+| shelf.menus-and-pop-ups | Menus and pop-ups | মেনু আর পপ-আপ |
+| shelf.content-and-media | Content and media | কনটেন্ট আর মিডিয়া |
+| shelf.industry-packs | Industry packs | ইন্ডাস্ট্রি প্যাক |
+| shelf.messages-and-layout | Messages and layout | মেসেজ আর লেআউট |
+| comps.seeall | See all | সব দেখুন |
+| comps.seeall.label | See all {shelf} components | {shelf}-এর সব কম্পোনেন্ট দেখুন |
+| comps.variants | Variants of {Name} | {Name}-এর ভ্যারিয়েন্ট |
+| comps.chips.more | +{n} | +{n} |
+| comps.chips.more.label | {n} more variants of {Name} | {Name}-এর আরও {n}টি ভ্যারিয়েন্ট |
+| comps.search.found | {n} found | {n}টি পাওয়া গেছে |
+| comps.live.frame | The Dashboards shelf, live | ড্যাশবোর্ড তাক, লাইভ |
 
 ### S-08 Component detail `/components/[name]` (665 expected)
 | key | en | bn |
 |---|---|---|
 | comp.demo | Live demo | লাইভ ডেমো |
-| comp.demo.reset | Reset | রিসেট |
-| comp.demo.theme | Theme | থিম |
-| comp.states | States | অবস্থা |
 | comp.install | Install | ইনস্টল |
 | comp.install.package | Package | প্যাকেজ |
 | comp.install.source | Copy source | সোর্স কপি |
@@ -303,6 +311,19 @@ These replace the v1 home copy (S-02 story, Bangladesh band, tea line, "Refill m
 | comp.related | Related components | সম্পর্কিত কম্পোনেন্ট |
 | comp.demo.error | This demo couldn't start. The code and docs below are still correct. | ডেমোটি চালু হয়নি। নিচের কোড আর ডক ঠিক আছে। |
 | comp.docs.missing | Detailed props for this item are coming in a later release. The source and install commands work today. | এই আইটেমের বিস্তারিত প্রপস পরের রিলিজে আসবে। সোর্স আর ইনস্টল কমান্ড আজই কাজ করে। |
+| comp.stage | Try it | চেষ্টা করুন |
+| comp.stage.width | Width | প্রস্থ |
+| comp.stage.phone | Phone | ফোন |
+| comp.stage.desktop | Desktop | ডেস্কটপ |
+| comp.variants | Variants | ভ্যারিয়েন্ট |
+| comp.code.label | Install and import | ইনস্টল আর ইমপোর্ট |
+| comp.code.copy | Copy | কপি |
+| comp.css.smaller | Smaller bundle | ছোট বান্ডল |
+| comp.css.smaller.body | Instead of the one stylesheet, import only the files this component uses: | একটি স্টাইলশিটের বদলে শুধু এই কম্পোনেন্টের ফাইলগুলো ইমপোর্ট করুন: |
+| comp.more | Keyboard, screen readers, motion and sound | কিবোর্ড, স্ক্রিন রিডার, মোশন আর শব্দ |
+| comp.tested.yes | Behaviour-tested: its keyboard and ARIA tests pass in CI. | বিহেভিয়ার-টেস্টেড: এর কিবোর্ড আর ARIA টেস্ট CI-তে পাস করে। |
+| comp.tested.no | Not behaviour-tested yet: it renders, hydrates and passes axe, without its own keyboard and ARIA tests. | এখনো বিহেভিয়ার-টেস্ট করা হয়নি: এটি রেন্ডার হয়, হাইড্রেট হয় আর axe পাস করে, তবে নিজস্ব কিবোর্ড আর ARIA টেস্ট নেই। |
+| comp.install.more | Other ways to install | অন্যভাবে ইনস্টল |
 
 ### S-10 Palettes index `/palettes`
 | key | en | bn |

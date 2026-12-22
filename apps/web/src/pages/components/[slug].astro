@@ -1,18 +1,21 @@
 ---
-// S-08 Component detail. Data: registry components/{Name}.json (docs JSON verbatim + install + related). Props come only
-// from the docs JSON (AC-S08-2); missing props → comp.docs.missing, never invented. Live demo = shared frame (see DemoFrame).
-import { Breadcrumbs, StatusBadge, Tag } from '@tarunno/artui';
-import { STYLE_PACK_NAMES } from '@tarunno/artui';
+// S-08 v2 (PRESS-IT.md §6.5) Component page. First screen: the stage (left, 7 columns) beside the name, one true
+// sentence, ONE install line, the code and Copy (right, 5); on a phone name, stage, keys, then install and code. Props in
+// one table (from the docs JSON only, AC-S08-2; missing → comp.docs.missing); one folded section for keyboard, screen
+// readers, motion, sound and whether it is behaviour-tested. Other install paths below. Live demo = the shared frame.
+import { Breadcrumbs } from '@tarunno/artui';
 import Base from '../../layouts/Base.astro';
 import '../../styles/library.css';
-import '@tarunno/artui/styles/content.css';
-import '@tarunno/artui/styles/pickers.css';
-import ComponentDemo from '../../components/ComponentDemo.tsx';
+import '@tarunno/artui/styles/content.css'; // CodeBlock, Tabs (the install block)
+import '@tarunno/artui/styles/pickers.css'; // its Select on phones
+import '../../styles/component.css';
+import ComponentStage, { type StageItem } from '../../components/site/ComponentStage.astro';
+import Key from '../../components/site/Key.astro';
 import demoHeights from '../../data/demo-heights.json';
 import ComponentInstall from '../../components/ComponentInstall.tsx';
 import { t } from '../../i18n/index.ts';
-import { SITE_PALETTE } from '../../theme/site-theme.ts';
-import { component, componentPages, palettes } from '../../lib/registry.ts';
+import { component, componentPages, isBehaviourTested } from '../../lib/registry.ts';
+import { chipLabel, componentLine, shotOf } from '../../lib/shelves.ts';
 import { LICENSE, breadcrumbs, clip, ogImage } from '../../lib/seo.ts';
 import { REPO_URL } from '../../config/site.ts';
 
@@ -24,70 +27,86 @@ const c = component(name);
 const d = c.docsJson as {
   props?: { name: string; type: string; values?: string[]; required?: boolean; default?: string; description?: string; fixedByPreset?: boolean }[];
   anatomy?: string[]; keyboard?: string[]; aria?: string; motion?: { concept?: string; reducedMotion?: string }; sound?: { policy?: string; cues?: string[] };
-  fixedProps?: Record<string, string>;
 };
-const pages = new Map(componentPages().map((p) => [p.name, p]));
+const all = componentPages();
+const pages = new Map(all.map((p) => [p.name, p]));
 const base = c.presetOf ? pages.get(c.presetOf) : undefined;
 const props = d.props ?? [];
-const hasDesc = props.some((p) => p.description);
-const badge = { tested: ['success', t('comps.badge.tested')], documented: ['info', t('comps.badge.documented')], implemented: ['inactive', t('comps.badge.implemented')] } as const;
 const typeText = (p: (typeof props)[number]) => (p.values && !p.type.includes("'") && !p.type.includes('|') ? `${p.type} (${p.values.map((v) => `'${v}'`).join(' | ')})` : p.type);
 const cues = d.sound?.cues ?? [];
-const desc = clip(t('seo.desc.component', { description: c.description }));
-// SEO-PLAN §3 component page: SoftwareSourceCode (part of ArtUI) + BreadcrumbList. C-06: one OG card per category.
+const line = componentLine(c);
+const desc = clip(t('seo.desc.component', { description: line ?? c.description }));
+const tested = isBehaviourTested(c);
+
+// The stage and its variants: the family's base and every preset of it (a preset's page shows its siblings).
+const HEIGHTS: Record<string, number[] | undefined> = demoHeights.heights;
+const NONE = new Set<string>(demoHeights.none);
+const head = base ?? pages.get(c.name)!;
+const stageOf = (p: (typeof all)[number]): StageItem => {
+  const demo = p.demo ?? p.name;
+  return { name: p.name, slug: p.slug, demo, label: p.name === head.name ? p.name : chipLabel(p.name, head.name), shot: shotOf(p), heights: HEIGHTS[demo] };
+};
+const hasDemo = (p: (typeof all)[number]) => !NONE.has(p.demo ?? p.name);
+const family = [head, ...all.filter((p) => p.presetOf === head.name)].filter(hasDemo);
+const self = pages.get(c.name)!;
+const me = stageOf(self);
+const live = hasDemo(self);
+
 const ld = [
   {
-    '@type': 'SoftwareSourceCode', name: c.name, description: c.description.replace(/\s+/g, ' ').trim(), programmingLanguage: 'TypeScript', runtimePlatform: 'React',
+    '@type': 'SoftwareSourceCode', name: c.name, description: (line ?? c.description).replace(/\s+/g, ' ').trim(), programmingLanguage: 'TypeScript', runtimePlatform: 'React',
     codeRepository: REPO_URL, license: LICENSE, isPartOf: { '@type': 'SoftwareSourceCode', name: 'ArtUI' },
   },
   breadcrumbs([{ name: t('shell.nav.components'), path: '/components' }, { name: c.category, path: `/components/category/${c.categorySlug}` }, { name: c.name }]),
 ];
-const demoStrings = {
-  demo: t('comp.demo'), theme: t('comp.demo.theme'), reset: t('comp.demo.reset'), palette: t('lab.palette'), mode: t('lab.mode'),
-  light: t('pal.mode.light'), dark: t('pal.mode.dark'), pack: t('lab.pack'), frame: t('comp.demo.frame', { Name: c.name }), error: t('comp.demo.error'),
-};
 const installStrings = {
   label: t('comp.install'), package: t('comp.install.package'), source: t('comp.install.source'), download: t('comp.install.source.download'),
   shadcn: t('comp.install.shadcn'), cli: t('comp.install.cli'), copied: t('common.copy.done'), copyFail: t('common.copy.fail'),
   agent: t('comp.agent'), agentLink: t('comp.agent.link'),
 };
-const imports = [c.install.import, ...c.install.css.map((f) => `import '${f}';`)].join('\n');
-const DEMO_H: Record<string, number[] | undefined> = demoHeights.heights;
+// One CSS import (the package's styles.css); the per-family files are the "Smaller bundle" path.
+const ONE_CSS = "import '@tarunno/artui/styles.css';";
+const smaller = c.install.css.map((f) => `import '${f}';`).join('\n');
+const imports = [c.install.import, ONE_CSS].join('\n');
+const named = c.install.import.split(c.name);
 ---
 <Base title={t('seo.title.component', { Name: c.name })} description={desc} current="components" ld={ld} image={ogImage('components', c.categorySlug)} h1={c.name}>
   <div class="site-container">
     <div class="crumbs-wrap">
       <Breadcrumbs label={t('shell.breadcrumb')} items={[{ label: t('comps.h1'), href: '/components' }, { label: c.category, href: `/components/category/${c.categorySlug}` }, { label: c.name }]} />
     </div>
-    <header class="comp-head">
-      {/* Long names (MediaUploadPreview) may break between their capitalised parts on phones; same text, same name. */}
-      <h1>{c.name.split(/(?=[A-Z][a-z])/).map((part, i) => <>{i > 0 && <wbr />}{part}</>)}</h1>
-      <p class="comp-head__desc">{c.description}</p>
-      <div class="comp-head__badges">
-        <StatusBadge status={badge[c.status][0]}>{badge[c.status][1]}</StatusBadge>
-        {base && <Tag href={`/components/${base.slug}`}>{t('comp.preset.of', { Base: base.name })}</Tag>}
-      </div>
-    </header>
 
-    <section class="comp-block" aria-labelledby="h-demo">
-      <h2 id="h-demo">{t('comp.demo')}</h2>
-      <ComponentDemo client:visible name={c.name} demo={c.demo ?? c.name} size={DEMO_H[c.demo ?? c.name]} palettes={palettes().map((p) => ({ slug: p.slug, name: p.name }))}
-        packs={[...STYLE_PACK_NAMES]} site={SITE_PALETTE} s={demoStrings} />
-    </section>
+    <div class="cp" data-stage={live ? '' : undefined}>
+      <header class="cp__head">
+        {/* Long names (MediaUploadPreview) may break between their capitalised parts on phones; same text, same name. */}
+        <h1>{c.name.split(/(?=[A-Z][a-z])/).map((part, i) => <>{i > 0 && <wbr />}{part}</>)}</h1>
+        {line && <p class="cp__line" data-testid="comp-line">{line}</p>}
+        {base && <p class="cp__of"><a class="aui-link" href={`/components/${base.slug}`}>{t('comp.preset.of', { Base: base.name })}</a></p>}
+      </header>
 
-    {c.states.length > 0 && (
-      <section class="comp-block" aria-labelledby="h-states">
-        <h2 id="h-states">{t('comp.states')}</h2>
-        <p class="muted">{t('comp.states.note')}</p>
-        <ul class="chip-list" role="list">{c.states.map((st) => <li><Tag>{st}</Tag></li>)}</ul>
+      {live && (
+        <section class="cp__stage" aria-label={t('comp.stage')}>
+          <ComponentStage item={me} variants={family.map(stageOf)} />
+        </section>
+      )}
+
+      <section class="cp__code" aria-labelledby="h-code">
+        <h2 id="h-code" class="cp__label">{t('comp.code.label')}</h2>
+        <div class="cp__sheet" data-copy-src>
+          <pre class="cp__pkg" tabindex="0"><code>{c.install.package}</code></pre>
+          <pre class="cp__imp" tabindex="0"><code>{named[0]}<span data-cs-name>{c.name}</span>{`${named.slice(1).join(c.name)}\n${ONE_CSS}`}</code></pre>
+        </div>
+        <div class="cp__copy">
+          <Key size={44} wide tone="primary" data-copy><span class="key__label">{t('comp.code.copy')}</span></Key>
+          <span class="cp__copied" role="status" data-copied data-done={t('common.copy.done')} data-fail={t('common.copy.fail')}></span>
+        </div>
+        <details class="cp__smaller">
+          <summary>{t('comp.css.smaller')}</summary>
+          <p>{t('comp.css.smaller.body')}</p>
+          <pre tabindex="0"><code>{smaller}</code></pre>
+        </details>
       </section>
-    )}
-
-    <section class="comp-block" aria-labelledby="h-install">
-      <h2 id="h-install">{t('comp.install')}</h2>
-      <ComponentInstall client:visible name={c.name} slug={c.slug} pkg={c.install.package} imports={imports} shadcn={c.install.shadcn} cli={c.install.cli}
-        s={installStrings} notifications={t('comp.notifications')} />
-    </section>
+    </div>
 
     <section class="comp-block" aria-labelledby="h-props">
       <h2 id="h-props">{t('comp.props')}</h2>
@@ -95,7 +114,7 @@ const DEMO_H: Record<string, number[] | undefined> = demoHeights.heights;
         <table class="spec-table" data-testid="props-table">
           <thead><tr>
             <th scope="col">{t('comp.props.name')}</th><th scope="col">{t('comp.props.type')}</th><th scope="col">{t('comp.props.default')}</th>
-            {hasDesc && <th scope="col">{t('comp.props.description')}</th>}<th scope="col">{t('comp.props.required')}</th>
+            <th scope="col">{t('comp.props.description')}</th><th scope="col">{t('comp.props.required')}</th>
           </tr></thead>
           <tbody>
             {props.map((p) => (
@@ -103,43 +122,39 @@ const DEMO_H: Record<string, number[] | undefined> = demoHeights.heights;
                 <th scope="row" data-label={t('comp.props.name')}><code>{p.name}</code></th>
                 <td data-label={t('comp.props.type')}><code>{typeText(p)}</code></td>
                 <td data-label={t('comp.props.default')}>{p.default ? <code>{p.default}</code> : '—'}{p.fixedByPreset && p.default && <span class="muted"> · {t('comp.props.fixed', { value: p.default })}</span>}</td>
-                {hasDesc && <td data-label={t('comp.props.description')}>{p.description ?? '—'}</td>}
+                <td data-label={t('comp.props.description')}>{p.description ?? '—'}</td>
                 <td data-label={t('comp.props.required')}>{p.required ? t('comp.yes') : t('comp.no')}</td>
               </tr>
             ))}
           </tbody>
         </table>
       )}
+      <details class="cp__more" data-testid="comp-more">
+        <summary>{t('comp.more')}</summary>
+        <p class="cp__tested" data-tested={tested ? '1' : '0'}>{tested ? t('comp.tested.yes') : t('comp.tested.no')}</p>
+        {d.anatomy && d.anatomy.length > 0 && (
+          <Fragment><h3>{t('comp.anatomy')}</h3><ol class="comp-list">{d.anatomy.map((a) => <li>{a}</li>)}</ol></Fragment>
+        )}
+        {d.keyboard && d.keyboard.length > 0 && (
+          <Fragment><h3>{t('comp.keyboard')}</h3><ul class="comp-list">{d.keyboard.map((k) => <li>{k}</li>)}</ul></Fragment>
+        )}
+        {d.aria && <Fragment><h3>{t('comp.aria')}</h3><p>{d.aria}</p></Fragment>}
+        {d.motion?.concept && (
+          <Fragment>
+            <h3>{t('comp.motion')}</h3>
+            <p>{d.motion.concept}</p>
+            {d.motion.reducedMotion && <p class="muted">{t('comp.motion.reduced', { reducedBehaviour: d.motion.reducedMotion })}</p>}
+          </Fragment>
+        )}
+        <h3>{t('comp.sound')}</h3>
+        <p>{cues.length ? t('comp.sound.body', { cues: cues.join(', ') }) : t('comp.sound.silent')}</p>
+      </details>
     </section>
 
-    {d.anatomy && d.anatomy.length > 0 && (
-      <section class="comp-block" aria-labelledby="h-anatomy">
-        <h2 id="h-anatomy">{t('comp.anatomy')}</h2>
-        <ol class="comp-list">{d.anatomy.map((a) => <li>{a}</li>)}</ol>
-      </section>
-    )}
-    {d.keyboard && d.keyboard.length > 0 && (
-      <section class="comp-block" aria-labelledby="h-keyboard">
-        <h2 id="h-keyboard">{t('comp.keyboard')}</h2>
-        <ul class="comp-list">{d.keyboard.map((k) => <li>{k}</li>)}</ul>
-      </section>
-    )}
-    {d.aria && (
-      <section class="comp-block" aria-labelledby="h-aria">
-        <h2 id="h-aria">{t('comp.aria')}</h2>
-        <p>{d.aria}</p>
-      </section>
-    )}
-    {d.motion?.concept && (
-      <section class="comp-block" aria-labelledby="h-motion">
-        <h2 id="h-motion">{t('comp.motion')}</h2>
-        <p>{d.motion.concept}</p>
-        {d.motion.reducedMotion && <p class="muted">{t('comp.motion.reduced', { reducedBehaviour: d.motion.reducedMotion })}</p>}
-      </section>
-    )}
-    <section class="comp-block" aria-labelledby="h-sound">
-      <h2 id="h-sound">{t('comp.sound')}</h2>
-      <p>{cues.length ? t('comp.sound.body', { cues: cues.join(', ') }) : t('comp.sound.silent')}</p>
+    <section class="comp-block" aria-labelledby="h-install">
+      <h2 id="h-install">{t('comp.install.more')}</h2>
+      <ComponentInstall client:visible name={c.name} slug={c.slug} pkg={c.install.package} imports={imports} shadcn={c.install.shadcn} cli={c.install.cli}
+        s={installStrings} notifications={t('comp.notifications')} />
     </section>
 
     {c.related.length > 0 && (
@@ -152,3 +167,16 @@ const DEMO_H: Record<string, number[] | undefined> = demoHeights.heights;
     )}
   </div>
 </Base>
+
+<script>
+  import { copyText } from '../../lib/clipboard.ts';
+  const btn = document.querySelector<HTMLElement>('[data-copy]');
+  const out = document.querySelector<HTMLElement>('[data-copied]');
+  const src = document.querySelector<HTMLElement>('[data-copy-src]');
+  btn?.addEventListener('click', async () => {
+    const text = [...src!.querySelectorAll('pre')].map((p) => p.textContent).join('\n\n');
+    const ok = await copyText(text);
+    out!.textContent = ok ? out!.dataset.done! : out!.dataset.fail!;
+    setTimeout(() => { out!.textContent = ''; }, 3000);
+  });
+</script>

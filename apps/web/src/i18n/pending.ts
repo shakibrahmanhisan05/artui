@@ -33,10 +33,7 @@ export const pending = {
   'shell.footer.privacy': 'Privacy',
   'shell.footer.licence': 'Licence',
   // Phase 7 (S-07…S-16): UI text named in the specs' prose or layout lines with no copy-table key ⟦ASK: copy_keys_missing⟧.
-  'comps.filters': 'Filters', // S-07 @390 "Filters" BottomSheet
-  'comps.kind.label': 'Show', // a11y label of the kind SegmentedControl
   'comps.results': '{n} shown', // live result count
-  'comps.categories': 'Categories', // category rail label
   'compcat.intro': '{count} {category}, each themed by one config and ready to copy, install or hand to your agent.', // S-09 prose
   'compcat.related': 'Related categories', // S-09 prose
   'comp.props.description': 'Description',
@@ -48,7 +45,6 @@ export const pending = {
   'comp.agent': 'Ask your agent: "Use the ArtUI component {Name} (get_component name={name})."', // S-08 install, exact
   'comp.agent.link': 'Set up your agent', // link to /agents
   'comp.install.agent': 'Agent',
-  'comp.states.note': 'States this component supports:', // interim for the States playground ⟦ASK: component_states_playground⟧
   'comp.demo.frame': 'Live demo: {Name}', // iframe title
   'pal.empty': 'No {mode} palettes in this group.', // S-10 states, exact
   'pal.group.label': 'Group',
@@ -111,6 +107,10 @@ export const pending = {
   'seo.title.palette': '{name} colour palette — CSS, Tailwind & tokens · ArtUI', // S-36 table
   'seo.desc.component': '{description} Accessible, themeable, with copy-paste source and shadcn install.', // S-36 table
   'seo.desc.compcat': '{count} accessible {category} for React, themed by one config. Copy, install or use via MCP.', // S-36 table
+  'seo.title.compgroup': '{shelf} — React components · ArtUI', // PRESS-IT §6.4: the group pages get their own titles
+  'seo.desc.compgroup': 'Every {shelf} component for React: {categories}. Accessible, themed by one config, ready to copy, install or use via MCP.',
+  'seo.title.compall': 'All React components, A to Z · ArtUI', // PRESS-IT §6.4: /components/all
+  'seo.desc.compall': 'Every ArtUI component and preset by name, A to Z: 650+ accessible React components, themed by one config.',
   'seo.desc.palette': '{vibe}. {mode} palette for {bestFor}. Contrast {ratio}:1. Copy as CSS, Tailwind or JSON.', // S-36 table
   // Phase 4 (S-03…S-05): UI text the specs name without a copy-table key ⟦ASK: copy_keys_missing⟧.
   'icons.categories': 'Categories', // S-03 rail label

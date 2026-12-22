@@ -65,7 +65,12 @@ export function siteConfig(base: Partial<ThemeConfig>, mode: 'light' | 'dark'): 
 
 /** Section floors (PRESS-IT.md §4.1): the hero is cobalt for everyone; a tried palette swaps in its own primary
  *  (light) or its canvas mixed with 12 % primary (dark), in home.css. */
-const FLOORS = { light: { '--site-floor-hero': '#1D4ED8', '--site-floor-navy': '#14213D' }, dark: { '--site-floor-hero': '#1B3FA8', '--site-floor-navy': '#0B1430' } };
+// `--site-shot-canvas`: the canvas the component pictures were taken on (scripts/shots-components.mjs, palette 'site'),
+// so a tile's picture box matches its picture; the pictures don't follow Shuffle (PRESS-IT.md §6.4) and neither does it.
+const FLOORS = {
+  light: { '--site-floor-hero': '#1D4ED8', '--site-floor-navy': '#14213D', '--site-shot-canvas': SITE_CANVAS.light },
+  dark: { '--site-floor-hero': '#1B3FA8', '--site-floor-navy': '#0B1430', '--site-shot-canvas': SITE_CANVAS.dark },
+};
 /** `/draw` (PRESS-IT.md §6.3): film 2's paper, ink and pencil. A tried palette replaces it (draw.css). */
 const DRAW = {
   '--draw-paper': '#F6F8FB', '--draw-grid': '#DCE3EE', '--draw-ink': '#17171D', '--draw-pencil': '#FF4FA0', '--draw-cherry': '#E3221A',

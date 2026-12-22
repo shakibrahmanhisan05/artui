@@ -1,45 +1,99 @@
 ---
-// S-07 Components index. Counts from the registry (AC-S07-1); filters island hides cards (AC-S07-2).
+// S-07 v2 (PRESS-IT.md §6.4): the shop window. A search field, the eight shelf names, eight shelves of six hand-picked
+// tiles (lib/shelves.ts), each with "See all" to its group page. One number: "650+ components" (copy, PX-057 guard).
 import Base from '../../layouts/Base.astro';
-import '../../styles/library.css';
-import '@tarunno/artui/styles/surfaces.css';
-import ComponentCards from '../../components/site/ComponentCards.astro';
-import ComponentFilters from '../../components/ComponentFilters.tsx';
+import '../../styles/components.css';
+import Key from '../../components/site/Key.astro';
+import ComponentTile from '../../components/site/ComponentTile.astro';
+import ComponentSearch from '../../components/site/ComponentSearch.astro';
 import { t } from '../../i18n/index.ts';
-import { componentCategories, components, meta } from '../../lib/registry.ts';
+import { SHELVES, picksOf, tilesOf } from '../../lib/shelves.ts';
+import { breadcrumbs } from '../../lib/seo.ts';
 
-const counts = meta().counts;
-const presets = counts.presets!;
-const count = t('comps.count', { components: counts.components! - presets, presets });
-const cats = componentCategories();
-const all = components();
-const s = {
-  search: t('comps.search.placeholder'), kindLabel: t('comps.kind.label'), all: t('comps.kind.all'), components: t('comps.kind.components'),
-  presets: t('comps.kind.presets'), tested: t('comps.tested.only'), filters: t('comps.filters'), results: t('comps.results'),
-  empty: t('comps.empty'), request: t('comps.empty.request'),
-};
+const shelves = SHELVES.map((s) => ({ ...s, name: t(s.key), tiles: tilesOf(picksOf(s)) }));
 ---
-<Base title={t('seo.title.page', { title: t('comps.h1') })} description={count} current="components">
+<Base title={t('seo.title.page', { title: t('comps.h1') })} description={t('comps.count')} current="components"
+  ld={[breadcrumbs([{ name: t('shell.nav.components') }])]}>
   <div class="site-container">
-    <header class="icons-head">
+    <header class="cw-head">
       <h1>{t('comps.h1')}</h1>
-      <p class="muted" data-testid="comps-count">{count}</p>
-      <p class="muted comp-badge-help">{t('comps.badge.help')}</p>
+      <p class="muted" data-testid="comps-count">{t('comps.count')}</p>
+      <ComponentSearch />
     </header>
-    <ComponentFilters client:idle s={s} />
-    <div class="comps-layout">
-      <nav class="comps-rail" aria-label={t('comps.categories')}>
+    <div class="cw">
+      <nav class="cw-nav" aria-label={t('comps.shelves')}>
         <ul role="list">
-          {cats.map((c) => <li><a href={`#${c.slug}`}>{c.title}</a> <span class="muted tabular">{c.count}</span></li>)}
+          {shelves.map((s) => <li><Key href={`#${s.slug}`} size={36} wide tone="plain"><span class="key__label">{s.name}</span></Key></li>)}
+          <li><Key href="/components/all" size={36} wide tone="plain" class="cw-nav__az"><span class="key__label">{t('comps.az')}</span></Key></li>
         </ul>
       </nav>
-      <div class="comps-main">
-        <div class="icons-empty" id="comps-empty" hidden>
-          <p data-empty-text></p>
-          <p><a data-empty-request href="/requests?type=component">{t('comps.empty.request')}</a></p>
-        </div>
-        <ComponentCards categories={cats} items={all} />
+      <div class="cw-main">
+        {shelves.map((s, i) => (
+          <section class="shelf" id={s.slug} aria-labelledby={`${s.slug}-h`} data-shelf={s.slug} data-live={i === 0 ? t('comps.live.frame') : undefined}>
+            <div class="shelf__head">
+              <h2 id={`${s.slug}-h`}>{s.name}</h2>
+              <a class="shelf__all" href={`/components/group/${s.slug}`} aria-label={t('comps.seeall.label', { shelf: s.name })}>{t('comps.seeall')}</a>
+            </div>
+            <ul class="tiles" role="list">
+              {s.tiles.map((tile, j) => <ComponentTile tile={tile} eager={i === 0 && j < 2} first={i === 0 && j === 0} live={i === 0} />)}
+            </ul>
+          </section>
+        ))}
       </div>
     </div>
   </div>
 </Base>
+
+<script>
+  // The one live moment (PRESS-IT.md §6.4): on a desktop, once the page is idle, the Dashboards shelf's pictures turn
+  // into the real components, drawn in ONE shared frame (DemoFrame ?set=) laid over the pictures on the same pixels. The
+  // frame takes no pointer or focus: the tiles under it stay the links. Not on phones, with reduced motion or low data.
+  const shelf = document.querySelector<HTMLElement>('[data-live]');
+  const wide = matchMedia('(min-width: 1024px) and (pointer: fine)');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const root = document.documentElement;
+  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+  const dark = () => root.dataset.mode === 'dark' || (root.dataset.mode !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+
+  function start(el: HTMLElement): void {
+    const list = el.querySelector<HTMLElement>('.tiles')!;
+    const frame = document.createElement('iframe');
+    frame.className = 'cw-live';
+    frame.title = el.dataset.live ?? '';
+    frame.tabIndex = -1;
+    frame.setAttribute('aria-hidden', 'true');
+    frame.inert = true;
+    frame.src = `/frame/component?set=dashboards&palette=site&mode=${dark() ? 'dark' : 'light'}`;
+    const place = () => {
+      Object.assign(frame.style, { left: `${list.offsetLeft}px`, top: `${list.offsetTop}px`, width: `${list.offsetWidth}px`, height: `${list.offsetHeight}px` });
+      const at = list.getBoundingClientRect();
+      const boxes = [...list.querySelectorAll<HTMLElement>('.ct__pic[data-demo]')].flatMap((pic) => {
+        const img = [...pic.querySelectorAll('img')].find((i) => i.offsetWidth > 0);
+        if (!img) return [];
+        const r = img.getBoundingClientRect();
+        const [x, y, w, h, sw] = pic.dataset.crop!.split(',').map(Number) as [number, number, number, number, number];
+        return [{ name: pic.dataset.demo!, x, y, w, h, sw, left: r.left - at.left, top: r.top - at.top, scale: r.width / w }];
+      });
+      frame.contentWindow?.postMessage({ type: 'artui-set', boxes }, location.origin);
+    };
+    const stop = () => { ro.disconnect(); mo.disconnect(); removeEventListener('message', on); frame.remove(); };
+    const on = (e: MessageEvent) => {
+      if (e.source !== frame.contentWindow || e.origin !== location.origin) return;
+      if (e.data?.type === 'artui-demo-ready') place();
+      else if (e.data?.type === 'artui-set-ready') frame.dataset.on = '';
+      else if (e.data?.type === 'artui-demo-error') stop();
+    };
+    addEventListener('message', on);
+    const ro = new ResizeObserver(() => { if (!wide.matches) stop(); else place(); });
+    const mo = new MutationObserver(() => frame.contentWindow?.postMessage({ type: 'artui-demo', mode: dark() ? 'dark' : 'light' }, location.origin));
+    el.append(frame);
+    ro.observe(list);
+    mo.observe(root, { attributes: true, attributeFilter: ['data-mode'] });
+  }
+
+  if (shelf && wide.matches && !calm.matches && !saveData && root.dataset.lowdata !== 'true') {
+    const go = () => start(shelf);
+    const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 4000 }) : setTimeout(go, 1500));
+    if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
+  }
+</script>

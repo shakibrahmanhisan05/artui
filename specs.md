@@ -380,21 +380,33 @@ Same layout as S-03 with the category pre-selected, H1 = category title, an intr
 | key | en | bn |
 |---|---|---|
 | comps.h1 | UI components | UI কম্পোনেন্ট |
-| comps.count | {components} components and {presets} ready-made presets, themed by one config. | {components}টি কম্পোনেন্ট আর {presets}টি রেডিমেড প্রিসেট, একটি কনফিগে থিম করা। |
+| comps.count | 650+ components, each themed by one config. Press one to open it. | ৬৫০+ কম্পোনেন্ট, প্রতিটি একটি কনফিগে থিম করা। যেকোনোটি চাপলে খুলবে। |
 | comps.search.placeholder | Search components | কম্পোনেন্ট খুঁজুন |
-| comps.kind.all | All | সব |
-| comps.kind.components | Components | কম্পোনেন্ট |
-| comps.kind.presets | Presets | প্রিসেট |
 | comps.tested.only | Only behaviour-tested | শুধু টেস্ট করা |
-| comps.badge.tested | Tested | টেস্টেড |
-| comps.badge.documented | Documented | ডকুমেন্টেড |
-| comps.badge.implemented | Implemented | ইমপ্লিমেন্টেড |
-| comps.badge.help | Tested means keyboard and ARIA behaviour tests pass in CI. Implemented means it renders, hydrates and passes axe, without its own behaviour tests yet. | টেস্টেড মানে কিবোর্ড আর ARIA টেস্ট CI-তে পাস করে। ইমপ্লিমেন্টেড মানে এটি রেন্ডার হয়, হাইড্রেট হয় আর axe পাস করে, তবে নিজস্ব টেস্ট এখনো নেই। |
 | comps.empty | No component called "{q}". Try a shorter word or a category. | "{q}" নামে কোনো কম্পোনেন্ট নেই। ছোট শব্দ বা ক্যাটাগরি দিয়ে চেষ্টা করুন। |
 | comps.empty.request | Request this component | এই কম্পোনেন্টটি চান |
+| comps.az | Every component, A to Z | সব কম্পোনেন্ট, A থেকে Z |
+| comps.az.intro | Every component and preset by name. Each one opens its own page. | প্রতিটি কম্পোনেন্ট আর প্রিসেট, নাম ধরে। প্রতিটি নিজের পেজ খোলে। |
+| comps.shelves | Groups | গ্রুপ |
+| shelf.dashboards | Dashboards | ড্যাশবোর্ড |
+| shelf.ai-and-chat | AI and chat | AI আর চ্যাট |
+| shelf.shop-and-accounts | Shop and accounts | শপ আর অ্যাকাউন্ট |
+| shelf.forms-and-buttons | Forms and buttons | ফর্ম আর বাটন |
+| shelf.menus-and-pop-ups | Menus and pop-ups | মেনু আর পপ-আপ |
+| shelf.content-and-media | Content and media | কনটেন্ট আর মিডিয়া |
+| shelf.industry-packs | Industry packs | ইন্ডাস্ট্রি প্যাক |
+| shelf.messages-and-layout | Messages and layout | মেসেজ আর লেআউট |
+| comps.seeall | See all | সব দেখুন |
+| comps.seeall.label | See all {shelf} components | {shelf}-এর সব কম্পোনেন্ট দেখুন |
+| comps.variants | Variants of {Name} | {Name}-এর ভ্যারিয়েন্ট |
+| comps.chips.more | +{n} | +{n} |
+| comps.chips.more.label | {n} more variants of {Name} | {Name}-এর আরও {n}টি ভ্যারিয়েন্ট |
+| comps.search.found | {n} found | {n}টি পাওয়া গেছে |
+| comps.live.frame | The Dashboards shelf, live | ড্যাশবোর্ড তাক, লাইভ |
 
 **States:** loading — static HTML; filters island hydrates on idle. empty — `comps.empty` + request link (`/requests?type=component&q=`). error — island fails → full static list still navigable. success — n/a. offline — works if cached. reduced-motion — n/a (thumbnails static). sound-on — n/a.
 **Acceptance:** AC-S07-1 counts equal registry counts. AC-S07-2 "Only behaviour-tested" shows exactly the items with `status: tested|documented` and `checks.behaviour: true`.
+**Acceptance (v2, PRESS-IT §6.4):** AC-S07-1 the one "650+" number never exceeds the registry count; eight shelves of six tiles, each with "See all". AC-S07-2 on a group page "Only behaviour-tested" leaves exactly the tested items (tiles, and the tested variant chips; a tile stays while one of its variants is tested), kept in the address as `?tested=1`. AC-S07-3 the eight group pages hold every catalogue item exactly once, as a tile or a variant chip; `/components/all` links every component page. AC-S07-4 no shop-window picture is cut, stretched or scaled up. AC-S07-5 the Dashboards shelf goes live in one shared frame on a wide fine-pointer screen only, never with reduced motion, low data or without JS.
 
 ---
 
@@ -414,9 +426,6 @@ Same layout as S-03 with the category pre-selected, H1 = category title, an intr
 | key | en | bn |
 |---|---|---|
 | comp.demo | Live demo | লাইভ ডেমো |
-| comp.demo.reset | Reset | রিসেট |
-| comp.demo.theme | Theme | থিম |
-| comp.states | States | অবস্থা |
 | comp.install | Install | ইনস্টল |
 | comp.install.package | Package | প্যাকেজ |
 | comp.install.source | Copy source | সোর্স কপি |
@@ -439,10 +448,24 @@ Same layout as S-03 with the category pre-selected, H1 = category title, an intr
 | comp.related | Related components | সম্পর্কিত কম্পোনেন্ট |
 | comp.demo.error | This demo couldn't start. The code and docs below are still correct. | ডেমোটি চালু হয়নি। নিচের কোড আর ডক ঠিক আছে। |
 | comp.docs.missing | Detailed props for this item are coming in a later release. The source and install commands work today. | এই আইটেমের বিস্তারিত প্রপস পরের রিলিজে আসবে। সোর্স আর ইনস্টল কমান্ড আজই কাজ করে। |
+| comp.stage | Try it | চেষ্টা করুন |
+| comp.stage.width | Width | প্রস্থ |
+| comp.stage.phone | Phone | ফোন |
+| comp.stage.desktop | Desktop | ডেস্কটপ |
+| comp.variants | Variants | ভ্যারিয়েন্ট |
+| comp.code.label | Install and import | ইনস্টল আর ইমপোর্ট |
+| comp.code.copy | Copy | কপি |
+| comp.css.smaller | Smaller bundle | ছোট বান্ডল |
+| comp.css.smaller.body | Instead of the one stylesheet, import only the files this component uses: | একটি স্টাইলশিটের বদলে শুধু এই কম্পোনেন্টের ফাইলগুলো ইমপোর্ট করুন: |
+| comp.more | Keyboard, screen readers, motion and sound | কিবোর্ড, স্ক্রিন রিডার, মোশন আর শব্দ |
+| comp.tested.yes | Behaviour-tested: its keyboard and ARIA tests pass in CI. | বিহেভিয়ার-টেস্টেড: এর কিবোর্ড আর ARIA টেস্ট CI-তে পাস করে। |
+| comp.tested.no | Not behaviour-tested yet: it renders, hydrates and passes axe, without its own keyboard and ARIA tests. | এখনো বিহেভিয়ার-টেস্ট করা হয়নি: এটি রেন্ডার হয়, হাইড্রেট হয় আর axe পাস করে, তবে নিজস্ব কিবোর্ড আর ARIA টেস্ট নেই। |
+| comp.install.more | Other ways to install | অন্যভাবে ইনস্টল |
 
 **States:** loading — demo panel shows `Skeleton` sized to the demo's min-height. empty — props table: if docs JSON has no props, `comp.docs.missing` (never invented props). error — demo crash caught by an error boundary → `comp.demo.error`. success — copy toasts; counter events. offline — static content works; demo works if the island chunk was cached. reduced-motion — demo runs with `motion.preference: 'reduced'`. sound-on — demo uses `sound.policy: 'optional'`; otherwise `'silent'`.
 **Aliases:** 274 alias names redirect 301 to their target (PX-016), defined in `_redirects` generated by the registry build.
 **Acceptance:** AC-S08-1 the shadcn command installs the item into a clean Vite app in CI (one sample item; ENHANCE-ARTUI §2). AC-S08-2 every page's props match its docs JSON. AC-S08-3 `/components/ImageGallery` 301s to its target. AC-S08-4 demo honours palette/mode/style-pack switches.
+**Acceptance (v2, PRESS-IT §6.5):** AC-S08-4 the stage's palette and light/dark keys change the live demo, and it starts in the palette the visitor tried on the site. AC-S08-5 the picture holds the live demo's place, so nothing below it moves when the demo swaps in. AC-S08-6 the first screen shows one install line and one stylesheet import, and Copy copies them; the per-family files sit under "Smaller bundle". AC-S08-7 variant chips change the stage without leaving the page, and are plain links without JS. AC-S08-8 no page shows the generated "is a component in the … category" sentence or a status badge in its header.
 
 ---
 

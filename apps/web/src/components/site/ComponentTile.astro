@@ -1,0 +1,40 @@
+---
+// A components tile (PRESS-IT.md §6.4): the component's picture, whole and never scaled up, in a box 160 / 240 / 360 px
+// tall and one or two desktop columns wide (scripts/shots-components.mjs picks the shape), its name, and its presets
+// as small keys. No description, no status badge. The picture and name are one link to the component's page.
+import Key from './Key.astro';
+import { t } from '../../i18n/index.ts';
+import { isBehaviourTested } from '../../lib/registry.ts';
+import type { Tile } from '../../lib/shelves.ts';
+
+interface Props { tile: Tile; eager?: boolean; /** The page's first tile: its picture is usually the largest paint (LCP). */ first?: boolean; chipsMax?: number; /** For the live shelf: the demo and the picture's crop. */ live?: boolean }
+const { tile, eager = false, first = false, chipsMax = 4, live = false } = Astro.props;
+const { item, chips, shot } = tile;
+const shown = chips.length > chipsMax + 1 ? chips.slice(0, chipsMax) : chips;
+const more = chips.length - shown.length;
+const loading = eager ? 'eager' : 'lazy';
+---
+<li class="ct" data-tall={shot?.tall ?? 's'} data-wide={shot?.wide ? '' : undefined} data-tested={isBehaviourTested(item) ? '1' : '0'} data-slug={item.slug}>
+  <a class="ct__main" href={`/components/${item.slug}`}>
+    <span class="ct__pic" data-demo={live && shot ? (item.demo ?? item.name) : undefined} data-crop={live && shot ? `${shot.x},${shot.y},${shot.w},${shot.h},${shot.sw}` : undefined}>
+      {shot ? (
+        <Fragment>
+          {/* CSS shows the picture for the mode; a hidden lazy image isn't fetched */}
+          <img class="ct__img ct__img--light" src={shot.light} srcset={shot.lightSet} sizes={shot.sizes} width={shot.w} height={shot.h} alt="" loading={first ? 'eager' : loading} fetchpriority={first ? 'high' : undefined} decoding="async" />
+          <img class="ct__img ct__img--dark" src={shot.dark} srcset={shot.darkSet} sizes={shot.sizes} width={shot.w} height={shot.h} alt="" loading="lazy" decoding="async" />
+        </Fragment>
+      ) : <span class="ct__none" aria-hidden="true">{item.name}</span>}
+    </span>
+    <span class="ct__name">{item.name}</span>
+  </a>
+  {chips.length > 0 && (
+    <ul class="ct__chips" role="list" aria-label={t('comps.variants', { Name: item.name })}>
+      {shown.map((c) => <li data-tested={c.tested ? '1' : '0'}><Key href={`/components/${c.slug}`} size={32} wide tone="plain" class="ct__chip"><span class="key__label">{c.label}</span></Key></li>)}
+      {more > 0 && (
+        <li><Key href={`/components/${item.slug}#variants`} size={32} wide tone="grey" class="ct__chip" label={t('comps.chips.more.label', { n: more, Name: item.name })}>
+          <span class="key__label">{t('comps.chips.more', { n: more })}</span>
+        </Key></li>
+      )}
+    </ul>
+  )}
+</li>

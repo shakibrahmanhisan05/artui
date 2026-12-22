@@ -6,6 +6,7 @@ import { docHref, docPages } from './docs.ts';
 import { gitDate } from './git-date.ts';
 import { allIconCategories } from './icon-catalog.ts';
 import { componentCategories, componentPages, icons, lastmods, paletteGroups, palettes, templates } from './registry.ts';
+import { SHELVES } from './shelves.ts';
 
 export type SitemapUrl = { loc: string; lastmod?: string };
 export const SECTIONS = ['pages', 'icons', 'icon-categories', 'components', 'component-categories', 'palettes', 'templates', 'docs'] as const;
@@ -34,8 +35,14 @@ export async function sitemapUrls(section: Section): Promise<SitemapUrl[]> {
     case 'components':
       return componentPages().map((c) => u(`/components/${c.slug}`, lm[`component:${c.name}`]));
     case 'component-categories': {
+      // The 18 categories, the eight shelf pages (PRESS-IT.md §6.4) and the A to Z list.
       const pages = componentPages();
-      return componentCategories().map((c) => u(`/components/category/${c.slug}`, newest(pages.filter((p) => p.categorySlug === c.slug).map((p) => lm[`component:${p.name}`]))));
+      const of = (cats: string[]) => newest(pages.filter((p) => cats.includes(p.categorySlug)).map((p) => lm[`component:${p.name}`]));
+      return [
+        ...SHELVES.map((s) => u(`/components/group/${s.slug}`, of(s.categories))),
+        ...componentCategories().map((c) => u(`/components/category/${c.slug}`, of([c.slug]))),
+        u('/components/all', newest(pages.map((p) => lm[`component:${p.name}`]))),
+      ];
     }
     case 'palettes': {
       const all = palettes();

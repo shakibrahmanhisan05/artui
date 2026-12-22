@@ -37,6 +37,11 @@ import { t } from '../../i18n/index.ts';
       .demo-sheet__cell { padding: 16px; border: var(--aui-bw) solid var(--aui-c-border); border-radius: var(--aui-r-surface); background: var(--aui-c-surface); min-width: 0; }
       .demo-sheet__cell--wide { grid-column: 1 / -1; }
       .demo-sheet__name { margin: 0 0 12px; font-size: 12px; color: var(--aui-c-text-muted); font-family: var(--aui-font-code); }
+      /* ?set=: each demo is drawn as the single-demo page draws it in the 702 px desktop stage, then cut and scaled onto its
+         tile's picture. The rest of the frame is see-through. */
+      .demo-frame__root--set { display: block; padding: 0; min-height: 0; background: transparent; position: relative; }
+      .demo-set__clip { position: absolute; overflow: hidden; background: var(--aui-c-canvas); }
+      .demo-set__one { padding: 24px; min-height: 240px; box-sizing: border-box; display: grid; place-items: center; transform-origin: 0 0; background: var(--aui-c-canvas); }
     </style>
   </head>
   <body>
