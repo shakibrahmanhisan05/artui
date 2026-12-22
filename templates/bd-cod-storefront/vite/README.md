@@ -1,8 +1,8 @@
 # Bangladeshi COD storefront
 
-Bangla-first online shop for Bangladesh: prices in taka with Bangla digits, delivery charges by zone, a cash-on-delivery checkout with Bangladeshi phone and address fields, optional mobile-wallet advance payment and FAQ.
+Online shop for Bangladesh, in English or in Bangla with locale="bn": prices in taka, delivery charges by zone, a cash-on-delivery checkout with Bangladeshi phone and address fields, optional mobile-wallet advance payment and FAQ.
 
-Built from the ArtUI `bd-cod-storefront` template (Vite). The copy is in Bangla. All names, prices and images are demo content: replace them before you publish.
+Built from the ArtUI `bd-cod-storefront` template (Vite). All names, prices and images are demo content: replace them before you publish.
 
 ```bash
 npm install

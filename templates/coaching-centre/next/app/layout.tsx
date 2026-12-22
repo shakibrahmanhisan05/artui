@@ -20,8 +20,8 @@ import '@fontsource/noto-serif-bengali/400.css';
 import '@fontsource/noto-serif-bengali/600.css';
 import '@fontsource/noto-serif-bengali/700.css';
 
-export const metadata: Metadata = { title: "Coaching centre", description: "Bangla-first site for a coaching centre: batches with monthly fees in taka, a course learning path and lesson list, a practice question, a sample certificate, an admission form with a Bangladeshi phone field and FAQ." };
+export const metadata: Metadata = { title: "Coaching centre", description: "Site for a Bangladeshi coaching centre, in English or in Bangla with locale=\"bn\": batches with monthly fees in taka, a course learning path and lesson list, a practice question, a sample certificate, an admission form with a Bangladeshi phone field and FAQ." };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
-  return <html lang="bn"><body>{children}</body></html>;
+  return <html lang="en"><body>{children}</body></html>;
 }

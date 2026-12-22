@@ -10,5 +10,5 @@ const TEMPLATE_THEME: Partial<ThemeConfig> = {"typography":{"script":"auto"}};
 export default function App() {
   const base = themeFile as unknown as ThemeConfig;
   const t: ThemeConfig = { ...base, ...TEMPLATE_THEME, typography: { ...base.typography, ...TEMPLATE_THEME.typography } };
-  return <ThemeRoot theme={t} lang="bn" style={{ minHeight: '100dvh' }}><CoachingCentre /></ThemeRoot>;
+  return <ThemeRoot theme={t} lang="en" style={{ minHeight: '100dvh' }}><CoachingCentre /></ThemeRoot>;
 }

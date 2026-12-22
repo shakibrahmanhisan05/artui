@@ -22,8 +22,8 @@ import '@fontsource/noto-serif-bengali/400.css';
 import '@fontsource/noto-serif-bengali/600.css';
 import '@fontsource/noto-serif-bengali/700.css';
 
-export const metadata: Metadata = { title: "Bangladeshi COD storefront", description: "Bangla-first online shop for Bangladesh: prices in taka with Bangla digits, delivery charges by zone, a cash-on-delivery checkout with Bangladeshi phone and address fields, optional mobile-wallet advance payment and FAQ." };
+export const metadata: Metadata = { title: "Bangladeshi COD storefront", description: "Online shop for Bangladesh, in English or in Bangla with locale=\"bn\": prices in taka, delivery charges by zone, a cash-on-delivery checkout with Bangladeshi phone and address fields, optional mobile-wallet advance payment and FAQ." };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
-  return <html lang="bn"><body>{children}</body></html>;
+  return <html lang="en"><body>{children}</body></html>;
 }
