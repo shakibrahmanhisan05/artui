@@ -1,10 +1,15 @@
 #!/usr/bin/env node
-// S-07 / S-35.5: a card picture for every component demo (WebP 320×200 in apps/web/public/shots/components/{slug}.webp,
-// and the same framing in the site's dark palette in …/components/dark/{slug}.webp for dark mode)
-// and each demo's height in the demo stage at three widths (apps/web/src/data/demo-heights.json), so
-// /components/[slug] reserves the demo's space before it loads and nothing below it moves.
+// S-07 / S-35.5 (v2, PRESS-IT.md §6.4): a picture of every component demo as the component page's stage shows it on a
+// desktop (702 px wide), cut around everything the demo paints and nothing cut off (apps/web/public/shots/components/
+// {slug}.webp, and the same framing in the site's dark colours in …/components/dark/{slug}.webp), with its size, where
+// it sits in the stage and the tile shape it gets (apps/web/src/data/component-shots.json: 160, 240 or 360 px tall, one
+// or two columns wide); and each demo's height in the stage at the phone and desktop widths
+// (apps/web/src/data/demo-heights.json), so /components/[slug] shows the picture on the same pixels the live demo
+// then takes, and nothing below it moves.
 // It renders /frame/component from the built site in Chromium: the site's light and dark palettes, reduced motion and
-// a fixed clock. An item is rendered again only when its source hash changes: its registry item (/r/{slug}.json and
+// a fixed clock, at 2× pixel density so text stays sharp on phones: each picture is saved at 2× ({slug}.2x.webp) and
+// scaled down to 1× ({slug}.webp); pages offer both with srcset + sizes (lib/shelves.ts), so a phone gets the smaller
+// file whenever it is already sharp at the size shown, and the size in CSS pixels stays the one recorded here. An item is rendered again only when its source hash changes: its registry item (/r/{slug}.json and
 // the items it depends on), the gallery file that holds its demo, and the frame itself. A picture is rewritten only
 // when its bytes change.
 //
@@ -20,7 +25,7 @@ import { availableParallelism } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const VERSION = 5; // bump when the way pictures are taken changes, to render everything again
+const VERSION = 8; // bump when the way pictures are taken changes, to render everything again
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const WEB = path.join(ROOT, 'apps/web');
 const DIST = path.join(WEB, 'dist');
@@ -28,12 +33,23 @@ const REG = path.join(ROOT, 'packages/registry/out');
 const GALLERY = path.join(ROOT, 'packages/artui/gallery');
 const OUT = path.join(WEB, 'public/shots/components');
 const DATA = path.join(WEB, 'src/data/demo-heights.json');
-// Demo stage widths (library.css): 356 px on a 390 px phone (the page switches at 600 px), 702 px on a 768 px tablet,
-// at most 1198 px from a 1232 px window up. ComponentDemo picks the matching height with the same breakpoints.
-const STAGES = [356, 702, 1198];
-const MIN_H = 240; // ComponentDemo's smallest stage
-const LIGHT = 'cloud-dancer-persimmon'; // the site's light and dark palettes (CLAUDE.md §7)
-const DARK = 'plum-noir-wasabi';
+const SHOTS = path.join(WEB, 'src/data/component-shots.json');
+// Demo stage widths (component.css): 356 px on a 390 px phone, 702 px from a tablet up (the desktop stage is 702 px).
+// ComponentStage (components/site/ComponentStage.astro) picks the matching height with the same breakpoint.
+const STAGES = [356, 702];
+const MIN_H = 240; // the stage's smallest height
+const PALETTE = 'site'; // the site's own colours, light and dark (DemoFrame)
+// Tile shapes (components.css): inside its 8 px padding and 1 px border a desktop tile's picture box is 222 px wide
+// (two columns: 470) and 142 / 222 / 342 px tall; the picture is never scaled up, and shrinks to fit when taller.
+const COL = 222, WIDE_COL = 470, PAD = 16;
+const INNER = { s: 160 - 18, m: 240 - 18 };
+// A demo wider than about two thirds of the stage takes two columns, so it isn't shrunk below half its size; the
+// height is the smallest of 160 / 240 / 360 that holds the picture at that width (taller ones are fitted to 360).
+function shape(w, h) {
+  const wide = w >= 450;
+  const shown = h * Math.min(1, (wide ? WIDE_COL : COL) / w);
+  return { wide, tall: shown <= INNER.s ? 's' : shown <= INNER.m ? 'm' : 'l' };
+}
 
 const items = JSON.parse(readFileSync(path.join(REG, 'components/index.json'), 'utf8'));
 const demoOf = (c) => c.demo ?? c.name;
@@ -41,6 +57,7 @@ const old = existsSync(DATA) ? JSON.parse(readFileSync(DATA, 'utf8')) : {};
 const heights = { ...(old.heights ?? {}) };
 const src = { ...(old.src ?? {}) };
 const none = new Set(old.none ?? []);
+const shots = existsSync(SHOTS) ? { ...JSON.parse(readFileSync(SHOTS, 'utf8')).shots } : {};
 
 // ---- source hashes ----
 const sha = (...parts) => { const h = createHash('sha256'); for (const p of parts) h.update(p).update('\0'); return h.digest('hex').slice(0, 16); };
@@ -60,8 +77,24 @@ function itemText(slug, seen = new Set()) { // the registry item and everything 
   return text + deps.sort().map((d) => itemText(d, seen)).join('');
 }
 const hashOf = (c) => sha(shared, itemText(c.slug), demoFile.get(demoOf(c)) ?? '');
-const picture = (c, mode = 'light') => path.join(OUT, mode === 'dark' ? 'dark' : '', `${c.slug}.webp`);
-const done = (c) => none.has(demoOf(c)) || (heights[demoOf(c)]?.length === STAGES.length && existsSync(picture(c)) && existsSync(picture(c, 'dark')));
+/** {slug}.webp is 1× (the 2× capture scaled down), {slug}.2x.webp the 2× capture; pages pick one with srcset + sizes. */
+const picture = (c, mode = 'light', x2 = false) => path.join(OUT, mode === 'dark' ? 'dark' : '', `${c.slug}${x2 ? '.2x' : ''}.webp`);
+/** Writes component-shots.json; every tile shape is worked out again from its size, so a change to shape() needs no re-render. */
+function writeShots() {
+  for (const k of Object.keys(shots)) if (!items.some((c) => c.slug === k)) delete shots[k];
+  for (const v of Object.values(shots)) Object.assign(v, shape(v.w, v.h));
+  const sorted = Object.fromEntries(Object.entries(shots).sort(([a], [b]) => a.localeCompare(b)));
+  const body = Object.entries(sorted).map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n');
+  const next = `{
+ "about": "Generated by scripts/shots-components.mjs. Per item: the picture's place in the stage (x, y) and size (w, h) in px, the stage width it was taken at (sw: 702, or wider for a component that scrolls sideways at 702), and its tile shape (tall s/m/l = 160/240/360 px boxes, wide = two columns).",
+ "shots": {
+${body}
+ }
+}
+`;
+  if (read(SHOTS) !== next) writeFileSync(SHOTS, next);
+}
+const done = (c) => none.has(demoOf(c)) || (heights[demoOf(c)]?.length === STAGES.length && !!shots[c.slug] && [false, true].every((x2) => existsSync(picture(c, 'light', x2)) && existsSync(picture(c, 'dark', x2))));
 
 if (process.argv.includes('--check')) {
   const missing = items.filter((c) => !done(c));
@@ -79,7 +112,7 @@ if (!existsSync(path.join(DIST, 'frame/component.html'))) { console.error('shots
 const only = process.argv.find((a) => a.startsWith('--only='))?.slice(7).split(',');
 const all = process.argv.includes('--all');
 const todo = items.filter((c) => (only ? only.includes(demoOf(c)) || only.includes(c.name) : all || !done(c) || src[demoOf(c)] !== hashOf(c)));
-if (!todo.length) { console.log('shots-components: every picture is up to date'); process.exit(0); }
+if (!todo.length) { writeShots(); console.log('shots-components: every picture is up to date'); process.exit(0); }
 
 const require = createRequire(path.join(WEB, 'package.json'));
 const { chromium } = require('@playwright/test');
@@ -105,6 +138,20 @@ const settle = (page) => page.evaluate(async () => {
 });
 
 // The part of the page the demo paints on: text, pictures, controls and anything with a fill, border or shadow.
+// Something inside the demo scrolls sideways (a board wider than the stage): the window is too narrow for it.
+const overflows = (page) => page.evaluate(() => {
+  const stage = document.querySelector('.demo-frame__stage');
+  if (!stage) return false;
+  if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) return true;
+  for (const n of stage.querySelectorAll('*')) {
+    if (n.scrollWidth <= n.clientWidth + 1) continue;
+    const s = getComputedStyle(n);
+    if (/(auto|scroll)/.test(s.overflowX) && n.clientWidth > 0) return true;
+  }
+  return false;
+});
+const WIDER = [900, 1100, 1198]; // tried in turn for a demo that scrolls sideways at 702 px
+
 const contentBox = (page) => page.evaluate(() => {
   const stage = document.querySelector('.demo-frame__stage');
   if (!stage) return null;
@@ -148,47 +195,58 @@ async function alike(a, b) {
 async function one(page, c) {
   const demo = demoOf(c);
   await page.setViewportSize({ width: STAGES[STAGES.length - 1], height: 800 });
-  await page.goto(`${origin}/frame/component?${new URLSearchParams({ name: demo, palette: LIGHT, mode: 'light', pack: 'clean-minimal' })}`);
+  await page.goto(`${origin}/frame/component?${new URLSearchParams({ name: demo, palette: PALETTE, mode: 'light', pack: 'clean-minimal' })}`);
   await page.waitForSelector('.demo-frame__root', { timeout: 15_000 });
   await settle(page);
-  if (await page.locator('.demo-frame__error').count()) { none.add(demo); delete heights[demo]; src[demo] = hashOf(c); return; }
+  if (await page.locator('.demo-frame__error').count()) { none.add(demo); delete heights[demo]; delete shots[c.slug]; src[demo] = hashOf(c); return; }
   const hs = [];
   for (const w of STAGES) { await page.setViewportSize({ width: w, height: 800 }); hs.push(Math.max(MIN_H, Math.ceil(await settle(page)))); }
-  // The card: the demo as a desktop shows it, cropped around what it paints at 16:10 and fitted into 320×200.
-  await page.setViewportSize({ width: (await page.locator('.demo-frame__stage--wide').count()) ? 960 : 688, height: 800 });
+  // The picture: the demo at the desktop stage width, everything it paints plus a margin, never cut. A demo taller
+  // than the window gets a taller window (one that fills the window grows with it and is taken at the window's height).
+  // The component's own natural width: the desktop stage, or wider until nothing in it scrolls sideways.
+  let W = STAGES[STAGES.length - 1];
+  let vh = 800;
+  await page.setViewportSize({ width: W, height: vh });
   await settle(page);
-  const box = await contentBox(page);
+  for (const w of WIDER) {
+    if (!(await overflows(page))) break;
+    W = w;
+    await page.setViewportSize({ width: W, height: vh });
+    await settle(page);
+  }
+  let box = await contentBox(page);
   if (!box) throw new Error('the demo painted nothing');
-  const P = 20, R = 1.6, MAX_W = 720; // wider than 720 px reads too small at 320 px: keep the start (logo, first columns)
-  const cw = box.r - box.l + 2 * P, ch = box.b - box.t + 2 * P;
-  let w = Math.min(MAX_W, Math.max(400, cw));
-  if (w / ch < R) w = Math.min(box.W, MAX_W, Math.max(w, ch * R)); // tall: widen first
-  const cut = w / ch < R; // still too tall: keep the top part
-  const long = cw > w; // wider than the crop: keep the start
-  const h = w / R;
-  const x = Math.min(Math.max(0, long ? box.l - P : (box.l + box.r) / 2 - w / 2), box.W - w);
-  const y = cut ? Math.max(0, box.t - P) : (box.t + box.b) / 2 - h / 2; // above the page top when short: filled below
-  const top = Math.round(Math.max(0, -y));
-  const clip = { x: Math.round(x), y: Math.round(Math.max(0, y)), width: Math.round(w), height: Math.round(Math.min(h - top, box.H - Math.max(0, y))) };
-  const shoot = async (file) => {
-    const bg = await page.locator('.demo-frame__root').evaluate((el) => {
-      const c = getComputedStyle(el).backgroundColor;
-      for (const e of [document.documentElement, document.body]) e.style.background = c; // no white band below a short demo
-      return c;
+  if (box.b + PAD > vh) {
+    vh = Math.min(4000, Math.ceil(box.b + PAD));
+    await page.setViewportSize({ width: W, height: vh });
+    await settle(page);
+    box = (await contentBox(page)) ?? box;
+  }
+  const x = Math.max(0, Math.floor(box.l - PAD)), y = Math.max(0, Math.floor(box.t - PAD));
+  const clip = { x, y, width: Math.min(W, Math.ceil(box.r + PAD)) - x, height: Math.min(vh, Math.ceil(box.b + PAD)) - y };
+  const shoot = async (mode) => {
+    await page.locator('.demo-frame__root').evaluate((el) => {
+      const bg = getComputedStyle(el).backgroundColor;
+      for (const e of [document.documentElement, document.body]) e.style.background = bg; // the margin in the demo's own canvas
     });
-    // The crop is always inside the 800 px window (h ≤ 450); a full-page capture would re-lay out viewport-height demos.
-    const png = await page.screenshot({ clip, animations: 'disabled', caret: 'hide' });
-    const webp = await sharp(await sharp(png).extend({ top, background: bg }).toBuffer()).resize(320, 200, { fit: 'contain', background: bg }).webp({ quality: 82, effort: 6 }).toBuffer();
-    if (existsSync(file) && await alike(readFileSync(file), webp)) same++;
-    else { writeFileSync(file, webp); written++; }
+    const png = await page.screenshot({ clip, animations: 'disabled', caret: 'hide' }); // 2× (deviceScaleFactor)
+    const files = [
+      [picture(c, mode, true), await sharp(png).webp({ quality: 82, effort: 6 }).toBuffer()],
+      [picture(c, mode), await sharp(png).resize(clip.width, clip.height, { kernel: 'lanczos3' }).webp({ quality: 82, effort: 6 }).toBuffer()],
+    ];
+    for (const [file, webp] of files) {
+      if (existsSync(file) && await alike(readFileSync(file), webp)) same++;
+      else { writeFileSync(file, webp); written++; }
+    }
   };
-  await shoot(picture(c));
+  await shoot('light');
   // Dark: the same page re-themed in place (the frame's own message), so the framing matches the light picture.
-  await page.evaluate((palette) => postMessage({ type: 'artui-demo', mode: 'dark', palette }, location.origin), DARK);
+  await page.evaluate(() => postMessage({ type: 'artui-demo', mode: 'dark', palette: 'site' }, location.origin));
   await page.waitForSelector('.demo-frame__root[data-aui-mode="dark"]', { timeout: 5_000 });
   await settle(page);
-  await shoot(picture(c, 'dark'));
+  await shoot('dark');
   heights[demo] = hs;
+  shots[c.slug] = { x: clip.x, y: clip.y, w: clip.width, h: clip.height, sw: W, ...shape(clip.width, clip.height) };
   none.delete(demo);
   src[demo] = hashOf(c);
 }
@@ -200,7 +258,7 @@ const queue = [...todo];
 const failed = [];
 const workers = Math.max(1, Math.min(6, Math.floor(availableParallelism() / 2)));
 await Promise.all(Array.from({ length: workers }, async () => {
-  const ctx = await browser.newContext({ reducedMotion: 'reduce', deviceScaleFactor: 1, locale: 'en-GB', timezoneId: 'Asia/Dhaka' });
+  const ctx = await browser.newContext({ reducedMotion: 'reduce', deviceScaleFactor: 2, locale: 'en-GB', timezoneId: 'Asia/Dhaka' });
   const page = await ctx.newPage();
   await page.clock.setFixedTime(new Date('2026-12-22T10:00:00+06:00')); // clocks and countdowns look the same every run
   for (let c = queue.shift(); c; c = queue.shift()) {
@@ -226,5 +284,6 @@ ${lines(src, (v) => JSON.stringify(v))}
 `;
 mkdirSync(path.dirname(DATA), { recursive: true });
 if (read(DATA) !== next) writeFileSync(DATA, next);
+writeShots();
 console.log(`shots-components: ${todo.length} rendered · ${written} picture(s) written · ${same} unchanged · ${none.size} item(s) without a demo${failed.length ? ` · ${failed.length} failed` : ''}`);
 if (failed.length) { console.error(`  ${failed.join('\n  ')}`); process.exit(1); }
