@@ -5,7 +5,7 @@
 // Protocol (same origin only): parent → frame {type:'artui-demo', palette, mode, pack} or {type:'artui-theme', config}
 // (Theme Lab: a full ThemeConfig); frame → parent {type:'artui-demo-ready'|'artui-demo-size'|'artui-demo-error', h?}.
 // `?sheet=1` renders the Theme Lab component sheet (S-16: a fixed page of 24 components) instead of one demo.
-import { Component, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { Component, startTransition, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { DEMOS } from '../../../../packages/artui/gallery/demos.tsx';
 import { ThemeRoot, withPalette, type ThemeConfig } from '../../../../packages/artui/src/index.ts';
 import { SITE_THEME_BASE } from '../theme/site-theme.ts';
@@ -29,13 +29,17 @@ export default function DemoFrame({ errorText }: { errorText: string }) {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const q = new URLSearchParams(location.search);
-    setSt({ name: q.get('name') ?? '', palette: q.get('palette') ?? 'cloud-dancer-persimmon', mode: q.get('mode') === 'dark' ? 'dark' : 'light', pack: (q.get('pack') ?? 'clean-minimal') as Pack });
+    // Every update here renders a whole demo (or the Theme Lab sheet) on the main thread the embedding page shares. In
+    // a transition React renders it in short slices and lets the browser in between, so the page stays responsive while
+    // the demo appears or a Theme Lab slider moves (S-38 TBT: unsliced, the first demo was one 110 ms task at a 6× CPU
+    // slowdown).
+    startTransition(() => setSt({ name: q.get('name') ?? '', palette: q.get('palette') ?? 'cloud-dancer-persimmon', mode: q.get('mode') === 'dark' ? 'dark' : 'light', pack: (q.get('pack') ?? 'clean-minimal') as Pack }));
     const on = (e: MessageEvent) => {
       if (e.origin !== location.origin) return;
-      if (e.data?.type === 'artui-theme') { const config = e.data.config as ThemeConfig; setSt((s) => (s ? { ...s, config } : s)); return; }
+      if (e.data?.type === 'artui-theme') { const config = e.data.config as ThemeConfig; startTransition(() => setSt((s) => (s ? { ...s, config } : s))); return; }
       if (e.data?.type !== 'artui-demo') return;
       const { palette, mode, pack } = e.data as Partial<State>;
-      setSt((s) => (s ? { ...s, ...(palette ? { palette } : {}), ...(mode ? { mode } : {}), ...(pack ? { pack } : {}) } : s));
+      startTransition(() => setSt((s) => (s ? { ...s, ...(palette ? { palette } : {}), ...(mode ? { mode } : {}), ...(pack ? { pack } : {}) } : s)));
     };
     addEventListener('message', on);
     return () => removeEventListener('message', on);
