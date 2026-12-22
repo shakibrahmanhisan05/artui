@@ -1,6 +1,6 @@
 import { deriveRoles, rgbaOf, type ContrastCheck } from './derive';
 import { getPalette, withPalette } from './palettes';
-import { contrast } from './color';
+import { contrast, onColor } from './color';
 import { STYLE_PACKS } from './packs';
 import { resolveMotion } from '../motion/tokens';
 import type { ColorRoles, Density, PaletteInput, RadiusScale, Recipes, StylePack, ThemeConfig, Typography, TypographyScript } from './types';
@@ -168,6 +168,9 @@ export function resolveTheme(input: ThemeConfig): ResolvedTheme {
   const dark = deriveRoles({ ...config.palette, ...config.darkPalette } as any, 'dark');
   const lightRoles = { ...light.roles, ...config.colors } as ColorRoles;
   const darkRoles = { ...dark.roles, ...config.darkColors } as ColorRoles;
+  // A given accent2 brings its own ink unless one is given too (palettes set accent2 exactly, PALETTES paletteRoles).
+  if (config.colors?.accent2 && !config.colors.accent2Fg) lightRoles.accent2Fg = onColor(lightRoles.accent2);
+  if (config.darkColors?.accent2 && !config.darkColors.accent2Fg) darkRoles.accent2Fg = onColor(darkRoles.accent2);
 
   // shape
   const R = typeof shape.radius === 'number' ? [0.35, 0.6, 1, 1.5, 2, 2.75, 999].map((f, i) => (i === 6 ? 999 : shape.radius as number * f)) : RADII[shape.radius];

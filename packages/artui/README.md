@@ -52,7 +52,7 @@ Imports are tree-shakeable (`sideEffects: ["*.css"]`). Styles are in `@layer art
 
 ## Templates
 
-Fourteen complete pages, in `src/templates/`: `saas-landing`, `saas-dashboard`, `ai-workspace`, `agency`, `portfolio`, `editorial`, `storefront`, `bd-cod-storefront` (Bangla, cash on delivery), `restaurant`, `healthcare`, `university`, `coaching-centre` (Bangla), `ngo-donation` and `mobile-app`.
+Fourteen complete pages, in `src/templates/`: `saas-landing`, `saas-dashboard`, `ai-workspace`, `agency`, `portfolio`, `editorial`, `storefront`, `bd-cod-storefront` (cash on delivery; English, or Bangla with `locale="bn"`), `restaurant`, `healthcare`, `university`, `coaching-centre` (English, or Bangla with `locale="bn"`), `ngo-donation` and `mobile-app`.
 
 ```tsx
 import { ThemeRoot, withPalette } from '@tarunno/artui';

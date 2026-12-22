@@ -123,7 +123,7 @@ export function deriveRoles(input: PaletteInput, mode: 'light' | 'dark'): Deriva
     text, textMuted, textSubtle, textInverse,
     brand: brandFill, brandFg, brandHover, brandPressed, brandSubtle, brandSubtleFg, brandMark,
     accent: af.fill, accentFg: af.fg, accentSubtle,
-    accent2: data[2] ?? af.fill, selection: mix(surface, brandFill, mode === 'light' ? 0.24 : 0.38),
+    accent2: data[2] ?? af.fill, accent2Fg: onColor(data[2] ?? af.fill), selection: mix(surface, brandFill, mode === 'light' ? 0.24 : 0.38),
     border, borderStrong, divider, focusRing, hover, pressed, scrim,
     ...(sem as any),
     data,

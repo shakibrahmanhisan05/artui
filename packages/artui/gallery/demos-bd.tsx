@@ -26,7 +26,16 @@ const items: A.CODItem[] = [
 ];
 const itemsEn: A.CODItem[] = [{ id: 'p1', name: 'Cotton panjabi', variant: 'M', qty: 2, price: 850 }, { id: 'p2', name: 'Gamchha', qty: 1, price: 300 }];
 
-const Pair = ({ bn, en }: { bn: React.ReactNode; en: React.ReactNode }) => <S gap={6}>{bn}{en}</S>;
+// English first; Bangla only after the visitor asks for it (PRESS-IT.md §7: no Bangla on English pages until pressed).
+function Pair({ bn, en }: { bn: React.ReactNode; en: React.ReactNode }) {
+  const [lang, setLang] = useState<'bn' | 'en'>('en');
+  return (
+    <S gap={5}>
+      <div><A.Button variant="outline" tone="neutral" size="sm" aria-pressed={lang === 'bn'} onClick={() => setLang(lang === 'bn' ? 'en' : 'bn')}>{lang === 'bn' ? 'Show in English' : 'Show in Bangla'}</A.Button></div>
+      <div key={lang}>{lang === 'bn' ? bn : en}</div>
+    </S>
+  );
+}
 
 export const DEMOS_BD: Record<string, Demo> = {
   BDPhoneField: {
@@ -34,7 +43,7 @@ export const DEMOS_BD: Record<string, Demo> = {
       <W max={420}>
         <Pair
           bn={<A.BDPhoneField locale="bn" required name="phone" defaultValue="+৮৮০ ১৭০০-০০০০০০" />}
-          en={<A.BDPhoneField required defaultValue="+880 1700-000000" validateOn="change" label="Mobile number (English)" hint="Typed with +880, saved as 01700000000." />} />
+          en={<A.BDPhoneField required name="phone" defaultValue="+880 1700-000000" validateOn="change" hint="Typed with +880, saved as 01700000000." />} />
       </W>
     ),
   },
@@ -43,28 +52,28 @@ export const DEMOS_BD: Record<string, Demo> = {
       <W max={640}>
         <Pair
           bn={<A.BDAddressFields locale="bn" name="shipping" defaultValue={{ division: '30', district: '3026', upazila: '', line: 'বাসা ১২, রোড ৫, ধানমন্ডি' }} />}
-          en={<A.BDAddressFields locale="en" upazila="text" legend="Delivery address (upazila as free text)" />} />
+          en={<A.BDAddressFields name="shipping" defaultValue={{ division: '30', district: '3026', upazila: '', line: 'House 12, Road 5, Dhanmondi' }} />} />
       </W>
     ),
   },
   DeliveryZonePicker: {
     render: () => (
       <W max={560}>
-        <Pair bn={<A.DeliveryZonePicker locale="bn" zones={zones} defaultValue="in" />} en={<A.DeliveryZonePicker zones={zonesEn} legend="Delivery area (English)" columns={1} />} />
+        <Pair bn={<A.DeliveryZonePicker locale="bn" zones={zones} defaultValue="in" />} en={<A.DeliveryZonePicker zones={zonesEn} defaultValue="in" />} />
       </W>
     ),
   },
   MobileWalletPicker: {
     render: () => (
       <W max={560}>
-        <Pair bn={<A.MobileWalletPicker locale="bn" wallets={wallets} defaultValue="a" amount={2120} />} en={<A.MobileWalletPicker wallets={wallets} legend="Pay with a mobile wallet (English)" />} />
+        <Pair bn={<A.MobileWalletPicker locale="bn" wallets={wallets} defaultValue="a" amount={2120} />} en={<A.MobileWalletPicker wallets={wallets} defaultValue="a" amount={2120} />} />
       </W>
     ),
   },
   CODNotice: {
     render: () => (
       <W max={560}>
-        <Pair bn={<A.CODNotice locale="bn" amount={2120} />} en={<A.CODNotice amount={2120} showCall={false} title="Pay at the door">Cash only. Please keep the exact amount ready.</A.CODNotice>} />
+        <Pair bn={<A.CODNotice locale="bn" amount={2120} />} en={<A.CODNotice amount={2120} />} />
       </W>
     ),
   },
@@ -75,10 +84,10 @@ export const DEMOS_BD: Record<string, Demo> = {
 };
 
 function CheckoutDemo() {
-  const [lang, setLang] = useState<'bn' | 'en'>('bn');
+  const [lang, setLang] = useState<'bn' | 'en'>('en');
   return (
     <S gap={5}>
-      <A.SegmentedControl label="Language" options={[{ value: 'bn', label: 'বাংলা' }, { value: 'en', label: 'English' }]} value={lang} onValueChange={(v) => setLang(v as 'bn' | 'en')} />
+      <A.SegmentedControl label="Language" options={[{ value: 'en', label: 'English' }, { value: 'bn', label: 'Bangla' }]} value={lang} onValueChange={(v) => setLang(v as 'bn' | 'en')} />
       <A.CashOnDeliveryCheckout key={lang} locale={lang} items={lang === 'bn' ? items : itemsEn} zones={lang === 'bn' ? zones : zonesEn} onPlaceOrder={() => new Promise<void>((r) => setTimeout(r, 400))} />
     </S>
   );

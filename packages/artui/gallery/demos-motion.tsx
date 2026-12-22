@@ -28,12 +28,11 @@ export const DEMOS_MOTION: Record<string, Demo> = {
       <A.Inline gap={8} wrap>
         <div><div style={{ fontSize: 'var(--aui-fs-3xl)', fontFamily: 'var(--aui-font-display)' }}><A.NumberTicker value={A.PALETTES.length} animateOnMount /></div><p className="aui-muted">palettes in this build</p></div>
         <div><div style={{ fontSize: 'var(--aui-fs-3xl)', fontFamily: 'var(--aui-font-display)' }}><A.NumberTicker value={A.SCENES.length} animateOnMount /></div><p className="aui-muted">scene illustrations</p></div>
-        <div lang="bn"><div style={{ fontSize: 'var(--aui-fs-3xl)', fontFamily: 'var(--aui-font-display)' }}><A.NumberTicker value={A.SCENES.length} digits="bn" animateOnMount lang="bn" /></div><p className="aui-muted">একই সংখ্যা, বাংলা অঙ্কে</p></div>
       </A.Inline>
     ),
   },
   TextReveal: {
-    render: () => <S><A.TextReveal as="h2" animateOnMount>Pick a palette, add components, ship</A.TextReveal><A.TextReveal as="p" lang="bn" animateOnMount>রং বাছুন, কম্পোনেন্ট বসান, প্রকাশ করুন</A.TextReveal></S>,
+    render: () => <S><A.TextReveal as="h2" animateOnMount>Pick a palette, add components, ship</A.TextReveal><A.TextReveal as="p" animateOnMount>Every word arrives in order, once</A.TextReveal></S>,
   },
   Marquee: {
     wide: true,

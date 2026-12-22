@@ -43,6 +43,8 @@ export interface ColorRoles {
   accent: string; accentFg: string; accentSubtle: string;
   /** A second, quieter accent for seasoning (tags, chart series). */
   accent2: string;
+  /** Text and icons on an `accent2` fill (4.5:1). */
+  accent2Fg: string;
   /** Text selection highlight. */
   selection: string;
   border: string; borderStrong: string; divider: string; focusRing: string;
