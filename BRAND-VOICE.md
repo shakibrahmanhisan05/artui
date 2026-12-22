@@ -238,10 +238,30 @@ These replace the v1 home copy (S-02 story, Bangladesh band, tea line, "Refill m
 | draw.error.features | Shapes couldn't load. Check your connection and reload — or search by text above. | আকারগুলো লোড হয়নি। ইন্টারনেট দেখে রিলোড করুন — অথবা ওপরে লিখে খুঁজুন। |
 | draw.error.worker | Your browser blocked the matching engine. Search by text above instead. | আপনার ব্রাউজার ম্যাচিং ইঞ্জিন চালাতে দেয়নি। ওপরে লিখে খুঁজুন। |
 | draw.offline.ready | Ready offline. Drawing works without internet now. | অফলাইনে তৈরি। এখন ইন্টারনেট ছাড়াও আঁকা চলবে। |
-| draw.share.optin | Share this sketch to improve matching (it's stored without your name) | ম্যাচিং উন্নত করতে এই আঁকাটি শেয়ার করুন (আপনার নাম ছাড়া রাখা হবে) |
+| draw.share.optin | Help improve matching: send this sketch to ArtUI (stored without your name) | ম্যাচিং উন্নত করতে সাহায্য করুন: আঁকাটি ArtUI-তে পাঠান (আপনার নাম ছাড়া রাখা হবে) |
 | draw.share.send | Send sketch | আঁকাটি পাঠান |
 | draw.share.done | Thanks — sketch received. | ধন্যবাদ — আঁকাটি পেয়েছি। |
 | draw.share.empty | Draw something first, then send it. | আগে কিছু আঁকুন, তারপর পাঠান। |
+| draw.dare | Draw a {word}. Badly. | একটা {word} আঁকুন। যেমন-তেমন করে। |
+| draw.dare.an | Draw an {word}. Badly. | একটা {word} আঁকুন। যেমন-তেমন করে। |
+| draw.dare.another | Another word | আরেকটা শব্দ |
+| draw.best | Best match | সবচেয়ে কাছের মিল |
+| draw.snap.get | Get this icon | আইকনটি নিন |
+| draw.snap.again | Draw another | আরেকটা আঁকুন |
+| draw.snap.share | Share my drawing | আমার আঁকা শেয়ার করুন |
+| draw.snap.live | Found it: {name} | পাওয়া গেছে: {name} |
+| draw.picture.title | Your picture | আপনার ছবি |
+| draw.picture.drew | I drew this. | এটা আমি এঁকেছি। |
+| draw.picture.found | ArtUI found this. | ArtUI এটা খুঁজে দিয়েছে। |
+| draw.picture.alt | Your drawing next to the {name} icon ArtUI found | আপনার আঁকা, পাশে ArtUI-এর খুঁজে পাওয়া {name} আইকন |
+| draw.picture.hold | Press and hold the picture to save it, or download it. | ছবিটি সেভ করতে চেপে ধরুন, অথবা ডাউনলোড করুন। |
+| draw.picture.local | Made on your device. Nothing is uploaded. | ছবিটি আপনার ডিভাইসেই তৈরি। কিছুই আপলোড হয় না। |
+| draw.picture.share | Share | শেয়ার |
+| draw.picture.download | Download | ডাউনলোড |
+| draw.more | Can't draw it? | আঁকতে পারছেন না? |
+| draw.nojs | Drawing needs JavaScript. Every icon is also listed by name: | আঁকতে JavaScript লাগে। সব আইকন নাম ধরেও দেখা যায়: |
+| draw.nojs.link | Browse the icons | আইকনগুলো দেখুন |
+| draw.picture.close | Close | বন্ধ করুন |
 
 ### S-07 Components index `/components`
 | key | en | bn |

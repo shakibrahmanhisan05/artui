@@ -316,7 +316,7 @@ Same layout as S-03 with the category pre-selected, H1 = category title, an intr
 ---
 
 ## S-06 Draw to find `/draw`
-> **v2 (22 Dec 2026, `PRESS-IT.md` §6.3) replaces this section where they differ:** `/draw` is a second home page in its own look (graph paper, pink pencil). Phone, all in the first screen: the dare ("Draw a fish. Badly." + a key for another word), the pad `min(100vw - 32px, 44svh)`, matches **directly under the pad** updating while drawing (best large, the rest to swipe), tools in one row. Desktop: pad left up to 640 px, matches right in 4 × 3 with the best large. **The snap** after 900 ms still: sketch fades to a quarter, the icon draws itself over it in fat glossy lines, a flat colour floods the pad. After the snap: "Get this icon", "Draw another", "Share my drawing" (a 1080 × 1350 picture made on the device, native share with a file, plus a long-press image and Download; nothing uploaded). The "share this sketch to improve matching" tick box stays separate, unticked, reworded. Dares: ~40 tested names; `/draw?dare=rocket`. Text search and "Request this icon" go below. Copy rows below change in the phase that rebuilds this page (then `pnpm copy:gen`); until then they describe the v1 site.
+> **v2 (22 Dec 2026, `PRESS-IT.md` §6.3) replaces this section where they differ:** `/draw` is a second home page in its own look (graph paper, pink pencil). Phone, all in the first screen: the dare ("Draw a fish. Badly." + a key for another word), the pad `min(100vw - 32px, 44svh)`, matches **directly under the pad** updating while drawing (best large, the rest to swipe), tools in one row. Desktop: pad left up to 640 px, matches right in 4 × 3 with the best large. **The snap** after 900 ms still: sketch fades to a quarter, the icon draws itself over it in fat glossy lines, a flat colour floods the pad. After the snap: "Get this icon", "Draw another", "Share my drawing" (a 1080 × 1350 picture made on the device, native share with a file, plus a long-press image and Download; nothing uploaded). The "share this sketch to improve matching" tick box stays separate, unticked, reworded. Dares: ~40 tested names; `/draw?dare=rocket`. Text search and "Request this icon" go below. The copy rows below are the v2 page's (Polish Phase 3, 22 Dec 2026); `draw.h1` and `draw.hint` stay as the page title and description, the visible H1 is the dare. Dares: `packages/registry/src/draw-dares.ts`, checked by `pnpm draw:dares`.
 **Stories:** US-08, US-09, US-10, US-11, US-54 · **Feature:** F2 · **ADR:** 06 · **Pipeline:** S-35.3
 **Layout @1440:** H1 + one-line hint; two columns. Left: canvas 480×480 (CSS px; backing store × devicePixelRatio), toolbar below (Undo, Clear, stroke-width toggle Thin/Bold), "Share this sketch to improve matching" opt-in checkbox (unchecked) + "Send sketch" button (visible only when checked). Right: results grid 4×3 (top 12), each tile: icon at 48 px, name, similarity bar + percentage, link to detail; above results: "Searching by text instead?" input (text alternative, WCAG 2.5.7).
 **@390:** canvas full width (square, max 358 px), toolbar sticky under it, results 3×4 below; text alternative input above the canvas.
@@ -346,10 +346,30 @@ Same layout as S-03 with the category pre-selected, H1 = category title, an intr
 | draw.error.features | Shapes couldn't load. Check your connection and reload — or search by text above. | আকারগুলো লোড হয়নি। ইন্টারনেট দেখে রিলোড করুন — অথবা ওপরে লিখে খুঁজুন। |
 | draw.error.worker | Your browser blocked the matching engine. Search by text above instead. | আপনার ব্রাউজার ম্যাচিং ইঞ্জিন চালাতে দেয়নি। ওপরে লিখে খুঁজুন। |
 | draw.offline.ready | Ready offline. Drawing works without internet now. | অফলাইনে তৈরি। এখন ইন্টারনেট ছাড়াও আঁকা চলবে। |
-| draw.share.optin | Share this sketch to improve matching (it's stored without your name) | ম্যাচিং উন্নত করতে এই আঁকাটি শেয়ার করুন (আপনার নাম ছাড়া রাখা হবে) |
+| draw.share.optin | Help improve matching: send this sketch to ArtUI (stored without your name) | ম্যাচিং উন্নত করতে সাহায্য করুন: আঁকাটি ArtUI-তে পাঠান (আপনার নাম ছাড়া রাখা হবে) |
 | draw.share.send | Send sketch | আঁকাটি পাঠান |
 | draw.share.done | Thanks — sketch received. | ধন্যবাদ — আঁকাটি পেয়েছি। |
 | draw.share.empty | Draw something first, then send it. | আগে কিছু আঁকুন, তারপর পাঠান। |
+| draw.dare | Draw a {word}. Badly. | একটা {word} আঁকুন। যেমন-তেমন করে। |
+| draw.dare.an | Draw an {word}. Badly. | একটা {word} আঁকুন। যেমন-তেমন করে। |
+| draw.dare.another | Another word | আরেকটা শব্দ |
+| draw.best | Best match | সবচেয়ে কাছের মিল |
+| draw.snap.get | Get this icon | আইকনটি নিন |
+| draw.snap.again | Draw another | আরেকটা আঁকুন |
+| draw.snap.share | Share my drawing | আমার আঁকা শেয়ার করুন |
+| draw.snap.live | Found it: {name} | পাওয়া গেছে: {name} |
+| draw.picture.title | Your picture | আপনার ছবি |
+| draw.picture.drew | I drew this. | এটা আমি এঁকেছি। |
+| draw.picture.found | ArtUI found this. | ArtUI এটা খুঁজে দিয়েছে। |
+| draw.picture.alt | Your drawing next to the {name} icon ArtUI found | আপনার আঁকা, পাশে ArtUI-এর খুঁজে পাওয়া {name} আইকন |
+| draw.picture.hold | Press and hold the picture to save it, or download it. | ছবিটি সেভ করতে চেপে ধরুন, অথবা ডাউনলোড করুন। |
+| draw.picture.local | Made on your device. Nothing is uploaded. | ছবিটি আপনার ডিভাইসেই তৈরি। কিছুই আপলোড হয় না। |
+| draw.picture.share | Share | শেয়ার |
+| draw.picture.download | Download | ডাউনলোড |
+| draw.more | Can't draw it? | আঁকতে পারছেন না? |
+| draw.nojs | Drawing needs JavaScript. Every icon is also listed by name: | আঁকতে JavaScript লাগে। সব আইকন নাম ধরেও দেখা যায়: |
+| draw.nojs.link | Browse the icons | আইকনগুলো দেখুন |
+| draw.picture.close | Close | বন্ধ করুন |
 
 **States:** loading — `draw.loading` over results until features arrive (target ≤ 1 s on 4G) ⟦MEASURE: draw_features_size⟧. empty — `draw.empty`. error — `draw.error.features` / `draw.error.worker`. success — results + live announcement; if the best score < 35%, show `draw.weak` above results. offline — after first load, toast `draw.offline.ready` once; share button disabled with `forms.offline`. reduced-motion — result tiles appear without fade; icons static. sound-on — `select` cue when results first appear per drawing (not per update).
 **Performance:** match latency p95 ≤ 200 ms on a mid-range Android ⟦MEASURE: draw_latency_p95⟧; main-thread work per update ≤ 16 ms ⟦MEASURE: draw_main_thread⟧.
