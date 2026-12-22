@@ -24,6 +24,13 @@ export function applyMode(mode: Mode): void {
   document.documentElement.dataset.mode = mode;
 }
 /** S-00 low-data: on by default on `/bn*` and with Save-Data, unless the visitor chose otherwise. */
+/** The mode the page shows now: the stored choice, or the system's when it is 'system'. */
+export function shownMode(): 'light' | 'dark' {
+  const m = document.documentElement.dataset.mode;
+  if (m === 'light' || m === 'dark') return m;
+  return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
 export function lowDataOn(p: Prefs = readPrefs()): boolean {
   if (typeof p.lowData === 'boolean') return p.lowData;
   const nav = navigator as Navigator & { connection?: { saveData?: boolean } };

@@ -40,7 +40,7 @@ export function relatedIcons(rec: IconRecord, all = icons()): IconRecord[] {
 /** Strings for the grid island (S-03 table + pending keys). */
 export function browserStrings(): import('../components/IconsBrowser.tsx').BrowserStrings {
   return {
-    search: t('icons.search.placeholder'), filters: t('icons.filters'), categories: t('icons.categories'), all: t('icons.all'),
+    search: t('icons.search.placeholder', { iconCount: icons().length }), filters: t('icons.filters'), categories: t('icons.categories'), all: t('icons.all'),
     results: t('icons.results'), empty: t('icons.empty'), emptyDraw: t('icons.empty.draw'), emptyRequest: t('icons.empty.request'),
     variant: t('icons.variant'),
     variants: { outline: t('icons.variant.outline'), solid: t('icons.variant.solid'), duotone: t('icons.variant.duotone'), tonal: t('icons.variant.tonal'), glass: t('icons.variant.glass') },

@@ -32,7 +32,9 @@ function secure(res: Response): Response {
 
 /** S-29: the page a visitor gets when the Worker itself fails. /mcp answers its own errors in JSON (S-32). */
 async function errorPage(req: Request, env: Env): Promise<Response> {
-  const page = await env.ASSETS.fetch(new Request(new URL('/500', req.url))).catch(() => null);
+  // Each language has its own error page (PRESS-IT.md §7: no Bangla in English pages).
+  const path = /^\/bn(\/|$)/.test(new URL(req.url).pathname) ? '/bn/500' : '/500';
+  const page = await env.ASSETS.fetch(new Request(new URL(path, req.url))).catch(() => null);
   const ok = page?.ok && page.body;
   const headers = new Headers(ok ? page.headers : undefined); // keeps the page's CSP from dist/_headers
   headers.set('content-type', ok ? 'text/html; charset=utf-8' : 'text/plain; charset=utf-8');

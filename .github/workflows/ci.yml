@@ -73,6 +73,9 @@ jobs:
       - name: CSS layer order (every page declares artui.base → components → recipes → site; ADR-03)
         run: pnpm css:check
 
+      - name: "No Bangla outside /bn (PRESS-IT.md §7: U+0980–U+09FF in text, attributes and JSON-LD; ৳ allowed)"
+        run: pnpm bangla:check
+
       - name: Docs snippets (every `tsx check` block in /docs compiles; S-18)
         run: pnpm docs:check
 

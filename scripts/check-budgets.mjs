@@ -17,7 +17,8 @@ const CEILING = { ...LIMIT };
 // content page. Hisan (21 Dec, demo_frame_budget): no need to shrink these, smoothness matters more. The cap only catches
 // a runaway jump.
 const FRAME_CAP = { css: 60_000, js: 450_000 };
-const capOf = (page) => (/^\/frame\/|^\/templates\/[^/]+\/preview\.html$/.test(page) ? FRAME_CAP : null);
+// /bn/templates/{slug}/preview is the same template preview in Bangla (PRESS-IT.md §7).
+const capOf = (page) => (/^\/frame\/|^\/(?:bn\/)?templates\/[^/]+\/preview\.html$/.test(page) ? FRAME_CAP : null);
 const gz = new Map();
 const size = (buf) => gzipSync(buf, { level: 9 }).length;
 const fileGz = (url) => {

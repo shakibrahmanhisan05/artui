@@ -170,12 +170,12 @@ const theme = withPalette({ style: 'editorial', typography: { script: 'auto' } }
 
 export const Price = () => (
   <ThemeRoot theme={theme}>
-    <p lang="bn">{formatBDT(150000, { digits: 'bn' })}</p>
+    <p>{formatBDT(150000)}</p>
   </ThemeRoot>
 );
 ```
 
-That renders ৳১,৫০,০০০. `formatNumber`, `parseBanglaDigits` and `toBanglaDigits` are exported too, plus six Bangladesh components: `BDPhoneField`, `BDAddressFields`, `DeliveryZonePicker`, `MobileWalletPicker`, `CODNotice` and `CashOnDeliveryCheckout`. The Bangla strings inside the components are drafts and need a native-speaker proofread before you use them in production.
+That renders ৳1,50,000, grouped the Bangladeshi way. Pass `{ digits: 'bn' }` for Bangla digits; the [Bangla guide](/bn/guide#bangla) shows the result. `formatNumber`, `parseBanglaDigits` and `toBanglaDigits` are exported too, plus six Bangladesh components: `BDPhoneField`, `BDAddressFields`, `DeliveryZonePicker`, `MobileWalletPicker`, `CODNotice` and `CashOnDeliveryCheckout`. The Bangla strings inside the components are drafts and need a native-speaker proofread before you use them in production.
 
 ## Tokens, export and import
 

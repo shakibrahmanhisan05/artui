@@ -85,7 +85,7 @@ These replace the v1 home copy (S-02 story, Bangladesh band, tea line, "Refill m
 | shell.nav.templates | Templates | টেমপ্লেট |
 | shell.nav.themelab | Theme Lab | থিম ল্যাব |
 | shell.nav.agents | For agents | এজেন্টের জন্য |
-| shell.cta.agent | Add to my AI agent | আমার AI এজেন্টে যোগ করুন |
+| shell.cta.agent | Add to my agent | আমার এজেন্টে যোগ করুন |
 | shell.search.button | Search | খুঁজুন |
 | shell.search.placeholder | Search icons, components, palettes, templates… | আইকন, কম্পোনেন্ট, প্যালেট, টেমপ্লেট খুঁজুন… |
 | shell.search.empty | Nothing matches "{q}". Try a simpler word, or draw it. | "{q}" এর সঙ্গে কিছু মেলেনি। সহজ শব্দ দিন, অথবা এঁকে দেখুন। |
@@ -162,7 +162,7 @@ These replace the v1 home copy (S-02 story, Bangladesh band, tea line, "Refill m
 |---|---|---|
 | icons.h1 | Animated icons | অ্যানিমেটেড আইকন |
 | icons.count | {n} hand-drawn icons in 5 variants. Hover, tap or focus to see them move. | {n}টি হাতে আঁকা আইকন, ৫টি ভ্যারিয়েন্টে। নড়াচড়া দেখতে হোভার, ট্যাপ বা ফোকাস করুন। |
-| icons.search.placeholder | Search icons in English or বাংলা | ইংরেজি বা বাংলায় আইকন খুঁজুন |
+| icons.search.placeholder | Search {iconCount} icons | ইংরেজি বা বাংলায় আইকন খুঁজুন |
 | icons.filters | Filters | ফিল্টার |
 | icons.variant | Variant | ভ্যারিয়েন্ট |
 | icons.size | Size | সাইজ |
@@ -443,7 +443,7 @@ These replace the v1 home copy (S-02 story, Bangladesh band, tea line, "Refill m
 | support.h1 | Refill my tokens | আমার টোকেন রিফিল করুন |
 | support.sub | (a.k.a. buy me a Claude — every new icon here was paid for in tokens.) | (মানে, আমাকে একটা Claude কিনে দিন — এখানকার প্রতিটি নতুন আইকন টোকেন দিয়ে কেনা।) |
 | support.intro | ArtUI is free and stays free. Your support pays for the AI tokens, the domain and the tools that make new icons and components. | ArtUI ফ্রি, আর ফ্রিই থাকবে। আপনার সহায়তায় নতুন আইকন আর কম্পোনেন্ট বানানোর AI টোকেন, ডোমেইন আর টুলের খরচ চলে। |
-| support.tea | এক কাপ চায়ের দামে আমাকে কিছু টোকেন কিনে দিন — নতুন আইকন সবার জন্য ফ্রি থাকবে। | এক কাপ চায়ের দামে আমাকে কিছু টোকেন কিনে দিন — নতুন আইকন সবার জন্য ফ্রি থাকবে। |
+| support.tea | Buy me some tokens for the price of a cup of tea — new icons stay free for everyone. | এক কাপ চায়ের দামে আমাকে কিছু টোকেন কিনে দিন — নতুন আইকন সবার জন্য ফ্রি থাকবে। |
 | support.tab.card | Card / Apple Pay / Google Pay | কার্ড / Apple Pay / Google Pay |
 | support.tab.card.short | Card | কার্ড |
 | support.tab.crypto | Crypto (Binance) | ক্রিপ্টো (Binance) |
@@ -466,7 +466,7 @@ These replace the v1 home copy (S-02 story, Bangladesh band, tea line, "Refill m
 | support.bkash.title | Send Money with bKash | বিকাশে সেন্ড মানি করুন |
 | support.bkash.step1 | Open bKash and tap Send Money. | বিকাশ খুলে Send Money চাপুন। |
 | support.bkash.step2 | Enter this number: {number} | এই নম্বর দিন: {number} |
-| support.bkash.step3 | Choose an amount — ৳৫০, ৳১০০, ৳৫০০ or any amount you like. | পরিমাণ বাছুন — ৳৫০, ৳১০০, ৳৫০০ বা আপনার ইচ্ছামতো। |
+| support.bkash.step3 | Choose an amount — ৳50, ৳100, ৳500 or any amount you like. | পরিমাণ বাছুন — ৳৫০, ৳১০০, ৳৫০০ বা আপনার ইচ্ছামতো। |
 | support.bkash.step4 | Write "ArtUI" in the reference and confirm with your PIN. | রেফারেন্সে "ArtUI" লিখে আপনার পিন দিয়ে নিশ্চিত করুন। |
 | support.bkash.copy | Copy number | নম্বর কপি করুন |
 | support.bkash.preset | Copy ৳{amount} | ৳{amount} কপি করুন |

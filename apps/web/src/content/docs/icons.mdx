@@ -208,9 +208,10 @@ The package also exports its data: `@tarunno/articon/registry.json` (every icon 
 import { SEARCH_WEIGHTS, createIconSearch, searchIcons, type SearchIndexData } from '@tarunno/articon/search';
 
 export const bell = searchIcons('notification', { limit: 5 });
-export const money = searchIcons('টাকা', { category: 'finance' });
+export const money = searchIcons('money', { category: 'finance' });
 export const weights = SEARCH_WEIGHTS;
 
+// Bangla keywords work the same way; the Bangla guide (/bn/guide#bangla) shows it.
 // To keep the index out of your bundle, fetch it yourself.
 export async function lazySearch(indexUrl: string, query: string) {
   const index = (await (await fetch(indexUrl)).json()) as SearchIndexData;

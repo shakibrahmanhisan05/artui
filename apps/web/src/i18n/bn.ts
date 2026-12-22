@@ -372,7 +372,7 @@ export const bn: Record<Exclude<CopyKey, EnglishOnlyKey>, string> = {
   "req.vote": "ভোট",
   "req.voted": "ভোট দিয়েছেন",
   "req.votes": "{n} ভোট",
-  "shell.cta.agent": "আমার AI এজেন্টে যোগ করুন",
+  "shell.cta.agent": "আমার এজেন্টে যোগ করুন",
   "shell.display.lowdata": "কম ডেটা মোড",
   "shell.display.lowdata.hint": "কম অ্যানিমেশন, হালকা ফন্ট। বাংলা পাতায় শুরু থেকেই চালু।",
   "shell.display.motion": "অ্যানিমেশন",

@@ -1,6 +1,6 @@
 // Writes dist/sw.js at build (S-29 offline page, S-06 offline drawing, S-35.2 search index). One service worker for the
 // whole site, with caches named after the build, so a deploy that changes anything starts clean:
-//   core   the /offline page with its styles and scripts, stored when the worker installs
+//   core   the /offline and /bn/offline pages with their styles and scripts, stored when the worker installs
 //   pages  the last five pages the visitor opened (never /admin or the demo frames)
 //   files  scripts, styles, fonts, sprites and the search index those pages loaded, and palettes tried with Shuffle
 //   draw   /draw with its matcher and features, stored when a visitor opens /draw (DrawFind.tsx asks for it)
@@ -18,7 +18,7 @@ const DRAW_LIST = ${JSON.stringify(draw)};
 const KEEP = 5;
 const PALETTE = /^\\/theme\\/palette\\//; // not hashed: network first, the saved copy when offline
 const FILE = /^\\/(_astro|sprites|data\\/registry\\/(draw|search))\\//;
-const NEVER = /^\\/(admin|frame|mcp|offline|404|500)(\\/|$)/;
+const NEVER = /^\\/(?:bn\\/)?(admin|frame|mcp|offline|404|500)(\\/|$)/;
 const same = (u) => { try { const x = new URL(u, location.origin); return x.origin === location.origin ? x : null; } catch { return null; } };
 
 async function savePage(path, res) {
@@ -54,7 +54,7 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(fetch(req).then((res) => {
       if (res.ok && !res.redirected && (res.headers.get('content-type') || '').includes('text/html')) e.waitUntil(savePage(url.pathname, res.clone()));
       return res;
-    }).catch(async () => (await caches.match(url.pathname)) || (await caches.match('/offline')) || Response.error()));
+    }).catch(async () => (await caches.match(url.pathname)) || (/^\\/bn(\\/|$)/.test(url.pathname) && await caches.match('/bn/offline')) || (await caches.match('/offline')) || Response.error()));
     return;
   }
   if (PALETTE.test(url.pathname)) {
@@ -121,15 +121,16 @@ export function serviceWorker({ registryOut }) {
     hooks: {
       'astro:build:done': ({ dir }) => {
         const out = fileURLToPath(dir);
-        for (const page of ['draw.html', 'offline.html']) if (!existsSync(path.join(out, page))) throw new Error(`service-worker: dist/${page} is missing`);
-        const core = ['/offline', ...shallow(out, 'offline.html')];
+        for (const page of ['draw.html', 'offline.html', 'bn/offline.html']) if (!existsSync(path.join(out, page))) throw new Error(`service-worker: dist/${page} is missing`);
+        // Each language has its own offline page (PRESS-IT.md §7: no Bangla in English pages).
+        const core = [...new Set(['/offline', ...shallow(out, 'offline.html'), '/bn/offline', ...shallow(out, 'bn/offline.html')])];
         const drawFiles = deep(out, 'draw.html');
         if (!drawFiles.some((f) => /\/draw\.worker/.test(f))) throw new Error('service-worker: the draw Web Worker chunk was not found from draw.html');
         const draw = ['/draw', ...drawFiles, '/sprites/outline.svg', '/data/registry/draw/names.json', '/data/registry/draw/features.bin.gz'];
-        for (const u of [...core.slice(1), ...draw.slice(1)]) if (!existsSync(path.join(out, u))) throw new Error(`service-worker: ${u} is missing from dist`);
+        for (const u of [...core.filter((c) => c.startsWith('/_astro/')), ...draw.slice(1)]) if (!existsSync(path.join(out, u))) throw new Error(`service-worker: ${u} is missing from dist`);
         const { registryVersion } = JSON.parse(readFileSync(path.join(registryOut, 'meta.json'), 'utf8'));
         const hash = createHash('sha256').update(readdirSync(path.join(out, '_astro')).sort().join('\n'));
-        for (const f of ['offline.html', 'data/registry/search/all.json']) hash.update(readFileSync(path.join(out, f)));
+        for (const f of ['offline.html', 'bn/offline.html', 'data/registry/search/all.json']) hash.update(readFileSync(path.join(out, f)));
         writeFileSync(path.join(out, 'sw.js'), SW(`${registryVersion}-${hash.digest('hex').slice(0, 8)}`, core, draw));
       },
     },

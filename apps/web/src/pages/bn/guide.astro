@@ -2,7 +2,9 @@
 // S-22 /bn/guide: the docs layout in Bangla. Every command comes from the S-41 constants (AC-S22-1).
 import { CURSOR_DEEPLINK_SHOWN, INSTALL, RATE_LIMIT_MESSAGE, cliAdd, cliCreate } from 'registry/install';
 import BaseBn from '../../layouts/BaseBn.astro';
+import '../../styles/docs.css'; // docs and text pages (kept out of site.css)
 import { hasTemplate } from '../../lib/registry.ts';
+import { formatBDT } from '@tarunno/artui';
 import { t, toBnDigits, type Key } from '../../i18n/index.ts';
 
 const tb = (k: Key, v: Record<string, string | number> = {}) => t(k, v, 'bn');
@@ -13,12 +15,16 @@ const prompts = (['agents.ex1', 'agents.ex2', 'agents.ex3', 'agents.ex4', 'agent
 const first = tb('agents.check.prompt').match(/"(.+)"/)![1]!;
 const [before, after] = tb('guide.s1').split('nodejs.org');
 const title = tb('guide.h1');
+// PRESS-IT.md §7: the Bangla samples that used to sit in the English docs (/docs/icons, /docs/theming).
+const bnSearch = "import { searchIcons } from '@tarunno/articon/search';\n\nexport const money = searchIcons('টাকা', { category: 'finance' });";
+const bnMoney = "import { formatBDT } from '@tarunno/artui';\n\nformatBDT(150000, { digits: 'bn' });";
 ---
 <BaseBn title={tb('seo.title.page', { title })} description={tb('guide.intro')} pair={{ en: '/docs/getting-started', bn: '/bn/guide' }}>
   <div class="site-container docs-layout guide">
     <nav class="docs-nav" aria-label={tb('docs.onpage')}>
       <ol class="docs-nav__list guide-toc">
         {steps.map((s) => <li><a href={`#step-${s.n}`}><span aria-hidden="true">{s.no}</span>{s.title}</a></li>)}
+        <li><a href="#bangla">{tb('guide.bangla.title')}</a></li>
       </ol>
     </nav>
     <article class="docs-content" data-copy={tb('docs.code.copy')} data-copied={tb('docs.code.copied')}>
@@ -39,7 +45,7 @@ const title = tb('guide.h1');
             <p>{tb('guide.s4.body')}</p><pre class="astro-code guide-prompt"><code>{first}</code></pre>
             <p>{tb('guide.s4.more')}</p><ul>{prompts.map((p) => <li>{p}</li>)}</ul>
           </>)}
-          {s.n === 5 && (<><p>{tb('guide.s5.body')}</p><pre class="astro-code"><code>{cliCreate('bd-cod-storefront', 'vite')}</code></pre></>)}
+          {s.n === 5 && (<><p>{tb('guide.s5.body')}</p><pre class="astro-code"><code>{cliCreate('bd-cod-storefront', 'vite')}</code></pre><p>{tb('guide.s5.bangla')}</p><pre class="astro-code"><code>{'<BdCodStorefront locale="bn" />'}</code></pre></>)}
           {s.n === 6 && (<>
             <h3><code>command not found</code></h3><p>{tb('guide.fix.notfound')}</p>
             <h3>{tb('guide.fix.mcp.title')}</h3><p>{tb('guide.fix.mcp')}</p>
@@ -51,6 +57,10 @@ const title = tb('guide.h1');
           </>)}
         </>
       ))}
+      <h2 id="bangla">{tb('guide.bangla.title')}</h2>
+      <p>{tb('guide.bangla.search')}</p><pre class="astro-code"><code>{bnSearch}</code></pre>
+      <p>{tb('guide.bangla.money')}</p><pre class="astro-code"><code>{bnMoney}</code></pre>
+      <p>{tb('guide.bangla.renders', { amount: formatBDT(150000, { digits: 'bn' }) })}</p>
       <footer class="docs-foot"><p><a href="/docs/getting-started" hreflang="en">{tb('bn.english')}</a></p></footer>
     </article>
   </div>

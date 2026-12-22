@@ -86,7 +86,7 @@ const FOUR = ['bg', 'surface_raised', 'accent', 'primary'] as const;
     {templates.length > 0 && (
       <section class="bn-sec">
         <h2>{tb('bn.templates.title')}</h2>
-        <ul class="bn-parts">{templates.map((s) => <li><a href={`/templates/${s}`}>{tb(`bn.tpl.${s}`)}</a></li>)}</ul>
+        <ul class="bn-parts">{templates.map((s) => <li><a href={`/bn/templates/${s}/preview`}>{tb(`bn.tpl.${s}`)}</a></li>)}</ul>
       </section>
     )}
 

@@ -1,18 +1,21 @@
 ---
-// S-29: 404, 500 and offline. One static file answers for English and Bangla addresses, so both languages are in it and
-// a one-line script shows the one that fits the address. Bangla here uses the system font (Latin pages load no Bengali).
+// S-29: 404, 500 and offline, one file per language (PRESS-IT.md §7: no Bangla in English pages). /bn/404.html answers
+// every missing /bn address (the assets binding serves the nearest 404.html), the Worker picks /bn/500 there, and the
+// service worker /bn/offline.
 import Base from '../../layouts/Base.astro';
+import BaseBn from '../../layouts/BaseBn.astro';
 import { t, type Key, type Lang } from '../../i18n/index.ts';
-interface Props { kind: '404' | '500' | 'offline' }
-const { kind } = Astro.props;
-const langs: Lang[] = ['en', 'bn'];
+interface Props { kind: '404' | '500' | 'offline'; lang?: Lang }
+const { kind, lang: only = 'en' } = Astro.props;
+const langs: Lang[] = [only];
+const Layout = only === 'bn' ? BaseBn : Base;
 const links: [Key, string][] = [['shell.nav.icons', '/icons'], ['shell.nav.components', '/components'], ['shell.nav.palettes', '/palettes']];
 ---
-<Base title={t('seo.title.page', { title: t(`err.${kind}.h1`) })} noindex>
+<Layout title={t('seo.title.page', { title: t(`err.${kind}.h1`, {}, only) }, only)} lang={only} noindex>
   {langs.map((lang) => {
     const tl = (k: Key) => t(k, {}, lang);
     return (
-      <section class="site-container page err" lang={lang} data-err={kind} hidden={lang === 'bn'}>
+      <section class="site-container page err" data-err={kind}>
         <div class="page-head">
           <h1>{tl(`err.${kind}.h1`)}</h1>
           <p class="page-lede" data-err-body>{tl(`err.${kind}.body`)}</p>
@@ -39,16 +42,13 @@ const links: [Key, string][] = [['shell.nav.icons', '/icons'], ['shell.nav.compo
       </section>
     );
   })}
-  <script is:inline>
-    if (/^\/bn(\/|$)/.test(location.pathname)) for (const s of document.querySelectorAll('.err')) s.hidden = s.lang !== 'bn';
-  </script>
-</Base>
+</Layout>
 
 <script>
   import { closest, loadNames } from '../../lib/closest.ts';
   import { openSearch } from '../../lib/search-event.ts';
 
-  const page = document.querySelector<HTMLElement>('.err:not([hidden])');
+  const page = document.querySelector<HTMLElement>('.err');
   const link = (href: string, text: string) => {
     const li = document.createElement('li');
     const a = document.createElement('a');

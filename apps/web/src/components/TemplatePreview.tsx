@@ -2,7 +2,7 @@
 // frame follows the parent: {type:'artui-demo', palette, mode, pack} from S-14, {type:'artui-theme', config} from the
 // Theme Lab. Reports 'artui-demo-ready' | 'artui-demo-error'. On its own it shows the floating bar.
 // Its ArtUI is a copy of its own (templateCopy in astro.config.mjs), so content pages don't carry what the templates use.
-import { startTransition, useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import { startTransition, useEffect, useLayoutEffect, useMemo, useState, type ComponentType } from 'react';
 import { IconButton, NativeSelect, SegmentedControl, STYLE_PACK_NAMES, ThemeRoot, configureSound, glyphs, withPalette, type ThemeConfig } from '@tarunno/artui';
 import { loadTemplate, type TemplateModule, type TemplateSlug } from '@tarunno/artui/templates';
 import { DEFAULT_VOLUME } from '../lib/display.ts';
@@ -13,6 +13,8 @@ import { rootCSS, templateTheme } from '../theme/template-theme.ts';
 interface Props {
   slug: string; palettes: { slug: string; name: string; mode: 'light' | 'dark' }[];
   s: Record<'back' | 'hide' | 'palette' | 'mode' | 'light' | 'dark' | 'error', string>;
+  /** /bn/templates/{slug}/preview: the two Bangladesh templates in Bangla (PRESS-IT.md §7). */
+  locale?: 'en' | 'bn';
 }
 type Mode = 'light' | 'dark';
 interface State { palette: string; mode: Mode; pack?: ThemeConfig['style'] }
@@ -33,7 +35,7 @@ function fontsFor(css: string, lang: string): Promise<unknown> {
 }
 const post = (type: string) => { if (framed()) parent.postMessage({ type }, location.origin); };
 
-export default function TemplatePreview({ slug, palettes, s }: Props) {
+export default function TemplatePreview({ slug, palettes, s, locale }: Props) {
   const nativeMode = (p: string) => palettes.find((x) => x.slug === p)!.mode;
   const [st, setSt] = useState<State>(() => {
     const q = new URLSearchParams(location.search);
@@ -88,16 +90,16 @@ export default function TemplatePreview({ slug, palettes, s }: Props) {
 
   if (mod === 'failed') return <p className="tpl-failed" lang="en">{s.error}</p>;
   if (!mod || !theme) return null;
-  const Page = mod.default;
+  const Page = mod.default as ComponentType<{ locale?: 'en' | 'bn' }>;
   const room = bar ? 'calc(100dvh - 56px)' : '100dvh';
   return (
     <>
-      <ThemeRoot theme={theme} lang={mod.meta.lang} data-template={slug} style={mod.meta.layout === 'page' ? { minHeight: room } : { height: room }}><Page /></ThemeRoot>
+      <ThemeRoot theme={theme} lang={locale ?? mod.meta.lang} data-template={slug} style={mod.meta.layout === 'page' ? { minHeight: room } : { height: room }}>{locale ? <Page locale={locale} /> : <Page />}</ThemeRoot>
       {bar && (
-        <div className="tpl-bar" lang="en">
+        <div className="tpl-bar" lang={locale ?? 'en'}>
           <ThemeRoot theme={withPalette({ style: 'clean-minimal' }, SITE_PALETTE[st.mode], { mode: st.mode })} className="tpl-bar__root">
             <div className="tpl-bar__in">
-              <a className="tpl-bar__back" href={`/templates/${slug}`}><glyphs.ArrowLeft size={16} /><span>{s.back}</span></a>
+              <a className="tpl-bar__back" href={locale === 'bn' ? '/bn' : `/templates/${slug}`}><glyphs.ArrowLeft size={16} /><span>{s.back}</span></a>
               <NativeSelect size="sm" aria-label={s.palette} value={st.palette} onChange={(e) => setSt({ ...st, palette: e.target.value, mode: nativeMode(e.target.value) })}
                 options={palettes.map((p) => ({ value: p.slug, label: p.name }))} />
               <SegmentedControl size="sm" label={s.mode} value={st.mode} onValueChange={(m) => setSt({ ...st, mode: m as Mode })} options={[{ value: 'light', label: s.light }, { value: 'dark', label: s.dark }]} />

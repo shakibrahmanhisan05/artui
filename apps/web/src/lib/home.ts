@@ -3,7 +3,7 @@
 import { trackEvent } from './counter.ts';
 import { copyText } from './clipboard.ts';
 import { followDisplay, reducedMotion } from './display.ts';
-import { PREFS_EVENT, lowDataOn, readPrefs } from './prefs.ts';
+import { PREFS_EVENT, lowDataOn, readPrefs, shownMode } from './prefs.ts';
 import { applySitePalette, resetSitePalette, sitePalette } from './site-palette.ts';
 
 const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel)!;
@@ -56,11 +56,15 @@ function iconField(field: HTMLElement) {
 // ---- hero: shuffle ----
 function shuffle(box: HTMLElement) {
   const palettes = JSON.parse(box.dataset.palettes!) as Record<string, string>;
+  const dark = new Set(JSON.parse(box.dataset.dark ?? '[]') as string[]);
   const live = $('[role="status"]', box);
   const reset = $<HTMLButtonElement>('[data-reset]', box);
   let queue: string[] = [];
+  let queueMode = shownMode();
+  // PRESS-IT.md §4.1: Shuffle walks light palettes in light mode and dark ones in dark mode.
   const refill = () => {
-    queue = Object.keys(palettes).filter((s) => s !== sitePalette());
+    queueMode = shownMode();
+    queue = Object.keys(palettes).filter((s) => s !== sitePalette() && dark.has(s) === (queueMode === 'dark'));
     for (let i = queue.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [queue[i], queue[j]] = [queue[j]!, queue[i]!]; }
   };
   const show = () => {
@@ -81,7 +85,7 @@ function shuffle(box: HTMLElement) {
   $('[data-shuffle]', box).addEventListener('click', () => void fade(async () => {
     // Offline, a palette that was never fetched can't load: move on to one that was.
     for (let tries = 0; tries < Object.keys(palettes).length; tries++) {
-      if (!queue.length) refill();
+      if (!queue.length || queueMode !== shownMode()) refill();
       const slug = queue.pop()!;
       if (!(await applySitePalette(slug))) continue;
       live.classList.add('aui-vh');

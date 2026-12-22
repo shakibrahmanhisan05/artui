@@ -115,7 +115,7 @@
   .icon-desc { max-width: 60ch; margin: 0 0 var(--aui-s-4); }
   .icon-tags { list-style: none; display: flex; flex-wrap: wrap; gap: var(--aui-s-2); padding: 0; margin: 0 0 var(--aui-s-3); }
   .icon-tags a { text-decoration: none; }
-  .icon-bn, .icon-install { margin: 0 0 var(--aui-s-2); font-size: var(--aui-fs-sm); }
+  .icon-install { margin: 0 0 var(--aui-s-2); font-size: var(--aui-fs-sm); }
   .icon-controls { display: grid; gap: var(--aui-s-4); max-width: 420px; }
   @media (max-width: 1023px) {
     /* S-05 @390: controls in a horizontal scroller */
@@ -272,7 +272,6 @@
   .pal-reset { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
   .pal-section { margin-block-end: var(--aui-s-8); }
   .pal-spot { margin: 0 0 var(--aui-s-4); padding: var(--aui-s-4) var(--aui-s-5); border-radius: var(--aui-r-surface); background: var(--spot-bg); color: var(--spot-text); border-inline-start: 6px solid var(--spot-primary); box-shadow: inset 0 -4px 0 var(--spot-accent2); font-family: var(--aui-font-display); font-size: 18px; }
-  .pal-intro-bn { margin: 0 0 var(--aui-s-2); }
   .pal-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--aui-s-4); grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
   .pal-card { display: grid; gap: var(--aui-s-2); align-content: start; padding: var(--aui-s-3); border: var(--aui-bw) solid var(--aui-c-border); border-radius: var(--aui-r-surface); background: var(--aui-c-surface); }
   .pal-card__link { display: grid; gap: var(--aui-s-3); color: var(--aui-c-text); text-decoration: none; }

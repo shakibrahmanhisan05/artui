@@ -115,7 +115,7 @@ Component category slugs: `forms`, `navigation`, `industry`, `feedback`, `conten
 | shell.nav.templates | Templates | টেমপ্লেট |
 | shell.nav.themelab | Theme Lab | থিম ল্যাব |
 | shell.nav.agents | For agents | এজেন্টের জন্য |
-| shell.cta.agent | Add to my AI agent | আমার AI এজেন্টে যোগ করুন |
+| shell.cta.agent | Add to my agent | আমার এজেন্টে যোগ করুন |
 | shell.search.button | Search | খুঁজুন |
 | shell.search.placeholder | Search icons, components, palettes, templates… | আইকন, কম্পোনেন্ট, প্যালেট, টেমপ্লেট খুঁজুন… |
 | shell.search.empty | Nothing matches "{q}". Try a simpler word, or draw it. | "{q}" এর সঙ্গে কিছু মেলেনি। সহজ শব্দ দিন, অথবা এঁকে দেখুন। |
@@ -228,7 +228,7 @@ Sections in order (all ArtUI components; islands lazy-loaded with `client:visibl
 |---|---|---|
 | icons.h1 | Animated icons | অ্যানিমেটেড আইকন |
 | icons.count | {n} hand-drawn icons in 5 variants. Hover, tap or focus to see them move. | {n}টি হাতে আঁকা আইকন, ৫টি ভ্যারিয়েন্টে। নড়াচড়া দেখতে হোভার, ট্যাপ বা ফোকাস করুন। |
-| icons.search.placeholder | Search icons in English or বাংলা | ইংরেজি বা বাংলায় আইকন খুঁজুন |
+| icons.search.placeholder | Search {iconCount} icons | ইংরেজি বা বাংলায় আইকন খুঁজুন |
 | icons.filters | Filters | ফিল্টার |
 | icons.variant | Variant | ভ্যারিয়েন্ট |
 | icons.size | Size | সাইজ |
@@ -697,7 +697,7 @@ Pages and required content:
 | support.h1 | Refill my tokens | আমার টোকেন রিফিল করুন |
 | support.sub | (a.k.a. buy me a Claude — every new icon here was paid for in tokens.) | (মানে, আমাকে একটা Claude কিনে দিন — এখানকার প্রতিটি নতুন আইকন টোকেন দিয়ে কেনা।) |
 | support.intro | ArtUI is free and stays free. Your support pays for the AI tokens, the domain and the tools that make new icons and components. | ArtUI ফ্রি, আর ফ্রিই থাকবে। আপনার সহায়তায় নতুন আইকন আর কম্পোনেন্ট বানানোর AI টোকেন, ডোমেইন আর টুলের খরচ চলে। |
-| support.tea | এক কাপ চায়ের দামে আমাকে কিছু টোকেন কিনে দিন — নতুন আইকন সবার জন্য ফ্রি থাকবে। | এক কাপ চায়ের দামে আমাকে কিছু টোকেন কিনে দিন — নতুন আইকন সবার জন্য ফ্রি থাকবে। |
+| support.tea | Buy me some tokens for the price of a cup of tea — new icons stay free for everyone. | এক কাপ চায়ের দামে আমাকে কিছু টোকেন কিনে দিন — নতুন আইকন সবার জন্য ফ্রি থাকবে। |
 | support.tab.card | Card / Apple Pay / Google Pay | কার্ড / Apple Pay / Google Pay |
 | support.tab.card.short | Card | কার্ড |
 | support.tab.crypto | Crypto (Binance) | ক্রিপ্টো (Binance) |
@@ -720,7 +720,7 @@ Pages and required content:
 | support.bkash.title | Send Money with bKash | বিকাশে সেন্ড মানি করুন |
 | support.bkash.step1 | Open bKash and tap Send Money. | বিকাশ খুলে Send Money চাপুন। |
 | support.bkash.step2 | Enter this number: {number} | এই নম্বর দিন: {number} |
-| support.bkash.step3 | Choose an amount — ৳৫০, ৳১০০, ৳৫০০ or any amount you like. | পরিমাণ বাছুন — ৳৫০, ৳১০০, ৳৫০০ বা আপনার ইচ্ছামতো। |
+| support.bkash.step3 | Choose an amount — ৳50, ৳100, ৳500 or any amount you like. | পরিমাণ বাছুন — ৳৫০, ৳১০০, ৳৫০০ বা আপনার ইচ্ছামতো। |
 | support.bkash.step4 | Write "ArtUI" in the reference and confirm with your PIN. | রেফারেন্সে "ArtUI" লিখে আপনার পিন দিয়ে নিশ্চিত করুন। |
 | support.bkash.copy | Copy number | নম্বর কপি করুন |
 | support.bkash.preset | Copy ৳{amount} | ৳{amount} কপি করুন |
@@ -965,6 +965,7 @@ Static page; on load asks for the admin token (stored in `sessionStorage`). Tabs
 
 ## S-29 404, 500 and offline fallbacks
 **Stories:** US-30, US-53 · **Feature:** F20
+> **v2 (22 Dec 2026, `PRESS-IT.md` §7) replaces this section where they differ:** one file per language. `/404`, `/500`, `/offline` are English only; `/bn/404`, `/bn/500`, `/bn/offline` are Bangla. The assets binding serves the nearest `404.html`, so a missing `/bn/*` address gets the Bangla one; the Worker's catch-all picks `/bn/500` for `/bn/*`; `/sw.js` stores both offline pages and answers `/bn/*` with the Bangla one. No hidden second language in any file.
 - **404** (`/404.html`, served by `not_found_handling: "404-page"`): H1 + search box (opens global search with the path words as the query) + links (Icons, Components, Palettes, Home); if the path starts with `/icons/` or `/components/`, suggests the 3 closest names by edit distance (client-side, from the search index).
 - **500** (Worker error for `/mcp` returns JSON — S-32; for pages there is no server, so a 500 page only exists as `/500.html` used by the Worker's catch-all).
 - **Offline fallback** (`/offline.html`, precached by `/sw.js`): shown when a navigation fails offline; lists cached pages (Draw, last 5 visited).

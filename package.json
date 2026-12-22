@@ -30,6 +30,7 @@
     "docs:check": "node scripts/check-doc-snippets.mjs",
     "links:check": "node scripts/check-links.mjs",
     "css:check": "node scripts/check-css-layers.mjs",
+    "bangla:check": "node scripts/check-bangla.mjs",
     "version-packages": "changeset version && node scripts/date-changelogs.mjs"
   },
   "devDependencies": {

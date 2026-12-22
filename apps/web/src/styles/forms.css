@@ -2,7 +2,6 @@
    page loads (S-38). */
 @layer site {
   /* S-20 support */
-  .support-tea { font-family: system-ui, sans-serif; } /* Bangla on an English page: no Bengali web font (ADR-17) */
   .support-tabs > .aui-tablist { align-self: stretch; }
   .support-tabs .aui-tab { flex: 1 1 0; min-width: 0; padding-inline: var(--aui-s-2); }
   .support-tab__short { display: none; }

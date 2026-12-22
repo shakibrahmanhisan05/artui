@@ -9,13 +9,12 @@ import { NativeSelect, withPalette } from '@tarunno/artui';
 import { AGENT_CLIENTS, INSTALL } from 'registry/install';
 import { PACKS } from 'registry/theme-state';
 import { getImage } from 'astro:assets';
-import Edge from '../components/site/Edge.astro';
 import TemplateRow, { type TemplateItem } from '../components/home/TemplateRow.tsx';
 import { templateShot } from '../lib/template-shots.ts';
 import { StoryCard, ThemeStack } from '../components/home/HomeSamples.tsx';
 import { t, type Key } from '../i18n/index.ts';
 import { realCounts } from '../lib/counts.ts';
-import { iconCategories, iconSvg, icons, meta, palette, palettes, templates } from '../lib/registry.ts';
+import { iconSvg, meta, palette, palettes, templates } from '../lib/registry.ts';
 import { SITE_PALETTE, bandCSS } from '../theme/site-theme.ts';
 import { ORG } from '../lib/seo.ts';
 import { SITE_URL } from '../config/site.ts';
@@ -50,7 +49,8 @@ const agents = AGENT_CLIENTS.filter((c) => c.shown && CODE[c.id])
   .sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id))
   .map((c) => ({ id: c.id, code: CODE[c.id]!, name: c.id === 'generic' ? t('home.agents.generic') : t(`agents.tab.${c.tab}` as Key) }));
 
-const LAB = [SITE_PALETTE.light, 'jamdani-ivory-indigo', SITE_PALETTE.dark].map((slug) => palette(slug));
+// The site's light and dark are both cobalt-citrus now, so the dark choice is a registry dark palette (no plum, PRESS-IT.md §7).
+const LAB = [SITE_PALETTE.light, 'jamdani-ivory-indigo', 'midnight-ink-sky'].map((slug) => palette(slug));
 const packName = (p: string) => p.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
 const stack = {
   title: t('home.stack.title'), status: t('home.stack.status'), button: t('home.stack.button'), second: t('home.stack.second'),
@@ -58,8 +58,6 @@ const stack = {
   field: t('home.stack.field'), value: t('home.stack.value'), note: t('home.stack.note'),
 };
 
-const hasPack = iconCategories().some((c) => c.slug === 'bangladesh'); // the Bangladesh icon pack (Phase 5, skipped for now)
-const bdIcons = hasPack ? icons().filter((i) => i.category === 'bangladesh').slice(0, 8).map((i) => i.name) : ['store', 'truck', 'map-pin-house', 'phone', 'banknote', 'receipt', 'graduation-cap', 'fish'];
 const words = (name: string) => name.replace(/-/g, ' ');
 ---
 <Base title={realCounts(t('seo.title.home'))} description={realCounts(t('seo.desc.home'))} current="home" pair={{ en: '/', bn: '/bn' }} ld={[
@@ -85,7 +83,7 @@ const words = (name: string) => name.replace(/-/g, ' ');
       <div class="home-field" role="toolbar" aria-label={t('home.hero.icons')}>
         {FIELD.map((name, i) => <a href={`/icons/${name}`} data-icon={name} aria-label={words(name)} tabindex={i ? -1 : 0} set:html={iconSvg(name, 32)} />)}
       </div>
-      <div class="home-palette" data-palettes={JSON.stringify(names)} data-offline={t('common.offline.banner')}>
+      <div class="home-palette" data-palettes={JSON.stringify(names)} data-dark={JSON.stringify(palettes().filter((p) => p.mode === 'dark').map((p) => p.slug))} data-offline={t('common.offline.banner')}>
         <span class="home-swatch" aria-hidden="true">{['canvas', 'surface', 'brand', 'accent'].map((c) => <span style={`background:var(--aui-c-${c})`} />)}</span>
         <span class="home-palette__name">
           <a class="home-chip home-chip--light" href={`/palettes/${SITE_PALETTE.light}`}>{names[SITE_PALETTE.light]}</a>
@@ -179,21 +177,6 @@ const words = (name: string) => name.replace(/-/g, ' ');
     <ThemeStack theme={withPalette({ style: 'clean-minimal' }, SITE_PALETTE.light, { mode: 'light' })} s={stack} />
   </section>
 
-  <section class="home-bd" data-palette="dhaka-rickshaw-art" aria-labelledby="bd">
-    <Edge id="bd-top" />
-    <div class="site-container home-bd__in">
-      <h2 id="bd" lang="bn">{t('home.bd.title')}</h2>
-      <p>{hasPack ? t('home.bd.sub') : t('home.bd.sub.nopack')}</p>
-      <ul>{bdIcons.map((name) => <li><a href={`/icons/${name}`} aria-label={words(name)} set:html={iconSvg(name, 32)} /></li>)}</ul>
-      <p class="home-bd__links">
-        <a href="/palettes/group/bangladesh">{t('home.bd.links.palettes')}</a>
-        {hasPack && <a href="/icons/category/bangladesh">{t('home.bd.links.icons')}</a>}
-        <a href="/bn" hreflang="bn">{t('home.bd.links.bn')}</a>
-      </p>
-    </div>
-    <Edge id="bd-end" />
-  </section>
-
   <section class="site-container home-live" aria-labelledby="live">
     <h2 id="live">{t('home.live.title')}</h2>
     <dl>
@@ -205,7 +188,6 @@ const words = (name: string) => name.replace(/-/g, ' ');
   </section>
 
   <section class="site-container home-support">
-    <p lang="bn" class="home-support__bn">{t('home.support.bn')}</p>
     <p><a class="aui-btn" data-variant="solid" data-tone="brand" data-size="lg" href="/support"><span class="aui-btn__content">{t('home.support.button')}</span></a></p>
     <p class="muted">{t('home.support.sub')}</p>
   </section>
