@@ -1,5 +1,6 @@
-# ADR-13 release.yml: Changesets opens a "version packages" PR; publishing is DISABLED (if: false) until Phase 14,
-# when Hisan approves the first publish. Do not remove `if: false` before then.
+# ADR-13 release.yml. Publishing was enabled in Phase 14 (22 Dec 2026, Hisan's OK). Flow: changesets on main →
+# a "version packages" commit (the `version` job's PR when RELEASE_PR=on, or `pnpm version-packages` by hand) →
+# on that push, `check` finds unpublished versions and `publish` builds, publishes with provenance and tags.
 name: release
 
 on:
@@ -37,14 +38,38 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+  check:
+    name: Anything to publish?
+    runs-on: ubuntu-latest
+    outputs:
+      todo: ${{ steps.todo.outputs.todo }}
+    steps:
+      - uses: actions/checkout@v7
+      # Publish only once no changesets are pending (that is, right after a "version packages" merge) and only the
+      # public packages whose version isn't on npm yet. Any other push to main stops here.
+      - id: todo
+        run: |
+          pending=$(find .changeset -maxdepth 1 -name '*.md' ! -name 'README.md' | wc -l)
+          todo=""
+          if [ "$pending" -eq 0 ]; then
+            for f in packages/*/package.json; do
+              spec=$(node -p "const j=require('./$f'); j.private ? '' : j.name + '@' + j.version")
+              [ -n "$spec" ] || continue
+              npm view "$spec" version >/dev/null 2>&1 || todo="$todo $spec"
+            done
+          fi
+          echo "pending changesets: $pending; to publish:${todo:- nothing}"
+          echo "todo=${todo# }" >> "$GITHUB_OUTPUT"
+
   publish:
     name: Publish @tarunno/* to npm
-    if: false # Phase 14 enables this after Hisan's explicit OK.
-    needs: version
+    # Enabled 22 Dec 2026 (Phase 14, Hisan's OK in chat).
+    needs: check
+    if: needs.check.outputs.todo != ''
     runs-on: ubuntu-latest
     permissions:
-      contents: write
-      id-token: write # npm trusted publishing (OIDC) + provenance
+      contents: write # release tags
+      id-token: write # npm provenance (and trusted publishing, once each package has it)
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -54,7 +79,18 @@ jobs:
           cache: pnpm
           registry-url: https://registry.npmjs.org
       - run: pnpm install --frozen-lockfile
-      - run: pnpm build
+      - name: Build (same as CI)
+        env:
+          PUBLIC_CONVEX_URL: https://convex-mock.invalid
+        run: pnpm build
+      # pnpm -r publish skips private packages and versions already on npm.
       - run: pnpm -r publish --access public --provenance --no-git-checks
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }} # only if trusted publishing is unavailable
+          # First release only: replaced by trusted publishing per package, then the token is deleted (PROGRESS §2 A5).
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Tag the release
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          pnpm changeset tag
+          git push origin --tags

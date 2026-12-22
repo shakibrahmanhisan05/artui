@@ -44,7 +44,7 @@ if (!slugs.length) { console.log('check-template-create: no templates are listed
 mkdirSync(path.join(dir, 'logs'), { recursive: true });
 const npm = (cmdArgs, cwd, opts = {}) => execFileSync(WIN ? 'npm.cmd' : 'npm', cmdArgs, { cwd, encoding: 'utf8', stdio: 'pipe', shell: WIN, ...opts });
 
-// 1. Pack the local builds (the projects ask for ^0.1.0, which the tarballs are).
+// 1. Pack the local builds (the projects ask for ^<current version>, which the tarballs are).
 const pack = (pkg) => {
   for (const f of readdirSync(dir)) if (f.startsWith(`tarunno-${pkg}-`) && f.endsWith('.tgz')) rmSync(path.join(dir, f));
   return path.basename(execSync(`pnpm pack --pack-destination "${dir}"`, { cwd: path.join(ROOT, 'packages', pkg), encoding: 'utf8' }).trim().split('\n').pop().trim());

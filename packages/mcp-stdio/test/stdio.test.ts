@@ -13,6 +13,7 @@ import { parseArgs } from '../src/args.ts';
 const CLI = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../dist/cli.js');
 if (!existsSync(CLI)) throw new Error('dist/cli.js is missing: run `pnpm --filter @tarunno/artui-mcp build` first.');
 const meta = JSON.parse(readFileSync(path.join(OUT, 'meta.json'), 'utf8')) as { registryVersion: string };
+const pkg = JSON.parse(readFileSync(path.resolve(path.dirname(CLI), '../package.json'), 'utf8')) as { version: string };
 
 const connect = (args: string[] = []) => async () => {
   const client = new Client({ name: 'test', version: '0' });
@@ -25,7 +26,7 @@ contract('stdio, --registry <path>', connect(['--registry', OUT]));
 
 describe('artui-mcp flags', () => {
   it('--version prints the package and registry versions', () => {
-    expect(execFileSync(process.execPath, [CLI, '--version'], { encoding: 'utf8' })).toBe(`@tarunno/artui-mcp 0.1.0 (registry ${meta.registryVersion})\n`);
+    expect(execFileSync(process.execPath, [CLI, '--version'], { encoding: 'utf8' })).toBe(`@tarunno/artui-mcp ${pkg.version} (registry ${meta.registryVersion})\n`);
   });
   it('unknown options and missing registries exit 1 with a message on stderr', () => {
     const bad = spawnSync(process.execPath, [CLI, '--nope'], { encoding: 'utf8' });

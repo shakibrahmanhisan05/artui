@@ -1,6 +1,6 @@
 {
   "name": "@tarunno/artui-palettes",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "68 curated colour palettes for websites and apps, as JSON, CSS custom properties, Tailwind v4 @theme, shadcn/ui variables, W3C design tokens and ArtUI ThemeConfig snippets.",
   "keywords": [
     "color-palette",
