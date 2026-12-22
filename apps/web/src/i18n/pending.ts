@@ -305,28 +305,6 @@ export const pending = {
   // S-02 home
   'seo.title.home': 'ArtUI — free animated icons, UI components & templates', // S-36 table
   'seo.desc.home': 'Hand-animated icons, 650+ React components, 68 palettes and templates. Free forever, accessible, and ready for your AI agent over MCP.',
-  'home.hero.icons': 'Sample icons', // S-02 aria-label
-  'home.draw.error': 'Shapes couldn’t load. Check your connection and reload.', // draw.error.* without "search by text above", which this page has not got
-  'home.draw.worker': 'Your browser blocked the matching engine.',
-  'home.card.name': 'Everything here', // the story ends on this card, which states real facts only
-  'home.card.period': 'forever',
-  'home.card.icons': '{n} animated icons',
-  'home.card.components': '{n} components',
-  'home.card.palettes': '{n} palettes',
-  'home.card.licence': 'MIT licence',
-  'home.card.cta': 'Copy this card',
-  'home.lab.palette': 'Palette',
-  'home.lab.pack': 'Style pack',
-  'home.stack.title': 'Order 1042', // Theme Lab teaser: sample interface text
-  'home.stack.status': 'Paid',
-  'home.stack.l1': 'Clay teapot',
-  'home.stack.l2': 'Delivery',
-  'home.stack.button': 'Send receipt',
-  'home.stack.second': 'View order',
-  'home.stack.field': 'Delivery note',
-  'home.stack.value': 'Call before you come',
-  'home.stack.note': 'Payment received',
-  'home.bd.sub.nopack': 'Bangla fonts, taka formatting, BD phone and address fields, and cash-on-delivery checkout, all built in.', // home.bd.sub without the icon pack, which does not exist yet
   // Templates (S-13…S-15): names and labels the copy tables leave out ⟦ASK: copy_keys_missing⟧.
   'seo.title.template': '{name} template — free, built with ArtUI', // S-36 table
   'seo.desc.template': '{description} Start with one command for Astro, Next.js or Vite.', // S-36 table
@@ -341,8 +319,6 @@ export const pending = {
   'tpld.target.next': 'Next.js',
   'tpld.target.vite': 'Vite',
   'pald.templates': 'Templates it suits', // S-36 internal links: palette → templates recommending it
-  'home.templates.pause': 'Pause',
-  'home.templates.play': 'Play',
   'lab.template': 'Template', // S-16: the Select beside the Template target
   // PRESS-IT.md §7: the /bn/guide section that holds the Bangla code samples (shown only in Bangla).
   'guide.s5.bangla': 'The shop opens in English. To show it in Bangla, write this line in src/App.tsx like this:',

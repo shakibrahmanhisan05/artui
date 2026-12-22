@@ -7,6 +7,9 @@ import { resolveTheme, withPalette, type ThemeConfig } from '@tarunno/artui';
 export const SITE_PALETTE = { light: 'cobalt-citrus', dark: 'cobalt-citrus' } as const;
 /** `<meta name="theme-color">` (S-36): the canvas of each mode. */
 export const SITE_CANVAS = { light: '#F7FAFF', dark: '#0B1430' } as const;
+/** The home page's palette keys (PRESS-IT.md §6.2): the site's own colours, for the key that brings them back
+ *  (canvas, surface, primary, accent). */
+export const SITE_SWATCH = { light: ['#F7FAFF', '#FFFFFF', '#1D4ED8', '#F2C811'], dark: ['#0B1430', '#131F45', '#8FB0FF', '#F2C811'] } as const;
 /** `/bn*` (design-reference §1): unchanged in v2. */
 export const BN_PALETTE = { light: 'dhaka-rickshaw-art', dark: 'monsoon-teal-marigold' } as const;
 /** Bangla faces (ADR-17). Both carry their own Latin, so mixed text needs no second font. */
@@ -61,7 +64,7 @@ export function siteConfig(base: Partial<ThemeConfig>, mode: 'light' | 'dark'): 
 }
 
 /** Section floors (PRESS-IT.md §4.1): the hero is cobalt for everyone; a tried palette swaps in its own primary
- *  (light) or its canvas mixed with 12 % primary (dark), in landing.css. */
+ *  (light) or its canvas mixed with 12 % primary (dark), in home.css. */
 const FLOORS = { light: { '--site-floor-hero': '#1D4ED8', '--site-floor-navy': '#14213D' }, dark: { '--site-floor-hero': '#1B3FA8', '--site-floor-navy': '#0B1430' } };
 /** `/draw` (PRESS-IT.md §6.3): film 2's paper, ink and pencil. A tried palette replaces it (draw.css). */
 const DRAW = {
@@ -111,16 +114,5 @@ export function paletteThemeCSS(slug: string): string {
     `:root:root{${decl(r.shared)};${decl(r.light)}}`,
     `:root:root[data-mode="dark"]{${decl(r.dark)}}`,
     `@media (prefers-color-scheme: dark){:root:root[data-mode="system"]{${decl(r.dark)}}}`,
-  ].join('\n');
-}
-
-/** The home page's Bangladesh band: the /bn palettes on one block, whatever palette the page around it uses. */
-export function bandCSS(selector: string): string {
-  const light = resolveTheme(withPalette(SITE_THEME_BASE, BN_PALETTE.light, { mode: 'light' })).light;
-  const dark = resolveTheme(withPalette(SITE_THEME_BASE, BN_PALETTE.dark, { mode: 'dark' })).dark;
-  return [
-    `${selector}{${decl(light)}}`,
-    `:root[data-mode="dark"] ${selector}{${decl(dark)}}`,
-    `@media (prefers-color-scheme: dark){:root[data-mode="system"] ${selector}{${decl(dark)}}}`,
   ].join('\n');
 }

@@ -1,201 +1,384 @@
-// The home page's behaviour (S-02) without a framework: the header island already uses most of the page's script
-// allowance (S-38), so each heavy part here is an import that waits until it is needed.
+// The home page's behaviour (S-02 v2, PRESS-IT.md §6.2) without a framework. The page works without it: the board
+// stays a picture, the dashboard and the sketch show their end states. Heavy parts (animated icons, the draw pad, the
+// counters) are imports that wait until they are needed.
 import { trackEvent } from './counter.ts';
 import { copyText } from './clipboard.ts';
-import { followDisplay, reducedMotion } from './display.ts';
-import { PREFS_EVENT, lowDataOn, readPrefs, shownMode } from './prefs.ts';
+import { followDisplay, loadSound, reducedMotion, unlockSound } from './display.ts';
+import { PREFS_EVENT, lowDataOn, readPrefs, writePrefs } from './prefs.ts';
 import { applySitePalette, resetSitePalette, sitePalette } from './site-palette.ts';
 
-const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel)!;
+const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
 const all = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => [...root.querySelectorAll<T>(sel)];
+const calm = () => reducedMotion() || lowDataOn();
+const soundOn = () => readPrefs().sound === true;
 /** Runs `fn` once, when the element is about to scroll into view. */
-function whenNear(el: Element, fn: () => void) {
-  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); fn(); } }, { rootMargin: '200px' });
+function whenNear(el: Element, fn: () => void, margin = '200px') {
+  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); fn(); } }, { rootMargin: margin });
+  io.observe(el);
+}
+function whenSeen(el: Element, fn: () => void, threshold = 0.3) {
+  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); fn(); } }, { threshold });
   io.observe(el);
 }
 
-// ---- hero: icon field ----
-function iconField(field: HTMLElement) {
-  const links = all<HTMLAnchorElement>('a', field);
-  const shown = () => links.filter((a) => a.offsetParent !== null); // phones show fewer
-  const go = (a: HTMLAnchorElement) => { for (const l of links) l.tabIndex = l === a ? 0 : -1; };
-  field.addEventListener('focusin', (e) => go(e.target as HTMLAnchorElement));
-  field.addEventListener('keydown', (e) => {
-    const list = shown();
-    const at = list.indexOf(document.activeElement as HTMLAnchorElement);
-    const cols = getComputedStyle(field).gridTemplateColumns.split(' ').length;
-    const step: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols, Home: -at, End: list.length - 1 - at };
-    if (at < 0 || !(e.key in step)) return;
-    e.preventDefault();
-    list[at + step[e.key]!]?.focus();
-  });
+// ---- animated icons (Articon), shared by the board, the sound keys and the logo keys ----
+type Icons = typeof import('./home-icons.ts');
+type Def = NonNullable<Awaited<ReturnType<Icons['loadIcon']>>>;
+let iconsMod: Promise<Icons | null> | undefined;
+const iconsLib = () => (iconsMod ??= import('./home-icons.ts').catch(() => { iconsMod = undefined; return null; }));
+const defs = new Map<string, Promise<Def | null>>();
+const defOf = (name: string) => {
+  if (!defs.has(name)) defs.set(name, iconsLib().then((m) => (m ? m.loadIcon(name as Parameters<Icons['loadIcon']>[0]) : null)).then((d) => d ?? null).catch(() => null));
+  return defs.get(name)!;
+};
+/** At most 12 icons move at once (design-reference §4). */
+let moving = 0;
+const MAX_MOVING = 12;
+const live = new WeakMap<Element, { play: () => void }>();
+/** Plays the icon inside `host` (the key's `.hm-ico`, which Articon re-renders whole): the animation unless motion is
+ *  reduced, the sound if it is on. */
+async function playIcon(host: HTMLElement, name: string, size: number, sound: boolean) {
+  const [m, def] = await Promise.all([iconsLib(), defOf(name)]);
+  if (!m || !def) return;
+  if (sound && soundOn()) m.playSound(def.sound, host);
+  if (calm() || moving >= MAX_MOVING) return;
+  let icon = live.get(host);
+  if (!icon) { icon = m.mount(host, def, { size, sound: false, animate: 'none' }); live.set(host, icon); }
+  moving++;
+  icon.play();
+  window.setTimeout(() => { moving--; }, 900);
+}
+// Starting the browser's audio costs a long main-thread task (about 80 ms on a phone): only when sound is on. Turning it on
+// later is itself a press, and display.ts and Articon warm the audio there.
+function wake(): void { if (soundOn()) unlockSound(); }
 
-  let live: Promise<typeof import('./home-icons.ts')> | undefined;
-  let soundTimer = 0;
-  const on = (a: HTMLAnchorElement) => a.matches(':hover') || a.matches(':focus-visible');
-  const wake = async (a: HTMLAnchorElement) => {
-    if (reducedMotion() || lowDataOn()) return;
-    const m = await (live ??= import('./home-icons.ts')).catch(() => { live = undefined; return null; });
-    const def = m && await m.loadIcon(a.dataset.icon as Parameters<typeof m.loadIcon>[0]);
-    if (!m || !def) return;
-    if (!a.dataset.live) {
-      a.dataset.live = '';
-      const icon = m.mount(a, def, { size: 32, sound: false });
-      if (on(a)) icon.play(); // the pointer was here before the icon was
-    }
-    // Sound is off unless the visitor turned it on. One icon at a time, and none for a pointer that only passes over.
-    clearTimeout(soundTimer);
-    if (readPrefs().sound === true) soundTimer = window.setTimeout(() => { if (on(a)) m.playSound(def.sound, a.firstElementChild!); }, 120);
-  };
-  for (const type of ['pointerover', 'focusin'] as const) field.addEventListener(type, (e) => {
-    const a = (e.target as Element).closest('a');
-    if (a && !a.contains((e as PointerEvent).relatedTarget as Node | null)) void wake(a);
-  });
+async function playSoundOf(name: string, el: Element) {
+  if (!soundOn()) return;
+  const [m, def] = await Promise.all([iconsLib(), defOf(name)]);
+  if (m && def) m.playSound(def.sound, el);
 }
 
-// ---- hero: shuffle ----
-function shuffle(box: HTMLElement) {
-  const palettes = JSON.parse(box.dataset.palettes!) as Record<string, string>;
-  const dark = new Set(JSON.parse(box.dataset.dark ?? '[]') as string[]);
-  const live = $('[role="status"]', box);
-  const reset = $<HTMLButtonElement>('[data-reset]', box);
-  let queue: string[] = [];
-  let queueMode = shownMode();
-  // PRESS-IT.md §4.1: Shuffle walks light palettes in light mode and dark ones in dark mode.
-  const refill = () => {
-    queueMode = shownMode();
-    queue = Object.keys(palettes).filter((s) => s !== sitePalette() && dark.has(s) === (queueMode === 'dark'));
-    for (let i = queue.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [queue[i], queue[j]] = [queue[j]!, queue[i]!]; }
+// ---- 1. the board ----
+function hero(section: HTMLElement) {
+  const root = document.documentElement;
+  const board = $('[data-board]', section)!;
+  const press = $<HTMLButtonElement>('[data-press-me]', board)!;
+  const keys = all<HTMLButtonElement>('.hm-k', board);
+  const sheet = $('.hm-sheet', section)!;
+  const chip = $('[data-name]', section)!;
+  const chipLink = $<HTMLAnchorElement>('a', chip)!;
+  board.removeAttribute('inert');
+
+  const wide = matchMedia('(min-width: 960px)');
+  /** On wide screens the keys under the sheet or below the fold are hidden and skipped by the arrow keys. */
+  const cover = () => {
+    if (!wide.matches) { for (const k of keys) k.removeAttribute('data-under'); return; }
+    const s = sheet.getBoundingClientRect(), h = section.getBoundingClientRect();
+    const rects = keys.map((k) => k.getBoundingClientRect());
+    keys.forEach((k, i) => {
+      const r = rects[i]!;
+      const ox = Math.max(0, Math.min(r.right, s.right + 8) - Math.max(r.left, s.left - 8));
+      const oy = Math.max(0, Math.min(r.bottom, s.bottom + 8) - Math.max(r.top, s.top - 8));
+      const under = ox * oy > 0.15 * r.width * r.height || r.top + r.height / 2 > h.bottom;
+      k.toggleAttribute('data-under', under);
+    });
   };
-  const show = () => {
-    const slug = sitePalette();
-    box.toggleAttribute('data-tried', !!slug);
-    const chip = $<HTMLAnchorElement>('.home-chip--tried', box);
-    if (slug && palettes[slug]) { chip.href = `/palettes/${slug}`; chip.textContent = palettes[slug]!; }
-    reset.hidden = !slug;
+  new ResizeObserver(() => requestAnimationFrame(cover)).observe(section);
+
+  // One tab stop; the arrow keys move to the nearest key in that direction (the grid is not regular round "Press me").
+  const usable = () => [press, ...keys].filter((k) => k.offsetParent !== null && !k.hasAttribute('data-under'));
+  const centre = (r: DOMRect) => [r.left + r.width / 2, r.top + r.height / 2] as const;
+  const DIRS: Record<string, [number, number]> = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] };
+  board.addEventListener('focusin', (e) => { for (const k of [press, ...keys]) k.tabIndex = k === e.target ? 0 : -1; });
+  board.addEventListener('keydown', (e) => {
+    const list = usable();
+    const at = document.activeElement as HTMLElement;
+    if (!list.includes(at as HTMLButtonElement)) return;
+    let next: HTMLElement | undefined;
+    if (e.key === 'Home') next = list[0];
+    else if (e.key === 'End') next = list[list.length - 1];
+    else if (DIRS[e.key]) {
+      const [dx, dy] = DIRS[e.key]!;
+      const [ax, ay] = centre(at.getBoundingClientRect());
+      let best = Infinity;
+      for (const k of list) {
+        if (k === at) continue;
+        const [bx, by] = centre(k.getBoundingClientRect());
+        const main = (bx - ax) * dx + (by - ay) * dy;
+        const cross = Math.abs((bx - ax) * dy + (by - ay) * dx);
+        if (main <= 4) continue;
+        const score = main + cross * 2.5;
+        if (score < best) { best = score; next = k; }
+      }
+    } else return;
+    e.preventDefault();
+    next?.focus();
+  });
+
+  // The press: colour spreads from the pressed key at about 14 keys a second; about 12 icons play as it passes.
+  const lit = () => board.hasAttribute('data-lit');
+  if (root.hasAttribute('data-pressed')) { board.dataset.lit = ''; board.dataset.live = ''; }
+  const spread = (from: HTMLElement) => {
+    const shown = keys.filter((k) => k.offsetParent !== null && !k.hasAttribute('data-under'));
+    const rects = shown.map((k) => k.getBoundingClientRect());
+    const [fx, fy] = centre(from.getBoundingClientRect());
+    const pitch = (rects[0]?.width ?? 80) * 1.1;
+    const quiet = calm();
+    const delays = rects.map((r) => { const [x, y] = centre(r); return quiet ? 0 : Math.hypot(x - fx, y - fy) / pitch / 14; });
+    shown.forEach((k, i) => k.style.setProperty('--d', `${delays[i]!.toFixed(3)}s`));
+    board.dataset.lit = '';
+    board.dataset.live = '';
+    root.dataset.pressed = '';
+    try { localStorage.setItem('artui:pressed', '1'); } catch { /* storage blocked: the board is lit for this visit only */ }
+    if (quiet) return;
+    // Eleven keys spread across the wave, each played as the colour reaches it; the twelfth slot is kept for a tap.
+    const order = shown.map((k, i) => ({ k, d: delays[i]! })).sort((a, b) => a.d - b.d);
+    const WAVE = MAX_MOVING - 1;
+    const step = Math.max(1, Math.floor(order.length / WAVE));
+    for (let i = 0; i < order.length && i / step < WAVE; i += step) {
+      const { k, d } = order[i]!;
+      void defOf(k.dataset.n!);
+      window.setTimeout(() => void playIcon($('.hm-ico', k)!, k.dataset.n!, 40, false), d * 1000 + 120);
+    }
   };
-  const fade = async (change: () => Promise<unknown> | void) => {
-    const d = document as Document & { startViewTransition?: (f: () => unknown) => { finished: Promise<void> } };
-    if (!d.startViewTransition || reducedMotion()) return void await change();
-    const el = document.documentElement;
-    el.dataset.shuffling = ''; // landing.css: a 200 ms cross-fade
-    await d.startViewTransition(change).finished.catch(() => undefined);
-    delete el.dataset.shuffling;
+  const showName = (k: HTMLElement) => {
+    const r = k.getBoundingClientRect(), h = section.getBoundingClientRect();
+    chipLink.href = `/icons/${k.dataset.n}`;
+    chipLink.textContent = chip.dataset.open!.replace('{name}', k.getAttribute('aria-label')!);
+    chip.hidden = false;
+    const w = chip.offsetWidth / 2 + 8;
+    chip.style.left = `${Math.min(h.width - w, Math.max(w, r.left - h.left + r.width / 2))}px`;
+    chip.style.top = `${Math.max(chip.offsetHeight + 8, r.top - h.top)}px`;
   };
-  $('[data-shuffle]', box).addEventListener('click', () => void fade(async () => {
-    // Offline, a palette that was never fetched can't load: move on to one that was.
-    for (let tries = 0; tries < Object.keys(palettes).length; tries++) {
-      if (!queue.length || queueMode !== shownMode()) refill();
-      const slug = queue.pop()!;
-      if (!(await applySitePalette(slug))) continue;
-      live.classList.add('aui-vh');
-      live.textContent = live.dataset.text!.replace('{paletteName}', palettes[slug]!);
-      show();
-      // The next ones, so Shuffle answers at once and keeps working offline (the service worker keeps them).
-      if (!lowDataOn()) for (const next of queue.slice(-4)) void fetch(`/theme/palette/${next}.css`).catch(() => undefined);
+  board.addEventListener('click', (e) => {
+    const k = (e.target as Element).closest<HTMLElement>('.hm-k, [data-press-me]');
+    if (!k) return;
+    wake();
+    if (!lit()) { spread(k); void playSoundOf(k === press ? 'rocket' : k.dataset.n!, k); if (k !== press) showName(k); return; }
+    if (k === press) { spread(press); void playSoundOf('rocket', press); return; }
+    void playIcon($('.hm-ico', k)!, k.dataset.n!, 40, true);
+    showName(k);
+  });
+  board.addEventListener('pointerover', () => { void iconsLib(); if (soundOn()) void loadSound(); }, { once: true });
+
+  // Nobody has pressed after 1.5 s: "Press me" dips once by itself.
+  if (!lit() && !calm()) window.setTimeout(() => { if (!lit()) press.dataset.dip = ''; }, 1500);
+  press.addEventListener('animationend', () => { delete press.dataset.dip; });
+}
+
+// ---- "Send this to my computer" and the Copy keys ----
+function sendAndCopy(section: HTMLElement) {
+  const text = section.dataset;
+  for (const b of all<HTMLButtonElement>('[data-send]')) b.hidden = false;
+  document.addEventListener('click', async (e) => {
+    const t = e.target as Element;
+    const send = t.closest<HTMLElement>('[data-send]');
+    const copy = t.closest<HTMLElement>('[data-copy]');
+    if (!send && !copy) return;
+    const note = $('[role="status"].hm-note', (send ?? copy)!.closest('[data-agent], .hm-hero')!)!;
+    if (send) {
+      const url = location.origin + (send.dataset.sendPath ?? '/');
+      if (navigator.share) {
+        try { await navigator.share({ title: text.sendTitle, url }); return; } catch (err) { if ((err as Error).name === 'AbortError') return; }
+      }
+      note.textContent = (await copyText(url)) ? text.sent! : text.sendFail!.replace('{url}', url);
       return;
     }
-    live.textContent = box.dataset.offline!;
-    live.classList.remove('aui-vh');
-  }));
-  reset.addEventListener('click', () => { void fade(() => { resetSitePalette(); show(); }); live.textContent = reset.textContent; $('[data-shuffle]', box).focus(); });
-  window.addEventListener(PREFS_EVENT, show); // the Display menu has the same reset
-  show();
+    const ok = await copyText(copy!.dataset.copy!);
+    if (ok) void trackEvent(`install:${copy!.dataset.client}:install_copy`);
+    note.textContent = ok ? text.copyDone! : text.copyFail!;
+    if (!ok) { const code = $('code', copy!.parentElement!.closest('.hm-panel, .hm-cmd')!); if (code) getSelection()?.selectAllChildren(code); }
+  });
 }
 
-// ---- draw teaser ----
-function drawTeaser(box: HTMLElement) {
-  const list = $('ul', box);
-  const slots = [...list.children]; // empty places until there are matches
-  const note = $('[data-note]', box);
-  const live = $('[aria-live]', box);
-  const clear = $<HTMLButtonElement>('button', box);
-  const text = box.dataset as Record<string, string>;
-  let status = 'loading';
-  /** The line above the canvas always says something: if it came and went, the canvas would move under the pen. */
-  const say = (s: string) => { note.textContent = s; };
-  // Strokes drawn while the pad's code is on its way are kept and played back to it.
-  const canvas = $<HTMLCanvasElement>('canvas', box);
+// ---- 2. palettes ----
+function palettes(box: HTMLElement) {
+  const keys = all<HTMLButtonElement>('[data-pal]', box);
+  const names = JSON.parse(box.dataset.names!) as Record<string, string>;
+  const note = $('[data-pal-live]', box)!;
+  const sync = () => { const now = sitePalette() ?? ''; for (const k of keys) k.setAttribute('aria-pressed', String(k.dataset.pal === now)); };
+  for (const k of keys) k.hidden = false;
+  sync();
+  window.addEventListener(PREFS_EVENT, sync);
+  box.addEventListener('click', async (e) => {
+    const k = (e.target as Element).closest<HTMLButtonElement>('[data-pal]');
+    if (!k) return;
+    const slug = k.dataset.pal!;
+    if (!slug) resetSitePalette();
+    else if (!(await applySitePalette(slug))) { note.textContent = box.dataset.offline!; return; }
+    note.textContent = box.dataset.live!.replace('{paletteName}', slug ? names[slug]! : box.dataset.site!);
+    sync();
+  });
+}
+
+// ---- 2. the dashboard draws itself once, when it is first seen ----
+function dashboard(fig: HTMLElement) {
+  whenSeen(fig, () => {
+    fig.dataset.seen = '';
+    // Draw once: when every finite animation has ended, drop them all (home.css), so a tile that a narrow layout hides and
+    // shows again (a phone turned, a window resized) comes back drawn instead of rising and wiping in a second time.
+    requestAnimationFrame(() => {
+      const runs = fig.getAnimations({ subtree: true }).filter((a) => a.effect?.getComputedTiming().endTime !== Infinity);
+      void Promise.all(runs.map((a) => a.finished.catch(() => undefined))).then(() => { fig.dataset.drawn = ''; });
+    });
+    if (calm()) return;
+    for (const el of all('.aui-stat__value', fig)) {
+      const final = el.textContent ?? '';
+      const m = /^(\D*)([\d,]+(?:\.\d+)?)(.*)$/.exec(final);
+      if (!m) continue;
+      const [, pre, num, post] = m;
+      const target = Number(num!.replace(/,/g, ''));
+      const dp = num!.includes('.') ? num!.split('.')[1]!.length : 0;
+      const t0 = performance.now();
+      const tick = (now: number) => {
+        const p = Math.min(1, (now - t0) / 1100);
+        const v = target * (1 - (1 - p) ** 3);
+        el.textContent = p < 1 ? `${pre}${v.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp })}${post}` : final;
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+  }, 0.25);
+}
+
+// ---- 3. the sketch snaps into its icon (phones) / a live pad (wide screens) ----
+function snap(box: HTMLElement) {
+  if (calm()) return; // the end state is already drawn
+  const again = $<HTMLButtonElement>('[data-again]', box)!;
+  box.dataset.armed = '';
+  const play = () => { delete box.dataset.play; void box.offsetWidth; box.dataset.play = ''; };
+  whenSeen(box, play, 0.4);
+  again.hidden = false;
+  again.addEventListener('click', play);
+  $('svg', box)!.addEventListener('click', play);
+}
+
+function livePad(section: HTMLElement, wrap: HTMLElement) {
+  const canvas = $<HTMLCanvasElement>('canvas', wrap)!;
+  const sample = $<SVGElement>('.hm-pad__sample', wrap)!;
+  const clear = $<HTMLButtonElement>('[data-clear]', wrap)!;
+  const head = $('[data-matches-head]', wrap)!;
+  const list = $('[data-matches]', wrap)!;
+  const say = $('[data-pad-live]', wrap)!;
+  const first = { head: head.textContent!, list: [...list.children] };
+  const text = section.dataset;
   const early: PointerEvent[] = [];
   const keep = (e: PointerEvent) => { early.push(e); };
   const types = ['pointerdown', 'pointermove', 'pointerup', 'pointercancel'] as const;
   for (const t of types) canvas.addEventListener(t, keep);
+  const nice = (n: string) => n.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
   void import('./draw-pad.ts').then(({ createDrawPad }) => {
     for (const t of types) canvas.removeEventListener(t, keep);
+    let status = 'loading';
     const pad = createDrawPad(canvas, {
-      onStart: () => { if (status === 'loading') say(text.loading!); },
-      onStatus: (s) => { status = s; say(s === 'ready' ? text.hint! : s === 'worker' ? text.errWorker! : text.errFeatures!); },
+      onStart: () => { sample.setAttribute('hidden', ''); head.textContent = status === 'loading' ? text.loading! : text.yours!; },
+      onStatus: (s) => { status = s; if (s === 'features') head.textContent = text.errFeatures!; else if (s === 'worker') head.textContent = text.errWorker!; },
       onCount: (n) => {
-        clear.disabled = !n;
-        if (!n) { list.replaceChildren(...slots); live.textContent = ''; }
+        clear.hidden = !n;
+        if (!n) { sample.removeAttribute('hidden'); head.textContent = first.head; list.replaceChildren(...first.list); say.textContent = ''; }
       },
       onResults: (found, final) => {
-        const six = found.slice(0, 6);
-        list.replaceChildren(...six.map(({ name }) => {
+        head.textContent = text.yours!;
+        list.replaceChildren(...found.slice(0, 12).map(({ name, pct }) => {
           const li = document.createElement('li');
-          const a = Object.assign(document.createElement('a'), { href: `/icons/${name}`, className: 'home-draw__tile' });
-          a.innerHTML = `<svg width="40" height="40" aria-hidden="true" focusable="false"><use href="/sprites/outline.svg#${name}"/></svg>`;
-          a.append(Object.assign(document.createElement('span'), { textContent: name }));
-          li.append(a);
+          li.innerHTML = `<a class="key hm-match" data-tone="surface" href="/icons/${name}"><span class="key__top"><svg width="28" height="28" aria-hidden="true" focusable="false"><use href="/sprites/outline.svg#${name}"/></svg><span class="key__label"></span><span class="hm-pct">${pct}%</span></span></a>`;
+          li.querySelector('.key__label')!.textContent = nice(name);
           return li;
         }));
-        if (final && six[0]) live.textContent = text.live!.replace('{n}', String(six.length)).replace('{name}', six[0].name);
+        if (final && found[0]) say.textContent = text.live!.replace('{n}', String(Math.min(12, found.length))).replace('{name}', nice(found[0].name));
       },
     });
     clear.addEventListener('click', () => pad.clear());
     for (const e of early) canvas.dispatchEvent(new PointerEvent(e.type, e));
-    if (!lowDataOn()) pad.load(); // in low-data mode the shapes (245 KB) wait for the first stroke
+    if (!lowDataOn()) pad.load();
   });
 }
 
-// ---- agent cards ----
-function agentCards(box: HTMLElement) {
-  const live = $('[role="status"]', box);
-  box.addEventListener('click', async (e) => {
-    const btn = (e.target as Element).closest<HTMLButtonElement>('button[data-client]');
-    if (!btn) return;
-    const code = $('code', btn.closest('li')!);
-    const ok = await copyText(code.textContent!);
-    if (ok) void trackEvent(`install:${btn.dataset.client}:install_copy`);
-    else getSelection()?.selectAllChildren(code);
-    live.textContent = ok ? box.dataset.copied! : box.dataset.failed!;
-    const label = $('.aui-btn__content', btn);
-    const before = label.textContent;
-    if (!ok || before === box.dataset.copied) return;
-    label.textContent = box.dataset.copied!;
-    setTimeout(() => { label.textContent = before; }, 1600);
+// ---- 4. sound keys: with sound off, the first tap asks once, in place ----
+function drums(box: HTMLElement) {
+  const ask = $('[data-ask]', box.parentElement!)!;
+  let asked = false;
+  let last: HTMLElement | null = null;
+  box.addEventListener('click', (e) => {
+    const k = (e.target as Element).closest<HTMLElement>('.hm-drum');
+    if (!k) return;
+    last = k;
+    wake();
+    void playIcon($('.hm-ico', k)!, k.dataset.n!, 48, true);
+    if (!soundOn() && !asked) { asked = true; ask.hidden = false; void loadSound(); }
+  });
+  box.addEventListener('pointerover', () => { void iconsLib(); }, { once: true });
+  $('[data-ask-yes]', ask)!.addEventListener('click', () => {
+    writePrefs({ sound: true });
+    unlockSound();
+    ask.hidden = true;
+    if (last) { void playSoundOf(last.dataset.n!, last); last.focus(); }
+  });
+  $('[data-ask-no]', ask)!.addEventListener('click', () => { ask.hidden = true; last?.focus(); });
+}
+
+// ---- 6. the client row (tabs) ----
+function tabs(block: HTMLElement) {
+  const list = $('[data-tabs]', block)!;
+  const tabsIn = all<HTMLButtonElement>('[role="tab"]', list);
+  const pick = (tab: HTMLButtonElement, focus: boolean) => {
+    for (const t of tabsIn) { const on = t === tab; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; }
+    for (const p of all('[data-panel]', block)) p.hidden = p.dataset.panel !== tab.dataset.tab;
+    if (focus) tab.focus();
+  };
+  list.hidden = false;
+  list.addEventListener('click', (e) => { const t = (e.target as Element).closest<HTMLButtonElement>('[role="tab"]'); if (t) pick(t, false); });
+  list.addEventListener('keydown', (e) => {
+    const i = tabsIn.indexOf(document.activeElement as HTMLButtonElement);
+    const n = tabsIn.length;
+    const to = e.key === 'ArrowRight' ? (i + 1) % n : e.key === 'ArrowLeft' ? (i - 1 + n) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
+    if (i < 0 || to < 0) return;
+    e.preventDefault();
+    pick(tabsIn[to]!, true);
   });
 }
 
-// ---- Theme Lab teaser ----
-function themeTeaser(box: HTMLElement) {
-  const root = $('.home-stack', box);
-  box.addEventListener('change', () => {
-    const picked = $<HTMLInputElement>('input:checked', box);
-    void import('./home-theme.ts').then((m) => {
-      $<HTMLAnchorElement>('[data-lab]', box).href = m.applyStack(root, picked.value, picked.dataset.mode as 'light' | 'dark', $<HTMLSelectElement>('select', box).value);
-    });
+// ---- 6. the logo keys play ----
+function logo(box: HTMLElement) {
+  box.addEventListener('click', (e) => {
+    const k = (e.target as Element).closest<HTMLElement>('.hm-letter');
+    if (!k) return;
+    wake();
+    void playSoundOf(k.dataset.n!, k);
+    if (calm()) return;
+    delete k.dataset.hop; void k.offsetWidth; k.dataset.hop = '';
   });
+  box.addEventListener('animationend', (e) => { delete (e.target as Element).closest<HTMLElement>('.hm-letter')?.dataset.hop; });
 }
 
-// ---- live numbers ----
+// ---- live numbers: shown only once copies and MCP calls have each passed the limit (config/site.ts) ----
 async function liveNumbers(box: HTMLElement) {
+  const from = Number(box.dataset.from);
   const cells = all('[data-count]', box);
   try {
     const { callConvex } = await import('./convex.ts');
     const totals = await callConvex<Record<string, number>>('query', 'counters:totals', { keys: cells.map((c) => c.dataset.count!) });
-    const texts = cells.map((c) => totals[c.dataset.count!]!.toLocaleString('en')); // all or nothing: a missing number throws here
-    cells.forEach((c, i) => { c.textContent = texts[i]!; c.removeAttribute('aria-busy'); });
-  } catch {
-    $('dl', box).hidden = true;
-    $('[data-down]', box).hidden = false;
-  }
+    const n = (k: string) => totals[k];
+    if (!(Number(n('all:copy')) >= from && Number(n('all:mcp_call')) >= from)) return;
+    const texts = cells.map((c) => n(c.dataset.count!)!.toLocaleString('en')); // all or nothing: a missing number throws here
+    cells.forEach((c, i) => { c.textContent = texts[i]!; });
+    box.hidden = false;
+  } catch { /* the section stays out */ }
 }
 
 followDisplay();
-iconField($('.home-field'));
-shuffle($('.home-palette'));
-agentCards($('.home-agents'));
-themeTeaser($('.home-lab'));
-whenNear($('.home-draw'), () => drawTeaser($('.home-draw')));
-whenNear($('.home-live'), () => void liveNumbers($('.home-live')));
+const heroEl = $('[data-hero]')!;
+hero(heroEl);
+sendAndCopy(heroEl);
+palettes($('[data-pals]')!);
+dashboard($('[data-dash]')!);
+const drawEl = $('[data-draw]')!;
+const snapEl = $('[data-snap]', drawEl)!;
+const padEl = $('[data-live-pad]', drawEl)!;
+whenNear(drawEl, () => { if (padEl.offsetParent !== null) livePad(drawEl, padEl); });
+if (snapEl.offsetParent !== null) snap(snapEl);
+drums($('[data-drums]')!);
+for (const block of all('[data-agent]')) tabs(block);
+logo($('[data-logo]')!);
+const numbers = $('[data-live-numbers]')!;
+whenNear(numbers.parentElement!, () => void liveNumbers(numbers));

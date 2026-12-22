@@ -143,7 +143,7 @@ Component category slugs: `forms`, `navigation`, `industry`, `feedback`, `conten
 ---
 
 ## S-02 Home `/`
-> **v2 (22 Dec 2026, `PRESS-IT.md` §6.2) replaces this section where they differ:** Home is "Press it": one H1 "Press it." from the first paint, a board of icon keys with one yellow "Press me" key on a cobalt floor, then the phone dashboard, a self-drawing sketch-to-icon snap, four sound keys, two templates, and the agent command on a navy floor (design-reference §5). The prompt-vs-copy story, the five command cards, the templates marquee, the style-pack form, the Bangladesh band, the Bangla tea line and the big "Refill my tokens" button leave the home page. **Live numbers** show only when copies and MCP calls have each passed 1,000 (one constant); below that the section is not rendered (this replaces "counters show 0 honestly"). Acceptance AC-S02-1..6 are rewritten in the Home phase to check the new hero, board press, dashboard, snap and agent command with the same strictness. Copy rows below change in the phase that rebuilds this page (then `pnpm copy:gen`); until then they describe the v1 site.
+> **v2 (22 Dec 2026, `PRESS-IT.md` §6.2) replaces this section where they differ:** Home is "Press it": one H1 "Press it." from the first paint, a board of icon keys with one yellow "Press me" key on a cobalt floor, then the phone dashboard, a self-drawing sketch-to-icon snap, four sound keys, two templates, and the agent command on a navy floor (design-reference §5). The prompt-vs-copy story, the five command cards, the templates marquee, the style-pack form, the Bangladesh band, the Bangla tea line and the big "Refill my tokens" button leave the home page. **Live numbers** show only when copies and MCP calls have each passed 1,000 (one constant); below that the section is not rendered (this replaces "counters show 0 honestly"). The copy rows below are the v2 words (Home phase, 23 Dec 2026; new Bangla lines await Hisan's proofread). **v2 acceptance** (replaces AC-S02-1..6 below): AC-S02-1 one H1 "Press it." in the HTML from the first paint, the line's counts from the registry, no sideways scroll from 360 to 1440 px, axe 0 serious/critical. AC-S02-2 pressing "Press me" (or any key) lights every key on the board outwards from the pressed key; a returning visitor sees the board lit from the first paint; with reduced motion it lights at once. AC-S02-3 a palette key sets `data-palette` on `<html>`, re-skins the page and announces `home.looks.live` politely; "ArtUI's own" removes it. AC-S02-4 each Copy key copies the exact S-41 command. AC-S02-5 with reduced motion nothing moves on scroll; the dashboard and the sketch show their end states. AC-S02-6 Lighthouse mobile ≥ 90 performance ⟦MEASURE: lighthouse_mobile⟧.
 **Stories:** US-01, US-08, US-15, US-19, US-23, US-33, US-37, US-41, US-43 · **Features:** F1, F2, F4, F6, F7, F10, F11, F13, F15 · **Blueprint:** `design-reference.md §4`
 Sections in order (all ArtUI components; islands lazy-loaded with `client:visible` except the hero controls `client:idle`):
 1. **Hero** — eyebrow, H1, subhead, two CTAs, Shuffle palette control, palette name chip; behind it an **icon field**: 7×4 (1440) / 4×5 (390) grid of real Articon icons at 32 px, muted colour, each animates on hover/focus; arrow keys move focus within the field (roving tabindex), the field has `aria-label="Sample icons"`. Low-data / reduced-motion: static SVG sprite, no animation. Shuffle cycles through all 68 palettes in a random order without repeats; the chip names the palette and links to `/palettes/[slug]`.
@@ -162,53 +162,47 @@ Sections in order (all ArtUI components; islands lazy-loaded with `client:visibl
 
 | key | en | bn |
 |---|---|---|
-| home.hero.eyebrow | Free · Open source · MCP-ready | ফ্রি · ওপেন সোর্স · MCP-রেডি |
-| home.hero.h1 | Your AI can build this. We already did. | আপনার AI এটা বানাতে পারে। আমরা আগেই বানিয়ে রেখেছি। |
-| home.hero.h1.alt | Stop prompting buttons from scratch. | শূন্য থেকে বাটন প্রম্পট করা বন্ধ করুন। |
-| home.hero.sub.measured | Prompting one animated pricing card from scratch took {time}, {cost} in tokens and {rounds} rounds of "no, fix that". Here it's one click: 600+ hand-animated icons, 650+ components, 68 palettes and full templates, free forever, and your agent can pull them over MCP. | শূন্য থেকে একটি অ্যানিমেটেড প্রাইসিং কার্ড প্রম্পট করতে লেগেছে {time}, টোকেনে {cost} আর {rounds} বার "না, এটা ঠিক করো"। এখানে এক ক্লিক: ৬০০+ হাতে অ্যানিমেট করা আইকন, ৬৫০+ কম্পোনেন্ট, ৬৮টি প্যালেট আর পূর্ণ টেমপ্লেট — চিরকাল ফ্রি, আর আপনার এজেন্ট MCP দিয়ে নিতে পারে। |
-| home.hero.sub.unmeasured | Every icon, component and palette here is already built, animated and accessible. Copy it in one click, or let your agent pull it over MCP: 600+ hand-animated icons, 650+ components, 68 palettes and full templates, free forever. | এখানকার প্রতিটি আইকন, কম্পোনেন্ট আর প্যালেট আগেই বানানো, অ্যানিমেটেড আর অ্যাক্সেসিবল। এক ক্লিকে কপি করুন, অথবা আপনার এজেন্টকে MCP দিয়ে নিতে দিন: ৬০০+ হাতে অ্যানিমেট করা আইকন, ৬৫০+ কম্পোনেন্ট, ৬৮টি প্যালেট আর পূর্ণ টেমপ্লেট — চিরকাল ফ্রি। |
-| home.hero.cta1 | Browse icons | আইকন দেখুন |
-| home.hero.cta2 | Add to my AI agent | আমার AI এজেন্টে যোগ করুন |
-| home.hero.shuffle | Shuffle palette | প্যালেট বদলান |
-| home.hero.shuffle.live | Now showing {paletteName} | এখন দেখাচ্ছে {paletteName} |
-| home.story.title | Prompting vs. copying | প্রম্পট বনাম কপি |
-| home.story.left | Prompting from scratch | শূন্য থেকে প্রম্পট |
-| home.story.right | With ArtUI | ArtUI দিয়ে |
-| home.story.s1.left | "Build an animated pricing card." | "একটা অ্যানিমেটেড প্রাইসিং কার্ড বানাও।" |
-| home.story.s1.right | Search "pricing". | "pricing" লিখে খুঁজুন। |
-| home.story.s2.left | Round 1: the spacing is off. Fix that. | প্রথম দফা: স্পেসিং ঠিক নেই। ঠিক করো। |
-| home.story.s2.right | Pick a palette. | একটা প্যালেট বাছুন। |
-| home.story.s3.left | Round 2: it ignores dark mode and reduced motion. | দ্বিতীয় দফা: ডার্ক মোড আর রিডিউসড মোশন মানছে না। |
-| home.story.s3.right | Copy the component. | কম্পোনেন্ট কপি করুন। |
-| home.story.s4.left.measured | After {rounds} rounds: {time} and {cost}. | {rounds} দফা পরে: {time} আর {cost}। |
-| home.story.s4.left.unmeasured | …and the loop keeps going. | …আর চক্র চলতেই থাকে। |
-| home.story.s4.right | Done. It's already accessible, themed and animated. | শেষ। এটা আগেই অ্যাক্সেসিবল, থিমড আর অ্যানিমেটেড। |
-| home.draw.title | Can't name it? Draw it. | নাম মনে নেই? এঁকে ফেলুন। |
-| home.draw.hint | Sketch any icon here. Matches update as you draw. | এখানে যেকোনো আইকন আঁকুন। আঁকার সঙ্গে সঙ্গে মিল দেখাবে। |
-| home.draw.open | Open full draw | পুরো ড্র খুলুন |
-| home.agents.title | Your agent can use all of it | আপনার এজেন্ট সবকিছু ব্যবহার করতে পারে |
-| home.agents.sub | One remote MCP server, no key, no sign-up. Or run it locally. | একটি রিমোট MCP সার্ভার — কোনো কী নেই, সাইন-আপ নেই। অথবা নিজের কম্পিউটারে চালান। |
-| home.agents.generic | Any MCP client | যেকোনো MCP ক্লায়েন্ট |
-| home.agents.more | All install options | সব ইনস্টল অপশন |
+| home.hero.h1 | Press it. | চাপ দিন। |
+| home.hero.line | {iconCount} icons that move and make sounds. 650+ components. Free forever. | {iconCount}টি আইকন, যেগুলো নড়ে আর শব্দ করে। ৬৫০+ কম্পোনেন্ট। চিরকাল ফ্রি। |
+| home.press | Press me | আমাকে চাপুন |
+| home.board.label | Icon keys | আইকনের কি |
+| home.board.open | {name}: open its page | {name}: এর পাতা খুলুন |
+| home.see | See the icons | আইকনগুলো দেখুন |
+| home.send | Send this to my computer | এটা আমার কম্পিউটারে পাঠান |
+| home.send.copied | Link copied. Paste it into a message to yourself. | লিংক কপি হয়েছে। নিজেকে একটা মেসেজে পেস্ট করে পাঠান। |
+| home.send.fail | Couldn't copy. The address is {url} | কপি করা গেল না। ঠিকানা: {url} |
+| home.browse | Browse components | কম্পোনেন্ট দেখুন |
+| home.looks.title | Looks like yours. | আপনার মতো দেখতে। |
+| home.looks.caption | A dashboard made only of ArtUI components. Press a palette to re-skin the whole page. | শুধু ArtUI কম্পোনেন্ট দিয়ে বানানো একটা ড্যাশবোর্ড। একটা প্যালেট চাপুন, পুরো পাতার রং বদলে যাবে। |
+| home.looks.palettes | Palettes | প্যালেট |
+| home.looks.site | ArtUI's own | ArtUI-এর নিজের |
+| home.looks.all | All {n} | সব {n}টি |
+| home.looks.live | Now showing {paletteName} | এখন দেখাচ্ছে {paletteName} |
+| home.draw.title | Draw something terrible. | যা-তা কিছু আঁকুন। |
+| home.draw.cta | Draw your own | নিজে আঁকুন |
+| home.draw.sample | A rocket, drawn badly, snapping into the {name} icon | যেমন-তেমন করে আঁকা একটা রকেট, যা {name} আইকনে বদলে যায় |
+| home.draw.again | Snap it again | আবার দেখুন |
+| home.draw.sampleNote | Matches for a sample rocket. Draw on the pad to find yours. | একটা নমুনা রকেটের মিল। নিজেরটা খুঁজতে প্যাডে আঁকুন। |
+| home.draw.yours | Matches for your drawing | আপনার আঁকার মিল |
+| home.draw.error | Shapes couldn't load. Check your connection and reload. | আকারগুলো লোড হয়নি। ইন্টারনেট দেখে রিলোড করুন। |
+| home.draw.worker | Your browser blocked the matching engine. | আপনার ব্রাউজার ম্যাচিং ইঞ্জিন চালাতে দেয়নি। |
+| home.sound.title | Every icon has a sound. | প্রতিটি আইকনের নিজের শব্দ আছে। |
+| home.sound.ask | Turn sound on? | শব্দ চালু করবেন? |
+| home.sound.yes | Turn it on | চালু করুন |
+| home.sound.no | Not now | এখন না |
 | home.templates.title | Whole pages, ready to ship | পুরো পাতা, ব্যবহারের জন্য তৈরি |
-| home.templates.cta | See all templates | সব টেমপ্লেট দেখুন |
-| home.themelab.title | Make it yours in seconds | কয়েক সেকেন্ডে নিজের মতো করুন |
-| home.themelab.sub | 68 palettes × 15 style packs × 8 motion personalities. Export as CSS, Tailwind or JSON. | ৬৮ প্যালেট × ১৫ স্টাইল প্যাক × ৮ মোশন পার্সোনালিটি। CSS, Tailwind বা JSON হিসেবে নিন। |
-| home.themelab.cta | Open Theme Lab | থিম ল্যাব খুলুন |
-| home.bd.title | বাংলাদেশে তৈরি, পৃথিবীর প্রতিটি স্ক্রিনের জন্য। | বাংলাদেশে তৈরি, পৃথিবীর প্রতিটি স্ক্রিনের জন্য। |
-| home.bd.sub | Bangla fonts, taka formatting, BD phone and address fields, cash-on-delivery checkout, and a Bangladesh icon pack — built in. | বাংলা ফন্ট, টাকার ফরম্যাট, বাংলাদেশি ফোন ও ঠিকানার ফিল্ড, ক্যাশ-অন-ডেলিভারি চেকআউট আর বাংলাদেশ আইকন প্যাক — সব আগে থেকেই আছে। |
-| home.bd.links.palettes | Bangladesh palettes | বাংলাদেশ প্যালেট |
-| home.bd.links.icons | Bangladesh icon pack | বাংলাদেশ আইকন প্যাক |
-| home.bd.links.bn | Read in Bangla | বাংলায় পড়ুন |
+| home.templates.cta | See all {n} templates | সব {n}টি টেমপ্লেট দেখুন |
+| home.agent.title | Tell your AI agent. | আপনার AI এজেন্টকে বলুন। |
+| home.agent.clients | Choose your agent | এজেন্ট বাছুন |
+| home.agent.generic | Any MCP client | যেকোনো MCP ক্লায়েন্ট |
+| home.agent.more | All install options | সব ইনস্টল অপশন |
 | home.live.title | Real numbers, counted live | আসল সংখ্যা, লাইভ গোনা |
 | home.live.copies | copies | কপি |
 | home.live.installs | install commands copied | ইনস্টল কমান্ড কপি |
 | home.live.mcp | MCP tool calls | MCP টুল কল |
-| home.live.tokens | tokens saved (estimate) | টোকেন বাঁচানো (আনুমানিক) |
-| home.live.tokens.how | How we estimate | কীভাবে হিসাব করি |
-| home.support.button | Refill my tokens | আমার টোকেন রিফিল করুন |
-| home.support.sub | (a.k.a. buy me a Claude — every new icon here was paid for in tokens.) | (মানে, আমাকে একটা Claude কিনে দিন — এখানকার প্রতিটি নতুন আইকন টোকেন দিয়ে কেনা।) |
-| home.support.bn | এক কাপ চায়ের দামে আমাকে কিছু টোকেন কিনে দিন — নতুন আইকন সবার জন্য ফ্রি থাকবে। | এক কাপ চায়ের দামে আমাকে কিছু টোকেন কিনে দিন — নতুন আইকন সবার জন্য ফ্রি থাকবে। |
+| home.logo.label | ArtUI, one key per letter | ArtUI, প্রতিটি অক্ষর একটা কি |
+| home.end | Handcrafted once. Free forever. One command away. | একবার হাতে বানানো। চিরকাল ফ্রি। মাত্র এক কমান্ড দূরে। |
+| home.support | Support ArtUI | ArtUI-কে সমর্থন করুন |
 
 **Hero copy rule:** `home.hero.sub.measured` and `home.story.s4.left.measured` are used **only** when `apps/web/src/content/benchmark.json` has `status: "measured"` (S-19); otherwise the `.unmeasured` keys. If the benchmark page is cut (C-05), H1 switches to `home.hero.h1.alt` (PX-053, BRAND-VOICE §1.2).
 **States:** loading — live numbers show skeleton figures; draw teaser shows the canvas immediately and "Loading shapes…" (`draw.loading`) until features load. empty — counters show "0" honestly (no hiding small numbers). error — Convex unreachable → live section collapses to `common.live.unavailable`; draw feature load fails → `draw.error.features`. success — copy toasts. offline — `common.offline.banner`; counters hidden; shuffle still works. reduced-motion — static icon field, no sticky story, marquee static, NumberTicker shows the final value. sound-on — icon field plays each icon's sound on hover/focus (debounced 120 ms; max 1 sound at a time).

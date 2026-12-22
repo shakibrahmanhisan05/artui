@@ -39,7 +39,7 @@ if (spaced.length) {
 // site.css and the page groups beside it: every class rule sits inside `@layer site` (ADR-03 layer order). A rule appended after the layer's
 // closing brace can land in a trailing @media block and silently apply only there (PHASE 8: /agents, /docs and
 // /draw were unstyled unless reduced motion was on).
-for (const name of ['site.css', 'library.css', 'landing.css', 'forms.css', 'templates.css', 'template-preview.css', 'keys.css', 'chrome.css', 'docs.css', 'draw.css']) {
+for (const name of ['site.css', 'library.css', 'landing.css', 'forms.css', 'templates.css', 'template-preview.css', 'keys.css', 'chrome.css', 'docs.css', 'draw.css', 'home.css']) {
   const file = join(ROOT, 'styles', name);
   const site = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
   const outside = [];
