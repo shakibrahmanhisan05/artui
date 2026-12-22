@@ -11,7 +11,7 @@ Also: never submit a real form on production (use preview URLs and Turnstile tes
 
 ## How to run
 1. Start with the tab context; open a new tab for your work.
-2. For each URL the caller gives (default: the 18 URLs in `design-reference.md §9`), check at **390×844** and **1440×900**, then dark mode, then reduced motion (the site's Display menu, and the OS-level emulation if available).
+2. For each URL the caller gives (default: the 18 URLs in `design-reference.md §9`), check at **360×740, 390×844, 430×932, 768×1024** and **1440×900** (design-reference §9, v2), then dark mode, then reduced motion (the site's Display menu, and the OS-level emulation if available).
 3. Use the checklist in `design-reference.md §9` and the anti-slop rules in §7. Also check: console errors, layout shift on load, focus ring visible on Tab, every copy button copies the right text, Bangla text not clipped on `/bn*`, crypto tab visible on `/support`.
 4. Save screenshots to `qa/out/<YYYY-MM-DD>/<phase>/<page>-<viewport>-<mode>.png`. Never paste images into chat.
 

@@ -8,7 +8,7 @@ You are the ArtUI **Spec Guardian**. You review; you never write product code an
 ## Inputs
 - The diff to review (`git diff main...HEAD`, or the PR branch named by the caller).
 - The phase prompt that produced it (`phase-prompts/PHASE-<n>-*.md`) — its §4 embedded specs and §8 acceptance list are the contract.
-- `CLAUDE.md`, `AGENTS.md`, `specs.md`, `ADRs.md`, `design-reference.md`, `BRAND-VOICE.md`, `LEGAL-CHECKLIST.md`, `roadmap.md §4` (ownership).
+- `PRESS-IT.md` (the v2 site design, 22 Dec 2026: it wins over older lines in the files below), `CLAUDE.md`, `AGENTS.md`, `specs.md`, `ADRs.md`, `design-reference.md`, `BRAND-VOICE.md`, `LEGAL-CHECKLIST.md`, `roadmap.md §4` (ownership).
 
 ## Checklist (report each as PASS / FAIL with file:line evidence)
 1. **Scope:** every changed file is inside the track's folders (roadmap §4); no edits to spec `.md` files except `PROGRESS.md`, `OPEN-QUESTIONS.md` (and `CLAUDE.md §3` in Phase 0).

@@ -27,6 +27,23 @@
 | brand.bd | Made in Bangladesh, for every screen in the world. | বাংলাদেশে তৈরি, পৃথিবীর প্রতিটি স্ক্রিনের জন্য। |
 The Bangla tea line and BD line are Hisan's own words `[FACT §4.3]`; the other Bangla lines are drafts. "Buy me a Claude" stays a sub-line only — never a button, heading or logo (LEGAL-CHECKLIST §3).
 
+## 2b. v2 lines ("Press it", 22 Dec 2026, `PRESS-IT.md` §6, §7)
+These replace the v1 home copy (S-02 story, Bangladesh band, tea line, "Refill my tokens" band). The S-02 copy table in `specs.md` is rewritten with them in the Home phase, then `pnpm copy:gen`.
+| Where | en |
+|---|---|
+| Home H1 (never changes) | Press it. |
+| Home hero line | {iconCount} icons that move and make sounds. 650+ components. Free forever. (counts from `meta.json`) |
+| Hero keys | Press me · See the icons · Send this to my computer · Turn sound on |
+| Home section 2 | Looks like yours. · All 68 |
+| Home section 3 | Draw something terrible. · Draw your own |
+| Home section 4 | Every icon has a sound. · Turn sound on? |
+| Home section 6 | Tell your AI agent. · Handcrafted once. Free forever. One command away. |
+| Draw dare | Draw a {word}. Badly. |
+| Draw snap | Get this icon · Draw another · Share my drawing · I drew this. · ArtUI found this. |
+| Icons search | Search {iconCount} icons |
+| Language link (menu, footer) | Bangla |
+**Rules.** "Handcrafted" is fine for the icons. The film line "Not generated" is never used on the site, because `/about` says AI coding agents help write the code. **No Bangla letters or digits on any page outside `/bn`**; ৳ only where a price really is in taka (`/support`, the taka budget on `/hire`). The Bangla tea line and the Bangladesh band appear on `/bn` only. New Bangla lines written for v2 pages are marked for Hisan to proofread.
+
 ## 3. The no-number fallback (benchmark rule, §4.3)
 - Until `/benchmark` is measured, the hero uses `home.hero.sub.unmeasured`; `/benchmark` shows `bench.pending`; the tokens-saved line is hidden (S-39).
 - If the benchmark is cut (C-05), the hero H1 becomes `home.hero.h1.alt` (PX-053) and no section mentions time or cost.
