@@ -45,6 +45,7 @@ export const SNIPPETS: Record<string, { lang: string; text: string }> = {
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 /** Every README that carries install snippets (repo-relative). */
 export const README_FILES = [
+  'README.md',
   'packages/mcp-stdio/README.md',
   'packages/cli/README.md',
   'integrations/claude-code/README.md',

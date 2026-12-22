@@ -1,6 +1,6 @@
 {
   "name": "@tarunno/artui-mcp",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "ArtUI MCP server (stdio): Articon icons, ArtUI components, palettes and templates for AI agents. Read-only, no key.",
   "license": "MIT",
   "type": "module",

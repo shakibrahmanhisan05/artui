@@ -9,8 +9,8 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@tarunno/artui": "^0.1.0",
-    "@tarunno/articon": "^0.1.0",
+    "@tarunno/artui": "^1.0.0",
+    "@tarunno/articon": "^1.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "@fontsource/atkinson-hyperlegible": "^5.3.1",
