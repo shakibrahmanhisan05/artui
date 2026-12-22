@@ -73,8 +73,53 @@ test('fonts: English pages load no Bangla font, and Bangla pages none of the Eng
   seen.length = 0;
   await page.goto('/bn');
   await page.waitForLoadState('networkidle');
-  expect(seen.filter((f) => /fraunces|instrument/i.test(f))).toEqual([]);
+  expect(seen.filter((f) => /fraunces|instrument|mona-sans|martian-mono|bricolage/i.test(f))).toEqual([]);
 });
+
+// PRESS-IT.md §7: no Bangla letters or digits on any page outside /bn (৳ U+09F3 only), checked after the islands and
+// the demo frames have run, so text that scripts write counts too. scripts/check-bangla.mjs checks the built HTML.
+const BANGLA = /[\u0980-\u09F2\u09F4-\u09FF]+/;
+const ENGLISH_PAGES = [
+  '/', '/icons', '/icons/bell', '/icons/category/finance', '/components', '/components/button', '/components/bd-phone-field',
+  '/components/cash-on-delivery-checkout', '/components/text-reveal', '/templates', '/templates/bd-cod-storefront',
+  '/templates/bd-cod-storefront/preview', '/templates/coaching-centre/preview', '/palettes', '/palettes/dhaka-rickshaw-art',
+  '/palettes/group/bangladesh', '/theme-lab', '/draw', '/agents', '/docs', '/docs/icons', '/docs/theming', '/support', '/hire',
+  '/requests', '/about', '/privacy', '/license', '/changelog', '/nothing-here', '/offline', '/500',
+];
+for (const slug of ['bd-cod-storefront', 'coaching-centre']) {
+  test(`/bn shows ${slug} in Bangla; /templates/${slug}/preview in English`, async ({ page }) => {
+    await page.goto('/bn');
+    await page.locator(`.bn-parts a[href="/bn/templates/${slug}/preview"]`).click();
+    await expect(page).toHaveURL(new RegExp(`/bn/templates/${slug}/preview`));
+    const root = page.locator(`[data-template="${slug}"]`);
+    await expect(root).toHaveAttribute('lang', 'bn');
+    await expect(root.locator('h1').first()).toHaveText(/[\u0980-\u09FF]/);
+    await expect(page.locator('.tpl-bar__back')).toHaveAttribute('href', '/bn');
+    await page.goto(`/templates/${slug}/preview`);
+    await expect(page.locator(`[data-template="${slug}"]`)).toHaveAttribute('lang', 'en');
+    await expect(page.locator(`[data-template="${slug}"] h1`).first()).not.toHaveText(/[\u0980-\u09FF]/);
+  });
+}
+
+for (const url of ENGLISH_PAGES) {
+  test(`no Bangla on ${url} (PRESS-IT.md §7)`, async ({ page }) => {
+    await mockConvex(page);
+    await page.goto(url);
+    await hydrated(page);
+    await page.waitForLoadState('networkidle');
+    // Scroll once, so islands and frames that wait to be seen run too.
+    await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += innerHeight) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } scrollTo(0, 0); });
+    await page.waitForLoadState('networkidle');
+    await hydrated(page);
+    for (const frame of page.frames()) {
+      if (frame.url() === 'about:blank') continue;
+      await frame.waitForLoadState('domcontentloaded');
+      const html = await frame.evaluate(() => document.documentElement.outerHTML);
+      const hit = BANGLA.exec(html);
+      expect(hit, `${frame === page.mainFrame() ? url : frame.url()}: …${hit ? html.slice(Math.max(0, hit.index - 80), hit.index + 40) : ''}…`).toBeNull();
+    }
+  });
+}
 
 test('/bn: the taka demo writes Bangla digits; the low-data note closes for good', async ({ page }) => {
   await mockConvex(page);

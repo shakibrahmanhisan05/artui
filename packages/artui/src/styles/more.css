@@ -310,8 +310,12 @@
   .aui-attend__legend b { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 4px; margin-inline-end: 4px; }
   .aui-kanban__card--btn { all: unset; box-sizing: border-box; display: block; width: 100%; cursor: pointer; }
   .aui-chartctl, .aui-metricfilter { display: flex; flex-wrap: wrap; gap: var(--aui-s-4); align-items: flex-end; }
+  /* A dashboard page: title row, number tiles, then chart tiles, all apart by 16px on the page's ground. */
   .aui-analytics { display: grid; gap: var(--aui-s-6); }
-  .aui-analytics__charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--aui-s-5); }
+  .aui-analytics > .aui-reporthead { min-height: 56px; align-items: center; }
+  .aui-analytics > .aui-reporthead h2 { font: 780 clamp(26px, 2.2vw + 12px, 34px) / 1.1 var(--aui-font-display); letter-spacing: var(--aui-tracking-display); }
+  .aui-analytics__charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: var(--aui-s-6); }
+  .aui-analytics__charts > .aui-card { min-width: 0; }
   .aui-reportsec__finding { margin: 0 0 var(--aui-s-4); font: var(--aui-fw-body) var(--aui-fs-lg) / 1.45 var(--aui-font-body); max-width: var(--aui-measure); }
   .aui-reportsec__notes { margin-top: var(--aui-s-3); font-size: var(--aui-fs-ui-sm); }
   .aui-roster__low { color: var(--aui-c-danger-text); font-weight: var(--aui-fw-strong); }
@@ -657,10 +661,13 @@
 
   /* ── groups of peers share one frame with hairline dividers (pricing tiers, KPIs, quotes) ─────────── */
   /* Each cell casts a hairline to its right and bottom into the 1px gap, so rows that end early stay clean. */
-  .aui-pricegrid, .aui-kpigrid.aui-grid { display: grid; gap: var(--aui-bw); background: var(--aui-c-surface); border: var(--aui-bw) solid var(--aui-c-border); border-radius: var(--aui-r-surface); overflow: hidden; }
+  .aui-pricegrid { display: grid; gap: var(--aui-bw); background: var(--aui-c-surface); border: var(--aui-bw) solid var(--aui-c-border); border-radius: var(--aui-r-surface); overflow: hidden; }
   .aui-pricegrid { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
-  .aui-kpigrid.aui-grid { grid-template-columns: repeat(auto-fit, minmax(min(var(--min, 220px), 100%), 1fr)); }
-  :is(.aui-pricegrid > .aui-card.aui-pricing, .aui-kpigrid > .aui-card.aui-stat)[data-variant] { border: 0; border-radius: 0; box-shadow: var(--aui-bw) var(--aui-bw) 0 0 var(--aui-c-border); background: var(--aui-c-surface); outline: 0; translate: none; }
+  /* Number tiles float apart with a 16px gap; rows wrap and the last tiles stretch, so there is never an empty cell. */
+  .aui-kpigrid.aui-grid { display: flex; flex-wrap: wrap; gap: var(--aui-s-6); }
+  .aui-kpigrid.aui-grid > * { flex: 1 1 var(--min, 220px); min-width: min(var(--min, 220px), 100%); }
+  :is(.aui-kpigrid, .aui-analytics) .aui-card { border-radius: var(--aui-r-xl); box-shadow: 0 2px 0 color-mix(in oklab, var(--aui-c-text) 7%, transparent); }
+  :is(.aui-pricegrid > .aui-card.aui-pricing)[data-variant] { border: 0; border-radius: 0; box-shadow: var(--aui-bw) var(--aui-bw) 0 0 var(--aui-c-border); background: var(--aui-c-surface); outline: 0; translate: none; }
   .aui-pricegrid > .aui-card.aui-pricing[data-variant][data-highlight] { box-shadow: inset 0 3px 0 var(--aui-c-brand-mark), var(--aui-bw) var(--aui-bw) 0 0 var(--aui-c-border); }
   .aui-quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--aui-s-8) var(--aui-s-7); }
   .aui-quotes > .aui-card.aui-testimonial[data-variant] { padding-block: 0; padding-inline: var(--aui-s-5) 0; border: 0; border-inline-start: var(--aui-bw) solid var(--aui-c-border-strong); border-radius: 0; background: transparent; box-shadow: none; outline: 0; }

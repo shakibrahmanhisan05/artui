@@ -5,10 +5,11 @@
 
 **Document map and reading order**
 1. `CLAUDE.md` (this) and `AGENTS.md` — rules for every session.
-2. The phase prompt you were given (`phase-prompts/PHASE-<n>-*.md`) — it embeds the specs it needs; it is your task.
-3. When the prompt points to them: `specs.md` (pages, data, APIs, acceptance criteria), `ADRs.md` (decisions), `design-reference.md`, `BRAND-VOICE.md` (all copy, en + bn), `SEO-PLAN.md`, `MONEY.md`, `LEGAL-CHECKLIST.md`, `LAUNCH-PLAN.md`, `roadmap.md`.
-4. Background only: `vision.md`, `user-stories.md`, `PRD.md`, `grilling-notes.md`, `decisions-log.md`, `review-log.md`, `ENHANCE-ARTICON-v1.1.md`, `ENHANCE-ARTUI-v1.1.md`.
-5. Live state: `PROGRESS.md` (you update it) and `OPEN-QUESTIONS.md` (you append to it).
+2. `PRESS-IT.md` — the v2 site design (22 Dec 2026). It wins over any older spec line about the site's look, home, draw, components, icons or Bangla on English pages.
+3. The phase prompt you were given (`phase-prompts/PHASE-<n>-*.md`) — it embeds the specs it needs; it is your task.
+4. When the prompt points to them: `specs.md` (pages, data, APIs, acceptance criteria), `ADRs.md` (decisions), `design-reference.md`, `BRAND-VOICE.md` (all copy, en + bn), `SEO-PLAN.md`, `MONEY.md`, `LEGAL-CHECKLIST.md`, `LAUNCH-PLAN.md`, `roadmap.md`.
+5. Background only: `vision.md`, `user-stories.md`, `PRD.md`, `grilling-notes.md`, `decisions-log.md`, `review-log.md`, `ENHANCE-ARTICON-v1.1.md`, `ENHANCE-ARTUI-v1.1.md`.
+6. Live state: `PROGRESS.md` (you update it) and `OPEN-QUESTIONS.md` (you append to it).
 
 ## 2. Golden rules
 1. **Specs are law.** Build what the specs say. No silent product decisions: if something is missing or contradictory, add an ⟦ASK⟧ line to `OPEN-QUESTIONS.md`, use the interim default written there (or the safest small option), and say so in your report.
@@ -84,24 +85,19 @@ incoming/           Hisan's zips (gitignored)       .github/  workflows, CODEOWN
 - Components from ArtUI first (`design-reference.md §6`); never re-implement one that exists.
 - Commits: Conventional Commits; Changesets for published packages.
 
-## 7. Design system summary (details: `design-reference.md`)
-| Setting | Value | Why |
-|---|---|---|
-| Light palette (default) | `cloud-dancer-persimmon` — bg `#F0F0EB`, primary `#C23B1E`, accent `#FF5C34` `[FACT ASSET-DIGEST #1]` | Top-2026 group, "premium SaaS, agency, editorial landing"; warm off-white reads calm, persimmon gives one clear CTA colour |
-| Dark palette | `plum-noir-wasabi` — bg `#21141B`, primary `#E9F056`, accent `#FF5C34` `[FACT ASSET-DIGEST #3]` | Dark is a redesign, not an inversion (palette rules); shares the persimmon accent so the brand holds across modes |
-| Bangladesh band + `/bn` light | `dhaka-rickshaw-art` — bg `#FFF6E5`, primary `#C1272D`, accent `#0E7C6B` `[FACT ASSET-DIGEST #61]` | Local, warm, festive without kitsch |
-| Bangladesh band + `/bn` dark | `monsoon-teal-marigold` — bg `#0C2422`, primary `#F2A900`, accent `#4ECDC4` `[FACT ASSET-DIGEST #62]` | Premium local tech |
-| Style pack | `clean-minimal` with a typography override (display serif) | Content (icons, components, palettes) must be the colour; the chrome stays quiet |
-| Shape | ArtUI default radius scale of `clean-minimal` (no override) | — |
-| Depth | flat + 1 px borders; shadow only on overlays (popover, sheet, command palette) | Anti-slop: no glow, no glass |
-| Density | comfortable (site), compact (admin) | — |
-| Motion | personality `precise`, intensity `standard` (site chrome); icons keep their own authored motion | Feels engineered, not bouncy; contrasts with the playful icons |
-| Sound | off by default; Display menu toggle; ArtUI sound policy `on-interaction` | §4.5 "sound only after opt-in" |
-| Low-data | on by default on `/bn*`; user toggle everywhere (S-00) | §4.6 |
-`[PROXY]` PX-058 (site palettes, style pack, motion personality). Contrast figures for these four palettes are read from `palettes.json` `contrast{}` at build and shown on their palette pages; this file does not restate numbers.
-**Shuffle:** changes `data-palette` only (mode, pack, motion stay). The site must stay legible on all 68 palettes because ArtUI's semantic tokens carry it; Chrome QA samples 6 palettes (2 light, 2 dark, 2 Bangladesh) per release.
-
-Type: Fraunces (display), Instrument Sans (UI/body), IBM Plex Mono (code); Bangla as §6. Motion: personality `precise`, intensity `standard`; icons keep their own authored motion. **Anti-slop (design-reference §7):** no purple→blue gradient heroes, neon-on-black, glassmorphism, untouched Tailwind defaults, glowing orbs, fake browser chrome, stock 3D illustrations, emoji as UI icons, gradient text, "trusted by" strips, unreal testimonials/logos/numbers, or auto-playing sound; one CTA colour per view; AA contrast; visible focus ring.
+## 7. Design system summary (v2 "Press it", 22 Dec 2026; full brief `PRESS-IT.md`, details `design-reference.md`)
+**The idea:** everything you can use on this site is a **key**; you press it and something real happens. Things that do something (buttons, icons, palette choices, tabs) are keys that go down when pressed; things you read (text, code, charts, tables) are flat sheets. Each page shows one real trick in its first screen. `/draw` alone has a second look (graph paper, pink pencil, fat glossy icons).
+| Setting | Value |
+|---|---|
+| Light (default) | `cobalt-citrus`, site accent raised to `#F2C811`: canvas `#F7FAFF`, text `#14213D`, primary `#1D4ED8`, accent2 `#E4572E` |
+| Dark | the site's own set: canvas `#0B1430`, surface `#131F45`, primary `#8FB0FF`, accent `#F2C811` |
+| `/bn` | `dhaka-rickshaw-art` / `monsoon-teal-marigold` (unchanged) |
+| Type | Mona Sans Variable (headings, body, UI), Martian Mono Variable (code, numbers on keys), Bricolage Grotesque Variable (`/draw` headings only); Bangla as §6 |
+| Depth | only keys have depth (side, top, gloss; press travel 9 %); sheets are flat; shadow only on overlays |
+| Motion | moves only because someone pressed, drew, typed or arrived; dashboards draw themselves once; icons keep their own authored motion; reduced motion = end states |
+| Sound | off until asked; a sound key in every header and a labelled one in the home hero |
+No beige, brown, persimmon or plum on English pages. **No Bangla letters or digits on any page outside `/bn`** (৳ only for real taka prices; guard `scripts/check-bangla.mjs`). Shuffle walks light palettes in light mode and dark ones in dark mode and re-skins the whole page; a tried palette is stored under `artui:theme-css:v2`.
+**Anti-slop (design-reference §7):** no purple→blue gradient heroes, neon-on-black, glassmorphism, untouched Tailwind defaults, glowing orbs, fake browser chrome, stock 3D illustrations, emoji as UI icons, gradient text, "trusted by" strips, unreal testimonials/logos/numbers, auto-playing sound; also no rows of equal icon-title-two-lines cards, no label-heading-grey-sentence at the top of every section, no bento boxes that do nothing, no four-point charts, no two neighbouring sections with the same layout. One colour for primary actions per view; AA contrast; visible focus ring.
 
 ## 8. Claude in Chrome
 - **When:** visual and flow QA of previews and the live site; Cloudflare, Convex, GitHub, npm, Search Console and Bing dashboards **with Hisan signed in**; reading vendor docs to verify formats.

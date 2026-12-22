@@ -3,7 +3,9 @@
 // pre-paint script in Base.astro on every page; prefs.theme.palette records the choice (AC-S10-2).
 import { readPrefs, writePrefs } from './prefs.ts';
 
-const CSS_KEY = 'artui:theme-css';
+// v2 (PRESS-IT.md §4.1): the stored CSS carries the fonts, so a v1 entry would keep the v1 serif forever. Shell.astro
+// reads this key and deletes the old one before first paint.
+const CSS_KEY = 'artui:theme-css:v2';
 const STYLE_ID = 'aui-site-palette';
 
 function inject(css: string | null) {

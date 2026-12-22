@@ -280,7 +280,7 @@ test('S-01 Display menu: "Back to the ArtUI theme" shows only while a tried pale
   await page.goto('/palettes');
   await hydrated(page);
   await page.locator('[data-try="monsoon-teal-marigold"]').click();
-  await expect.poll(() => page.evaluate(() => localStorage.getItem('artui:theme-css'))).not.toBeNull();
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('artui:theme-css:v2'))).not.toBeNull();
   await page.goto('/icons');
   await hydrated(page);
   await page.getByRole('button', { name: 'Display' }).click();
@@ -288,7 +288,7 @@ test('S-01 Display menu: "Back to the ArtUI theme" shows only while a tried pale
   await expect(page.locator('#aui-site-palette')).toHaveCount(0);
   await expect(page.locator('html')).not.toHaveAttribute('data-palette', /./);
   await expect(reset).toHaveCount(0);
-  expect(await page.evaluate(() => localStorage.getItem('artui:theme-css'))).toBeNull();
+  expect(await page.evaluate(() => localStorage.getItem('artui:theme-css:v2'))).toBeNull();
 });
 
 for (const url of ['/icons', '/icons/category/finance', '/icons/bell']) {

@@ -133,6 +133,8 @@
   .aui-dashshell > .aui-dashshell__side { grid-area: side; position: sticky; top: 0; height: var(--shell-h, 100dvh); }
   .aui-dashshell > .aui-dashshell__top { grid-area: top; position: sticky; top: 0; z-index: 30; }
   .aui-dashshell > .aui-dashshell__main { grid-area: main; min-width: 0; }
+  .aui-dashshell__drawer .aui-dialog__body { padding: 0; }
+  .aui-dashshell__drawerbody, .aui-dashshell__drawerbody > * { height: 100%; }
   @container aui-root (max-width: 860px) { .aui-dashshell { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'top' 'main'; } .aui-dashshell > .aui-dashshell__side { display: none; } }
   .aui-sidebarlayout { display: grid; grid-template-columns: var(--side, 260px) minmax(0, 1fr); gap: var(--gap, var(--aui-s-8)); align-items: start; }
   .aui-sidebarlayout[data-side='end'] { grid-template-columns: minmax(0, 1fr) var(--side, 260px); }

@@ -1,0 +1,242 @@
+/* /draw, v2 (PRESS-IT.md §6.3, design-reference §1): graph paper, a pink pencil, and the snap. The page's own look:
+   film 2's draw set (theme/site-theme.ts `--draw-*`), the site's dark set in dark mode, and a tried palette's own colours
+   when the visitor has chosen one (`:root[data-palette]`).
+   Phone: the dare, the pad (min(100vw - 32px, 44svh)), the matches straight under it and the tools all fit in the first
+   screen. Desktop: the dare across the top, the pad left (up to 640 px), the matches right in 4 × 3 with the best 2 × 2. */
+@layer site {
+  .dr {
+    --dr-paper: var(--draw-paper);
+    --dr-sheet: color-mix(in oklab, var(--draw-paper) 30%, white);
+    --dr-grid: var(--draw-grid);
+    --dr-ink: var(--draw-ink);
+    --dr-muted: color-mix(in oklab, var(--dr-ink) 74%, var(--dr-paper));
+    --dr-pencil: var(--draw-pencil);
+    --dr-marker: var(--draw-bubblegum);
+    --dr-f0: var(--draw-acid); --dr-f0-ink: var(--draw-ink);
+    --dr-f1: var(--draw-sky); --dr-f1-ink: var(--draw-ink);
+    --dr-f2: var(--draw-bubblegum); --dr-f2-ink: var(--draw-ink);
+    --dr-f3: var(--draw-orange); --dr-f3-ink: var(--draw-ink);
+    --dr-display: 'Bricolage Grotesque Variable', var(--aui-font-display);
+    min-block-size: calc(100svh - 64px);
+    padding-block: var(--aui-s-5) var(--aui-s-12);
+    color: var(--dr-ink);
+    background-color: var(--dr-paper);
+    background-image:
+      linear-gradient(color-mix(in oklab, var(--dr-grid) 55%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in oklab, var(--dr-grid) 55%, transparent) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  :root[data-lowdata='true'] .dr { --dr-display: var(--aui-font-display); } /* low-data: system fonts only (S-00) */
+  /* Dark, with no palette chosen: the site's own night colours on the same graph paper; the pencil and floods stay. */
+  :root[data-mode='dark']:not([data-palette]) .dr {
+    --dr-paper: var(--aui-c-canvas); --dr-sheet: var(--aui-c-surface); --dr-grid: color-mix(in oklab, var(--aui-c-text) 16%, transparent); --dr-ink: var(--aui-c-text);
+    --dr-marker: color-mix(in oklab, var(--draw-pencil) 55%, var(--aui-c-canvas)); /* light text needs a deep marker */
+  }
+  @media (prefers-color-scheme: dark) {
+    :root[data-mode='system']:not([data-palette]) .dr {
+      --dr-paper: var(--aui-c-canvas); --dr-sheet: var(--aui-c-surface); --dr-grid: color-mix(in oklab, var(--aui-c-text) 16%, transparent); --dr-ink: var(--aui-c-text);
+      --dr-marker: color-mix(in oklab, var(--draw-pencil) 55%, var(--aui-c-canvas));
+    }
+  }
+  /* A tried palette replaces the draw set. */
+  :root[data-palette] .dr {
+    --dr-paper: var(--aui-c-canvas); --dr-sheet: var(--aui-c-surface); --dr-grid: var(--aui-c-border); --dr-ink: var(--aui-c-text);
+    --dr-pencil: var(--aui-c-brand);
+    --dr-f0: var(--aui-c-accent); --dr-f0-ink: var(--aui-c-accent-fg);
+    --dr-f1: var(--aui-c-brand); --dr-f1-ink: var(--aui-c-brand-fg);
+    --dr-f2: var(--aui-c-accent2); --dr-f2-ink: var(--aui-c-accent2-fg);
+    --dr-f3: var(--aui-c-surface-sunken); --dr-f3-ink: var(--aui-c-text);
+  }
+
+  .dr-app {
+    display: grid;
+    gap: var(--aui-s-6);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'dare' 'pad' 'matches' 'tools' 'more';
+  }
+
+  /* The dare: "Draw a fish. Badly." The word sits on a pink marker stroke; the text stays ink (AA). */
+  .dr-dare { grid-area: dare; display: flex; align-items: center; justify-content: space-between; gap: var(--aui-s-4); }
+  .dr-dare h1 {
+    margin: 0;
+    min-block-size: 2lh; /* one line or two: the pad below never moves when the word changes */
+    display: flex; align-items: center;
+    font: 800 clamp(28px, 8.4vw, 40px) / 1.02 var(--dr-display);
+    letter-spacing: var(--aui-tracking-display);
+    color: var(--dr-ink);
+    text-wrap: balance;
+  }
+  .dr-dare em {
+    font-style: normal;
+    background: linear-gradient(transparent 56%, var(--dr-marker) 56%, var(--dr-marker) 90%, transparent 90%);
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  }
+  /* A palette's accent may sit badly under its text colour: it underlines the word instead. */
+  :root[data-palette] .dr-dare em { background: none; text-decoration: underline 0.14em var(--aui-c-accent); text-underline-offset: 0.14em; text-decoration-skip-ink: none; }
+  .dr-dare h1:focus:not(:focus-visible) { outline: none; }
+  .dr-dare .key { flex: none; }
+
+  /* The pad: a sheet on the paper. The flood sits under the sketch, the snapped icon over it. */
+  .dr-pad {
+    grid-area: pad;
+    justify-self: center;
+    position: relative;
+    box-sizing: border-box;
+    inline-size: min(calc(100vw - 32px), 44svh);
+    aspect-ratio: 1;
+    border: 2px solid var(--dr-ink);
+    border-radius: 22px;
+    overflow: hidden;
+    background-color: var(--dr-sheet);
+    background-image: linear-gradient(var(--dr-grid) 1px, transparent 1px), linear-gradient(90deg, var(--dr-grid) 1px, transparent 1px);
+    background-size: 8.333% 8.333%;
+    background-position: -1px -1px;
+    --dr-flood: var(--dr-f0); --dr-flood-ink: var(--dr-f0-ink);
+    --dr-flood-side: color-mix(in oklab, var(--dr-flood) 56%, black);
+  }
+  .dr-pad[data-flood='1'] { --dr-flood: var(--dr-f1); --dr-flood-ink: var(--dr-f1-ink); }
+  .dr-pad[data-flood='2'] { --dr-flood: var(--dr-f2); --dr-flood-ink: var(--dr-f2-ink); }
+  .dr-pad[data-flood='3'] { --dr-flood: var(--dr-f3); --dr-flood-ink: var(--dr-f3-ink); }
+  .dr-canvas {
+    position: absolute; inset: 0;
+    display: block; inline-size: 100%; block-size: 100%;
+    color: var(--dr-pencil);
+    touch-action: none; cursor: crosshair;
+  }
+  /* A new stroke brings the sketch straight back (no transition that way). */
+  .dr-app[data-snapped] .dr-canvas { opacity: 0.25; transition: opacity 200ms ease-out; }
+  .dr-flood { position: absolute; inset: 0; background: var(--dr-flood); clip-path: circle(0% at 50% 50%); pointer-events: none; }
+  .dr-pad[data-flood] .dr-flood { clip-path: circle(72% at 50% 50%); transition: clip-path 460ms cubic-bezier(0.2, 0.7, 0.2, 1) 120ms; }
+  .dr-snapicon {
+    position: absolute; inset: 15%; inline-size: 70%; block-size: 70%;
+    overflow: visible; pointer-events: none;
+    fill: none; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .dr-snapicon__side { stroke: var(--dr-flood-side); stroke-width: 2.9; transform: translateY(0.62px); }
+  .dr-snapicon__ink { stroke: var(--dr-flood-ink); stroke-width: 2.6; }
+  .dr-snapicon__gloss { stroke: white; stroke-width: 0.42; opacity: 0.62; transform: translate(-0.42px, -0.6px); }
+  .dr-snapicon path { stroke-dasharray: 1 1.2; stroke-dashoffset: 1.1; animation: dr-ink 560ms cubic-bezier(0.45, 0, 0.2, 1) calc(300ms + var(--i, 0) * 110ms) forwards; }
+  @keyframes dr-ink { to { stroke-dashoffset: 0; } }
+  .dr-snapicon--sprite { color: var(--dr-flood-ink); --ac-sw: 2.6; animation: dr-fade 200ms ease-out 300ms both; }
+  @keyframes dr-fade { from { opacity: 0; } }
+
+  /* Matches. Phone: the best one large, its name beside it, the rest to swipe through. */
+  .dr-matches {
+    grid-area: matches;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: 'best info' 'best rest';
+    column-gap: var(--aui-s-4);
+    row-gap: var(--aui-s-2);
+    align-items: start;
+  }
+  .dr-matches__title { position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .dr-info { grid-area: info; display: grid; align-content: start; min-block-size: 40px; min-inline-size: 0; }
+  .dr-info__name { font: 700 18px / 22px var(--aui-font-ui); color: var(--dr-ink); overflow-wrap: anywhere; }
+  .dr-info__note { margin: 0; font-size: 14px; line-height: 18px; color: var(--dr-muted); }
+  .dr-matches .key { --ac-sw: 2; display: grid; }
+  .dr-matches .dr-glyph { display: block; }
+  .dr-matches .dr-best { grid-area: best; --size: 88px; }
+  .dr-best .dr-glyph { inline-size: 52px; block-size: 52px; }
+  .dr-rest {
+    grid-area: rest;
+    display: flex; gap: var(--aui-s-2);
+    margin: 0; padding: 0 0 2px; list-style: none;
+    overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity; scrollbar-width: none;
+    mask-image: linear-gradient(to right, black 82%, transparent);
+  }
+  .dr-rest::-webkit-scrollbar { display: none; }
+  .dr-rest > li { flex: none; scroll-snap-align: start; }
+  .dr-rest .key { --size: 48px; }
+  .dr-rest .dr-glyph { inline-size: 28px; block-size: 28px; }
+  /* Phones: the names are read out but not shown (the best one's is beside it); desktop shows them on the keys. */
+  .dr-k__label { position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .dr-matches .key[data-on] .key__top { box-shadow: inset 0 0 0 3px var(--dr-pencil); }
+  .dr-matches [data-empty] { opacity: 0.45; cursor: default; }
+
+  /* Tools: one row. After the snap: "Get this icon" across, then "Draw another" and "Share my drawing". */
+  .dr-tools { grid-area: tools; display: flex; flex-wrap: wrap; align-items: end; gap: var(--aui-s-3); }
+  .dr-tools .key__label { font-size: 15px; }
+  .dr-tools .key[data-wide] .key__top { padding-inline: 14px; }
+  .dr-width { display: flex; gap: 6px; margin-inline-start: auto; }
+  .dr-tools--after { display: grid; grid-template-columns: 1fr 1fr; }
+  .dr-tools--after > :first-child { grid-column: 1 / -1; }
+  .dr-tools--after .key { display: grid; }
+
+  /* Below the first screen: text search, the request link, and the separate "send this sketch" box. */
+  .dr-more { grid-area: more; display: grid; gap: var(--aui-s-4); max-inline-size: 640px; margin-block-start: var(--aui-s-8); }
+  main .dr-more h2 { margin: 0; font: 800 28px / 32px var(--dr-display); letter-spacing: var(--aui-tracking-display); color: var(--dr-ink); }
+  .dr-more__note, .dr-more__none { margin: 0; color: var(--dr-muted); }
+  .dr-more__none a { color: var(--dr-ink); font-weight: 640; }
+  .dr-found { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: var(--aui-s-2); }
+  .dr-found__tile {
+    display: grid; justify-items: center; gap: var(--aui-s-2); padding: var(--aui-s-4) var(--aui-s-2);
+    border: 1px solid var(--dr-grid); border-radius: 14px; background: var(--dr-sheet); color: var(--dr-ink);
+    font-size: var(--aui-fs-sm); text-align: center; text-decoration: none; overflow-wrap: anywhere; --ac-sw: 2;
+  }
+  .dr-found__tile:hover { border-color: var(--dr-ink); }
+  .draw-share { display: grid; justify-items: start; gap: var(--aui-s-3); padding-block-start: var(--aui-s-4); border-block-start: 1px solid var(--dr-grid); font-size: var(--aui-fs-ui); }
+  .draw-share > .form-human:empty { display: none; }
+  .draw-share > .form-human, .draw-share > .aui-alert { inline-size: 100%; }
+  .dr-nojs { margin: var(--aui-s-6) 0 0; font-size: var(--aui-fs-lg); }
+
+  /* The picture made on the device. */
+  .dr-picture img { display: block; inline-size: 100%; block-size: auto; border-radius: 14px; box-shadow: 0 0 0 1px var(--aui-c-border); }
+  .dr-picture p { margin: var(--aui-s-4) 0; font-size: var(--aui-fs-sm); color: var(--aui-c-text-muted); }
+  .dr-picture__keys { display: flex; flex-wrap: wrap; gap: var(--aui-s-3); }
+
+  @media (min-width: 600px) and (max-width: 959px) { .dr-app { max-inline-size: 600px; margin-inline: auto; } }
+  @media (min-width: 960px) {
+    .dr-app {
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas: 'dare dare' 'pad matches' 'tools matches' 'more more';
+      column-gap: var(--aui-s-10);
+      row-gap: var(--aui-s-5);
+      align-items: start;
+    }
+    .dr-dare { justify-content: flex-start; margin-block-start: var(--aui-s-4); }
+    .dr-dare h1 { min-block-size: 0; font-size: clamp(48px, 5vw, 72px); line-height: 0.97; }
+    .dr-pad { inline-size: min(640px, calc(100svh - 290px), 50vw); }
+    .dr-matches {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-areas: none;
+      column-gap: 14px; row-gap: 14px;
+    }
+    .dr-matches__title { position: static; inline-size: auto; block-size: auto; margin: 0; overflow: visible; clip: auto; white-space: normal; grid-column: 1 / -1; }
+    main .dr-matches__title { font: 800 28px / 32px var(--dr-display); color: var(--dr-ink); }
+    .dr-info { grid-area: auto / 1 / auto / -1; min-block-size: 18px; margin-block-start: -6px; }
+    .dr-info__name { display: none; }
+    .dr-info__note[data-pct] { visibility: hidden; } /* the best key carries its own number here */
+    .dr-matches .dr-best { grid-area: auto; grid-column: span 2; grid-row: span 2; --size: 120px; inline-size: 100%; block-size: 100%; }
+    .dr-best .dr-glyph { inline-size: 96px; block-size: 96px; }
+    .dr-rest { display: contents; }
+    .dr-rest > li { aspect-ratio: 1 / 1.08; }
+    .dr-rest > li:nth-child(n + 9) { display: none; }
+    .dr-rest .key { --size: 96px; inline-size: 100%; block-size: 100%; min-inline-size: 0; }
+    .dr-rest .dr-glyph { inline-size: 40px; block-size: 40px; }
+    .dr-k__label { position: static; inline-size: auto; block-size: auto; margin: 0; overflow: visible; clip: auto; white-space: normal; display: grid; justify-items: center; gap: 2px; max-inline-size: 100%; }
+    .dr-k__name { font: 640 14px / 1.2 var(--aui-font-ui); overflow-wrap: anywhere; text-align: center; }
+    .dr-k__pct { font: 500 12px / 1.2 var(--aui-font-code); opacity: 0.8; }
+    .dr-best .dr-k__name { font-size: 20px; }
+    .dr-best .dr-k__pct { font-size: 14px; }
+    .dr-tools { inline-size: min(640px, calc(100svh - 290px), 50vw); justify-self: center; }
+    .dr-tools--after { grid-template-columns: repeat(3, auto); justify-content: start; }
+    .dr-tools--after > :first-child { grid-column: auto; }
+    main .dr-more h2 { font-size: 36px; line-height: 40px; }
+  }
+
+  /* Reduced motion or low-data: end states at once; colour changes as a fade of 150 ms; no drawing. */
+  :root:is([data-motion='reduce'], [data-lowdata='true']) .dr-flood { clip-path: none; opacity: 0; }
+  :root:is([data-motion='reduce'], [data-lowdata='true']) .dr-pad[data-flood] .dr-flood { clip-path: none; opacity: 1; transition: opacity 150ms ease-out; }
+  :root:is([data-motion='reduce'], [data-lowdata='true']) .dr-snapicon path { animation: none; stroke-dashoffset: 0; }
+  :root:is([data-motion='reduce'], [data-lowdata='true']) .dr-snapicon--sprite { animation: none; }
+  :root:is([data-motion='reduce'], [data-lowdata='true']) .dr-app[data-snapped] .dr-canvas { transition: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .dr-flood { clip-path: none; opacity: 0; }
+    .dr-pad[data-flood] .dr-flood { clip-path: none; opacity: 1; transition: opacity 150ms ease-out; }
+    .dr-snapicon path { animation: none; stroke-dashoffset: 0; }
+    .dr-snapicon--sprite { animation: none; }
+    .dr-app[data-snapped] .dr-canvas { transition: none; }
+  }
+}

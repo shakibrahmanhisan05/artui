@@ -76,6 +76,9 @@ test('S-08 install: "Copy source" copies the registry files', async ({ page }, i
   await captureClipboard(page);
   await page.goto('/components/button');
   await hydrated(page);
+  // The install block loads when it comes into view (client:visible): bring it in and wait for it before pressing.
+  await page.locator('.comp-install').scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => !document.querySelector('astro-island[ssr]:has(.comp-install)'));
   if (info.project.name === 'mobile-390') { // tabs become a Select at ≤600 px
     await page.locator('.comp-install').getByRole('combobox').click();
     await page.getByRole('option', { name: /source/i }).click();

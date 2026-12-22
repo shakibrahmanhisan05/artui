@@ -5,8 +5,8 @@ export const USAGE = {
     iconsUsed: ["arrow-right","chart-line","check","file-spreadsheet","inbox","layout-dashboard","mail","message-square","shield-check","tags","users","webhook","zap"],
   },
   'saas-dashboard': {
-    componentsUsed: ["Avatar","Breadcrumbs","Button","Card","CommandPalette","DashboardShell","DashboardTopbar","DataTable","DonutChart","GoalTracker","Inline","InlineSearch","KpiGrid","LineChart","NotificationCenter","OrganizationSwitcher","Panel","ReportHeader","SegmentedControl","SelectionActionBar","Sidebar","Sparkline","Stack","StatCard","StatusBadge","Timeline","UserMenu"],
-    iconsUsed: ["bell","chart-bar","download","folder","house","inbox","settings","user"],
+    componentsUsed: ["AnalyticsDashboard","Avatar","BarChart","Button","Card","CommandPalette","DashboardShell","DashboardTopbar","DataTable","DonutChart","GoalTracker","IconButton","Inline","InlineSearch","NotificationCenter","Panel","SelectionActionBar","Sidebar","Stack","StatusBadge","Switch","Timeline","UserMenu"],
+    iconsUsed: ["bell","calendar","chart-bar","folder","house","inbox","link","mail","newspaper","plus","search","settings","user","users"],
   },
   'ai-workspace': {
     componentsUsed: ["AIChatShell","AIConversation","AgentStatus","ApiKeyList","ApprovalRequestCard","Card","ChatHistorySidebar","DeploymentCard","EnvironmentBadge","FeatureFlagSwitch","FileContextCard","IncidentCard","LogViewer","MetricTrend","ModelSelector","Panel","PromptComposer","PromptSuggestions","ReportHeader","ServiceHealthGrid","SourcesPanel","SplitButton","Stack","Tabs","TokenUsage","TraceViewer","UserMenu"],

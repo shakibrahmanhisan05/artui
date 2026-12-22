@@ -1,6 +1,6 @@
 # Coaching centre
 
-Bangla-first site for a coaching centre: batches with monthly fees in taka, a course learning path and lesson list, a practice question, a sample certificate, an admission form with a Bangladeshi phone field and FAQ.
+Site for a Bangladeshi coaching centre, in English or in Bangla with locale="bn": batches with monthly fees in taka, a course learning path and lesson list, a practice question, a sample certificate, an admission form with a Bangladeshi phone field and FAQ.
 
 Live preview: https://artui.tarunno.tech/templates/coaching-centre
 

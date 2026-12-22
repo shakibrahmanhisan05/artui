@@ -6,7 +6,12 @@ export const pending = {
   'seo.title.icon': '{displayName} animated icon — free SVG & React | ArtUI',
   'seo.title.page': '{title} | ArtUI',
   'shell.breadcrumb': 'Breadcrumb', // a11y label for breadcrumbs (S-05 layout names breadcrumbs; no key)
-  'shell.lang.bn': 'বাংলা', // S-01 Header: the `বাংলা` link (same text in both languages)
+  'shell.lang.bn': 'Bangla', // v2 (PRESS-IT.md §6.1, §7): menu and footer link to /bn, in Latin letters; no header link
+  'shell.logo': 'ArtUI home', // v2 header: the five-key logo link
+  'shell.sound.on': 'Turn sound on', // v2 home hero's labelled sound key
+  'shell.sound.off': 'Turn sound off',
+  'shell.display.more': 'Display settings', // v2 phone menu: the folded row holding the Display controls
+  'shell.menu.close': 'Close menu',
   'shell.lang.en': 'English', // the header/footer language link on Bangla pages
   'shell.menu': 'Menu', // header menu button label @390
   'shell.nav.label': 'Main', // a11y label of the main navigation
@@ -339,4 +344,10 @@ export const pending = {
   'home.templates.pause': 'Pause',
   'home.templates.play': 'Play',
   'lab.template': 'Template', // S-16: the Select beside the Template target
+  // PRESS-IT.md §7: the /bn/guide section that holds the Bangla code samples (shown only in Bangla).
+  'guide.s5.bangla': 'The shop opens in English. To show it in Bangla, write this line in src/App.tsx like this:',
+  'guide.bangla.title': 'Bangla in your own code',
+  'guide.bangla.search': 'Icon search works with Bangla words too:',
+  'guide.bangla.money': 'Taka and numbers the Bangladeshi way, in Bangla digits:',
+  'guide.bangla.renders': 'That renders {amount}.',
 } as const;

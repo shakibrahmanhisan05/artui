@@ -1,8 +1,8 @@
 # Coaching centre
 
-Bangla-first site for a coaching centre: batches with monthly fees in taka, a course learning path and lesson list, a practice question, a sample certificate, an admission form with a Bangladeshi phone field and FAQ.
+Site for a Bangladeshi coaching centre, in English or in Bangla with locale="bn": batches with monthly fees in taka, a course learning path and lesson list, a practice question, a sample certificate, an admission form with a Bangladeshi phone field and FAQ.
 
-Built from the ArtUI `coaching-centre` template (Vite). The copy is in Bangla. All names, prices and images are demo content: replace them before you publish.
+Built from the ArtUI `coaching-centre` template (Vite). All names, prices and images are demo content: replace them before you publish.
 
 ```bash
 npm install

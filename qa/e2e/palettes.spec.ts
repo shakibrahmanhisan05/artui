@@ -30,7 +30,7 @@ test('AC-S10-2: "Try on this site" persists the palette in prefs and survives na
   await expect(page.locator('#aui-site-palette')).toHaveCount(1);
   await page.goto('/palettes');
   await page.locator('[data-try-reset]').first().click();
-  await expect.poll(() => page.evaluate(() => localStorage.getItem('artui:theme-css'))).toBeNull();
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('artui:theme-css:v2'))).toBeNull();
   await page.reload();
   await expect(page.locator('#aui-site-palette')).toHaveCount(0);
 });
@@ -55,7 +55,7 @@ test('S-11: swatches, contrast table and exports come straight from the data (AC
   }
 });
 
-test('AC-S12-1: group pages have unique titles and descriptions; the Bangladesh page leads with Bangla', async ({ page }) => {
+test('AC-S12-1: group pages have unique titles and descriptions; the Bangladesh page is English only (PRESS-IT.md §7)', async ({ page }) => {
   const html = distHtml('palettes/group');
   expect(html.length).toBe(meta().counts.paletteGroups);
   const titles = html.map((h) => h.html.match(/<title>([^<]+)<\/title>/)?.[1]);
@@ -63,7 +63,8 @@ test('AC-S12-1: group pages have unique titles and descriptions; the Bangladesh 
   expect(new Set(titles).size).toBe(html.length);
   expect(new Set(descs).size).toBe(html.length);
   await page.goto('/palettes/group/bangladesh');
-  await expect(page.locator('main [lang="bn"]').first()).toBeVisible();
+  await expect(page.locator('main .icons-head p')).toContainText('Bangladesh');
+  await expect(page.locator('main [lang="bn"]')).toHaveCount(0);
 });
 
 for (const url of ['/palettes', '/palettes/dhaka-rickshaw-art', '/palettes/group/top-2026']) {

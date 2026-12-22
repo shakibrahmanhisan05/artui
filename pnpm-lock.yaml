@@ -82,10 +82,19 @@ importers:
       '@astrojs/react':
         specifier: 5.0.7
         version: 5.0.7(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(lightningcss@1.33.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tsx@4.23.16)(yaml@2.9.1)
+      '@fontsource-variable/bricolage-grotesque':
+        specifier: 5.3.2
+        version: 5.3.2
       '@fontsource-variable/fraunces':
         specifier: 5.3.2
         version: 5.3.2
       '@fontsource-variable/instrument-sans':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource-variable/martian-mono':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource-variable/mona-sans':
         specifier: 5.3.1
         version: 5.3.1
       '@fontsource/archivo':
@@ -1187,11 +1196,20 @@ packages:
       '@noble/hashes':
         optional: true
 
+  '@fontsource-variable/bricolage-grotesque@5.3.2':
+    resolution: {integrity: sha512-Q4zdPkiFwxUc4xSvYU5fUrmBErcyiB/Il1ovE91Esz5GG/IzVHRK5GJsYmc/TINqlWnoM8UVqJkpjP7x2awYIQ==}
+
   '@fontsource-variable/fraunces@5.3.2':
     resolution: {integrity: sha512-OGyiJOTaae2Wf6PO26LGuXTAgZTV11gb0vqs+F6xpmk5OkUvnCArlIT//2yV78XgYGvrgDPUJzC4Gq9jdso7DQ==}
 
   '@fontsource-variable/instrument-sans@5.3.1':
     resolution: {integrity: sha512-wzGCv+XcXpLmEGHols6perKNHgP9yzf4Qvrr2Q7z10wb2SxAHmYJDsVzXSGhBrabKMalfFHBC0zOIL6MiGkK9A==}
+
+  '@fontsource-variable/martian-mono@5.3.1':
+    resolution: {integrity: sha512-9SNMM0/LeboU5IAey0nbKeiM6jkdEsC3vFb9SURbWggcotSB26lvtLIPDKS8V5a43epWabJZalZCUVhjvYsaqA==}
+
+  '@fontsource-variable/mona-sans@5.3.1':
+    resolution: {integrity: sha512-pPgji4uOmY32JI9zfn8C0mo/l6M0BohPoUkBzE7ZjrkEogAOYzNEBTCBNOnz7Jk2I+qtypDtuYIID+AQ34H87Q==}
 
   '@fontsource/archivo@5.3.1':
     resolution: {integrity: sha512-SLs+3vQMMo7NFsXwt+gP+ufJnpuCQHRetBGzPqMyIalxUIkb9s2R6KZXIv8SwON8ujPYT4qBAPh3SO8wKm0ffw==}
@@ -5636,9 +5654,15 @@ snapshots:
 
   '@exodus/bytes@1.16.0': {}
 
+  '@fontsource-variable/bricolage-grotesque@5.3.2': {}
+
   '@fontsource-variable/fraunces@5.3.2': {}
 
   '@fontsource-variable/instrument-sans@5.3.1': {}
+
+  '@fontsource-variable/martian-mono@5.3.1': {}
+
+  '@fontsource-variable/mona-sans@5.3.1': {}
 
   '@fontsource/archivo@5.3.1': {}
 

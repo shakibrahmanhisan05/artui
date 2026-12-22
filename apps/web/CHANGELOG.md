@@ -13,7 +13,7 @@ What changed on the ArtUI site. One section per day, newest first; `/changelog` 
 
 ## 2026-12-21
 
-- A new [home page](/), and pages in Bangla: [বাংলা](/bn) and a [step-by-step guide](/bn/guide).
+- A new [home page](/), and pages in Bangla: [the Bangla home](/bn) and a [step-by-step guide](/bn/guide).
 - Search the whole library from any page: press Ctrl K, ⌘K or /.
 - New pages: [support](/support), [hire us](/hire), [requests](/requests) and [supporters](/supporters).
 - Draw an icon to find it: [Draw](/draw) works offline after the first visit. You can send us a sketch to improve the matching.

@@ -6,6 +6,12 @@ export const pendingBn: Partial<Record<keyof typeof pending, string>> = {
   'shell.brand.by': 'তারুণ্যের তৈরি',
   'shell.lang.en': 'English',
   'shell.menu': 'মেনু',
+  // v2 header (22 Dec 2026): new drafts for Hisan's proofread.
+  'shell.logo': 'ArtUI হোম',
+  'shell.sound.on': 'শব্দ চালু করুন',
+  'shell.sound.off': 'শব্দ বন্ধ করুন',
+  'shell.display.more': 'প্রদর্শনের সেটিং',
+  'shell.menu.close': 'মেনু বন্ধ করুন',
   'shell.nav.label': 'প্রধান মেনু',
   'shell.breadcrumb': 'পথনির্দেশ',
   'shell.search.allicons': 'সব {n}টি আইকন দেখুন',
@@ -80,4 +86,10 @@ export const pendingBn: Partial<Record<keyof typeof pending, string>> = {
   'guide.fix.cursor': 'তাহলে JSON নিজে পেস্ট করুন, যেভাবে এই ধাপে আছে:',
   'docs.code.copy': 'কপি',
   'docs.code.copied': 'কপি হয়েছে',
+  // PRESS-IT.md §7: the Bangla samples moved here from /docs/icons and /docs/theming. Drafts for Hisan's proofread.
+  'guide.s5.bangla': 'দোকানটা ইংরেজিতে খোলে। বাংলায় দেখাতে src/App.tsx-এ এই লাইনটা এভাবে লিখুন:',
+  'guide.bangla.title': 'নিজের কোডে বাংলা',
+  'guide.bangla.search': 'আইকন খোঁজা বাংলা শব্দেও চলে:',
+  'guide.bangla.money': 'টাকা আর সংখ্যা বাংলাদেশি নিয়মে, বাংলা অঙ্কে:',
+  'guide.bangla.renders': 'এটা দেখাবে {amount}।',
 };

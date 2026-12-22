@@ -13,6 +13,7 @@ export const ChevronDown = (p: G) => <S {...p}><path d="m6 9 6 6 6-6" /></S>;
 export const ChevronRight = (p: G) => <S data-aui-flip="" {...p}><path d="m9 6 6 6-6 6" /></S>;
 export const ChevronLeft = (p: G) => <S data-aui-flip="" {...p}><path d="m15 6-6 6 6 6" /></S>;
 export const ChevronUp = (p: G) => <S {...p}><path d="m6 15 6-6 6 6" /></S>;
+export const Table = (p: G) => <S {...p}><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 10h18M3 15h18M9 10v10" /></S>;
 export const Check = (p: G) => <S {...p}><path d="M5 12.5 10 17 19 7" /></S>;
 export const Close = (p: G) => <S {...p}><path d="M6 6l12 12M18 6 6 18" /></S>;
 export const Dash = (p: G) => <S {...p}><path d="M6 12h12" /></S>;

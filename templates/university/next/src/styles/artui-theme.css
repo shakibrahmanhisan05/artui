@@ -100,6 +100,7 @@
   --aui-c-accent-fg: #161107;
   --aui-c-accent-subtle: #f4efe4;
   --aui-c-accent2: #315C4D;
+  --aui-c-accent2-fg: #f4fcf9;
   --aui-c-selection: #E0D1B1;
   --aui-c-border: #E7DAD2;
   --aui-c-border-strong: #8F827F;
@@ -140,6 +141,14 @@
   --aui-c-data-6: #15803D;
   --aui-c-data-7: #551d24;
   --aui-c-data-8: #809a90;
+  --aui-c-data-1-fill: #7F1D2D;
+  --aui-c-data-2-fill: #B08D3E;
+  --aui-c-data-3-fill: #315C4D;
+  --aui-c-data-4-fill: #B45309;
+  --aui-c-data-5-fill: #0369A1;
+  --aui-c-data-6-fill: #15803D;
+  --aui-c-data-7-fill: #551d24;
+  --aui-c-data-8-fill: #809a90;
   --aui-dark: 0;
   --aui-c-brand-ink: #7F1D2D;
   --aui-surface-fill: #FFFFFF;

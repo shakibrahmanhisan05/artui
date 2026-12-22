@@ -43,7 +43,7 @@ test('AC-S02-1: the hero shows only counts the library really has; one H1; axe',
   expect(errors()).toEqual([]);
 });
 
-test('AC-S02-2: Shuffle changes the palette, says so, repeats nothing, and can be undone', async ({ page }) => {
+test('AC-S02-2: Shuffle changes the palette, says so, repeats nothing, stays in light palettes in light mode, and can be undone', async ({ page }) => {
   await mockConvex(page, totals);
   await page.goto('/');
   const html = page.locator('html');
@@ -51,8 +51,10 @@ test('AC-S02-2: Shuffle changes the palette, says so, repeats nothing, and can b
   const status = page.locator('.home-palette [role="status"]');
   const chip = page.locator('.home-chip:visible');
   const reset = page.locator('.home-palette [data-reset]');
-  await expect(chip).toHaveText('Cloud Dancer Persimmon');
+  await expect(chip).toHaveText('Cobalt Citrus');
   await expect(reset).toBeHidden();
+  const dark = JSON.parse((await page.locator('.home-palette').getAttribute('data-dark'))!) as string[];
+  expect(dark.length).toBeGreaterThan(0);
   const seen = new Set<string>();
   for (let i = 0; i < 6; i++) {
     const before = await status.textContent();
@@ -62,13 +64,14 @@ test('AC-S02-2: Shuffle changes the palette, says so, repeats nothing, and can b
     const name = await chip.innerText();
     await expect(chip).toHaveAttribute('href', `/palettes/${slug}`);
     await expect(status).toHaveText(`Now showing ${name}`);
+    expect(dark, `${slug} is a dark palette, shown in light mode`).not.toContain(slug);
     seen.add(slug);
   }
   expect(seen.size).toBe(6);
   await page.reload();
   await expect(chip).toHaveAttribute('href', `/palettes/${[...seen].at(-1)}`); // it lasts
   await reset.click();
-  await expect(chip).toHaveText('Cloud Dancer Persimmon');
+  await expect(chip).toHaveText('Cobalt Citrus');
   await expect(reset).toBeHidden();
   if (start) await expect(html).toHaveAttribute('data-palette', start);
 });
@@ -175,7 +178,8 @@ test('Theme Lab teaser: a palette and a pack re-theme the sample, and the link c
   const lab = page.locator('.home-lab');
   const bg = () => lab.locator('.home-stack').evaluate((el) => getComputedStyle(el).backgroundColor);
   const before = await bg();
-  await lab.getByRole('radio', { name: 'Plum Noir Wasabi' }).check();
+  await expect(lab.getByRole('radio')).toHaveCount(3); // three different palettes, no repeat
+  await lab.getByRole('radio', { name: 'Midnight Ink Sky' }).check();
   await expect.poll(bg).not.toBe(before);
   await lab.getByRole('combobox', { name: 'Style pack' }).selectOption('neo-brutalist');
   await expect(lab.getByRole('link', { name: 'Open Theme Lab' })).toHaveAttribute('href', /\/theme-lab\?t=/);
@@ -261,12 +265,24 @@ test('§5 templates row: listed templates only, each once, Pause works, and a st
   expect(Math.abs(still.around - moving.around), why).toBeLessThan(1);
 });
 
-test('dark mode: the default chip, the Bangladesh band and axe', async ({ page }) => {
+test('dark mode: the default chip, no Bangla (PRESS-IT.md §7) and axe', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
   await mockConvex(page, totals);
   await page.goto('/');
-  await expect(page.locator('.home-chip:visible')).toHaveText('Plum Noir Wasabi');
-  const [band, body] = await page.evaluate(() => [document.querySelector('.home-bd')!, document.body].map((el) => getComputedStyle(el).backgroundColor));
-  expect(band).not.toBe(body);
+  await expect(page.locator('.home-chip:visible')).toHaveText('Cobalt Citrus');
+  await expect(page.locator('.home-bd')).toHaveCount(0);
+  // PRESS-IT.md §4.1: in dark mode Shuffle walks the dark palettes.
+  const dark = JSON.parse((await page.locator('.home-palette').getAttribute('data-dark'))!) as string[];
+  const status = page.locator('.home-palette [role="status"]');
+  for (let i = 0; i < 3; i++) {
+    const before = await status.textContent();
+    await page.getByRole('button', { name: 'Shuffle palette' }).click();
+    await expect(status).not.toHaveText(before!); // the new palette is on
+    const slug = await page.locator('html').getAttribute('data-palette');
+    expect(slug).not.toBeNull();
+    expect(dark, `${slug} is a light palette, shown in dark mode`).toContain(slug!);
+  }
+  await page.locator('.home-palette [data-reset]').click();
+  expect(await page.evaluate(() => /[\u0980-\u09F2\u09F4-\u09FF]/.test(document.documentElement.outerHTML))).toBe(false);
   await expectAxeClean(page);
 });

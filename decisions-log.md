@@ -61,3 +61,9 @@ Decisions HISAN-PROXY made on Hisan's behalf while writing the specs. Each can b
 | PX-065 | 8 Phase prompts | Phase 0 renames the three packages to `@tarunno/*` (names, workspace dependency, peer dependency keys, example imports, size-script externals) before the tracks split. | ArtUI imports `articon` by name; renaming on two branches would break M1. | Keep old names until M1 and rename in one PR at M1. |
 
 **Total:** 55 decisions.
+
+## Hisan's decisions after the specs
+
+| Date | Decision | Source |
+|---|---|---|
+| 22 Dec 2026 | Hisan replaced the v1 look. Source: polish prompt (`PRESS-IT.md`). In his words: "i didn't like the overall homepage ui concept and structure, its not breathtaking and client attracting as your last made video. also the ui components page looked horrible in mobile and desktop view and still using old components set-up, i want that as new dashboard style components like the video you made." · "i want the website should look like hand made, perfect aminated, and ready for mobile and pc view in the same time featuring extra ordinary features to attract audience. also in the polish, Bangla language shouldn't be in default anywhere in the website. only when /bn." · Also: "no ai slop", "i didn't like the brown theme", "keep that new design of dashboards", "we will implement this system in our system too", "sound matters most". | Polish pack, 22 Dec 2026 |

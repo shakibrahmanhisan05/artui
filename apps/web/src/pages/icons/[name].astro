@@ -85,7 +85,6 @@ const ld = {
           {rec.tags.map((tag) => <li><a class="aui-tag" href={`/icons?q=${encodeURIComponent(tag)}`}>{tag}</a></li>)}
         </ul>
       )}
-      {rec.keywordsBn.length > 0 && <p class="muted icon-bn">{t('icon.bn.keywords', { keywordsBn: '' })}<span lang="bn">{rec.keywordsBn.join(', ')}</span></p>}
       <p class="icon-install"><span class="muted">{t('icon.install')}</span> <code>{INSTALL.articon}</code></p>
     </IconWorkbench>
 

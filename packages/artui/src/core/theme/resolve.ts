@@ -1,6 +1,6 @@
 import { deriveRoles, rgbaOf, type ContrastCheck } from './derive';
 import { getPalette, withPalette } from './palettes';
-import { contrast } from './color';
+import { contrast, onColor } from './color';
 import { STYLE_PACKS } from './packs';
 import { resolveMotion } from '../motion/tokens';
 import type { ColorRoles, Density, PaletteInput, RadiusScale, Recipes, StylePack, ThemeConfig, Typography, TypographyScript } from './types';
@@ -61,8 +61,9 @@ export function mergeConfig(input: ThemeConfig): ThemeConfig & { style: StylePac
 
 function colorVars(r: ColorRoles, depth: Required<NonNullable<ThemeConfig['depth']>>, mode: 'light' | 'dark'): Vars {
   const v: Vars = {};
-  for (const [k, val] of Object.entries(r)) if (k !== 'data') v[`--aui-c-${kebab(k)}`] = val as string;
+  for (const [k, val] of Object.entries(r)) if (k !== 'data' && k !== 'dataFill') v[`--aui-c-${kebab(k)}`] = val as string;
   r.data.forEach((c, i) => (v[`--aui-c-data-${i + 1}`] = c));
+  (r.dataFill ?? r.data).forEach((c, i) => (v[`--aui-c-data-${i + 1}-fill`] = c));
   // 0 in light, 1 in dark: lets components pick between two precomputed inks with color-mix().
   v['--aui-dark'] = mode === 'dark' ? '1' : '0';
   v['--aui-c-brand-ink'] = r.brandSubtleFg;
@@ -168,6 +169,9 @@ export function resolveTheme(input: ThemeConfig): ResolvedTheme {
   const dark = deriveRoles({ ...config.palette, ...config.darkPalette } as any, 'dark');
   const lightRoles = { ...light.roles, ...config.colors } as ColorRoles;
   const darkRoles = { ...dark.roles, ...config.darkColors } as ColorRoles;
+  // A given accent2 brings its own ink unless one is given too (palettes set accent2 exactly, PALETTES paletteRoles).
+  if (config.colors?.accent2 && !config.colors.accent2Fg) lightRoles.accent2Fg = onColor(lightRoles.accent2);
+  if (config.darkColors?.accent2 && !config.darkColors.accent2Fg) darkRoles.accent2Fg = onColor(darkRoles.accent2);
 
   // shape
   const R = typeof shape.radius === 'number' ? [0.35, 0.6, 1, 1.5, 2, 2.75, 999].map((f, i) => (i === 6 ? 999 : shape.radius as number * f)) : RADII[shape.radius];

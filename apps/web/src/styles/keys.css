@@ -1,0 +1,111 @@
+/* The key (PRESS-IT.md §4.3, design-reference §3): everything you can use on the site is a key that goes down when
+   pressed. Built once for the whole site: components/site/Key.astro (static HTML), components/site/Key.tsx (islands).
+   Three layers: the side (a block under the top, offset by the depth, so only its lower edge shows), the top (lighter
+   towards the upper left: one light for the whole site), and one gloss line along the top edge. Pressing moves the top
+   down by 9 % of the size, which hides that much of the side; only transform and opacity move. */
+@layer site {
+  .key {
+    --size: 64px;
+    --top: var(--aui-c-surface);
+    --ink: var(--aui-c-brand);
+    --side: color-mix(in oklab, var(--top) 70%, black);
+    --edge: color-mix(in oklab, var(--side) 55%, var(--aui-c-border-strong));
+    --depth: calc(var(--size) * 0.12);
+    --travel: calc(var(--size) * 0.09);
+    --radius: calc(var(--size) * 0.22);
+    position: relative;
+    display: inline-grid;
+    box-sizing: border-box;
+    min-inline-size: var(--size);
+    min-block-size: calc(var(--size) + var(--depth));
+    padding: 0 0 var(--depth);
+    border: 0;
+    border-radius: var(--radius);
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    outline-offset: 4px;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    user-select: none;
+  }
+  .key::before { /* the side */
+    content: '';
+    position: absolute;
+    inset: var(--depth) 0 0;
+    border-radius: inherit;
+    background: var(--side);
+    box-shadow: inset 0 0 0 1px var(--edge);
+  }
+  .key__top {
+    position: relative;
+    display: grid;
+    place-items: center;
+    gap: calc(var(--size) * 0.06);
+    min-block-size: var(--size);
+    box-sizing: border-box;
+    padding-inline: calc(var(--size) * 0.18);
+    border-radius: inherit;
+    background:
+      linear-gradient(135deg, color-mix(in oklab, var(--top) 86%, white) 0%, var(--top) 58%);
+    box-shadow: inset 0 0 0 1px var(--edge);
+    transition: transform 160ms var(--key-release, cubic-bezier(0.3, 1.6, 0.5, 1));
+  }
+  .key__top::before { /* the gloss line */
+    content: '';
+    position: absolute;
+    inset: max(2px, calc(var(--size) * 0.045)) 18% auto;
+    block-size: max(1.5px, calc(var(--size) * 0.03));
+    border-radius: 999px;
+    background: color-mix(in oklab, white 70%, transparent);
+    opacity: 0.75;
+    transition: opacity 160ms ease-out;
+    pointer-events: none;
+  }
+  .key:active .key__top, .key[data-down] .key__top {
+    transform: translateY(var(--travel));
+    transition: transform 55ms ease-in;
+  }
+  .key:active .key__top::before, .key[data-down] .key__top::before { opacity: 0.35; transition-duration: 55ms; }
+  @media (hover: hover) and (pointer: fine) {
+    .key:hover:not(:active, [data-down]) .key__top { transform: translateY(-1.5px); }
+  }
+  .key:focus-visible { outline: 2px solid var(--aui-c-focus-ring); }
+  .key[hidden] { display: none !important; } /* .key sets display, which would beat the browser's [hidden] */
+  .key[aria-disabled='true'], .key:disabled { cursor: default; }
+  .key svg { display: block; }
+  .key__label { font-family: var(--aui-font-ui); font-weight: 640; font-size: max(13px, calc(var(--size) * 0.22)); line-height: 1.1; color: var(--ink); }
+  .key__mono { font-family: var(--aui-font-code); font-weight: 560; font-size: max(12px, calc(var(--size) * 0.2)); }
+
+  /* Tones (design-reference §3 board colours). */
+  .key[data-tone='surface'] { --top: var(--aui-c-surface); --ink: var(--aui-c-brand); }
+  .key[data-tone='plain'] { --top: var(--aui-c-surface); --ink: var(--aui-c-text); }
+  .key[data-tone='raised'] { --top: var(--aui-c-surface-elevated); --ink: var(--aui-c-brand); }
+  .key[data-tone='primary'] { --top: var(--aui-c-brand); --ink: var(--aui-c-brand-fg); }
+  .key[data-tone='accent'] { --top: var(--aui-c-accent); --ink: var(--aui-c-accent-fg); }
+  .key[data-tone='accent2'] { --top: var(--aui-c-accent2); --ink: var(--aui-c-accent2-fg); }
+  .key[data-tone='text'] { --top: var(--aui-c-text); --ink: var(--aui-c-accent); }
+  /* Dark: the text colour is light, so accent ink would vanish on it; the key takes the canvas as ink. */
+  :root[data-mode='dark'] .key[data-tone='text'] { --ink: var(--aui-c-canvas); }
+  @media (prefers-color-scheme: dark) { :root[data-mode='system'] .key[data-tone='text'] { --ink: var(--aui-c-canvas); } }
+  .key[data-tone='grey'] { --top: color-mix(in oklab, var(--aui-c-surface) 82%, var(--aui-c-text)); --ink: var(--aui-c-text-muted); }
+  /* Dark sides vanish on near-black grounds: lighten the side there and keep the edge. */
+  :root[data-mode='dark'] .key { --side: color-mix(in oklab, var(--top) 62%, black); }
+  @media (prefers-color-scheme: dark) { :root[data-mode='system'] .key { --side: color-mix(in oklab, var(--top) 62%, black); } }
+
+  /* Sizes */
+  .key[data-size='sm'] { --size: 44px; }
+  .key[data-size='md'] { --size: 56px; }
+  .key[data-size='lg'] { --size: 72px; }
+  .key[data-size='xl'] { --size: 96px; }
+  .key[data-wide] .key__top { grid-auto-flow: column; justify-content: center; }
+
+  /* A row of keys: the gap is 12 % of the size. */
+  .keys { display: flex; flex-wrap: wrap; gap: calc(var(--size, 56px) * 0.12); align-items: end; }
+
+  /* Reduced motion or low-data (S-00): the press is still shown, without the travel animation. */
+  :root[data-motion='reduce'] .key__top, :root[data-lowdata='true'] .key__top { transition: none; }
+  @media (prefers-reduced-motion: reduce) { .key__top { transition: none; } }
+}

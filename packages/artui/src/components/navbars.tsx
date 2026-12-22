@@ -1,5 +1,6 @@
 'use client';
-import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useContext, useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { ShellNav } from '../react/shell';
 import { cx, inlineKey, useControllable, useIsoLayout } from '../react/hooks';
 import { renderIcon, useAnnounce, useCue, type IconSource } from '../react/theme';
 import * as G from '../react/glyphs';
@@ -228,9 +229,11 @@ export function CommerceNavbar({ brand, categories, search, account, cartCount =
 
 /** Application top bar: sidebar toggle (narrow), breadcrumbs/title, search or command trigger, actions, profile. */
 export function DashboardTopbar({ title, breadcrumbs, search, actions, profile, onMenu, sticky = true }: { title?: ReactNode; breadcrumbs?: ReactNode; search?: ReactNode; actions?: ReactNode; profile?: ReactNode; onMenu?: () => void; sticky?: boolean }) {
+  const shell = useContext(ShellNav);
+  const menu = onMenu ?? shell.openNav;
   return (
     <header className="aui-topbar" data-sticky={sticky || undefined}>
-      {onMenu && <IconButton className="aui-topbar__menu" label="Open navigation" icon={<G.Menu />} onClick={onMenu} />}
+      {menu && <IconButton className="aui-topbar__menu" label="Open navigation" icon={<G.Menu />} onClick={menu} />}
       <div className="aui-topbar__title">{breadcrumbs}{title && <h1 className="aui-topbar__h">{title}</h1>}</div>
       {search && <div className="aui-topbar__search">{search}</div>}
       <div className="aui-topbar__end">{actions}{profile}</div>

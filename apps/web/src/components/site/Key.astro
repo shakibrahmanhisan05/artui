@@ -1,0 +1,21 @@
+---
+// The site's key (PRESS-IT.md §4.3, styles/keys.css): a real <a> or <button>, side + top + gloss. Static HTML; behaviour
+// (sound, colour spread) is added by the page's own small script. Key.tsx is the twin for React islands.
+export type Tone = 'surface' | 'plain' | 'raised' | 'primary' | 'accent' | 'accent2' | 'text' | 'grey';
+export interface Props {
+  href?: string;
+  tone?: Tone;
+  /** Key size in px (the square's side), or a named size. */
+  size?: number | 'sm' | 'md' | 'lg' | 'xl';
+  wide?: boolean;
+  label?: string;
+  class?: string;
+  [attr: string]: unknown;
+}
+const { href, tone = 'surface', size, wide = false, label, class: cls, ...rest } = Astro.props;
+const style = typeof size === 'number' ? `--size:${size}px` : undefined;
+const named = typeof size === 'string' ? size : undefined;
+const Tag = href ? 'a' : 'button';
+---
+<Tag class:list={['key', cls]} href={href} type={href ? undefined : 'button'} data-tone={tone} data-size={named} data-wide={wide ? '' : undefined}
+  style={style} aria-label={label} {...rest}><span class="key__top"><slot /></span></Tag>

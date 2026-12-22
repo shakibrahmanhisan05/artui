@@ -1,20 +1,14 @@
 ---
-// English pages: the shared shell plus the Latin fonts (ADR-17). Bangla pages use BaseBn.astro.
+// English pages: the shared shell plus the Latin fonts (ADR-17; v2 faces, PRESS-IT.md §4.2). Bangla pages use BaseBn.astro.
 import '../styles/shell.css'; // stays first, see the file
-import '@fontsource-variable/fraunces/opsz.css';
-import '@fontsource-variable/instrument-sans/wght.css';
-// Code font: Latin and Latin Extended only. Code, commands and hex values are ASCII (no Cyrillic or Vietnamese in any
-// <pre>/<code>, checked 22 Dec); the other subsets only added @font-face text to the per-page CSS budget (S-38).
-import '@fontsource/ibm-plex-mono/latin-ext-400.css';
-import '@fontsource/ibm-plex-mono/latin-400.css';
-import '@fontsource/ibm-plex-mono/latin-ext-500.css';
-import '@fontsource/ibm-plex-mono/latin-500.css';
-import display from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url';
-import ui from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
-import code from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url';
+import '../styles/fonts.css'; // v2 type: Mona Sans + Martian Mono, Latin, weight axis (PRESS-IT.md §4.2)
+import ui from '@fontsource-variable/mona-sans/files/mona-sans-latin-wght-normal.woff2?url';
+import code from '@fontsource-variable/martian-mono/files/martian-mono-latin-wght-normal.woff2?url';
+import draw from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
 import Shell, { type Props } from './Shell.astro';
-// Icon pages: the code box is the LCP element on phones and Chrome counts it only once IBM Plex Mono has loaded, so the
-// code font is fetched early there too (2.96 s → 1.10 s lab LCP; PHASE-13 T4).
-const fonts = Astro.props.codeFont ? [display, ui, code] : [display, ui];
+// One family for headings, body and UI now, so one preload; pages whose LCP on phones is a code box also fetch the code
+// font early (PHASE-13 T4). At most two preloads per page (PRESS-IT.md §4.2).
+// `/draw` sets its dare in Bricolage Grotesque (PRESS-IT.md §4.2), so that face comes second there.
+const fonts = Astro.props.codeFont ? [ui, code] : Astro.props.drawFont ? [ui, draw] : [ui];
 ---
 <Shell {...Astro.props} fonts={fonts}><slot name="head" slot="head" /><slot /></Shell>

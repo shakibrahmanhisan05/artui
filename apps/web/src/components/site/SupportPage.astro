@@ -53,7 +53,7 @@ const s: SupportStrings = {
     <h1>{t('support.h1')}</h1>
     <p class="page-lede">{t('support.sub')}</p>
     <p>{t('support.intro')}</p>
-    {lang === 'en' && <p lang="bn" class="support-tea">{t('support.tea')}</p>}
+    {lang === 'en' && <p class="support-tea">{t('support.tea')}</p>}
   </header>
   <SupportTabs client:load data={data} s={s} start={lang === 'bn' ? 'bkash' : 'card'} />
   <noscript><style is:inline>.support-tabs [role='tabpanel'][hidden] { display: block !important; }</style></noscript>

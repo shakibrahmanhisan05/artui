@@ -1,6 +1,6 @@
 # SaaS dashboard
 
-Admin app layout: collapsible sidebar, top bar with search and notifications, KPI cards, charts, a selectable accounts table with bulk actions, activity, goals and a command palette.
+Admin app layout: sidebar that becomes a drawer on phones, top bar with search and notifications, number tiles with trend lines, bars, a ring, a sources table, a selectable accounts table with bulk actions, activity, goals and a command palette.
 
 Built from the ArtUI `saas-dashboard` template (Vite). All names, prices and images are demo content: replace them before you publish.
 
@@ -10,7 +10,7 @@ npm run dev
 ```
 
 - Page: `src/Page.tsx` (sections: Navigation, Overview, Charts, Accounts, Activity and goals).
-- Theme: `artui.theme.json` (palette `soft-slate-teal`, style pack `clean-minimal`). Recommended palettes: `soft-slate-teal`, `cool-blue-jade`, `midnight-ink-sky`.
+- Theme: `artui.theme.json` (palette `cobalt-citrus`, style pack `clean-minimal`). Recommended palettes: `cobalt-citrus`, `soft-slate-teal`, `midnight-ink-sky`.
 - Change the palette: `npx @tarunno/artui-cli theme --palette <slug>`.
 - Docs: https://artui.tarunno.tech/templates/saas-dashboard
 

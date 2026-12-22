@@ -23,6 +23,8 @@ export interface PadEvents {
   /** Finished strokes on the canvas. */
   onCount: (n: number) => void;
   onStart?: () => void;
+  /** A stroke has ended (the finger or pen is up). */
+  onEnd?: () => void;
 }
 export interface DrawPad {
   strokes: () => Pt[][];
@@ -156,6 +158,7 @@ export function createDrawPad(c: HTMLCanvasElement, on: PadEvents): DrawPad {
     if (active !== e.pointerId) return;
     active = null;
     on.onCount(strokes.length);
+    on.onEnd?.();
     post(true);
   };
   const wires = [['pointerdown', down], ['pointermove', move], ['pointerup', up], ['pointercancel', up], ['lostpointercapture', up]] as const;

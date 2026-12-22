@@ -1,12 +1,12 @@
 ---
-// S-12 Palette group: S-10 filtered to one group; unique metadata per group (AC-S12-1). Bangladesh shows the Bangla intro first.
+// S-12 Palette group: S-10 filtered to one group; unique metadata per group (AC-S12-1). English only, Bangladesh too (PRESS-IT.md §7).
 import { Breadcrumbs, SegmentedNavigation } from '@tarunno/artui';
 import Base from '../../../layouts/Base.astro';
 import '../../../styles/library.css';
 import PaletteCards from '../../../components/site/PaletteCards.astro';
 import PaletteTry from '../../../components/site/PaletteTry.astro';
 import PaletteModeFilter from '../../../components/PaletteModeFilter.tsx';
-import { t, toBnDigits } from '../../../i18n/index.ts';
+import { t } from '../../../i18n/index.ts';
 import { orderGroups } from '../../../lib/palette-ui.ts';
 import { paletteGroups, palettes } from '../../../lib/registry.ts';
 import { breadcrumbs, clip } from '../../../lib/seo.ts';
@@ -29,7 +29,6 @@ const modeStrings = { label: t('pal.mode.label'), all: t('pal.mode.all'), light:
     </div>
     <header class="icons-head">
       <h1>{h1}</h1>
-      {slug === 'bangladesh' && <p lang="bn" class="pal-intro-bn">{t('palgroup.intro.bn', { group: 'বাংলাদেশ', count: toBnDigits(items.length) })}</p>}
       <p class="muted">{intro}</p>
     </header>
     <div class="pal-controls">

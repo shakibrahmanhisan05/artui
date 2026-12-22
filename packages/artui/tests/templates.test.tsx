@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { StrictMode } from 'react';
+import { StrictMode, type ComponentType } from 'react';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { renderToString } from 'react-dom/server';
@@ -38,10 +38,10 @@ describe('template modules', () => {
     expect(Array.isArray(meta.iconsUsed)).toBe(true);
   });
 
-  it('keeps BD templates in Bangla with Bangladesh palettes first', () => {
+  it('keeps BD templates English by default, Bangla-ready, with Bangladesh palettes first', () => {
     for (const slug of ['bd-cod-storefront', 'coaching-centre'] as const) {
       const m = mods[slug]!.meta;
-      expect(m.lang).toBe('bn');
+      expect(m.lang).toBe('en');
       expect(m.tags).toContain('bangladesh');
       expect(m.theme?.typography?.script).toBe('auto');
       expect(A.getPalette(m.recommendedPalettes[0]!)!.category).toMatch(/bangladesh/i);
@@ -92,6 +92,23 @@ describe('server render', () => {
     for (const s of meta.sections) expect(html, `section "${s}"`).toContain(`data-section="${sectionId(s)}"`);
     if (meta.lang === 'bn') expect(html).toMatch(/lang="bn"/);
   });
+  const BANGLA = /[\u0980-\u09F2\u09F4-\u09FF]/;
+  const bdPage = (slug: 'bd-cod-storefront' | 'coaching-centre', locale?: 'en' | 'bn') => {
+    const { meta, default: Page } = mods[slug]! as unknown as { meta: TemplateModule['meta']; default: ComponentType<{ locale?: 'en' | 'bn' }> };
+    return renderToString(<A.ThemeRoot theme={themeFor(meta)} lang={locale ?? meta.lang}><Page locale={locale} /></A.ThemeRoot>);
+  };
+  it.each(['bd-cod-storefront', 'coaching-centre'] as const)('%s renders Bangla with locale="bn": demo label, every section and lang', (slug) => {
+    const html = bdPage(slug, 'bn');
+    expect(html).toContain('data-demo-label');
+    expect(html).toContain(DEMO_LABEL.bn);
+    for (const s of mods[slug]!.meta.sections) expect(html, `section "${s}"`).toContain(`data-section="${sectionId(s)}"`);
+    expect(html).toMatch(/lang="bn"/);
+  });
+  it.each(['bd-cod-storefront', 'coaching-centre'] as const)('%s renders no Bangla letter or digit by default', (slug) => {
+    const html = bdPage(slug);
+    expect(html).not.toMatch(BANGLA);
+    expect(html).not.toMatch(/lang="bn"/);
+  });
   // Truth rule: no invented social proof or usage figures in any template's rendered text (visible text and labels).
   const SOCIAL_PROOF = /\b(most|many|thousands of|millions of) (teams|people|customers|users|employers|companies|students|patients)\b|trusted by|loved by|\d[\d,.]*\s*(k|m)?\+?\s*(users|customers|teams|companies|downloads)\b|#1\b|award[- ]winning/i;
   it.each([...TEMPLATE_SLUGS])('%s makes no invented social-proof or usage claims', (slug) => {
@@ -125,10 +142,47 @@ describe('client render', () => {
 });
 
 describe('template behaviour', () => {
-  const mount = (slug: (typeof TEMPLATE_SLUGS)[number]) => { const { meta, default: Page } = mods[slug]!; return render(<A.ThemeRoot theme={themeFor(meta)}><Page /></A.ThemeRoot>); };
+  const mount = (slug: (typeof TEMPLATE_SLUGS)[number], locale?: 'en' | 'bn') => {
+    const { meta, default: Page } = mods[slug]! as unknown as { meta: TemplateModule['meta']; default: ComponentType<{ locale?: 'en' | 'bn' }> };
+    return render(<A.ThemeRoot theme={themeFor(meta)}><Page locale={locale} /></A.ThemeRoot>);
+  };
+  /** Visible text plus accessible names and placeholders, without the inline stylesheet. */
+  const pageText = (selector: string) => {
+    const page = document.querySelector(selector)!.cloneNode(true) as HTMLElement;
+    page.querySelectorAll('style').forEach((n) => n.remove());
+    const attrs = Array.from(page.querySelectorAll('[aria-label],[aria-valuetext],[title],[alt],[placeholder]')).flatMap((el) => ['aria-label', 'aria-valuetext', 'title', 'alt', 'placeholder'].map((a) => el.getAttribute(a) ?? ''));
+    return [page.textContent ?? '', ...attrs].join('\n');
+  };
+  const BANGLA_TEXT = /[\u0980-\u09F2\u09F4-\u09FF]/;
+
+  it('bd-cod-storefront: English by default with Latin digits; adding to the bag updates the count and the checkout', () => {
+    mount('bd-cod-storefront');
+    expect(screen.getAllByText('৳450').length).toBeGreaterThan(0);
+    expect(screen.getByRole('link', { name: 'Bag, 1 item' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Add to bag: Handwoven gamchha towels (2)' }));
+    expect(screen.getByRole('link', { name: 'Bag, 2 items' })).toBeTruthy();
+    expect(screen.getByText('2 items in your bag. Order in four steps.')).toBeTruthy();
+    for (const w of ['Wallet A', 'Wallet B', 'Wallet C']) expect(screen.getAllByText(w).length).toBeGreaterThan(0);
+    expect(pageText('.tpl-bd')).not.toMatch(BANGLA_TEXT);
+  });
+
+  it('coaching-centre: English by default, with no Bangla anywhere', () => {
+    mount('coaching-centre');
+    expect(screen.getByText('Continue here')).toBeTruthy();
+    expect(screen.getByText('Question 1 / 3')).toBeTruthy();
+    expect(screen.getByText('Certificate of completion')).toBeTruthy();
+    fireEvent.click(screen.getByRole('radio', { name: /−1/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Check answer' }));
+    expect(screen.getByText('Correct!')).toBeTruthy();
+    const lessons = document.querySelector('.aui-lessons')!;
+    expect(Array.from(lessons.querySelectorAll('.aui-lessons__n')).map((n) => n.textContent).filter(Boolean)).toEqual(['3', '4', '5']);
+    expect(screen.getByText('If a = 2i + 3j and b = i − j, what is a · b?')).toBeTruthy();
+    expect(screen.getByRole('list', { name: 'Legal' })).toBeTruthy();
+    expect(pageText('.tpl-cc')).not.toMatch(BANGLA_TEXT);
+  });
 
   it('bd-cod-storefront: prices in taka with Bangla digits; adding to the bag updates the count and the checkout', () => {
-    mount('bd-cod-storefront');
+    mount('bd-cod-storefront', 'bn');
     expect(screen.getAllByText('৳৪৫০').length).toBeGreaterThan(0);
     const bag = screen.getByRole('link', { name: 'ব্যাগ, ১টি পণ্য' });
     expect(bag).toBeTruthy();
@@ -140,7 +194,7 @@ describe('template behaviour', () => {
   });
 
   it('coaching-centre: education components speak Bangla through labels', () => {
-    mount('coaching-centre');
+    mount('coaching-centre', 'bn');
     expect(screen.getByText('এখান থেকে শুরু করুন')).toBeTruthy();
     expect(screen.getByText('প্রশ্ন ১ / ৩')).toBeTruthy();
     expect(screen.getByText('কোর্স সমাপনী সনদ')).toBeTruthy();
@@ -261,7 +315,9 @@ describe('starter export', () => {
       if (slug === 'bd-cod-storefront') {
         expect(pkg.dependencies['@fontsource/hind-siliguri']).toBeTruthy();
         expect(by['src/App.tsx']).toContain('"script":"auto"');
-        expect(by['src/App.tsx']).toContain('lang="bn"');
+        expect(by['src/App.tsx']).toContain('lang="en"');
+        expect(by['src/Page.tsx']).toContain("locale = 'en'");
+        expect(by['src/Page.tsx']).toContain('lang={locale}');
       }
       if (target === 'next') expect(by['src/App.tsx']!.startsWith("'use client';")).toBe(true);
       if (target === 'astro') expect(by['src/pages/index.astro']).toContain('<App client:load />');

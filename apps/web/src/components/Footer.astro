@@ -1,39 +1,47 @@
 ---
-import SiteFooterIsland from './SiteFooterIsland.tsx';
+// v2 footer (PRESS-IT.md §6.1): static HTML, no island. Four short link lists and three lines; no build number (counts
+// and versions live on /changelog). The language link reads "Bangla" in Latin letters (§7).
 import { t as lookup, type Key, type Lang } from '../i18n/index.ts';
-import { meta } from '../lib/registry.ts';
 import { REPO_URL } from '../config/site.ts';
 
 const { lang = 'en' } = Astro.props as { lang?: Lang };
 const t = (key: Key, vars: Record<string, string | number> = {}) => lookup(key, vars, lang);
 const bn = lang === 'bn';
-const m = meta();
-const groups = [
+interface Link { label: string; href: string; lang?: string }
+const groups: { title: string; links: Link[] }[] = [
   { title: t('shell.footer.library'), links: [
     { label: t('shell.nav.icons'), href: '/icons' }, { label: t('shell.nav.components'), href: '/components' },
-    { label: t('shell.nav.palettes'), href: '/palettes' }, { label: t('shell.nav.templates'), href: '/templates' },
-    { label: t('shell.nav.draw'), href: '/draw' } ] },
+    { label: t('shell.nav.templates'), href: '/templates' }, { label: t('shell.nav.palettes'), href: '/palettes' },
+    { label: t('shell.nav.themelab'), href: '/theme-lab' }, { label: t('shell.nav.draw'), href: '/draw' } ] },
   { title: t('shell.footer.build'), links: [
     { label: t('shell.nav.agents'), href: '/agents' }, { label: t('shell.footer.docs'), href: '/docs' },
     { label: t('shell.footer.cli'), href: '/docs/cli' }, { label: t('shell.footer.changelog'), href: '/changelog' },
-    { label: t('shell.footer.github'), href: REPO_URL, external: true } ] },
+    { label: t('shell.footer.github'), href: REPO_URL } ] },
   { title: t('shell.footer.tarunno'), links: [
     { label: t('shell.footer.hire'), href: '/hire' }, { label: t('shell.footer.about'), href: '/about' },
     { label: t('shell.footer.support'), href: bn ? '/bn/support' : '/support' }, { label: t('shell.footer.supporters'), href: '/supporters' },
     { label: t('shell.footer.requests'), href: '/requests' } ] },
   { title: t('shell.footer.legal'), links: [
     { label: t('shell.footer.privacy'), href: bn ? '/bn/privacy' : '/privacy' }, { label: t('shell.footer.licence'), href: '/license' },
-    bn ? { label: t('shell.lang.en'), href: '/' } : { label: t('shell.lang.bn'), href: '/bn' } ] },
+    bn ? { label: lookup('shell.lang.en'), href: '/', lang: 'en' } : { label: t('shell.lang.bn'), href: '/bn', lang: 'bn' } ] },
 ];
-const lines = [
-  t('common.made_in_bd'),
-  t('common.disclaimer.vendors'),
-  t('shell.footer.bylin\u0435'),
-  t('shell.footer.version', {
-    registryVersion: m.registryVersion,
-    articonVersion: m.packages['@tarunno/articon'] ?? '',
-    artuiVersion: m.packages['@tarunno/artui'] ?? '',
-  }),
-];
+const lines = [t('common.made_in_bd'), t('common.disclaimer.vendors'), t('shell.footer.bylin\u0435')];
 ---
-<SiteFooterIsland client:visible groups={groups} lines={lines} />
+<footer class="sf">
+  <div class="sf__in">
+    <a class="sh-logo sf__logo" href="/" aria-label={t('shell.logo')}>
+      {['A', 'r', 't', 'U', 'I'].map((c, i) => <span class="key" data-tone={i > 2 ? 'accent' : 'surface'} aria-hidden="true"><span class="key__top">{c}</span></span>)}
+    </a>
+    <div class="sf__groups">
+      {groups.map((g) => (
+        <div>
+          <h2 class="sf__title">{g.title}</h2>
+          <ul>{g.links.map((l) => (
+            <li><a href={l.href} hreflang={l.lang} lang={l.lang === 'en' ? 'en' : undefined}>{l.label}</a></li>
+          ))}</ul>
+        </div>
+      ))}
+    </div>
+    <div class="sf__lines">{lines.map((l) => <p>{l}</p>)}</div>
+  </div>
+</footer>

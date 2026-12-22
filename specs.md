@@ -95,6 +95,7 @@ Component category slugs: `forms`, `navigation`, `industry`, `feedback`, `conten
 ---
 
 ## S-01 Global shell (header, footer, preferences, search, transitions)
+> **v2 (22 Dec 2026, `PRESS-IT.md` §6.1, §4.5, §7) replaces this section where they differ:** Desktop header: logo as five small keys A r t U I (last two citrus); links Icons, Components, Templates, Palettes, Draw, For agents (Theme Lab moves into Palettes and the footer); right side search, **sound key**, Display menu, one primary key "Add to my agent". **No `বাংলা` link in the header.** Phone header: logo, sound key, search, menu; nothing fixed to the bottom of the screen. Phone menu: the six links as large rows with their animated icons, then "Add to my agent", then display settings folded under one row. Footer: no build number (counts and versions live on `/changelog`); the language link reads "Bangla" in Latin letters. Shuffle/"Try on this site" store under `artui:theme-css:v2`. Copy rows below change in the phase that rebuilds this page (then `pnpm copy:gen`); until then they describe the v1 site.
 **Stories:** US-30, US-32, US-53, US-47 · **Features:** F9, F19, F20 · **ADRs:** 01, 03, 04, 05, 17
 **Components:** ArtUI `SiteHeader`, `MegaMenu` (desktop "Library"), `MobileNavigationDrawer`, `CommandPalette` (search), `DropdownMenu` (Display menu), `Switch`, `SegmentedControl`, `SiteFooter`, `Toast`; Articon `Search`, `Volume2`/`VolumeX`, `Sun`/`Moon`, `Menu`.
 **Header @1440:** 64 px, sticky, surface `--aui-surface` with 1 px bottom border. Left: wordmark "ArtUI" (Fraunces 22 px) + small "by Tarunno" (Instrument Sans 12 px, muted). Centre nav: Icons · Draw · Components · Palettes · Templates · Theme Lab · For agents. Right: search button (shows `⌘K`/`Ctrl K` hint), Display menu, `বাংলা` link (to `/bn`), primary button "Add to my AI agent" → `/agents`.
@@ -114,7 +115,7 @@ Component category slugs: `forms`, `navigation`, `industry`, `feedback`, `conten
 | shell.nav.templates | Templates | টেমপ্লেট |
 | shell.nav.themelab | Theme Lab | থিম ল্যাব |
 | shell.nav.agents | For agents | এজেন্টের জন্য |
-| shell.cta.agent | Add to my AI agent | আমার AI এজেন্টে যোগ করুন |
+| shell.cta.agent | Add to my agent | আমার এজেন্টে যোগ করুন |
 | shell.search.button | Search | খুঁজুন |
 | shell.search.placeholder | Search icons, components, palettes, templates… | আইকন, কম্পোনেন্ট, প্যালেট, টেমপ্লেট খুঁজুন… |
 | shell.search.empty | Nothing matches "{q}". Try a simpler word, or draw it. | "{q}" এর সঙ্গে কিছু মেলেনি। সহজ শব্দ দিন, অথবা এঁকে দেখুন। |
@@ -142,6 +143,7 @@ Component category slugs: `forms`, `navigation`, `industry`, `feedback`, `conten
 ---
 
 ## S-02 Home `/`
+> **v2 (22 Dec 2026, `PRESS-IT.md` §6.2) replaces this section where they differ:** Home is "Press it": one H1 "Press it." from the first paint, a board of icon keys with one yellow "Press me" key on a cobalt floor, then the phone dashboard, a self-drawing sketch-to-icon snap, four sound keys, two templates, and the agent command on a navy floor (design-reference §5). The prompt-vs-copy story, the five command cards, the templates marquee, the style-pack form, the Bangladesh band, the Bangla tea line and the big "Refill my tokens" button leave the home page. **Live numbers** show only when copies and MCP calls have each passed 1,000 (one constant); below that the section is not rendered (this replaces "counters show 0 honestly"). Acceptance AC-S02-1..6 are rewritten in the Home phase to check the new hero, board press, dashboard, snap and agent command with the same strictness. Copy rows below change in the phase that rebuilds this page (then `pnpm copy:gen`); until then they describe the v1 site.
 **Stories:** US-01, US-08, US-15, US-19, US-23, US-33, US-37, US-41, US-43 · **Features:** F1, F2, F4, F6, F7, F10, F11, F13, F15 · **Blueprint:** `design-reference.md §4`
 Sections in order (all ArtUI components; islands lazy-loaded with `client:visible` except the hero controls `client:idle`):
 1. **Hero** — eyebrow, H1, subhead, two CTAs, Shuffle palette control, palette name chip; behind it an **icon field**: 7×4 (1440) / 4×5 (390) grid of real Articon icons at 32 px, muted colour, each animates on hover/focus; arrow keys move focus within the field (roving tabindex), the field has `aria-label="Sample icons"`. Low-data / reduced-motion: static SVG sprite, no animation. Shuffle cycles through all 68 palettes in a random order without repeats; the chip names the palette and links to `/palettes/[slug]`.
@@ -216,6 +218,7 @@ Sections in order (all ArtUI components; islands lazy-loaded with `client:visibl
 ---
 
 ## S-03 Icons index `/icons`
+> **v2 (22 Dec 2026, `PRESS-IT.md` §6.6) replaces this section where they differ:** The index is a keyboard you scroll (4 keys per row on phones, 10–12 on desktop), opening with about 60 well-loved icons, then the full list by category. Tap plays the icon and opens a small sheet (name, variants, Copy, "Open page"). One slim sticky row: search and a single "Style" key (variant, size, stroke, colour). Search placeholder "Search 597 icons" (count from the registry); typing Bangla still finds icons. Icons load in lazy packs. Copy rows below change in the phase that rebuilds this page (then `pnpm copy:gen`); until then they describe the v1 site.
 **Stories:** US-01, US-02, US-03, US-04, US-29, US-32 · **Features:** F1, F8, F9
 **Layout @1440:** H1 + count line; left rail (240 px) with category list (24, counts) and filters; main: control bar (search input, Variant `SegmentedControl` outline/solid/duotone/tonal/glass, Size `Slider` 16–64 step 4 default 32, Stroke `Slider` 1–3 step 0.25 default 2 (outline/duotone only), Colour picker: "Theme" / custom hex, Animate on `Select` hover/click/off), then a virtualised grid of tiles (tile 112×112, icon + name). **@390:** H1, search, a "Filters" button opening a `BottomSheet` with all controls + categories; grid 4 columns of 84×96 tiles.
 **Grid:** renders the first 96 tiles in HTML (SEO + no-JS), virtualises the rest (`content-visibility: auto` + windowing island) ⟦MEASURE: icons_grid_longtask⟧ ≤ 50 ms long tasks. Tile = link to `/icons/[name]` plus a hover "Copy" mini-button (copies the React import line). Keyboard: grid is a list of links; `Tab` reaches each; the copy mini-button is reachable via `Tab` after its link.
@@ -225,7 +228,7 @@ Sections in order (all ArtUI components; islands lazy-loaded with `client:visibl
 |---|---|---|
 | icons.h1 | Animated icons | অ্যানিমেটেড আইকন |
 | icons.count | {n} hand-drawn icons in 5 variants. Hover, tap or focus to see them move. | {n}টি হাতে আঁকা আইকন, ৫টি ভ্যারিয়েন্টে। নড়াচড়া দেখতে হোভার, ট্যাপ বা ফোকাস করুন। |
-| icons.search.placeholder | Search icons in English or বাংলা | ইংরেজি বা বাংলায় আইকন খুঁজুন |
+| icons.search.placeholder | Search {iconCount} icons | ইংরেজি বা বাংলায় আইকন খুঁজুন |
 | icons.filters | Filters | ফিল্টার |
 | icons.variant | Variant | ভ্যারিয়েন্ট |
 | icons.size | Size | সাইজ |
@@ -250,6 +253,7 @@ Sections in order (all ArtUI components; islands lazy-loaded with `client:visibl
 ---
 
 ## S-04 Icon category `/icons/category/[slug]` (24)
+> **v2 (22 Dec 2026, `PRESS-IT.md` §6.6) replaces this section where they differ:** A category with 0 icons ("Bangladesh & South Asia" today) is hidden from every menu, list and sitemap until it has icons; its URL stays, `noindex`. Copy rows below change in the phase that rebuilds this page (then `pnpm copy:gen`); until then they describe the v1 site.
 **Stories:** US-02, US-49 · **Features:** F1, F24
 Same layout as S-03 with the category pre-selected, H1 = category title, an intro paragraph (generated from category title + 3 example icon names + count, ≤ 160 chars), breadcrumbs (Icons › {category}), and "Related categories" (3 with most shared icons). All icons of the category are in the HTML (largest category: 103 + BD multi-membership).
 
@@ -265,6 +269,7 @@ Same layout as S-03 with the category pre-selected, H1 = category title, an intr
 ---
 
 ## S-05 Icon detail `/icons/[name]` (617)
+> **v2 (22 Dec 2026, `PRESS-IT.md` §6.6) replaces this section where they differ:** The icon is one huge key (280 px phone, ~480 px desktop); press it to play (sound if on). Five variants are five keys. Size, stroke and colour wrap, never scroll sideways. Copy and Download directly below. **The "Also found by" line is removed** (Bangla keywords stay in the search data). Motion and accessibility facts are folded. Copy rows below change in the phase that rebuilds this page (then `pnpm copy:gen`); until then they describe the v1 site.
 **Stories:** US-03, US-04, US-05, US-06, US-07, US-29, US-31 · **Features:** F1, F8, F20
 **Layout @1440:** breadcrumbs; two columns. Left (5 cols): large preview 240×240 on a checker-free surface, "Play" button, variant switcher (5), size/stroke/colour controls (same as S-03), Sound preview button (`icon.sound.preview`, plays once even when global Sound is off, because it is an explicit user action; label says so). Right (7 cols): H1 (display name), description (Articon v1.1 `description`), tags as chips (link to `/icons?q=tag`), Bangla keywords line, then **Copy tabs**: React · JSX · SVG · HTML (web component) · Vue · Agent prompt; each with code block + Copy; "Download SVG" button (current variant); "Install" line `npm i @tarunno/articon`. Below: **Motion & sound** spec table (trigger, duration ms, animated parts, voice, reduced-motion behaviour), **Accessibility** note (decorative by default; `label` prop to name it; suggested label), **Related icons** (8: same family first, then shared categories), **Used in templates** (template thumbnails that import it; hidden if none), **Variants strip** (5 static SVGs).
 **@390:** preview 200×200 full width, controls in a horizontal scroller, copy tabs become a `Select` + code block, sections stack.
@@ -311,6 +316,7 @@ Same layout as S-03 with the category pre-selected, H1 = category title, an intr
 ---
 
 ## S-06 Draw to find `/draw`
+> **v2 (22 Dec 2026, `PRESS-IT.md` §6.3) replaces this section where they differ:** `/draw` is a second home page in its own look (graph paper, pink pencil). Phone, all in the first screen: the dare ("Draw a fish. Badly." + a key for another word), the pad `min(100vw - 32px, 44svh)`, matches **directly under the pad** updating while drawing (best large, the rest to swipe), tools in one row. Desktop: pad left up to 640 px, matches right in 4 × 3 with the best large. **The snap** after 900 ms still: sketch fades to a quarter, the icon draws itself over it in fat glossy lines, a flat colour floods the pad. After the snap: "Get this icon", "Draw another", "Share my drawing" (a 1080 × 1350 picture made on the device, native share with a file, plus a long-press image and Download; nothing uploaded). The "share this sketch to improve matching" tick box stays separate, unticked, reworded. Dares: ~40 tested names; `/draw?dare=rocket`. Text search and "Request this icon" go below. The copy rows below are the v2 page's (Polish Phase 3, 22 Dec 2026); `draw.h1` and `draw.hint` stay as the page title and description, the visible H1 is the dare. Dares: `packages/registry/src/draw-dares.ts`, checked by `pnpm draw:dares`.
 **Stories:** US-08, US-09, US-10, US-11, US-54 · **Feature:** F2 · **ADR:** 06 · **Pipeline:** S-35.3
 **Layout @1440:** H1 + one-line hint; two columns. Left: canvas 480×480 (CSS px; backing store × devicePixelRatio), toolbar below (Undo, Clear, stroke-width toggle Thin/Bold), "Share this sketch to improve matching" opt-in checkbox (unchecked) + "Send sketch" button (visible only when checked). Right: results grid 4×3 (top 12), each tile: icon at 48 px, name, similarity bar + percentage, link to detail; above results: "Searching by text instead?" input (text alternative, WCAG 2.5.7).
 **@390:** canvas full width (square, max 358 px), toolbar sticky under it, results 3×4 below; text alternative input above the canvas.
@@ -340,10 +346,30 @@ Same layout as S-03 with the category pre-selected, H1 = category title, an intr
 | draw.error.features | Shapes couldn't load. Check your connection and reload — or search by text above. | আকারগুলো লোড হয়নি। ইন্টারনেট দেখে রিলোড করুন — অথবা ওপরে লিখে খুঁজুন। |
 | draw.error.worker | Your browser blocked the matching engine. Search by text above instead. | আপনার ব্রাউজার ম্যাচিং ইঞ্জিন চালাতে দেয়নি। ওপরে লিখে খুঁজুন। |
 | draw.offline.ready | Ready offline. Drawing works without internet now. | অফলাইনে তৈরি। এখন ইন্টারনেট ছাড়াও আঁকা চলবে। |
-| draw.share.optin | Share this sketch to improve matching (it's stored without your name) | ম্যাচিং উন্নত করতে এই আঁকাটি শেয়ার করুন (আপনার নাম ছাড়া রাখা হবে) |
+| draw.share.optin | Help improve matching: send this sketch to ArtUI (stored without your name) | ম্যাচিং উন্নত করতে সাহায্য করুন: আঁকাটি ArtUI-তে পাঠান (আপনার নাম ছাড়া রাখা হবে) |
 | draw.share.send | Send sketch | আঁকাটি পাঠান |
 | draw.share.done | Thanks — sketch received. | ধন্যবাদ — আঁকাটি পেয়েছি। |
 | draw.share.empty | Draw something first, then send it. | আগে কিছু আঁকুন, তারপর পাঠান। |
+| draw.dare | Draw a {word}. Badly. | একটা {word} আঁকুন। যেমন-তেমন করে। |
+| draw.dare.an | Draw an {word}. Badly. | একটা {word} আঁকুন। যেমন-তেমন করে। |
+| draw.dare.another | Another word | আরেকটা শব্দ |
+| draw.best | Best match | সবচেয়ে কাছের মিল |
+| draw.snap.get | Get this icon | আইকনটি নিন |
+| draw.snap.again | Draw another | আরেকটা আঁকুন |
+| draw.snap.share | Share my drawing | আমার আঁকা শেয়ার করুন |
+| draw.snap.live | Found it: {name} | পাওয়া গেছে: {name} |
+| draw.picture.title | Your picture | আপনার ছবি |
+| draw.picture.drew | I drew this. | এটা আমি এঁকেছি। |
+| draw.picture.found | ArtUI found this. | ArtUI এটা খুঁজে দিয়েছে। |
+| draw.picture.alt | Your drawing next to the {name} icon ArtUI found | আপনার আঁকা, পাশে ArtUI-এর খুঁজে পাওয়া {name} আইকন |
+| draw.picture.hold | Press and hold the picture to save it, or download it. | ছবিটি সেভ করতে চেপে ধরুন, অথবা ডাউনলোড করুন। |
+| draw.picture.local | Made on your device. Nothing is uploaded. | ছবিটি আপনার ডিভাইসেই তৈরি। কিছুই আপলোড হয় না। |
+| draw.picture.share | Share | শেয়ার |
+| draw.picture.download | Download | ডাউনলোড |
+| draw.more | Can't draw it? | আঁকতে পারছেন না? |
+| draw.nojs | Drawing needs JavaScript. Every icon is also listed by name: | আঁকতে JavaScript লাগে। সব আইকন নাম ধরেও দেখা যায়: |
+| draw.nojs.link | Browse the icons | আইকনগুলো দেখুন |
+| draw.picture.close | Close | বন্ধ করুন |
 
 **States:** loading — `draw.loading` over results until features arrive (target ≤ 1 s on 4G) ⟦MEASURE: draw_features_size⟧. empty — `draw.empty`. error — `draw.error.features` / `draw.error.worker`. success — results + live announcement; if the best score < 35%, show `draw.weak` above results. offline — after first load, toast `draw.offline.ready` once; share button disabled with `forms.offline`. reduced-motion — result tiles appear without fade; icons static. sound-on — `select` cue when results first appear per drawing (not per update).
 **Performance:** match latency p95 ≤ 200 ms on a mid-range Android ⟦MEASURE: draw_latency_p95⟧; main-thread work per update ≤ 16 ms ⟦MEASURE: draw_main_thread⟧.
@@ -352,6 +378,7 @@ Same layout as S-03 with the category pre-selected, H1 = category title, an intr
 ---
 
 ## S-07 Components index `/components`
+> **v2 (22 Dec 2026, `PRESS-IT.md` §6.4) replaces this section where they differ:** `/components` is a shop window: a search field, eight shelf names, then eight shelves of six hand-picked tiles (48), Dashboards first, page structure last; picks in one small data file. Shelves group the 18 categories (Dashboards, AI and chat, Shop and accounts, Forms and buttons, Menus and pop-ups, Content and media, Industry packs, Messages and layout), built from the registry. "See all" → `/components/group/<slug>` (every item under its category headings, static HTML, lazy pictures, `content-visibility: auto`, no pagination). `/components/all` is a plain A–Z text list. A tile is a picture, a name and its variant chips: no description, no status badge. Presets are chips on their parent tile (presets whose parent is not in the catalogue stay their own tiles); search finds every preset. One number everywhere: "650+ components". Pictures at the component's natural width, tile heights 160/240/360, never cropped. Phone: sticky sideways shelf row, one tile per row. Desktop: four columns, shelf names in a left column without its own scroll bar. The filter sheet goes; "Only behaviour-tested" is a small switch on group pages. Copy rows below change in the phase that rebuilds this page (then `pnpm copy:gen`); until then they describe the v1 site.
 **Stories:** US-12, US-13, US-14, US-32 · **Features:** F3, F9
 **Layout @1440:** H1, count line, search input, kind filter (`SegmentedControl` All / Components / Presets), status filter (`Checkbox` "Only behaviour-tested"), category rail (18 with counts). Main: sections per category, each a grid of cards (live mini-preview rendered as a static screenshot WebP 320×200 generated at build, name, one-line description, status badge). **@390:** search + "Filters" BottomSheet; one-column card list with 160 px thumbnails.
 **Status badges (honest, PX-027):** `Tested` (behaviour tests pass in CI) · `Documented` · `Implemented` — values from the registry, never edited by hand.
@@ -378,6 +405,7 @@ Same layout as S-03 with the category pre-selected, H1 = category title, an intr
 ---
 
 ## S-08 Component detail `/components/[name]` (665 expected)
+> **v2 (22 Dec 2026, `PRESS-IT.md` §6.5) replaces this section where they differ:** First screen desktop: a large stage (7 columns) with palette keys, light/dark and phone/desktop width; right (5 columns): name, one real sentence, **one** install line, the code, Copy. Phone: name, stage, palette keys, install line and code. No grey block while loading: the static picture at the exact size, then the live demo on the same pixels. Variants as chips that change the stage. Props in one table with a description each; one folded section for keyboard, screen reader, motion and sound notes (tested-or-not is one line there; the status badge leaves the header). One CSS import (`import '@tarunno/artui/styles.css';`), the separate files under "Smaller bundle". No filler sentences ("X is a component in the Y category"): a true sentence for the shop-window and Dashboards components, otherwise none. Copy rows below change in the phase that rebuilds this page (then `pnpm copy:gen`); until then they describe the v1 site.
 **URL rule (PX-059):** `[name]` is the kebab-case of the registry name (`DatePicker` → `/components/date-picker`, `CODNotice` → `/components/cod-notice`); the registry `name` stays PascalCase in code, JSON and MCP. `get_component`, the CLI and `/r/{name}.json` accept either form. A build check fails if two names map to the same slug.
 **Stories:** US-12, US-13, US-14, US-50 · **Features:** F3, F25 · **Data:** `dist/docs/<Name>.json` + `r/<name>.json` via the registry (S-34)
 **Layout @1440:** breadcrumbs (Components › {category} › {Name}); H1; description; status badge + "Preset of {Base}" chip for presets; **Live demo** panel (ArtUI component mounted as an island `client:visible`, inside a `ThemeProvider` that follows the site theme; toolbar: palette `Select` (68), mode toggle, style-pack `Select` (15), "Reset"); **States playground** (`Tabs` listing the item's `states` from the manifest; each tab renders the demo in that state); **Install** (`Tabs`: Package · Copy source · shadcn · CLI — commands below); **Props** table (name, type, default, description, required); **Anatomy** list; **Keyboard** table; **ARIA** notes; **Motion** (personality used, reduced-motion behaviour); **Sound** (cues used, "off by default"); **Related** (same family). Presets show the base component's props plus the preset's fixed values.
@@ -425,6 +453,7 @@ Same layout as S-03 with the category pre-selected, H1 = category title, an intr
 ---
 
 ## S-09 Component category `/components/category/[slug]` (18)
+> **v2 (22 Dec 2026, `PRESS-IT.md` §6.4) replaces this section where they differ:** The 18 category pages keep their URLs and use the shelf tiles. Copy rows below change in the phase that rebuilds this page (then `pnpm copy:gen`); until then they describe the v1 site.
 **Stories:** US-12, US-49 · **Features:** F3, F24
 Layout = S-07 filtered to one category, with an intro paragraph (`compcat.intro`: "{count} {category}, each themed by one config and ready to copy, install or hand to your agent." / "{count}টি {category}, প্রতিটি একটি কনফিগে থিম করা, কপি, ইনস্টল বা এজেন্টকে দেওয়ার জন্য তৈরি।"), breadcrumbs, and "Related categories". H1 = category title. States and acceptance as S-07; AC-S09-1 unique metadata per page.
 
@@ -478,6 +507,7 @@ Each card links to `/palettes/[slug]`; a "Try on this site" button sets the site
 ---
 
 ## S-12 Palette group `/palettes/group/[slug]` (7)
+> **v2 (22 Dec 2026, `PRESS-IT.md` §6.7, §7) replaces this section where they differ:** English pages carry the English intro only (no Bangla intro before it, also on the Bangladesh group). The heading and its count are separate so screen readers do not hear "Top 202612". Copy rows below change in the phase that rebuilds this page (then `pnpm copy:gen`); until then they describe the v1 site.
 **Stories:** US-16, US-49 · **Features:** F5, F24
 S-10 filtered to one group, H1 `{group} palettes` / `{group} প্যালেট`, intro sentence per group (from `palettes.json` group names + count: "{count} palettes in the {group} group, each with contrast numbers and ready-to-copy tokens." / "{group} গ্রুপে {count}টি প্যালেট, প্রতিটির কনট্রাস্ট সংখ্যা আর কপি-রেডি টোকেনসহ।"). Bangladesh group page has the Bangla intro shown first and `hreflang` pointing to `/bn` for the Bangla landing. States/acceptance as S-10; AC-S12-1 unique metadata per group.
 
@@ -687,7 +717,7 @@ Pages and required content:
 | support.h1 | Refill my tokens | আমার টোকেন রিফিল করুন |
 | support.sub | (a.k.a. buy me a Claude — every new icon here was paid for in tokens.) | (মানে, আমাকে একটা Claude কিনে দিন — এখানকার প্রতিটি নতুন আইকন টোকেন দিয়ে কেনা।) |
 | support.intro | ArtUI is free and stays free. Your support pays for the AI tokens, the domain and the tools that make new icons and components. | ArtUI ফ্রি, আর ফ্রিই থাকবে। আপনার সহায়তায় নতুন আইকন আর কম্পোনেন্ট বানানোর AI টোকেন, ডোমেইন আর টুলের খরচ চলে। |
-| support.tea | এক কাপ চায়ের দামে আমাকে কিছু টোকেন কিনে দিন — নতুন আইকন সবার জন্য ফ্রি থাকবে। | এক কাপ চায়ের দামে আমাকে কিছু টোকেন কিনে দিন — নতুন আইকন সবার জন্য ফ্রি থাকবে। |
+| support.tea | Buy me some tokens for the price of a cup of tea — new icons stay free for everyone. | এক কাপ চায়ের দামে আমাকে কিছু টোকেন কিনে দিন — নতুন আইকন সবার জন্য ফ্রি থাকবে। |
 | support.tab.card | Card / Apple Pay / Google Pay | কার্ড / Apple Pay / Google Pay |
 | support.tab.card.short | Card | কার্ড |
 | support.tab.crypto | Crypto (Binance) | ক্রিপ্টো (Binance) |
@@ -710,7 +740,7 @@ Pages and required content:
 | support.bkash.title | Send Money with bKash | বিকাশে সেন্ড মানি করুন |
 | support.bkash.step1 | Open bKash and tap Send Money. | বিকাশ খুলে Send Money চাপুন। |
 | support.bkash.step2 | Enter this number: {number} | এই নম্বর দিন: {number} |
-| support.bkash.step3 | Choose an amount — ৳৫০, ৳১০০, ৳৫০০ or any amount you like. | পরিমাণ বাছুন — ৳৫০, ৳১০০, ৳৫০০ বা আপনার ইচ্ছামতো। |
+| support.bkash.step3 | Choose an amount — ৳50, ৳100, ৳500 or any amount you like. | পরিমাণ বাছুন — ৳৫০, ৳১০০, ৳৫০০ বা আপনার ইচ্ছামতো। |
 | support.bkash.step4 | Write "ArtUI" in the reference and confirm with your PIN. | রেফারেন্সে "ArtUI" লিখে আপনার পিন দিয়ে নিশ্চিত করুন। |
 | support.bkash.copy | Copy number | নম্বর কপি করুন |
 | support.bkash.preset | Copy ৳{amount} | ৳{amount} কপি করুন |
@@ -955,6 +985,7 @@ Static page; on load asks for the admin token (stored in `sessionStorage`). Tabs
 
 ## S-29 404, 500 and offline fallbacks
 **Stories:** US-30, US-53 · **Feature:** F20
+> **v2 (22 Dec 2026, `PRESS-IT.md` §7) replaces this section where they differ:** one file per language. `/404`, `/500`, `/offline` are English only; `/bn/404`, `/bn/500`, `/bn/offline` are Bangla. The assets binding serves the nearest `404.html`, so a missing `/bn/*` address gets the Bangla one; the Worker's catch-all picks `/bn/500` for `/bn/*`; `/sw.js` stores both offline pages and answers `/bn/*` with the Bangla one. No hidden second language in any file.
 - **404** (`/404.html`, served by `not_found_handling: "404-page"`): H1 + search box (opens global search with the path words as the query) + links (Icons, Components, Palettes, Home); if the path starts with `/icons/` or `/components/`, suggests the 3 closest names by edit distance (client-side, from the search index).
 - **500** (Worker error for `/mcp` returns JSON — S-32; for pages there is no server, so a 500 page only exists as `/500.html` used by the Worker's catch-all).
 - **Offline fallback** (`/offline.html`, precached by `/sw.js`): shown when a navigation fails offline; lists cached pages (Draw, last 5 visited).

@@ -4,6 +4,7 @@ import { cx, useControllable } from '../react/hooks';
 import { renderIcon, useCue, type IconSource } from '../react/theme';
 import * as G from '../react/glyphs';
 import { Badge } from './feedback';
+import { TrendLine } from '../react/trend';
 import type { Tone } from './buttons';
 
 // ── Card (compound) ────────────────────────────────────────────────────────
@@ -115,15 +116,20 @@ export function DeltaText({ value, label = 'vs previous period', goodWhenUp = tr
   const good = dir === 'flat' ? null : (dir === 'up') === goodWhenUp;
   return <span className="aui-delta" data-good={good === null ? undefined : String(good)}>{dir === 'up' ? <G.ArrowUp size={14} /> : dir === 'down' ? <G.ArrowDown size={14} /> : <G.Dash size={14} />}<span className="aui-num">{dir === 'flat' ? 'No change' : `${dir === 'up' ? 'Up' : 'Down'} ${format(value)}`}</span><span className="aui-delta__label">{label}</span></span>;
 }
-/** Metric card: label, value, real delta, optional sparkline/visual slot and footnote. */
-export function StatCard({ label, value, delta, icon, chart, footnote, href }: { label: ReactNode; value: ReactNode; delta?: Delta; icon?: IconSource; chart?: ReactNode; footnote?: ReactNode; href?: string }) {
+/**
+ * Metric card: label, value, real delta, optional sparkline/visual slot and footnote. Give `trend` (and `previous`,
+ * the period before) to draw an edge-to-edge line under the number; the change then sits beside the value as a pill.
+ */
+export function StatCard({ label, value, delta, icon, chart, footnote, href, trend, previous }: { label: ReactNode; value: ReactNode; delta?: Delta; icon?: IconSource; chart?: ReactNode; footnote?: ReactNode; href?: string; /** Values for the edge-to-edge line, oldest first. */ trend?: number[]; /** The period before, drawn as a thinner line. */ previous?: number[] }) {
+  const line = trend && trend.length > 1;
   return (
-    <Card className="aui-stat" interactive={!!href}>
+    <Card className="aui-stat" interactive={!!href} data-trend={line || undefined}>
       <div className="aui-stat__top"><p className="aui-stat__label">{label}</p>{icon && <span className="aui-stat__icon" aria-hidden="true">{renderIcon(icon, { size: 18 })}</span>}</div>
-      <p className="aui-stat__value aui-num">{value}</p>
-      {delta && <DeltaText {...delta} />}
+      {line ? <div className="aui-stat__row"><p className="aui-stat__value aui-num">{value}</p>{delta && <span className="aui-stat__pill"><DeltaText {...delta} /></span>}</div>
+        : <><p className="aui-stat__value aui-num">{value}</p>{delta && <DeltaText {...delta} />}</>}
       {chart && <div className="aui-stat__chart">{chart}</div>}
       {footnote && <p className="aui-stat__foot">{footnote}</p>}
+      {line && <TrendLine values={trend} previous={previous} className="aui-stat__trend" />}
       {href && <Card.Link href={href}><span className="aui-vh">View {typeof label === 'string' ? label : 'details'}</span></Card.Link>}
     </Card>
   );
