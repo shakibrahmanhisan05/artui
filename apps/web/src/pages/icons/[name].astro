@@ -10,6 +10,7 @@ import { INSTALL, REPO_URL } from '../../config/site.ts';
 import { icons, icon, meta, templates } from '../../lib/registry.ts';
 import { allIconCategories, relatedIcons } from '../../lib/icon-catalog.ts';
 import { SITE, VARIANTS, type IconVariant } from '../../lib/icon-code.ts';
+import { clip, ogImage } from '../../lib/seo.ts';
 
 export function getStaticPaths() {
   return icons().map((i) => ({ params: { name: i.name } }));
@@ -42,10 +43,9 @@ const facts = {
 
 const title = t('seo.title.icon', { displayName: rec.displayName });
 const description = rec.description ? t('seo.desc.icon', { description: rec.description }) : rec.motionSummary;
-const metaDescription = description.length <= 155 ? description : rec.description.slice(0, 155);
+const metaDescription = description.length <= 155 ? description : clip(rec.description);
 const ld = {
-  '@context': 'https://schema.org',
-  '@graph': [
+  graph: [
     {
       '@type': 'ImageObject', name: `${rec.displayName} animated icon`, description: rec.description,
       contentUrl: `${SITE}/data/registry/svg/${rec.name}-outline.svg`,
@@ -68,8 +68,7 @@ const ld = {
   ],
 };
 ---
-<Base title={title} description={metaDescription} current="icons">
-  <script type="application/ld+json" set:html={JSON.stringify(ld)} slot="head" />
+<Base title={title} description={metaDescription} current="icons" ld={ld.graph} image={ogImage('icon', rec.name)} h1={rec.displayName} codeFont>
   <div class="site-container">
     <nav class="crumbs" aria-label={t('shell.breadcrumb')}>
       <ol>

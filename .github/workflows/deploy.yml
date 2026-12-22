@@ -34,12 +34,17 @@ jobs:
     env:
       PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
       INDEXING: ${{ vars.INDEXING || 'off' }}
+      # S-36 IndexNow key (published as /{key}.txt, so a variable, not a secret) and the public Web Analytics token (ADR-12).
+      INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY }}
+      PUBLIC_CF_ANALYTICS_TOKEN: ${{ vars.PUBLIC_CF_ANALYTICS_TOKEN }}
       WRANGLER_SEND_METRICS: 'false'
     steps:
       - uses: actions/checkout@v7
         with:
           # Deploy exactly the commit CI tested.
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          # Full history: docs' dateModified and sitemap dates come from git (SEO-PLAN §3–§4).
+          fetch-depth: 0
 
       - uses: pnpm/action-setup@v6
 
@@ -50,6 +55,13 @@ jobs:
 
       - name: Install
         run: pnpm install --frozen-lockfile
+
+      # OG pictures are rendered only when their data changes (apps/web/scripts/og.mjs keys each by a hash).
+      - uses: actions/cache@v6
+        with:
+          path: apps/web/.og-cache
+          key: og-${{ github.sha }}
+          restore-keys: og-
 
       - name: Which deploy secrets are set
         id: has
@@ -72,6 +84,10 @@ jobs:
         if: steps.has.outputs.convex != 'true'
         run: pnpm build
 
+      - name: IndexNow snapshot (the live sitemaps, before this deploy replaces them)
+        if: vars.INDEXING == 'on' && vars.INDEXNOW_KEY != '' && steps.has.outputs.cloudflare == 'true'
+        run: node scripts/indexnow.mjs snapshot
+
       - name: Deploy Worker "artui" (static site + /mcp)
         if: steps.has.outputs.cloudflare == 'true'
         run: pnpm --filter edge exec wrangler deploy
@@ -83,6 +99,6 @@ jobs:
         if: steps.has.outputs.cloudflare == 'true' && vars.SMOKE_URL != ''
         run: sleep 10 && node scripts/smoke.mjs "${{ vars.SMOKE_URL }}"
 
-      - name: IndexNow ping
-        if: vars.INDEXING == 'on' && hashFiles('scripts/indexnow.mjs') != ''
-        run: node scripts/indexnow.mjs
+      - name: IndexNow ping (URLs whose sitemap lastmod changed; S-36)
+        if: vars.INDEXING == 'on' && vars.INDEXNOW_KEY != '' && steps.has.outputs.cloudflare == 'true'
+        run: node scripts/indexnow.mjs ping

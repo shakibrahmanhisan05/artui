@@ -61,17 +61,17 @@ const s: SupportStrings = {
     <section aria-labelledby="other">
       <h2 id="other">{t('support.other.title')}</h2>
       <ul>
-        <li><a class="aui-link" href={REPO_URL}>{t('support.other.star')}</a></li>
-        <li>{t('support.other.share')}</li>
-        <li><a class="aui-link" href="/requests">{t('support.other.request')}</a></li>
-        <li><a class="aui-link" href="/docs/contributing">{t('support.other.contribute')}</a></li>
+        <li><a class="aui-link tap-line" href={REPO_URL}>{t('support.other.star')}</a></li>
+        <li><span class="tap-line">{t('support.other.share')}</span></li>{/* same height as the links around it */}
+        <li><a class="aui-link tap-line" href="/requests">{t('support.other.request')}</a></li>
+        <li><a class="aui-link tap-line" href="/docs/contributing">{t('support.other.contribute')}</a></li>
       </ul>
     </section>
     <section aria-labelledby="where">
       <h2 id="where">{t('support.where.title')}</h2>
       <p>{t('support.where.body')}</p>
-      <p><a class="aui-link" href="/supporters">{t('support.wall')}</a></p>
-      <p><a class="aui-link" href="/hire">{t('support.hire')}</a></p>
+      <p><a class="aui-link tap-line" href="/supporters">{t('support.wall')}</a></p>
+      <p><a class="aui-link tap-line" href="/hire">{t('support.hire')}</a></p>
     </section>
   </div>
 </div>

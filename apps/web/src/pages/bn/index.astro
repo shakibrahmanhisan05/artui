@@ -70,7 +70,7 @@ const FOUR = ['bg', 'surface_raised', 'accent', 'primary'] as const;
     </section>
 
     <section class="bn-sec">
-      <div><h2>{tb(pack ? 'bn.icons.title' : 'bn.icons.shop')}</h2><p><a class="aui-link" href={pack ? '/icons/category/bangladesh' : '/icons'}>{tb('bn.hero.cta1')}</a></p></div>
+      <div><h2>{tb(pack ? 'bn.icons.title' : 'bn.icons.shop')}</h2><p><a class="aui-link tap-line" href={pack ? '/icons/category/bangladesh' : '/icons'}>{tb('bn.hero.cta1')}</a></p></div>
       <ul class="bn-icons">{shown.map((name) => <li><a href={`/icons/${name}`} aria-label={name} title={name} set:html={iconSvg(name, 32)} /></li>)}</ul>
     </section>
 

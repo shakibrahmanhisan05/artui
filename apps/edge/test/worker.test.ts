@@ -53,6 +53,14 @@ describe('edge rules', () => {
     expect(get.headers.get('allow')).toBe('POST');
   });
 
+  it('S-38: MCP responses carry nosniff, Referrer-Policy and Permissions-Policy (pages get them from dist/_headers)', async () => {
+    for (const res of [await call(makeEnv(), { method: 'OPTIONS' }), await call(makeEnv(), { method: 'GET' }), await call(makeEnv(), { method: 'POST', body: '{}' })]) {
+      expect(res.headers.get('x-content-type-options')).toBe('nosniff');
+      expect(res.headers.get('referrer-policy')).toBe('strict-origin-when-cross-origin');
+      expect(res.headers.get('permissions-policy')).toBe('camera=(), microphone=(), geolocation=()');
+    }
+  });
+
   it('429 -32000 with Retry-After when the limiter says no; 500 when the binding is missing (fail closed)', async () => {
     allow = false;
     const r = await call(makeEnv(), { method: 'POST', body: '{}', headers: { 'content-type': 'application/json' } });

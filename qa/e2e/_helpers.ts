@@ -33,6 +33,15 @@ export const copied = (page: Page) => page.evaluate(() => (window as unknown as 
 
 /** axe: 0 serious/critical violations (S-38 / PHASE-7 §8). */
 export async function expectAxeClean(page: Page) {
+  // Let entrance fades finish first (e.g. ArtUI's field error fades in over --aui-d-micro): mid-fade, axe reads a
+  // half-transparent colour and reports a contrast failure nobody sees. Only finite, time-based animations count
+  // (spinners never end; scroll-driven ones end only on scroll), and the wait is capped at 2 s.
+  await page.evaluate(() => Promise.race([
+    Promise.all(document.getAnimations()
+      .filter((a) => a.timeline === document.timeline && a.effect?.getComputedTiming().iterations !== Infinity)
+      .map((a) => a.finished.catch(() => undefined))),
+    new Promise((done) => setTimeout(done, 2000)),
+  ]));
   const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).exclude('iframe').analyze();
   const bad = r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')
     .map((v) => `${v.id} (${v.impact}): ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`);

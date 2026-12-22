@@ -9,6 +9,7 @@ import PaletteModeFilter from '../../../components/PaletteModeFilter.tsx';
 import { t, toBnDigits } from '../../../i18n/index.ts';
 import { orderGroups } from '../../../lib/palette-ui.ts';
 import { paletteGroups, palettes } from '../../../lib/registry.ts';
+import { breadcrumbs, clip } from '../../../lib/seo.ts';
 
 export function getStaticPaths() {
   return paletteGroups().map((g) => ({ params: { slug: g.slug } }));
@@ -21,7 +22,7 @@ const h1 = t('palgroup.h1', { group: g.title });
 const intro = t('palgroup.intro', { count: items.length, group: g.title });
 const modeStrings = { label: t('pal.mode.label'), all: t('pal.mode.all'), light: t('pal.mode.light'), dark: t('pal.mode.dark'), empty: t('pal.empty') };
 ---
-<Base title={t('seo.title.page', { title: h1 })} description={intro} current="palettes">
+<Base title={t('seo.title.page', { title: h1 })} description={clip(intro)} current="palettes" ld={[breadcrumbs([{ name: t('shell.nav.palettes'), path: '/palettes' }, { name: g.title }])]} h1={h1}>
   <div class="site-container">
     <div class="crumbs-wrap">
       <Breadcrumbs label={t('shell.breadcrumb')} items={[{ label: t('pal.h1'), href: '/palettes' }, { label: g.title }]} />

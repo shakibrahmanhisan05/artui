@@ -124,6 +124,11 @@
   }
   .icon-actions__hint { margin: calc(-1 * var(--aui-s-2)) 0 var(--aui-s-4); font-size: var(--aui-fs-xs); color: var(--aui-c-text-muted); }
   .icon-copy .aui-tabpanel { padding-top: var(--aui-s-3); }
+  .icon-copy__select { display: none; }
+  @media (max-width: 600px) {
+    .icon-copy__select { display: block; }
+    .icon-copy .aui-tablist { display: none; }
+  }
   .icon-code { display: grid; gap: var(--aui-s-2); }
   .icon-code .code-box { max-height: 320px; overflow: auto; }
   .icon-code__note { margin: 0; font-size: var(--aui-fs-sm); color: var(--aui-c-text-muted); }
@@ -206,7 +211,7 @@
   .comp-card__desc { font-size: var(--aui-fs-sm); color: var(--aui-c-text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .chip-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--aui-s-2) var(--aui-s-4); }
   .comp-head { padding-block: var(--aui-s-6) var(--aui-s-4); display: grid; gap: var(--aui-s-3); }
-  .comp-head h1 { margin: 0; }
+  .comp-head h1 { margin: 0; overflow-wrap: anywhere; } /* last resort after the <wbr> breaks */
   .comp-head__desc { margin: 0; max-width: 70ch; color: var(--aui-c-text-muted); }
   .comp-head__badges { display: flex; flex-wrap: wrap; gap: var(--aui-s-2); align-items: center; }
   .comp-block { padding-block: var(--aui-s-5); border-top: var(--aui-bw) solid var(--aui-c-border); }
@@ -225,7 +230,7 @@
   .comp-demo__skeleton { position: absolute; inset: 0; }
   .comp-demo__frame { display: block; width: 100%; border: 0; }
   .comp-demo__error { margin: 0; padding: var(--aui-s-6); color: var(--aui-c-text-muted); }
-  .comp-install { display: grid; gap: var(--aui-s-3); }
+  .comp-install { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--aui-s-3); } /* long code lines scroll in their panel, not the page */
   .comp-install__source { display: flex; flex-wrap: wrap; gap: var(--aui-s-3); padding-block: var(--aui-s-3); }
   .comp-install__agent { margin: 0; font-size: var(--aui-fs-sm); color: var(--aui-c-text-muted); }
   .comp-list { margin: 0; padding-inline-start: 1.25em; display: grid; gap: var(--aui-s-1); max-width: 70ch; }
@@ -285,7 +290,7 @@
   .swatch__hex { font-family: var(--aui-font-code); font-size: 12px; color: var(--aui-c-text-muted); }
   .pal-pair { display: flex; flex-wrap: wrap; gap: var(--aui-s-2); margin-block-end: var(--aui-s-3); }
   .pal-preview { display: block; width: 100%; height: 880px; border: var(--aui-bw) solid var(--aui-c-border); border-radius: var(--aui-r-surface); }
-  .pal-export { display: grid; gap: var(--aui-s-3); }
+  .pal-export { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--aui-s-3); } /* long code lines scroll inside the box, not the page */
   @media (max-width: 600px) {
     .pal-grid { grid-template-columns: 1fr; }
     .swatch-grid { grid-template-columns: repeat(2, 1fr); }
@@ -382,4 +387,18 @@
     :root:not([data-motion='reduce']) .draw-grid > li { animation: draw-in var(--aui-d-micro, 120ms) var(--aui-ease, ease-out) both; }
   }
   @keyframes draw-in { from { opacity: 0; } }
+
+  /* Touch screens (design-reference §9.1, see site.css): rows of tags and buttons sit 44 px apart centre to centre,
+     so each control's 44 px area is its own. The icon grid takes the desktop tile width (3 columns at 390): the copy
+     mini-button's 44 px area then fits inside its tile (tiles use content-visibility, which clips) and stays clear of
+     the glyph a finger taps to open the icon. */
+  @media (pointer: coarse) {
+    :is(.icon-tags, .chip-list:has(a.aui-tag, .aui-tag > a)) { row-gap: 18px; } /* tag links 26 px */
+    :is(.chip-list:has(> li > a), .icon-usedin) { row-gap: 24px; } /* text links 20 px */
+    .lab-export { row-gap: 6px; } /* buttons 38 px */
+    .icon-grid { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); }
+    .icon-tile__copy { inset-block-start: 8px; inset-inline-end: 8px; }
+    .tpl-use__more > a { position: relative; } /* a link on its own line, not in running text */
+    .tpl-use__more > a::after { content: ''; position: absolute; inset: -12px 0; }
+  }
 }

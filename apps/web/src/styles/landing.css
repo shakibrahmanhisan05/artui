@@ -181,4 +181,12 @@
     .home-tpl-row { --tpl-w: 400px; }
     .home-stack { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
   }
+
+  /* Touch screens (design-reference §9.1): the links' 44 px areas don't overlap row to row (links are 32 px). */
+  @media (pointer: coarse) {
+    .bn-parts, .bn-end { row-gap: 12px; }
+    /* The chip's 44 px ::after (site.css) lies over its radio: keep the radio on top, so a tap on it hits the radio
+       itself; the rest of the area still selects it through the label. */
+    .home-lab__chip input { position: relative; z-index: 1; }
+  }
 }

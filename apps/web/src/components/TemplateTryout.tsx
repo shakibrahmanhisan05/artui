@@ -108,8 +108,9 @@ export default function TemplateTryout({ slug, palettes, targets, shots, github,
         <div ref={stage} className="tpl-stage" data-device={device} data-state={state} style={{ '--k': scale } as CSSProperties}>
           {shots.desktop && (
             <picture>
+              {/* The page's LCP element (S-38): fetched first. */}
               {shots.phone && <source media="(max-width: 600px)" srcSet={shots.phone} />}
-              <img className="tpl-stage__shot" src={shots.desktop} alt="" width="1280" height="800" />
+              <img className="tpl-stage__shot" src={shots.desktop} alt="" width="1280" height="800" fetchPriority="high" />
             </picture>
           )}
           {src && <iframe ref={frame} className="tpl-stage__frame" src={src} title={s.frame} />}

@@ -144,8 +144,10 @@ test.describe('S-04 /icons/category/[slug]', () => {
     const html = readFileSync(path.join(DIST, 'icons/category/finance.html'), 'utf8');
     for (const r of finance) expect(html).toContain(`href="/icons/${r.name}"`);
     await page.goto('/icons/category/finance');
-    const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent() ?? '{}');
-    expect(ld['@type']).toBe('BreadcrumbList');
+    // SEO-PLAN §3: one JSON-LD script per page, in @graph form.
+    const graph = JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent() ?? '{}')['@graph'] ?? [];
+    const ld = graph.find((n: { '@type': string }) => n['@type'] === 'BreadcrumbList');
+    expect(ld?.['@type']).toBe('BreadcrumbList');
     expect(ld.itemListElement.map((i: { name: string }) => i.name)).toEqual(['Icons', 'Finance']);
     await expect(page.getByRole('navigation', { name: /breadcrumb/i }).getByRole('link', { name: 'Icons' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Related categories' })).toBeVisible();

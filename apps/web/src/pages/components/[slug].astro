@@ -13,6 +13,8 @@ import ComponentInstall from '../../components/ComponentInstall.tsx';
 import { t } from '../../i18n/index.ts';
 import { SITE_PALETTE } from '../../theme/site-theme.ts';
 import { component, componentPages, palettes } from '../../lib/registry.ts';
+import { LICENSE, breadcrumbs, clip, ogImage } from '../../lib/seo.ts';
+import { REPO_URL } from '../../config/site.ts';
 
 export function getStaticPaths() {
   return componentPages().map((c) => ({ params: { slug: c.slug }, props: { name: c.name } }));
@@ -31,7 +33,15 @@ const hasDesc = props.some((p) => p.description);
 const badge = { tested: ['success', t('comps.badge.tested')], documented: ['info', t('comps.badge.documented')], implemented: ['inactive', t('comps.badge.implemented')] } as const;
 const typeText = (p: (typeof props)[number]) => (p.values && !p.type.includes("'") && !p.type.includes('|') ? `${p.type} (${p.values.map((v) => `'${v}'`).join(' | ')})` : p.type);
 const cues = d.sound?.cues ?? [];
-const desc = t('seo.desc.component', { description: c.description }).slice(0, 160);
+const desc = clip(t('seo.desc.component', { description: c.description }));
+// SEO-PLAN §3 component page: SoftwareSourceCode (part of ArtUI) + BreadcrumbList. C-06: one OG card per category.
+const ld = [
+  {
+    '@type': 'SoftwareSourceCode', name: c.name, description: c.description.replace(/\s+/g, ' ').trim(), programmingLanguage: 'TypeScript', runtimePlatform: 'React',
+    codeRepository: REPO_URL, license: LICENSE, isPartOf: { '@type': 'SoftwareSourceCode', name: 'ArtUI' },
+  },
+  breadcrumbs([{ name: t('shell.nav.components'), path: '/components' }, { name: c.category, path: `/components/category/${c.categorySlug}` }, { name: c.name }]),
+];
 const demoStrings = {
   demo: t('comp.demo'), theme: t('comp.demo.theme'), reset: t('comp.demo.reset'), palette: t('lab.palette'), mode: t('lab.mode'),
   light: t('pal.mode.light'), dark: t('pal.mode.dark'), pack: t('lab.pack'), frame: t('comp.demo.frame', { Name: c.name }), error: t('comp.demo.error'),
@@ -44,13 +54,14 @@ const installStrings = {
 const imports = [c.install.import, ...c.install.css.map((f) => `import '${f}';`)].join('\n');
 const DEMO_H: Record<string, number[] | undefined> = demoHeights.heights;
 ---
-<Base title={t('seo.title.component', { Name: c.name })} description={desc} current="components">
+<Base title={t('seo.title.component', { Name: c.name })} description={desc} current="components" ld={ld} image={ogImage('components', c.categorySlug)} h1={c.name}>
   <div class="site-container">
     <div class="crumbs-wrap">
       <Breadcrumbs label={t('shell.breadcrumb')} items={[{ label: t('comps.h1'), href: '/components' }, { label: c.category, href: `/components/category/${c.categorySlug}` }, { label: c.name }]} />
     </div>
     <header class="comp-head">
-      <h1>{c.name}</h1>
+      {/* Long names (MediaUploadPreview) may break between their capitalised parts on phones; same text, same name. */}
+      <h1>{c.name.split(/(?=[A-Z][a-z])/).map((part, i) => <>{i > 0 && <wbr />}{part}</>)}</h1>
       <p class="comp-head__desc">{c.description}</p>
       <div class="comp-head__badges">
         <StatusBadge status={badge[c.status][0]}>{badge[c.status][1]}</StatusBadge>
