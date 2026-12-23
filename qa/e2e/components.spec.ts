@@ -163,6 +163,42 @@ test('§8: one detail page per docs record; every props table matches its docs J
   expect(bad).toEqual([]);
 });
 
+test('S-09: category names inside sentences keep their acronyms ("AI product…", never "aI product…")', () => {
+  const bad: string[] = [];
+  for (const h of [...distHtml('components/category').map((x) => ({ ...x, file: 'category/' + x.file })), ...groups.map((x) => ({ ...x, file: 'group/' + x.file }))]) {
+    const intro = h.html.match(/<h1[^>]*>[\s\S]*?<\/h1>\s*<p[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '';
+    const description = h.html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
+    for (const m of `${intro} ${description}`.matchAll(/\b[a-z][A-Z]+\b/g)) bad.push(`${h.file}: ${m[0]}`);
+  }
+  expect(bad).toEqual([]);
+});
+
+// A frame whose colour scheme differs from its page's root gets an opaque canvas: with the system in dark, the live
+// Dashboards shelf covered its tile names with a white box. Every frame and its page's root must agree (light).
+test.describe('dark mode frames', () => {
+  test.use({ colorScheme: 'dark' });
+  for (const path of ['/components', '/components/analytics-dashboard', '/theme-lab', '/palettes/cobalt-citrus']) {
+  test(`frames on ${path} share their page's colour scheme in dark mode, so none paints an opaque box`, async ({ page }, info) => {
+    test.skip(path === '/components' && info.project.name !== 'desktop-1440', 'the live shelf runs on desktops only');
+    await page.goto(path);
+    await hydrated(page);
+    if (path === '/components') await expect(page.locator('iframe.cw-live[data-on]')).toHaveCount(1, { timeout: 15000 });
+    else {
+      await page.locator('iframe').first().scrollIntoViewIfNeeded();
+      await expect.poll(() => page.frames().length, { timeout: 15000 }).toBeGreaterThan(1);
+    }
+    const pairs: string[] = [];
+    for (const f of page.frames().slice(1)) {
+      const outer = await (await f.frameElement()).evaluate((e) => getComputedStyle(e).colorScheme);
+      const inner = await f.evaluate(() => [getComputedStyle(document.documentElement).colorScheme, document.querySelector('meta[name="color-scheme"]')?.getAttribute('content') ?? '']);
+      pairs.push(`${outer} | ${inner[0]} ${inner[1]}`.trim());
+    }
+    expect(pairs.length).toBeGreaterThan(0);
+    for (const p of pairs) expect(p, 'frame element light; frame root light or default, with no dark in its meta').toMatch(/^light \| (normal|light)$/);
+  });
+  }
+});
+
 test('§6.5: no component page shows the generated filler sentence or a status badge in its header', () => {
   const bad: string[] = [];
   for (const h of distHtml('components').filter((x) => x.file !== 'all.html')) {

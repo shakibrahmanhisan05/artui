@@ -9,7 +9,7 @@ import TestedSwitch from '../../../components/site/TestedSwitch.astro';
 import { t } from '../../../i18n/index.ts';
 import { BRAND_NAME } from '../../../config/site.ts';
 import { componentCategories, components } from '../../../lib/registry.ts';
-import { shelfOf, tilesOf } from '../../../lib/shelves.ts';
+import { midSentence, shelfOf, tilesOf } from '../../../lib/shelves.ts';
 import { breadcrumbs, clip, ogImage } from '../../../lib/seo.ts';
 
 export function getStaticPaths() {
@@ -23,7 +23,7 @@ const items = components().filter((c) => c.categorySlug === slug);
 const tiles = tilesOf(items);
 const shelf = shelfOf(slug)!;
 const shelfName = t(shelf.key);
-const category = cat.title.charAt(0).toLowerCase() + cat.title.slice(1);
+const category = midSentence(cat.title);
 const intro = t('compcat.intro', { count: items.length, category });
 // Related categories: the others on the same shelf, then the catalogue neighbours (no invented relation data).
 const related = [...shelf.categories.filter((c) => c !== slug), ...[cats[i - 1], cats[i + 1]].map((c) => c?.slug)]

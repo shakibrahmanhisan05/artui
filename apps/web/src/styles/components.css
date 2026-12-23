@@ -86,7 +86,7 @@
 
   /* The live Dashboards shelf (index.astro): one frame over the pictures, shown once its demos are painted. */
   .shelf[data-live] { position: relative; }
-  .cw-live { position: absolute; border: 0; background: transparent; pointer-events: none; opacity: 0; transition: opacity 240ms ease-out; color-scheme: normal; }
+  .cw-live { position: absolute; border: 0; background: transparent; pointer-events: none; opacity: 0; transition: opacity 240ms ease-out; color-scheme: light; }
   .cw-live[data-on] { opacity: 1; }
 
   /* Group and category pages: every item under its category heading, painted only when near. */
