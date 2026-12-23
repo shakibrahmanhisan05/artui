@@ -28,7 +28,8 @@ const strokesOf = (page: Page, name: string) => page.evaluate(async (slug) => {
   svg.remove();
   return out;
 }, name);
-/** The board keys a visitor can see now, with each one's grey cover (1 = grey, 0 = in colour) and spread delay. */
+/** The board keys a visitor can see now, with each one's grey cover (1 = grey, 0 = in colour) and the moment the wave
+ *  lights it (seconds after the press; lib/home.ts keeps it in data-at). */
 const boardState = (page: Page) => page.evaluate(() => {
   const press = document.querySelector('[data-press-me]')!.getBoundingClientRect();
   const [px, py] = [press.left + press.width / 2, press.top + press.height / 2];
@@ -38,7 +39,7 @@ const boardState = (page: Page) => page.evaluate(() => {
       const r = k.getBoundingClientRect();
       return {
         name: k.dataset.n!, cover: Number(getComputedStyle(k.querySelector('.key__top')!, '::after').opacity),
-        d: parseFloat(k.style.getPropertyValue('--d') || '0'), far: Math.hypot(r.left + r.width / 2 - px, r.top + r.height / 2 - py),
+        d: Number(k.dataset.at ?? '0') / 1000, far: Math.hypot(r.left + r.width / 2 - px, r.top + r.height / 2 - py),
       };
     });
 });
@@ -98,8 +99,7 @@ test('the board: eight keys in colour, one tab stop, arrow keys, and Press me li
   // The press: colour spreads outward (nearer keys start sooner), about 12 icons play, and it is remembered.
   await press.click();
   await expect(board).toHaveAttribute('data-lit', '');
-  await expect(page.locator('html')).toHaveAttribute('data-pressed', '');
-  expect(await page.evaluate(() => localStorage.getItem('artui:pressed'))).toBe('1');
+  expect(await page.evaluate(() => localStorage.getItem('artui:pressed'))).toBe('1'); // the html flag, next visit
   const spread = await boardState(page);
   const byDistance = [...spread].sort((x, y) => x.far - y.far);
   expect(byDistance[0]!.d).toBeLessThan(byDistance.at(-1)!.d);
@@ -126,6 +126,32 @@ test('the board: eight keys in colour, one tab stop, arrow keys, and Press me li
   expect((await boardState(page)).filter((k) => k.cover > 0.01)).toEqual([]);
   await page.waitForTimeout(1800);
   await expect(press).not.toHaveAttribute('data-dip');
+});
+
+test('the press lights the keys in sight nearest first, a few at a time; keys out of sight come lit when a resize shows them', async ({ page }) => {
+  await mockConvex(page, totals);
+  await page.goto('/');
+  await page.evaluate(() => {
+    const w = window as unknown as { lit: [number, number][] };
+    w.lit = [];
+    new MutationObserver((ms) => { const now = performance.now(); for (const m of ms) w.lit.push([Number((m.target as HTMLElement).dataset.at), now]); })
+      .observe(document.querySelector('[data-board]')!, { subtree: true, attributeFilter: ['data-on'] });
+  });
+  await page.getByRole('button', { name: 'Press me' }).click();
+  const shown = (await boardState(page)).length;
+  const lit = () => page.evaluate(() => (window as unknown as { lit: [number, number][] }).lit);
+  await expect.poll(async () => (await lit()).length, { timeout: 5000 }).toBe(shown); // every key in sight, once
+  const wave = await lit();
+  for (let i = 1; i < wave.length; i++) expect(wave[i]![0]).toBeGreaterThanOrEqual(wave[i - 1]![0]); // nearest first
+  expect(new Set(wave.map(([, t]) => Math.round(t))).size).toBeGreaterThanOrEqual(4); // spread over the wave, not one restyle of the board
+  expect(Math.max(...wave.map(([at]) => at))).toBeGreaterThan(150);
+  await expect.poll(async () => (await boardState(page)).filter((k) => k.cover > 0.01).length, { timeout: 3000 }).toBe(0);
+
+  const dark = await page.locator('[data-board] .hm-k:not([data-on])').evaluateAll((ks) => ks.map((k) => (k as HTMLElement).dataset.n!));
+  expect(dark.length).toBeGreaterThan(0); // out of sight (under the sheet, below the fold, or kept for the wide grid)
+  await page.setViewportSize({ width: 1600, height: 1300 });
+  await expect.poll(async () => (await boardState(page)).some((k) => dark.includes(k.name)), { timeout: 3000 }).toBe(true);
+  await expect.poll(async () => (await boardState(page)).filter((k) => k.cover > 0.01).length, { timeout: 3000 }).toBe(0);
 });
 
 test('nobody presses: Press me dips once by itself after 1.5 s', async ({ page }) => {
@@ -223,7 +249,8 @@ test('the dashboard draws itself once, when it is first seen, and ends on its re
   await expect(values).toHaveText(finals, { timeout: 3000 }); // counted up to exactly the figures in the HTML
   // Once: when its drawing has ended, a tile that the narrow layout hides and shows again (a phone turned, a window
   // resized) comes back drawn, with nothing rising or wiping in a second time.
-  await expect(dash).toHaveAttribute('data-drawn', '', { timeout: 5000 });
+  const running = () => dash.evaluate((d) => d.getAnimations({ subtree: true }).filter((a) => a.playState !== 'finished').length);
+  await expect.poll(running, { timeout: 5000 }).toBe(0);
   const size = page.viewportSize()!;
   await page.setViewportSize(size.width < 960 ? WIDE : PHONE);
   await page.setViewportSize(size);

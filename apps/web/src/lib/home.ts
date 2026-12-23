@@ -73,6 +73,7 @@ function hero(section: HTMLElement) {
   board.removeAttribute('inert');
 
   const wide = matchMedia('(min-width: 960px)');
+  let waved = false; // the wave has run this visit: keys out of sight then are lit when they come into view
   /** On wide screens the keys under the sheet or below the fold are hidden and skipped by the arrow keys. */
   const cover = () => {
     if (!wide.matches) { for (const k of keys) k.removeAttribute('data-under'); return; }
@@ -85,6 +86,7 @@ function hero(section: HTMLElement) {
       const under = ox * oy > 0.15 * r.width * r.height || r.top + r.height / 2 > h.bottom;
       k.toggleAttribute('data-under', under);
     });
+    if (waved) for (const k of keys) if (!k.hasAttribute('data-on')) { k.dataset.on = ''; k.dataset.settled = ''; } // keys a resize brought into view
   };
   new ResizeObserver(() => requestAnimationFrame(cover)).observe(section);
 
@@ -121,28 +123,72 @@ function hero(section: HTMLElement) {
   // The press: colour spreads from the pressed key at about 14 keys a second; about 12 icons play as it passes.
   const lit = () => board.hasAttribute('data-lit');
   if (root.hasAttribute('data-pressed')) { board.dataset.lit = ''; board.dataset.live = ''; }
-  const spread = (from: HTMLElement) => {
+  /** The keys in sight, each with its moment (seconds after a press on `from`), nearest first. */
+  const waveFrom = (from: HTMLElement, quiet: boolean) => {
     const shown = keys.filter((k) => k.offsetParent !== null && !k.hasAttribute('data-under'));
     const rects = shown.map((k) => k.getBoundingClientRect());
     const [fx, fy] = centre(from.getBoundingClientRect());
     const pitch = (rects[0]?.width ?? 80) * 1.1;
+    return shown.map((k, i) => {
+      const [x, y] = centre(rects[i]!);
+      return { k, d: quiet ? 0 : Math.hypot(x - fx, y - fy) / pitch / 14 };
+    }).sort((a, b) => a.d - b.d);
+  };
+  /** Eleven keys spread across the wave, each played as the colour reaches it; the twelfth slot is kept for a tap. */
+  const players = (order: { k: HTMLElement; d: number }[]) => {
+    const WAVE = MAX_MOVING - 1, step = Math.max(1, Math.floor(order.length / WAVE));
+    return order.filter((_, i) => i % step === 0 && i / step < WAVE);
+  };
+  const spread = (from: HTMLElement) => {
     const quiet = calm();
-    const delays = rects.map((r) => { const [x, y] = centre(r); return quiet ? 0 : Math.hypot(x - fx, y - fy) / pitch / 14; });
-    shown.forEach((k, i) => k.style.setProperty('--d', `${delays[i]!.toFixed(3)}s`));
+    const order = waveFrom(from, quiet);
+    const shown = order.map((o) => o.k);
+    // Each key keeps its moment (ms after the press) and is lit then, a few at a time: lighting all of them at once,
+    // each on a CSS delay, restyled the whole board in one long task and kept every frame of the wave busy.
+    for (const { k, d } of order) k.dataset.at = String(Math.round(d * 1000));
     board.dataset.lit = '';
     board.dataset.live = '';
-    root.dataset.pressed = '';
     try { localStorage.setItem('artui:pressed', '1'); } catch { /* storage blocked: the board is lit for this visit only */ }
-    if (quiet) return;
-    // Eleven keys spread across the wave, each played as the colour reaches it; the twelfth slot is kept for a tap.
-    const order = shown.map((k, i) => ({ k, d: delays[i]! })).sort((a, b) => a.d - b.d);
-    const WAVE = MAX_MOVING - 1;
-    const step = Math.max(1, Math.floor(order.length / WAVE));
-    for (let i = 0; i < order.length && i / step < WAVE; i += step) {
-      const { k, d } = order[i]!;
+    let next = 0;
+    const start = performance.now();
+    // After the last fade, the covers give their layers back a few keys a frame (all at once is one long restyle).
+    const done = () => {
+      waved = true;
+      const held = [...shown]; // only keys in sight were painted, so only they hold layers
+      const free = () => { for (const k of held.splice(0, 6)) k.dataset.settled = ''; if (held.length) requestAnimationFrame(free); };
+      window.setTimeout(() => requestAnimationFrame(free), 600);
+    };
+    // About 22 small batches a second, each in a task of its own that also works out the new styles, so the frame
+    // that draws them stays short.
+    const light = () => {
+      const t = (performance.now() - start) / 1000;
+      while (next < order.length && order[next]!.d <= t) order[next++]!.k.dataset.on = '';
+      if (next) void getComputedStyle(order[next - 1]!.k).color;
+      if (next < order.length) window.setTimeout(light, 45);
+      else done();
+    };
+    // Only the keys in sight are lit now; the rest when a resize shows them. (Not :root[data-pressed] either: that
+    // restyles the whole board in one go. The head script sets it on the next visit, from artui:pressed.)
+    if (quiet) { for (const k of shown) k.dataset.on = ''; done(); return; }
+    light(); // the pressed key and its neighbours answer in this frame
+    for (const { k, d } of players(order)) {
       void defOf(k.dataset.n!);
       window.setTimeout(() => void playIcon($('.hm-ico', k)!, k.dataset.n!, 40, false), d * 1000 + 120);
     }
+  };
+  // Articon re-renders an icon whole the first time it plays. A mouse reaches the board before the press, so the icons
+  // a press on "Press me" will play are made ready then, one per idle moment, and the press only starts them.
+  const idle = (fn: () => void) => { if ('requestIdleCallback' in window) requestIdleCallback(() => fn(), { timeout: 1000 }); else setTimeout(fn, 50); };
+  const ready = async (k: HTMLElement) => {
+    const host = $('.hm-ico', k)!;
+    const [m, def] = await Promise.all([iconsLib(), defOf(k.dataset.n!)]);
+    if (m && def && !lit() && !live.has(host)) live.set(host, m.mount(host, def, { size: 40, sound: false, animate: 'none' }));
+  };
+  const readyWave = () => {
+    if (lit() || calm()) return;
+    const queue = players(waveFrom(press, false)).map((o) => o.k);
+    const one = () => { const k = queue.shift(); if (k && !lit()) void ready(k).then(() => idle(one)); };
+    idle(one);
   };
   const showName = (k: HTMLElement) => {
     const r = k.getBoundingClientRect(), h = section.getBoundingClientRect();
@@ -162,7 +208,14 @@ function hero(section: HTMLElement) {
     void playIcon($('.hm-ico', k)!, k.dataset.n!, 40, true);
     showName(k);
   });
-  board.addEventListener('pointerover', () => { void iconsLib(); if (soundOn()) void loadSound(); }, { once: true });
+  board.addEventListener('pointerover', (e) => { void iconsLib(); if (soundOn()) void loadSound(); if (e.pointerType === 'mouse') readyWave(); }, { once: true });
+  // Before the first press, give each cover its layer while the page is idle (see home.css), so the wave doesn't wait.
+  if (!lit() && !calm()) {
+    const prime = () => { if (!lit()) board.dataset.prime = ''; };
+    if ('requestIdleCallback' in window) requestIdleCallback(prime, { timeout: 2000 }); else setTimeout(prime, 1200);
+    board.addEventListener('pointerover', prime, { once: true });
+    board.addEventListener('focusin', prime, { once: true });
+  }
 
   // Nobody has pressed after 1.5 s: "Press me" dips once by itself.
   if (!lit() && !calm()) window.setTimeout(() => { if (!lit()) press.dataset.dip = ''; }, 1500);
@@ -215,14 +268,25 @@ function palettes(box: HTMLElement) {
 }
 
 // ---- 2. the dashboard draws itself once, when it is first seen ----
+/** 12345.6 → "12,345.6" with `dp` decimals (en-US grouping), for the count-up: toLocaleString built an ICU formatter
+ *  on every frame, about 40 ms of the first one on a slow phone. */
+const grouped = (v: number, dp: number) => {
+  const [int, frac] = v.toFixed(dp).split('.');
+  return int!.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (frac ? `.${frac}` : '');
+};
 function dashboard(fig: HTMLElement) {
   whenSeen(fig, () => {
-    fig.dataset.seen = '';
-    // Draw once: when every finite animation has ended, drop them all (home.css), so a tile that a narrow layout hides and
-    // shows again (a phone turned, a window resized) comes back drawn instead of rising and wiping in a second time.
-    requestAnimationFrame(() => {
-      const runs = fig.getAnimations({ subtree: true }).filter((a) => a.effect?.getComputedTiming().endTime !== Infinity);
-      void Promise.all(runs.map((a) => a.finished.catch(() => undefined))).then(() => { fig.dataset.drawn = ''; });
+    fig.dataset.seen = ''; // the tiles rise (home.css)
+    // Start every part of the drawing: they wait paused (home.css). Working out the styles here, in this task, keeps
+    // the first frame of the drawing short.
+    const runs = fig.getAnimations({ subtree: true });
+    for (const a of runs) a.play();
+    // Draw once: a tile that a narrow layout hides and shows again (a phone turned, a window resized) would rise and
+    // wipe in a second time. So once the drawing has ended, the next resize drops every animation (home.css) just
+    // before it lays the page out again; dropping them as soon as they end restyled the whole picture for nothing.
+    const finite = runs.filter((a) => a.effect?.getComputedTiming().endTime !== Infinity);
+    void Promise.all(finite.map((a) => a.finished.catch(() => undefined))).then(() => {
+      addEventListener('resize', () => { fig.dataset.drawn = ''; }, { once: true });
     });
     if (calm()) return;
     for (const el of all('.aui-stat__value', fig)) {
@@ -236,7 +300,7 @@ function dashboard(fig: HTMLElement) {
       const tick = (now: number) => {
         const p = Math.min(1, (now - t0) / 1100);
         const v = target * (1 - (1 - p) ** 3);
-        el.textContent = p < 1 ? `${pre}${v.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp })}${post}` : final;
+        el.textContent = p < 1 ? `${pre}${grouped(v, dp)}${post}` : final;
         if (p < 1) requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
