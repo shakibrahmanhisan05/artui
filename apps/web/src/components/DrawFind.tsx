@@ -151,9 +151,13 @@ function Draw({ s, share, registryVersion }: Props) {
       toast({ title: s.offline, tone: 'success' });
     };
     navigator.serviceWorker.addEventListener('message', onMessage);
+    // Ask for the "ready" reply only until the note has been shown: a reply that lands after the visitor has gone on to
+    // an icon makes Chrome drop this page from its back cache, and Back would then lose the drawing.
+    let told = false;
+    try { told = !!localStorage.getItem(OFFLINE_KEY); } catch { /* storage blocked: ask */ }
     void navigator.serviceWorker.ready.then((reg) => {
       const urls = performance.getEntriesByType('resource').map((r) => r.name).filter((u) => u.startsWith(location.origin));
-      reg.active?.postMessage({ type: 'draw', urls }); // the Shell registers the worker
+      reg.active?.postMessage({ type: 'draw', urls, reply: !told }); // the Shell registers the worker
     });
     return () => navigator.serviceWorker.removeEventListener('message', onMessage);
   }, []);
