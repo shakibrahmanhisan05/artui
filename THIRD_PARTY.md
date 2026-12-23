@@ -7,15 +7,15 @@ Loaded through `@fontsource/*` and `@fontsource-variable/*` packages; each packa
 
 | Font | Package | Used for | Source |
 |---|---|---|---|
-| Mona Sans | `@fontsource-variable/mona-sans` | Site headings, UI and body text (v2, PRESS-IT.md §4.2) | https://github.com/github/mona-sans |
+| Mona Sans | `@fontsource-variable/mona-sans` | Site headings, UI and body text (v2, PRESS-IT.md §4.2); two static cuts of it (800, 500) draw the social preview pictures: `apps/web/scripts/og-fonts/`, made by `apps/web/scripts/og-fonts.py`, with the OFL beside them (`OFL.txt`) | https://github.com/github/mona-sans |
 | Martian Mono | `@fontsource-variable/martian-mono` | Code and the numbers on keys | https://github.com/evilmartians/mono |
 | Bricolage Grotesque | `@fontsource-variable/bricolage-grotesque` | `/draw` headings only | https://fonts.google.com/specimen/Bricolage+Grotesque |
-| Fraunces, Instrument Sans, IBM Plex Mono | `@fontsource-variable/fraunces`, `@fontsource-variable/instrument-sans`, `@fontsource/ibm-plex-mono` | v1 site fonts; now only the social preview pictures (until they are drawn again) | https://fonts.google.com/ |
+| Fraunces, Instrument Sans, IBM Plex Mono | `@fontsource-variable/fraunces`, `@fontsource-variable/instrument-sans`, `@fontsource/ibm-plex-mono` | v1 site fonts; no longer used by the site or its pictures (the static `@fontsource` Fraunces, Instrument Sans and IBM Plex Mono remain for the template previews below) | https://fonts.google.com/ |
 | Hind Siliguri | `@fontsource/hind-siliguri` | Bangla UI and body text | https://fonts.google.com/specimen/Hind+Siliguri |
 | Noto Serif Bengali | `@fontsource/noto-serif-bengali` | Bangla headings | https://fonts.google.com/specimen/Noto+Serif+Bengali |
 | Archivo, Atkinson Hyperlegible, DM Serif Display, Fraunces, Instrument Sans, Literata, Nunito, Silkscreen, Syne | `@fontsource/*` (one package each) | Template previews: the families ArtUI's style packs name (`packages/artui/src/core/theme/packs.ts`), loaded by `apps/web/src/styles/template-fonts.css`. A browser downloads a file only when the page uses it. |
 
-**Social preview pictures** (`/og/**/*.png`, `apps/web/scripts/og.mjs`) contain text drawn with Fraunces, Instrument Sans and Hind Siliguri. The pictures are images, not font software; no font file is shipped with them.
+**Social preview pictures** (`/og/**/*.png`, `apps/web/scripts/og.mjs`) contain text drawn with Mona Sans and Hind Siliguri. The pictures are images, not font software; no font file is shipped with them. The two Mona Sans cuts in `apps/web/scripts/og-fonts/` live in the repository only (the build reads them; the site never serves them) and keep the SIL Open Font License 1.1 in `OFL.txt`.
 
 The npm packages ship no font files. A starter made with `artui create` lists the `@fontsource/*` packages its style pack needs as its own dependencies.
 
