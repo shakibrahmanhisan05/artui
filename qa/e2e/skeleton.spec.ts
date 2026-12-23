@@ -19,10 +19,10 @@ test('/icons shows the registry count and filters by query (full S-03 checks: ic
   const errors = watchConsole(page);
   await page.goto('/icons');
   await expect(page.getByTestId('icons-count')).toContainText(String(meta.counts.icons));
-  await page.waitForFunction(() => !document.querySelector('astro-island[ssr]:not([client="visible"])'));
+  await page.waitForSelector('[data-ix][data-ready]');
   await page.getByRole('searchbox').fill('bell');
   await expect(page).toHaveURL(/\?q=bell/);
-  await expect(page.locator('.icon-tile__name').first()).toHaveText('bell');
+  await expect(page.locator('[data-results-list] .ik').first()).toHaveAttribute('data-n', 'bell');
   expect(errors).toEqual([]);
 });
 
@@ -35,7 +35,7 @@ test('/icons/bell: Copy puts the React snippet on the clipboard', async ({ page 
   const errors = watchConsole(page);
   await page.goto('/icons/bell');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Bell');
-  await page.waitForSelector('astro-island:not([ssr]) .icon-stage', { state: 'attached' }); // island hydrated
+  await page.waitForSelector('[data-ip][data-ready]', { state: 'attached' }); // the page script has run
   await page.getByRole('button', { name: /^Copy/ }).click();
   await expect.poll(() => page.evaluate(() => (window as unknown as { __copied?: string }).__copied)).toContain("import { Bell } from '@tarunno/articon/react';");
   const clip = await page.evaluate(() => (window as unknown as { __copied?: string }).__copied);

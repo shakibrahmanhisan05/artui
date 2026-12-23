@@ -231,11 +231,10 @@ test('AC-S06-5: the text field returns the same icons as the /icons search', asy
   await expect(page.locator('.dr-app > [aria-live]')).toHaveText('No icon matches "zzqx" yet.');
   await expect(found(page)).toHaveCount(0);
   await page.goto('/icons');
-  await hydrated(page);
+  await page.waitForSelector('[data-ix][data-ready]');
   await page.getByRole('searchbox').first().fill('bell');
-  // /icons answers from icon names first and adds tag/keyword matches when its search index arrives: poll until the
-  // top 12 settle. textContent, because off-screen tiles skip rendering (innerText is empty there).
-  await expect.poll(async () => (await page.locator('.icon-tile__name').allTextContents()).slice(0, 12), { timeout: 15_000 }).toEqual(drawn);
+  // /icons uses the same shared scorer (ADR-05): its first 12 results are the same icons in the same order.
+  await expect.poll(async () => (await page.locator('[data-results-list] .ik').evaluateAll((k) => k.map((a) => (a as HTMLElement).dataset.n))).slice(0, 12), { timeout: 15_000 }).toEqual(drawn);
 });
 
 test('undo (Ctrl+Z), clear (Shift+Delete) and the buttons', async ({ page }) => {
