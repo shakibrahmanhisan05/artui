@@ -1,5 +1,20 @@
 # @tarunno/artui
 
+## 1.1.0
+
+_2026-12-23_
+
+### Minor Changes
+
+- a7c1b5c: Charts and dashboard parts have a new look (new optional props: `trend` and `previous` on StatCard, `hideBelow` on DataTable columns, `ssrWidth` on charts).
+- e76f5a8: New theme role `accent2Fg`, emitted as `--aui-c-accent2-fg`: the text colour on an `accent2` fill, worked out with `onColor` (palettes that set `accent2` get it too).
+  
+  The `bd-cod-storefront` and `coaching-centre` templates take an optional `locale` prop, `'en'` (the default) or `'bn'`. They now open in English; pass `locale="bn"` for the Bangla copy, which is unchanged. The add-to-bag button's name now starts with its visible text ("Add to bag: Jute shopping bag").
+
+### Patch Changes
+
+- ba2a3ff: CodeBlock's highlighter no longer greys out the `//` in an address (`https://…`) or the `#` in a link as a comment: a comment must start a line or follow a space, and `highlight(code, language)` reads `#` comments only for shell-like languages and `//` comments everywhere else.
+
 ## 1.0.0
 
 _2026-12-22_

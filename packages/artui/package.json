@@ -1,6 +1,6 @@
 {
   "name": "@tarunno/artui",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Original, theme-adaptive, animated React UI components with an opt-in sound layer. Works alone or with Articon icons.",
   "license": "MIT",
   "author": "ArtUI authors",
