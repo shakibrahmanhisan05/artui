@@ -60,7 +60,7 @@
   .tpl-stage__frame { position: absolute; inset: 0 auto auto 0; width: 1280px; height: 720px; border: 0; transform-origin: 0 0; transform: scale(var(--k)); }
   .tpl-stage[data-device='phone'] .tpl-stage__frame { inset-inline-start: calc(50% - 195px); width: 390px; height: 100%; transform: none; border-inline: var(--aui-bw) solid var(--aui-c-border); }
   .tpl-stage:not([data-state='ready']) .tpl-stage__frame, .tpl-stage[data-state='ready'] .tpl-stage__shot { visibility: hidden; }
-  .tpl-stage__load { position: absolute; inset: 0; margin: auto; width: max-content; }
+  .tpl-stage__load { position: absolute; inset: 0; margin: auto; inline-size: max-content; block-size: max-content; }
   .tpl-stage__note { position: absolute; inset: auto var(--aui-s-5) var(--aui-s-5); margin: 0 auto; width: fit-content; padding: var(--aui-s-4) var(--aui-s-6); border: var(--aui-bw) solid var(--aui-c-border-strong); border-radius: var(--aui-r-control); background: var(--aui-c-surface-elevated); }
   .tpl-stage__note:empty { padding: 0; border: 0; }
   @media (max-width: 600px) {

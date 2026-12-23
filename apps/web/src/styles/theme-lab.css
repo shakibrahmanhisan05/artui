@@ -22,6 +22,8 @@
   .lab-export .key__label { font-size: 14.5px; }
 
   .lab-main { display: flex; flex-direction: column; gap: 10px; min-inline-size: 0; }
+  /* The preview is drawn by scripts: without them it would stay an empty box. */
+  :root:not([data-js]) .lab-main { display: none; }
   .lab-bar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; }
   .lab-bar > .lab-group > legend { float: none; inline-size: auto; }
   .lab-tpl { min-inline-size: 220px; }
