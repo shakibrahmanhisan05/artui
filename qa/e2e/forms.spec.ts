@@ -1,7 +1,7 @@
 // PHASE-11 T6/T8: S-23 hire, S-24 requests, S-25 supporters and the shared S-37 form rules, against a mocked Convex and
 // Turnstile. The server's own rules (rows, limits, moderation) are tested in qa/convex.
 import { expect, test, type Page } from '@playwright/test';
-import { mockConvex, mockTurnstile, SUPPORTERS, type Handlers } from './_convex.ts';
+import { mockConvex, mockTurnstile, REQUESTS, SUPPORTERS, type Handlers } from './_convex.ts';
 import { expectAxeClean, hydrated, watchConsole } from './_helpers.ts';
 
 async function open(page: Page, url: string, handlers: Handlers = {}) {
@@ -163,6 +163,25 @@ test('requests: when the server is out, the board says so and sending is off', a
   await expect(page.getByRole('button', { name: 'New request' }).first()).toBeDisabled();
   await expect(page.locator('.board .aui-alert')).toBeVisible();
 });
+
+// PRESS-IT §6.8: no grey blocks. The page's own text is there from the server; until the live items arrive the board
+// says so in one line of text, and the items take its place.
+for (const [url, fn, item, items] of [['/supporters', 'supporters:list', '.wall__card', SUPPORTERS], ['/requests', 'requests:list', '.board__item', REQUESTS]] as const) {
+  test(`${url}: while the live items load there is one quiet line, never grey blocks`, async ({ page }) => {
+    let release = () => {};
+    const held = new Promise<void>((r) => { release = r; });
+    await open(page, url, { [fn]: async () => { await held; return { value: { items, cursor: null } }; } });
+    await expect(page.locator('h1:visible')).not.toBeEmpty();
+    const wait = page.locator('.board__wait').filter({ visible: true });
+    await expect(wait).toHaveCount(1);
+    await expect(wait).toHaveText('Loading…');
+    await expect(wait).toHaveAttribute('role', 'status');
+    await expect(page.locator('.aui-skeleton, .aui-skeleton-text, .aui-skeleton-card')).toHaveCount(0);
+    release();
+    await expect(page.locator(item).first()).toBeVisible();
+    await expect(page.locator('.board__wait')).toHaveCount(0);
+  });
+}
 
 test('AC-S25-1 / AC-S25-2: the wall shows names, never an amount, and its links are nofollow ugc', async ({ page }) => {
   await open(page, '/supporters');

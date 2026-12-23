@@ -60,6 +60,31 @@ test('AC-S29-1 / AC-S29-2: /icons/belll is a 404 that suggests bell; its search 
   await expect(dialog.getByRole('combobox')).toHaveValue('belll');
 });
 
+test('PRESS-IT §6.8: the 404 is a grey board with one missing key, and the closest real pages are keys', async ({ page }) => {
+  expect((await page.goto('/icons/belll'))!.status()).toBe(404);
+  const board = page.locator('.err__board:visible');
+  await expect(board).toHaveAttribute('aria-hidden', 'true');
+  await expect(board.locator('.key.err__key[data-tone="grey"]')).toHaveCount(23);
+  await expect(board.locator('.err__hole')).toHaveCount(1);
+  // The keys are the board's own small size and never overlap one another or leave the board.
+  const boxes = await board.evaluate((b) => {
+    const r = (el: Element) => el.getBoundingClientRect();
+    return { board: r(b).toJSON() as DOMRect, cells: [...b.children].map((c) => r(c).toJSON() as DOMRect) };
+  });
+  expect(new Set(boxes.cells.map((c) => Math.round(c.width))).size).toBe(1);
+  expect(boxes.cells[0]!.width).toBeLessThanOrEqual(34);
+  for (const [i, a] of boxes.cells.entries()) {
+    expect(a.left >= boxes.board.left && a.right <= boxes.board.right && a.bottom <= boxes.board.bottom, `cell ${i} inside`).toBe(true);
+    for (const b of boxes.cells.slice(i + 1)) expect(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top, `cell ${i} overlaps`).toBe(true);
+  }
+  // Suggestions and the way out are keys (links), not plain text links.
+  await expect(page.locator('[data-err-suggest]:visible a.key')).toHaveCount(3);
+  const out = page.locator('.err__links:visible a');
+  await expect(out).toHaveText(['Icons', 'Components', 'Palettes', 'Home']);
+  expect(await out.evaluateAll((els) => els.every((a) => a.classList.contains('key')))).toBe(true);
+  await expect(out.last()).toHaveAttribute('href', '/');
+});
+
 test('404 for a component name typed the React way, and in Bangla under /bn', async ({ page }) => {
   expect((await page.goto('/components/DatePickr'))!.status()).toBe(404);
   await expect(page.locator('[data-err-suggest]:visible a').first()).toHaveAttribute('href', '/components/date-picker');

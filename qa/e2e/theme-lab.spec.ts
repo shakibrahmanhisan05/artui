@@ -99,6 +99,25 @@ test('AC-S16-4 / reduced motion: no contrast warning on built-in palettes; reduc
   await expect(page.locator('.lab-note')).toBeVisible();
 });
 
+// S-38 CLS: the component sheet is drawn once, in the lab's theme. Drawn first in the site's theme, it reflowed when the
+// lab's arrived (Lighthouse phone CLS 0.096). Shifts inside the frame count towards the page's CLS.
+test('S-16 v2: the preview sheet appears in the lab\u2019s theme and nothing in it moves', async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as unknown as { __shift: number };
+    w.__shift = 0;
+    new PerformanceObserver((l) => { for (const e of l.getEntries() as (PerformanceEntry & { value: number; hadRecentInput: boolean })[]) if (!e.hadRecentInput) w.__shift += e.value; })
+      .observe({ type: 'layout-shift', buffered: true });
+  });
+  await page.goto('/theme-lab');
+  await hydrated(page);
+  const frame = page.frameLocator('iframe.lab-frame');
+  await expect(frame.locator('.demo-sheet__cell').first()).toBeVisible();
+  await page.waitForTimeout(1500);
+  const sheet = page.frames().find((f) => f.url().includes('/frame/component?sheet=1'))!;
+  expect(await sheet.evaluate(() => (window as unknown as { __shift: number }).__shift)).toBeLessThan(0.01);
+  expect(await page.evaluate(() => (window as unknown as { __shift: number }).__shift)).toBeLessThan(0.055);
+});
+
 test('S-16 v2: controls are keys with human names, never slugs; style packs use ArtUI\'s own names', async ({ page }) => {
   await page.goto('/theme-lab');
   await hydrated(page);
