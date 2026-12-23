@@ -108,13 +108,23 @@ export const Citation = ({ children, href }: { children: ReactNode; href?: strin
 
 // ── Code ───────────────────────────────────────────────────────────────────
 const KW = /\b(const|let|var|function|return|if|else|for|while|import|from|export|default|class|new|async|await|type|interface|extends|true|false|null|undefined|def|in|of|try|catch|throw)\b/g;
-/** Light, dependency-free highlighter (keywords, strings, comments, numbers) — token classes only, theme colours. */
-export function highlight(code: string): ReactNode[] {
-  const out: ReactNode[] = []; const re = /(\/\/.*|#.*$|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|(\b\d+(?:\.\d+)?\b)|(\b[A-Za-z_$][\w$]*\b)/gm;
+/** Languages whose line comments start with `#`; everywhere else they start with `//`. */
+const HASH_COMMENTS = new Set(['bash', 'sh', 'shell', 'zsh', 'console', 'python', 'py', 'toml', 'yaml', 'yml', 'ruby', 'rb', 'dockerfile', 'ini']);
+/**
+ * Light, dependency-free highlighter (keywords, strings, comments, numbers) — token classes only, theme colours. A comment
+ * must start a line or follow a space, so the `//` in `https://…` and the `#` in `page#part` are never comments; give the
+ * language so a shell `#` and a script `//` are each read the right way (without it, both count).
+ */
+export function highlight(code: string, language?: string): ReactNode[] {
+  const lang = language?.toLowerCase();
+  const line = !lang ? String.raw`(?<!\S)(?:\/\/|#).*` : HASH_COMMENTS.has(lang) ? String.raw`(?<!\S)#.*` : String.raw`(?<!\S)\/\/.*`;
+  const block = !lang || !HASH_COMMENTS.has(lang) ? String.raw`|\/\*[\s\S]*?\*\/` : '';
+  const re = new RegExp(String.raw`(${line}${block})|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|` + '`(?:\\\\.|[^`\\\\])*`' + String.raw`)|(\b\d+(?:\.\d+)?\b)|(\b[A-Za-z_$][\w$]*\b)`, 'gm');
+  const out: ReactNode[] = [];
   let last = 0, m: RegExpExecArray | null, i = 0;
   while ((m = re.exec(code))) {
     if (m.index > last) out.push(code.slice(last, m.index));
-    const cls = m[1] ? 'c' : m[2] ? 's' : m[3] ? 'n' : (KW.lastIndex = 0, KW.test(m[4]) ? 'k' : /^[A-Z]/.test(m[4]) ? 't' : '');
+    const cls = m[1] ? 'c' : m[2] ? 's' : m[3] ? 'n' : (KW.lastIndex = 0, KW.test(m[4]!) ? 'k' : /^[A-Z]/.test(m[4]!) ? 't' : '');
     out.push(cls ? <span key={i++} className={`aui-tk-${cls}`}>{m[0]}</span> : m[0]);
     last = m.index + m[0].length;
   }
@@ -125,13 +135,13 @@ export interface CodeBlockProps { code: string; language?: string; title?: React
 /** Code block: scrollable, keyboard-focusable region; optional line numbers/highlights; copy button with confirmation. */
 export function CodeBlock({ code, language = 'text', title, lineNumbers, highlightLines = [], wrap, copy = true, maxHeight }: CodeBlockProps) {
   const lines = useMemo(() => code.replace(/\n$/, '').split('\n'), [code]);
-  const hl = useMemo(() => (language === 'text' ? null : highlight(code.replace(/\n$/, ''))), [code, language]);
+  const hl = useMemo(() => (language === 'text' ? null : highlight(code.replace(/\n$/, ''), language)), [code, language]);
   return (
     <figure className="aui-code" data-wrap={wrap || undefined}>
       {(title || copy) && <figcaption className="aui-code__bar"><span className="aui-code__title">{title ?? language}</span>{copy && <CopyButton value={code} size="xs" iconOnly={false} label="Copy code" />}</figcaption>}
       <pre dir="ltr" tabIndex={0} role="region" aria-label={`${language} code`} className="aui-code__pre" style={{ maxHeight }} data-lines={lineNumbers || undefined}>
         {lineNumbers || highlightLines.length ? (
-          <code>{lines.map((l, i) => <span key={i} className="aui-code__line" data-hl={highlightLines.includes(i + 1) || undefined}>{lineNumbers && <span className="aui-code__ln" aria-hidden="true">{i + 1}</span>}{language === 'text' ? l : highlight(l)}{'\n'}</span>)}</code>
+          <code>{lines.map((l, i) => <span key={i} className="aui-code__line" data-hl={highlightLines.includes(i + 1) || undefined}>{lineNumbers && <span className="aui-code__ln" aria-hidden="true">{i + 1}</span>}{language === 'text' ? l : highlight(l, language)}{'\n'}</span>)}</code>
         ) : <code>{hl ?? code}</code>}
       </pre>
     </figure>

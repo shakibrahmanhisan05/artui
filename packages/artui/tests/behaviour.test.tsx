@@ -197,6 +197,15 @@ describe('CodeBlock', () => {
     await waitFor(() => expect(live()).toHaveTextContent('Copied'));
   });
 
+  it('CodeBlock: the // in an address and the # in a link are not comments; real comments still are', () => {
+    const { container, rerender } = wrap(<A.CodeBlock code={'claude mcp add --transport http artui https://artui.tarunno.tech/mcp # remote\nopen https://x.dev/a#b'} language="bash" />);
+    const comments = () => [...container.querySelectorAll('.aui-tk-c')].map((e) => e.textContent);
+    expect(comments()).toEqual(['# remote']);
+    expect(container.textContent).toContain('https://artui.tarunno.tech/mcp');
+    rerender(<A.ThemeRoot theme={{ paletteId: 'cloud-dancer-persimmon' }}><A.CodeBlock code={'fetch("https://a.b/c"); // load\nconst u = https://x;\nconst c = "#fff";'} language="ts" /></A.ThemeRoot>);
+    expect(comments()).toEqual(['// load']);
+  });
+
   it('CodeBlock: copy={false} has no button and no bar unless there is a title', () => {
     const { container, rerender } = wrap(<A.CodeBlock code="a" copy={false} />);
     expect(screen.queryByRole('button')).toBeNull();
