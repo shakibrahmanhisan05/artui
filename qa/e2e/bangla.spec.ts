@@ -22,7 +22,17 @@ for (const url of ['/bn', '/bn/guide']) {
     await expect(page.locator('html')).toHaveAttribute('lang', 'bn');
     await expect(page.locator('h1:visible')).toHaveText(/[\u0980-\u09FF]/);
     expect(await spaced(page)).toEqual([]);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    // Same check as before; the message names what sticks out (an overflow seen only on CI's Linux fonts was blind).
+    const side = await page.evaluate(() => {
+      const w = innerWidth;
+      const who = [...document.querySelectorAll('body *')].filter((el) => {
+        if (el.getBoundingClientRect().right <= w + 0.5) return false;
+        for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) if (getComputedStyle(a).overflowX !== 'visible') return false;
+        return true;
+      }).slice(0, 6).map((el) => `${el.tagName}.${el.getAttribute('class') ?? ''} "${(el.textContent ?? '').trim().slice(0, 24)}"`);
+      return { over: document.documentElement.scrollWidth - w, who };
+    });
+    expect(side.over, `sideways scroll from: ${side.who.join(' | ')}`).toBeLessThanOrEqual(0);
     await expectAxeClean(page);
     expect(errors()).toEqual([]);
   });

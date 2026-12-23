@@ -299,7 +299,10 @@
   /* ---- 4. Every icon has a sound. ---- */
   .hm-sound { padding-block: var(--aui-s-11); background: var(--aui-c-accent); color: var(--aui-c-accent-fg); }
   .hm-drums__keys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--aui-s-6); }
-  .hm-drum { --size: 140px; inline-size: 100%; }
+  .hm-drum { --size: 140px; inline-size: 100%; container-type: inline-size; }
+  /* The pad's name also follows the pad's own width, and may wrap before it spills: in a wider system font (low-data
+     /bn on Linux) "Hammer" at 31 px left its key and scrolled the page sideways. */
+  .hm-drum .key__label { font-size: min(calc(var(--size) * 0.22), 15cqi); overflow-wrap: anywhere; }
   .hm-drum svg { inline-size: 52px; block-size: 52px; }
   .hm-ask { margin-block-start: var(--aui-s-6); padding: var(--aui-s-6); border-radius: var(--aui-r-xl); background: var(--aui-c-surface); color: var(--aui-c-text); }
   .hm-ask p { margin: 0 0 var(--aui-s-4); font-weight: 640; }
