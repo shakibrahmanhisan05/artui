@@ -168,7 +168,7 @@ test('§6.5: no component page shows the generated filler sentence or a status b
   for (const h of distHtml('components').filter((x) => x.file !== 'all.html')) {
     const head = h.html.match(/<header class="cp__head"[\s\S]*?<\/header>/)?.[0] ?? '';
     if (!head) bad.push(`${h.file}: no header`);
-    if (/is a component in the .+ category\./.test(head)) bad.push(`${h.file}: filler`);
+    if (/is a component in the .+ category\b/.test(head)) bad.push(`${h.file}: filler`);
     if (/aui-status-badge|data-status/.test(head)) bad.push(`${h.file}: badge`);
   }
   expect(bad).toEqual([]);
