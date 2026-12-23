@@ -2,6 +2,8 @@
 // 1200×630 PNG, < 150 KB, text never under 28 px. Types: icon (glyph 360 px on the palette bg), components (C-06: one
 // per category, with card pictures), palette (5 swatches + name), template (screenshot), page (title + wordmark;
 // Bangla pages in Hind Siliguri). Only registry data and page titles go on a card: no copy is written here.
+// v2 "Press it" (PRESS-IT.md §6.8): Mona Sans and the site's own colours; the wordmark is the logo's five keys, an icon
+// sits on one big key, and the home picture is the lit keyboard with the home page's own headline ("Press it.").
 // Rendered with resvg (ADR-11). resvg's text layout mis-places Bangla pre-base vowel signs and conjuncts (checked with
 // Hind Siliguri and with Windows' Nirmala UI), so Bangla titles are set by sharp's text renderer (Pango + HarfBuzz,
 // the browsers' shaping stack) and composited onto the card.
@@ -20,7 +22,7 @@ const DIST = path.join(WEB, 'dist');
 const REG = path.resolve(WEB, '../../packages/registry/out');
 const CACHE = path.join(WEB, '.og-cache');
 const FONTS = path.join(CACHE, 'fonts');
-const VERSION = 'og-7'; // bump when a layout below changes
+const VERSION = 'og-9'; // bump when a layout below changes
 const W = 1200, H = 630, PAD = 72, MAX_BYTES = 150 * 1024;
 const t0 = performance.now();
 
@@ -87,15 +89,22 @@ function coverage(file) {
   return map;
 }
 const FS = path.join(WEB, 'node_modules/@fontsource');
+// Mona Sans comes as static TTFs cut from the site's own variable font (scripts/og-fonts.py): resvg can't read WOFF2.
+const OG_FONTS = path.join(WEB, 'scripts/og-fonts');
 const GROUPS = {
-  display: ['fraunces/files/fraunces-latin-600-normal.woff'],
-  ui: ['instrument-sans/files/instrument-sans-latin-400-normal.woff'],
+  display: ['og:og-mona-sans-800.ttf'],
+  ui: ['og:og-mona-sans-500.ttf'],
   bn: ['hind-siliguri/files/hind-siliguri-bengali-600-normal.woff', 'hind-siliguri/files/hind-siliguri-latin-600-normal.woff'],
 };
 mkdirSync(FONTS, { recursive: true });
 const fontFiles = [];
 const fontPath = (face) => face.file;
 const faces = Object.fromEntries(Object.entries(GROUPS).map(([k, files]) => [k, files.map((f) => {
+  if (f.startsWith('og:')) {
+    const file = path.join(OG_FONTS, f.slice(3));
+    fontFiles.push(file);
+    return { family: `OG Mona Sans ${f.match(/(\d+)\.ttf$/)[1]}`, file, map: coverage(file) };
+  }
   const base = path.basename(f, '.woff');
   const out = path.join(FONTS, `${base}.og.ttf`);
   if (!existsSync(out)) writeFileSync(out, woffToTtf(readFileSync(path.join(FS, f)), `OG ${base}`));
@@ -139,9 +148,37 @@ const textBlock = (lines, { x, y, size, font, fill, lh = 1.18 }) =>
 
 // ---- colours: the site's palettes (design-reference §1) unless the card is about a palette.
 const pal = (slug) => JSON.parse(readFileSync(path.join(REG, 'palettes', `${slug}.json`), 'utf8')).colors;
-const SITE = pal('cloud-dancer-persimmon'), SITE_BN = pal('dhaka-rickshaw-art');
+// The site's light set (src/theme/site-theme.ts, the one home of its hex values): cobalt-citrus with its canvas, surface,
+// primary and accent taken from SITE_SWATCH.light, so a change there reaches the cards.
+const siteSwatch = readFileSync(path.join(WEB, 'src/theme/site-theme.ts'), 'utf8').match(/SITE_SWATCH = \{ light: \[([^\]]+)\]/)[1].match(/#[0-9A-Fa-f]{6}/g);
+const [sBg, sSurface, sPrimary, sAccent] = siteSwatch;
+const SITE = { ...pal('cobalt-citrus'), bg: sBg, surface: sSurface, primary: sPrimary, accent: sAccent };
+const SITE_BN = pal('dhaka-rickshaw-art');
+/** a mixed with b: t = 0 gives a, 1 gives b. */
+const mix = (a, b, t) => `#${[1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('')}`;
+// ---- keys (styles/keys.css in SVG): a side under the top, offset by the depth; one gloss line along the top edge.
+function key(x, y, s, top, { glyph, ink, label, w = s } = {}) {
+  const d = s * 0.12, r = s * 0.22, side = mix(top, SITE.text, 0.38);
+  let inner = '';
+  if (glyph) {
+    const g = s * 0.46;
+    inner = glyph.replace(/currentColor/g, ink).replace(/<svg\b[^>]*>/, (open) => open.replace(/\s(width|height|class|data-[a-z-]+|focusable|aria-hidden)="[^"]*"/g, '')
+      .replace('<svg', `<svg x="${x + (w - g) / 2}" y="${y + (s - g) / 2}" width="${g}" height="${g}"`));
+  } else if (label) {
+    const size = s * 0.5, tw = textWidth(label, 'display', size);
+    inner = textBlock([label], { x: x + (w - tw) / 2, y: y + s * 0.67, size, font: 'display', fill: ink });
+  }
+  return `<rect x="${x}" y="${y + d}" width="${w}" height="${s}" rx="${r}" fill="${side}"/>`
+    + `<rect x="${x}" y="${y}" width="${w}" height="${s}" rx="${r}" fill="${top}" stroke="${side}" stroke-opacity="0.35" stroke-width="1.5"/>`
+    + `<rect x="${x + w * 0.18}" y="${y + Math.max(2, s * 0.045)}" width="${w * 0.64}" height="${Math.max(1.5, s * 0.03)}" rx="1" fill="#FFFFFF" fill-opacity="0.55"/>${inner}`;
+}
 const svg = (body) => `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${body}</svg>`;
-const wordmark = (c) => textBlock(['ArtUI'], { x: PAD, y: PAD + 30, size: 40, font: 'display', fill: c.primary });
+// The logo (components/site/Logo): A r t on white keys in the primary colour, U I on accent keys.
+const lum = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
+/** Of the palette's text, canvas and surface colours, the one that reads best on a key of this colour. */
+const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+const inkOn = (top, c) => [c.text, c.bg, c.surface].sort((a, b) => contrast(top, b) - contrast(top, a))[0];
+const wordmark = (c, x = PAD, y = PAD - 14, s = 46) => [...'ArtUI'].map((ch, i) => key(x + i * (s + 8), y, s, i < 3 ? c.surface : c.accent, { label: ch, ink: i < 3 ? c.primary : inkOn(c.accent, c) })).join('');
 const domain = (c) => textBlock(['artui.tarunno.tech'], { x: PAD, y: H - PAD + 8, size: 28, font: 'ui', fill: c.muted });
 const frame = (c, inner) => svg(`<rect width="${W}" height="${H}" fill="${c.bg}"/>${wordmark(c)}${inner}${domain(c)}`);
 async function pictureUri(file, width, height) {
@@ -179,9 +216,33 @@ function iconCard({ displayName, description, glyph }) {
   const h = fitHeading(displayName, 'display', max, 2);
   const sub = description ? wrap(description, 'ui', 30, max, 4) : [];
   const y0 = 230, ySub = y0 + (h.lines.length - 1) * h.size * 1.15 + 64;
-  return frame(c, `<rect x="740" y="107" width="416" height="416" rx="32" fill="${c.surface}" stroke="${c.border}" stroke-width="2"/>${art}`
+  return frame(c, key(740, 95, 416, c.surface, { glyph: art.replace(/<svg x="768" y="135" width="360" height="360"/, '<svg'), ink: c.primary })
     + textBlock(h.lines, { x: PAD, y: y0, size: h.size, font: 'display', fill: c.text, lh: 1.15 })
     + textBlock(sub, { x: PAD, y: ySub, size: 30, font: 'ui', fill: c.muted, lh: 1.35 }));
+}
+
+// The home picture: the hero's board of keys, lit (pressed once), around a sheet with the home page's headline.
+function homeCard({ title, glyphs }) {
+  const c = SITE, s = 104, gap = 18, step = s + gap, x0 = -40, y0 = -30;
+  const tones = [c.surface, c.accent, c.surface, mix(c.text, c.bg, 0.25), c.accent, c.surface, c.text];
+  let keys = '', n = 0;
+  for (let row = 0; y0 + row * step < H; row++) {
+    for (let col = 0; x0 + col * step < W; col++) {
+      const x = x0 + col * step, y = y0 + row * step;
+      const glyph = glyphs[n++ % glyphs.length];
+      const lit = (row * 5 + col * 3) % 7;
+      const top = lit === 3 ? mix(c.text, c.bg, 0.25) : tones[lit];
+      const ink = top === c.surface ? c.primary : top === c.accent ? c.text : top === c.text ? c.accent : mix(c.text, c.bg, 0.6);
+      keys += key(x, y, s, top, { glyph, ink });
+    }
+  }
+  const sx = 60, sy = 130, sw = 640, sh = 370;
+  const h = fitHeading(title, 'display', sw - 96, 1, [150, 140, 128, 116, 104, 96]);
+  return svg(`<rect width="${W}" height="${H}" fill="${c.primary}"/>${keys}`
+    + `<rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" rx="28" fill="${c.surface}"/>`
+    + wordmark(c, sx + 48, sy + 44, 50)
+    + textBlock(h.lines, { x: sx + 44, y: sy + 120 + h.size * 0.78, size: h.size, font: 'display', fill: c.text })
+    + textBlock(['artui.tarunno.tech'], { x: sx + 48, y: sy + sh - 42, size: 30, font: 'ui', fill: c.muted }));
 }
 
 function paletteCard({ name, vibe, colors: c }) {
@@ -235,7 +296,8 @@ for (const f of htmlFiles(DIST)) {
   const img = meta(html, 'og:image');
   if (!img) continue;
   const rel = new URL(img).pathname;
-  if (!wanted.has(rel)) wanted.set(rel, { alt: unesc(meta(html, 'og:image:alt')), title: unesc(meta(html, 'og:title')), bn: /<html[^>]*\slang="bn"/.test(html) });
+  const h1 = unesc(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]+>/g, '').trim());
+  if (!wanted.has(rel)) wanted.set(rel, { alt: unesc(meta(html, 'og:image:alt')), title: unesc(meta(html, 'og:title')), h1, bn: /<html[^>]*\slang="bn"/.test(html) });
 }
 
 const reg = (rel) => JSON.parse(readFileSync(path.join(REG, rel), 'utf8'));
@@ -269,6 +331,11 @@ for (const [rel, page] of wanted) {
       .map((x) => path.join(WEB, 'public/shots/components', `${x.slug}.webp`)).filter(existsSync).slice(0, 3);
     data = { title: cat.title, pics: files.map((f) => sha(readFileSync(f))) };
     render = async () => componentsCard({ title: cat.title, pictures: await Promise.all(files.map((f) => pictureUri(f, 680, 380))) });
+  } else if (type === 'page' && slug === 'index') {
+    const names = ['bell', 'heart', 'rocket', 'camera', 'coffee', 'gift', 'lock', 'mail', 'moon', 'sun', 'star', 'cloud', 'key', 'search', 'calendar', 'shopping-cart', 'truck', 'palette', 'lightbulb', 'mic', 'headphones', 'plane', 'flame', 'leaf', 'compass', 'trophy', 'clock', 'package', 'map-pin', 'user', 'users', 'settings', 'send', 'bookmark', 'tag', 'fish']
+      .filter((x) => existsSync(path.join(REG, 'svg', `${x}-outline.svg`)));
+    data = { title: page.h1 || 'ArtUI', names };
+    render = () => homeCard({ title: data.title, glyphs: names.map((x) => readFileSync(path.join(REG, 'svg', `${x}-outline.svg`), 'utf8')) });
   } else {
     // og:image:alt is the page's H1 (SEO-PLAN §5); pages without one fall back to the title minus "| ArtUI".
     const title = (page.alt || page.title).replace(/\s*[|·]\s*ArtUI$/, '') || 'ArtUI';

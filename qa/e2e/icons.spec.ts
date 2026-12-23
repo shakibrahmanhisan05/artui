@@ -1,7 +1,7 @@
-// Phase 4 — icons hub (S-03 /icons, S-04 /icons/category/[slug], S-05 /icons/[name]) and the S-01 Display menu's
-// Sound switch. AC-S03-1 (টাকা → taka-sign) and AC-S05-3 (/icons/bdt) wait for the Bangladesh pack (Phase 5, skipped
+// Icons hub (S-03 /icons, S-04 /icons/category/[slug], S-05 /icons/[name]), rebuilt in Polish Phase 6 as a keyboard
+// (PRESS-IT.md §6.6), and the S-01 Display menu's Sound switch. AC-S03-1 (টাকা → taka-sign) and AC-S05-3 (/icons/bdt) wait for the Bangladesh pack (Phase 5, skipped
 // for now by the owner); the same paths are covered here with icons that exist today.
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 import { captureClipboard, copied, distHtml, DIST, expectAxeClean, hydrated, meta, readOut, ROOT, watchConsole } from './_helpers.ts';
@@ -24,60 +24,84 @@ async function countSounds(page: Page) {
 }
 const sounds = (page: Page) => page.evaluate(() => (window as unknown as { __sounds: number }).__sounds);
 
-test.describe('S-03 /icons', () => {
-  test('the first 96 tiles are static HTML; the count line comes from meta.json; scrolling windows in the rest', async ({ page }) => {
+/** The board's script has run (static Astro + one script; no islands on the icon pages). */
+const ready = (page: Page, sel = '[data-ix]') => expect(page.locator(`${sel}[data-ready]`)).toHaveCount(1);
+const LOVED_FIRST = ['bell', 'heart', 'rocket', 'camera'];
+
+test.describe('S-03 /icons (v2 keyboard)', () => {
+  test('AC-S03-5: every icon is a key in the HTML exactly once, the loved ones first; the count line comes from meta.json', async ({ page }) => {
     const html = readFileSync(path.join(DIST, 'icons.html'), 'utf8');
-    expect(html.match(/class="icon-tile"/g)?.length).toBe(96);
+    const names = [...html.matchAll(/class="key ik" href="\/icons\/([a-z0-9-]+)"/g)].map((m) => m[1]);
+    const all = readOut<{ name: string }[]>('icons/index.json').map((r) => r.name);
+    expect(names.length).toBe(meta().counts.icons);
+    expect(new Set(names).size).toBe(names.length);
+    expect([...names].sort()).toEqual([...all].sort());
+    expect(names.slice(0, 4)).toEqual(LOVED_FIRST);
+    const loved = html.slice(0, html.indexOf('id="s-universal"')).match(/class="key ik"/g)?.length ?? 0;
+    expect(loved).toBeGreaterThanOrEqual(55);
+    expect(loved).toBeLessThanOrEqual(65);
     expect(html).toContain(`${meta().counts.icons} hand-drawn icons`);
+    expect(html).toContain(`placeholder="Search ${meta().counts.icons} icons"`);
     const errors = watchConsole(page);
     await page.goto('/icons');
-    await hydrated(page);
-    const tiles = page.getByTestId('icon-grid').locator('> li.icon-cell');
-    await expect(tiles).toHaveCount(96);
-    await page.locator('.icons-more').scrollIntoViewIfNeeded();
-    await expect.poll(() => tiles.count()).toBeGreaterThan(96);
+    await ready(page);
     expect(errors()).toEqual([]);
+  });
+
+  test('AC-S03-5: 4 keys a row on phones, 10 to 12 on desktop', async ({ page }, info) => {
+    await page.goto('/icons');
+    const tops = await page.locator('[data-loved] > li').evaluateAll((li) => li.slice(0, 14).map((l) => Math.round(l.getBoundingClientRect().top)));
+    const perRow = tops.filter((t) => t === tops[0]).length;
+    if (desktop(info.project.name)) { expect(perRow).toBeGreaterThanOrEqual(10); expect(perRow).toBeLessThanOrEqual(12); }
+    else expect(perRow).toBe(4);
   });
 
   test('search uses the shared scorer: "bell" and "ঘণ্টা" put bell first; the URL mirrors the query', async ({ page }) => {
     await page.goto('/icons');
-    await hydrated(page);
-    const search = page.getByRole('searchbox');
+    await ready(page);
+    const search = page.getByRole('searchbox', { name: `Search ${meta().counts.icons} icons` });
     await search.fill('bell');
     await expect(page).toHaveURL(/\?q=bell/);
-    await expect(page.locator('.icon-tile__name').first()).toHaveText('bell');
-    await expect(page.locator('.icons-status')).toContainText('results for "bell"');
+    const first = page.locator('[data-results-list] .ik').first();
+    await expect(first).toHaveAttribute('data-n', 'bell');
+    await expect(page.locator('[data-status]')).toContainText('results for "bell"');
+    await expect(page.locator('[data-browse]')).toBeHidden();
     await search.fill('ঘণ্টা');
-    await expect(page.locator('.icon-tile__name').first()).toHaveText('bell');
+    await expect(first).toHaveAttribute('data-n', 'bell');
+    await search.fill('');
+    await expect(page.locator('[data-browse]')).toBeVisible();
+    await expect(page).not.toHaveURL(/q=/);
   });
 
   test('empty state offers drawing and a prefilled request', async ({ page }) => {
     await page.goto('/icons?q=zzqqxx');
-    await hydrated(page);
+    await ready(page);
     await expect(page.getByRole('heading', { name: 'No icon matches "zzqqxx" yet.' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Try drawing it' })).toHaveAttribute('href', '/draw');
     await expect(page.getByRole('link', { name: 'Request this icon' })).toHaveAttribute('href', '/requests?type=icon&q=zzqqxx');
   });
 
-  test('AC-S03-3: ?q=bell&variant=solid opens pre-filtered with the solid variant', async ({ page }, info) => {
+  test('AC-S03-3: ?q=bell&variant=solid opens pre-filtered with the solid variant', async ({ page }) => {
     await page.goto('/icons?q=bell&variant=solid');
-    await hydrated(page);
-    await expect(page.locator('.icon-tile__name').first()).toHaveText('bell');
-    await expect(page.locator('.icon-tile use').first()).toHaveAttribute('href', '/sprites/solid.svg#bell');
-    if (desktop(info.project.name)) await expect(page.getByRole('radio', { name: 'Solid' })).toBeChecked();
+    await ready(page);
+    const first = page.locator('[data-results-list] .ik').first();
+    await expect(first).toHaveAttribute('data-n', 'bell');
+    await expect(first.locator('use')).toHaveAttribute('href', '/sprites/solid.svg#bell');
+    await page.getByRole('button', { name: 'Style' }).click();
+    await expect(page.getByRole('group', { name: 'Icon style' }).getByRole('radio', { name: 'Solid' })).toBeChecked();
   });
 
-  test('AC-S03-2: changing variant re-renders every visible tile within 100 ms', async ({ page }, info) => {
-    test.skip(!desktop(info.project.name), 'the control bar is inline on desktop (mobile uses the Filters sheet)');
+  test('AC-S03-2: changing variant re-renders every key within 100 ms', async ({ page }) => {
     await page.goto('/icons');
-    await hydrated(page);
+    await ready(page);
+    await page.getByRole('button', { name: 'Style' }).click();
     const ms = await page.evaluate(async () => {
-      const radio = [...document.querySelectorAll<HTMLElement>('[role="radio"]')].find((r) => r.textContent?.trim() === 'Duotone')!;
+      const label = [...document.querySelectorAll<HTMLElement>('#ix-style .ix-radio')].find((r) => r.textContent?.trim() === 'Duotone')!;
       const t0 = performance.now();
-      radio.click();
+      label.click();
       await new Promise((r) => requestAnimationFrame(() => r(null)));
-      const uses = [...document.querySelectorAll('.icon-tile use')];
-      if (!uses.length || uses.some((u) => !u.getAttribute('href')!.startsWith('/sprites/duotone.svg#'))) return -1;
+      const uses = [...document.querySelectorAll('.ik use')];
+      if (uses.length < 597 || uses.some((u) => !u.getAttribute('href')!.startsWith('/sprites/duotone.svg#'))) return -1;
       return performance.now() - t0;
     });
     expect(ms).toBeGreaterThanOrEqual(0);
@@ -87,43 +111,104 @@ test.describe('S-03 /icons', () => {
   test('AC-S03-4: no horizontal overflow at 320 px', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 720 });
     await page.goto('/icons');
-    await hydrated(page);
+    await ready(page);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    await page.locator('.ik[data-n="rocket"]').click();
+    await expect(page.getByRole('dialog', { name: 'rocket' })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   });
 
-  test('tile Copy copies the React import line and is the next Tab stop after its link', async ({ page }) => {
+  test('AC-S03-6: a press opens the sheet; Copy copies the React import; Escape returns to the key', async ({ page }) => {
     await captureClipboard(page);
-    await page.goto('/icons?q=bell');
-    await hydrated(page);
-    const first = page.locator('.icon-cell').first();
-    await first.locator('.icon-tile').focus();
-    await page.keyboard.press('Tab');
-    await expect(first.getByRole('button', { name: 'Copy React import: Bell' })).toBeFocused();
+    await page.goto('/icons');
+    await ready(page);
+    const key = page.locator('[data-loved] .ik[data-n="bell"]');
+    await key.focus();
+    await page.keyboard.press('Enter');
+    const sheet = page.getByRole('dialog', { name: 'bell' });
+    await expect(sheet).toBeVisible();
+    await expect(page).toHaveURL(/\/icons$/); // the key is a link, but a press stays on the board
+    await expect(sheet.getByRole('button', { name: 'Copy React import' })).toBeFocused();
+    await expect(sheet.getByRole('radio')).toHaveCount(5);
+    await expect(sheet.getByRole('link', { name: 'Open page' })).toHaveAttribute('href', '/icons/bell');
     await page.keyboard.press('Enter');
     await expect.poll(() => copied(page)).toEqual(["import { Bell } from '@tarunno/articon/react';"]);
+    await expect(sheet.getByRole('status')).toHaveText('Copied');
     await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('artui:q') ?? '[]').map((e: { key: string }) => e.key))).toEqual(['icon:bell:copy']);
+    await sheet.locator('label', { hasText: 'Glass' }).click();
+    await expect(sheet.getByRole('radio', { name: 'Glass' })).toBeChecked();
+    await expect(sheet.getByRole('link', { name: 'Open page' })).toHaveAttribute('href', '/icons/bell?variant=glass');
+    await expect(key.locator('use')).toHaveAttribute('href', '/sprites/glass.svg#bell');
+    await page.keyboard.press('Escape');
+    await expect(sheet).toBeHidden();
+    await expect(key).toBeFocused();
   });
 
-  test('controls persist in this tab (sessionStorage) across pages', async ({ page }, info) => {
-    test.skip(!desktop(info.project.name), 'inline controls');
+  test('AC-S03-6: without JS every key is a link to its page', async ({ browser }) => {
+    const ctx = await browser.newContext({ javaScriptEnabled: false });
+    const page = await ctx.newPage();
     await page.goto('/icons');
-    await hydrated(page);
-    await page.getByRole('radio', { name: 'Glass' }).click();
-    await page.goto('/icons/category/finance');
-    await hydrated(page);
-    await expect(page.locator('.icon-tile use').first()).toHaveAttribute('href', /^\/sprites\/glass\.svg#/);
+    const key = page.locator('[data-loved] .ik[data-n="heart"]');
+    await expect(key).toHaveAttribute('href', '/icons/heart');
+    await expect(page.getByRole('button', { name: 'Style' })).toBeHidden();
+    await key.click();
+    await expect(page).toHaveURL(/\/icons\/heart$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'Heart' })).toBeVisible();
+    await ctx.close();
   });
 
-  test('mobile: Filters opens a sheet with the controls and categories', async ({ page }, info) => {
+  test('AC-S03-7: the Style key sets variant, size, stroke and colour, kept in this tab across the icon pages', async ({ page }) => {
+    await page.goto('/icons');
+    await ready(page);
+    const style = page.getByRole('button', { name: 'Style' });
+    await style.click();
+    await expect(style).toHaveAttribute('aria-expanded', 'true');
+    const box = page.getByRole('group', { name: 'Icon style' });
+    await box.locator('label', { hasText: 'Glass' }).click();
+    await box.getByRole('slider', { name: /Size/ }).fill('24');
+    await expect(page.locator('[data-ix]')).toHaveAttribute('style', /--ik-g: 24px/);
+    await expect(box.getByRole('slider', { name: /Stroke/ })).toBeDisabled(); // glass has no stroke control
+    await box.getByRole('button', { name: 'Done' }).click();
+    await expect(box).toBeHidden();
+    await expect(style).toBeFocused();
+    await page.goto('/icons/category/finance');
+    await ready(page);
+    await expect(page.locator('.ik use').first()).toHaveAttribute('href', /^\/sprites\/glass\.svg#/);
+    await page.goto('/icons/bell');
+    await ready(page, '[data-ip]');
+    await expect(page.locator('input[name="ip-variant"][value="glass"]')).toBeChecked();
+  });
+
+  test('AC-S03-9: the animations load in packs, one per section, never one file per icon', async ({ page }, info) => {
+    test.skip(!desktop(info.project.name), 'hover');
+    const asked: string[] = [];
+    page.on('request', (r) => { const u = new URL(r.url()); if (u.pathname.startsWith('/data/icon-packs/') || /\/icons\/[a-z0-9-]+\.js$/.test(u.pathname)) asked.push(u.pathname); });
+    await page.goto('/icons');
+    await ready(page);
+    for (const n of ['bell', 'heart', 'rocket', 'camera', 'coffee']) await page.locator(`[data-loved] .ik[data-n="${n}"]`).hover();
+    await expect.poll(() => asked).toEqual(['/data/icon-packs/loved.json']);
+    await expect(page.locator('[data-loved] .ik[data-n="coffee"] .ik__g svg[data-ac="coffee"]')).toHaveCount(1); // mounted live
+  });
+
+  test('mobile: the jump list leads to each category section', async ({ page }, info) => {
     test.skip(desktop(info.project.name), 'mobile layout');
     await page.goto('/icons');
-    await hydrated(page);
-    await page.getByRole('button', { name: 'Filters' }).click();
-    const sheet = page.getByRole('dialog', { name: 'Filters' });
-    await expect(sheet).toBeVisible();
-    await expect(sheet.getByRole('link', { name: /^Finance/ })).toBeVisible();
-    await sheet.getByRole('link', { name: /^Finance/ }).click();
-    await expect(page).toHaveURL(/category=finance/);
+    const jump = page.getByRole('navigation', { name: 'Jump to a category' });
+    await jump.getByRole('link', { name: 'Finance' }).click();
+    await expect(page).toHaveURL(/#s-finance$/);
+    await expect(page.getByRole('heading', { name: 'Finance', level: 2 })).toBeInViewport();
+  });
+
+  test('AC-S03-8: the empty Bangladesh category is in no list, menu or sitemap; its page stays, noindex', async ({ page }) => {
+    const html = readFileSync(path.join(DIST, 'icons.html'), 'utf8');
+    expect(html).not.toContain('/icons/category/bangladesh');
+    expect(html).not.toContain('Bangladesh &amp; South Asia');
+    for (const f of distHtml('icons/category')) expect(f.html, f.file).not.toContain('href="/icons/category/bangladesh"');
+    const sitemaps = readdirSync(DIST).filter((f) => /^sitemap.*\.xml$/.test(f)).map((f) => readFileSync(path.join(DIST, f), 'utf8')).join('');
+    expect(sitemaps).toContain('/icons/category/finance');
+    expect(sitemaps).not.toContain('/icons/category/bangladesh');
+    await page.goto('/icons/category/bangladesh');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
   });
 });
 
@@ -162,20 +247,19 @@ test.describe('S-04 /icons/category/[slug]', () => {
   });
 });
 
-test.describe('S-05 /icons/[name]', () => {
+test.describe('S-05 /icons/[name] (v2 huge key)', () => {
   const bell = readOut<Rec>('icons/bell.json');
 
-  test('AC-S05-1: each Copy tab copies exactly the S-05 template', async ({ page }, info) => {
+  test('AC-S05-1: each format key makes Copy copy exactly the S-05 template', async ({ page }) => {
     await captureClipboard(page);
     const errors = watchConsole(page);
     await page.goto('/icons/bell');
-    await hydrated(page);
+    await ready(page, '[data-ip]');
+    const formats = page.getByRole('radiogroup', { name: 'Code formats' });
     const pick = async (label: string) => {
-      if (desktop(info.project.name)) await page.getByRole('tab', { name: label, exact: true }).click();
-      else { // the tabs become a Select at ≤ 600 px (S-05 @390)
-        await page.locator('.icon-copy').getByRole('combobox').click();
-        await page.getByRole('option', { name: label, exact: true }).click();
-      }
+      await formats.locator('label', { hasText: new RegExp(`^${label}$`) }).click();
+      await expect(formats.getByRole('radio', { name: label, exact: true })).toBeChecked();
+      await expect(page.getByTestId('icon-copy')).toHaveText(`Copy ${label}`);
       await page.getByTestId('icon-copy').click();
     };
     await pick('React');
@@ -193,18 +277,44 @@ test.describe('S-05 /icons/[name]', () => {
     expect(got[3]).toBe(`<script type="module" src="https://cdn.jsdelivr.net/npm/@tarunno/articon@${VERSION}/dist/element.js"></script>\n<articon-icon name="bell" variant="outline" animate="hover"></articon-icon>`);
     expect(got[4]).toBe('<articon-icon name="bell" variant="outline" animate="hover" />');
     expect(got[5]).toBe(`Use the Articon icon "bell" (Bell) from @tarunno/articon. React: import { Bell } from '@tarunno/articon/react'. Variant: outline. It animates on hover/focus (${bell.durationMs} ms, parts: ${bell.animatedParts.join(', ')}); respect prefers-reduced-motion (built in). If it's decorative, leave label unset; otherwise pass label="${bell.a11y.suggestedLabel}". Docs: https://artui.tarunno.tech/icons/bell`);
+    // The code box shows what Copy gives.
+    await expect(page.getByTestId('icon-code')).toHaveText(got[5]);
     expect(errors()).toEqual([]);
   });
 
   test('AC-S05-2: Download SVG saves {name}-{variant}.svg byte-equal to the package file', async ({ page }, info) => {
     test.skip(!desktop(info.project.name), 'one download check is enough');
     await page.goto('/icons/bell?variant=glass');
-    await hydrated(page);
+    await ready(page, '[data-ip]');
     await expect(page.getByRole('radio', { name: 'Glass' })).toBeChecked();
     const [dl] = await Promise.all([page.waitForEvent('download'), page.getByTestId('icon-download').click()]);
     expect(dl.suggestedFilename()).toBe('bell-glass.svg');
     const saved = readFileSync(await dl.path());
     expect(saved.equals(readFileSync(path.join(ROOT, 'packages/articon/svg/glass/bell.svg')))).toBe(true);
+  });
+
+  test('AC-S05-5: one huge key (280 px phone, 480 px desktop); five variant keys; Copy and Download directly below; nothing scrolls sideways', async ({ page }, info) => {
+    await page.goto('/icons/bell');
+    await ready(page, '[data-ip]');
+    const key = page.getByRole('button', { name: 'Play animation' });
+    const box = (await key.boundingBox())!;
+    expect(Math.round(box.width)).toBe(desktop(info.project.name) ? 480 : 280);
+    const variants = page.locator('input[name="ip-variant"]');
+    await expect(variants).toHaveCount(5);
+    const vTop = (await page.locator('.ip-variants').boundingBox())!;
+    const copyBox = (await page.getByTestId('icon-copy').boundingBox())!;
+    expect(vTop.y).toBeGreaterThan(box.y + box.height - 1);
+    expect(copyBox.y).toBeGreaterThan(vTop.y + vTop.height - 1);
+    expect(copyBox.y - (box.y + box.height)).toBeLessThan(200);
+    await expect(page.getByText('Also found by')).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
+    const controls = await page.locator('.ip-controls').evaluate((el) => el.scrollWidth <= el.clientWidth);
+    expect(controls).toBe(true);
+    // A variant key changes the huge key and the code.
+    await page.locator('.ip-variants label', { hasText: 'Solid' }).click();
+    await expect(page.locator('[data-glyph] svg')).toHaveAttribute('data-variant', 'solid');
+    await expect(page.getByTestId('icon-code')).toContainText('variant="solid"');
+    await expect(page).toHaveURL(/\?variant=solid$/);
   });
 
   test('legacy icon names 301 to the canonical page (AC-S05-3 path; /icons/bdt waits for the BD pack)', async ({ request }) => {
@@ -226,29 +336,35 @@ test.describe('S-05 /icons/[name]', () => {
     expect(await (await request.get(url.pathname)).text()).toBe(bell.svg.outline);
   });
 
-  test('sections: motion table, accessibility, variants strip, 8 related icons', async ({ page }) => {
+  test('sections: motion and accessibility facts folded, 8 related keys (same family first)', async ({ page }) => {
     await page.goto('/icons/bell');
-    await expect(page.getByRole('heading', { name: 'Motion and sound' })).toBeVisible();
+    const motion = page.locator('details', { has: page.getByRole('heading', { name: 'Motion and sound' }) });
+    await expect(motion.getByRole('heading', { name: 'Motion and sound' })).toBeVisible();
+    await expect(page.getByRole('row', { name: /Duration/ })).toBeHidden();
+    await motion.locator('summary').click();
     await expect(page.getByRole('row', { name: /Duration/ })).toContainText(`${bell.durationMs} ms`);
+    const a11y = page.locator('details', { has: page.getByRole('heading', { name: 'Accessibility' }) });
+    await a11y.locator('summary').click();
     await expect(page.getByText(`label="${bell.a11y.suggestedLabel}"`)).toBeVisible();
-    await expect(page.locator('.icon-variants li')).toHaveCount(5);
-    await expect(page.locator('.icon-grid--related li')).toHaveCount(8);
-    await expect(page.locator('.icon-grid--related .icon-tile__name').first()).toHaveText(/^bell-/); // same family first
+    const related = page.locator('.ip-related .ik');
+    await expect(related).toHaveCount(8);
+    await expect(related.first()).toHaveAttribute('data-n', /^bell-/);
   });
 
-  test('Preview sound plays once with Sound off; hovering stays silent', async ({ page }, info) => {
-    test.skip(!desktop(info.project.name), 'hover');
+  test('pressing the key plays it; sound only when Sound is on', async ({ page }) => {
     await countSounds(page);
     await page.goto('/icons/bell');
-    await hydrated(page);
-    const preview = page.getByRole('button', { name: 'Preview sound' });
-    await expect(preview).toBeEnabled();
-    await page.locator('.icon-stage svg').hover();
+    await ready(page, '[data-ip]');
+    const key = page.getByRole('button', { name: 'Play animation' });
+    await key.click();
+    await expect(page.locator('[data-glyph] svg[data-ac="bell"]')).toHaveCount(1);
     await page.waitForTimeout(300);
     expect(await sounds(page)).toBe(0);
-    await preview.click();
+    await page.evaluate(() => localStorage.setItem('artui:prefs', JSON.stringify({ ...JSON.parse(localStorage.getItem('artui:prefs') ?? '{}'), sound: true })));
+    await page.reload();
+    await ready(page, '[data-ip]');
+    await key.click();
     await expect.poll(() => sounds(page)).toBeGreaterThan(0);
-    expect(await page.evaluate(() => JSON.parse(localStorage.getItem('artui:prefs') ?? '{}').sound)).toBeFalsy();
   });
 });
 
@@ -256,12 +372,12 @@ test('S-01 Display menu: turning Sound on makes icons sound on hover, and it per
   test.skip(!desktop(info.project.name), 'the menu sits in the drawer on mobile; hover is desktop');
   await countSounds(page);
   await page.goto('/icons?q=bell');
-  await hydrated(page);
+  await ready(page);
   await page.getByRole('button', { name: 'Display' }).click();
   await page.getByRole('switch', { name: 'Sound' }).click();
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('artui:prefs') ?? '{}').sound)).toBe(true);
   await page.keyboard.press('Escape');
-  await page.locator('.icon-tile').first().hover();
+  await page.locator('[data-results-list] .ik').first().hover();
   await expect.poll(() => sounds(page), { timeout: 5000 }).toBeGreaterThan(0);
   await page.reload();
   await hydrated(page);

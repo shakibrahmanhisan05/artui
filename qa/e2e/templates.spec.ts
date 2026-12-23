@@ -6,7 +6,7 @@ import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 import { cliCreate } from '../../packages/registry/src/install.ts';
 import { mockConvex } from './_convex.ts';
-import { ROOT, captureClipboard, copied, expectAxeClean, hydrated, meta, readOut, watchConsole } from './_helpers.ts';
+import { ROOT, captureClipboard, copied, expectAxeClean, meta, readOut, watchConsole } from './_helpers.ts';
 
 interface Tpl { slug: string; name: string; recommendedPalettes: string[]; targets: string[]; tags: string[] }
 const list = readOut<Tpl[]>('templates/index.json');
@@ -31,17 +31,33 @@ test('AC-S13-2: the count line equals the listed templates; with none, the empty
   await expect(page.locator('#tpl-empty')).toBeHidden();
 });
 
-test('AC-S13-1: every listed card has both screenshots (phone one hidden at 390), and the index passes axe', async ({ page }) => {
+test('AC-S13-1 (v2): every card has both pictures, painted on its palette from the start; phones see the phone one; the first two are large; axe', async ({ page }) => {
   test.skip(!list.length, 'no templates listed yet');
   await page.goto('/templates');
-  for (const t of list) {
-    const card = page.locator('[data-tpl]').filter({ has: page.locator(`h2 a[href="/templates/${t.slug}"]`) });
+  const rgb = (hex: string) => { const n = parseInt(hex.slice(1), 16); return `rgb(${n >> 16}, ${(n >> 8) & 255}, ${n & 255})`; };
+  const cards = page.locator('[data-tpl]');
+  for (const [i, t] of list.entries()) {
+    const card = cards.filter({ has: page.locator(`h2 a[href="/templates/${t.slug}"]`) });
     const desktop = card.locator('img.tpl-card__desktop'); // a missing shot would be a ScenePlaceholder, not an <img>
     const phone = card.locator('img.tpl-card__phone');
     await expect(desktop).toHaveCount(1);
     await expect(phone).toHaveCount(1);
     for (const img of [desktop, phone]) expect((await page.request.get((await img.getAttribute('src'))!)).ok()).toBe(true);
-    if (wide(page)) await expect(phone).toBeVisible(); else await expect(phone).toBeHidden();
+    if (wide(page)) { await expect(desktop).toBeVisible(); await expect(phone).toBeVisible(); }
+    else { await expect(phone).toBeVisible(); await expect(desktop).toBeHidden(); }
+    // Never blank or grey: until a picture decodes, its box shows the template's first palette, and the first three load at once.
+    const bg = readOut<{ colors: Record<string, string> }>(`palettes/${t.recommendedPalettes[0]}.json`).colors.bg!;
+    const shown = wide(page) ? desktop : phone;
+    expect(await shown.evaluate((el) => getComputedStyle(el).backgroundColor), t.slug).toBe(rgb(bg));
+    if (i < 3) expect(await shown.getAttribute('loading'), t.slug).toBe('eager');
+  }
+  // Two large cards on top, the rest smaller.
+  const big = Math.min(2, list.length);
+  await expect(page.locator('[data-tpl].tpl-card--big')).toHaveCount(big);
+  for (let i = 0; i < big; i++) await expect(cards.nth(i)).toHaveClass(/tpl-card--big/);
+  if (list.length > big && (page.viewportSize()?.width ?? 0) >= 1000) {
+    const [w0, w2] = [(await cards.nth(0).boundingBox())!.width, (await cards.nth(big).boundingBox())!.width];
+    expect(w0).toBeGreaterThan(w2 * 1.3);
   }
   await expectAxeClean(page);
 });
@@ -49,19 +65,23 @@ test('AC-S13-1: every listed card has both screenshots (phone one hidden at 390)
 test('S-13 filter chips hide the other cards, keep ?tag=, and show the empty line for a group with none', async ({ page }) => {
   test.skip(!list.length, 'no templates listed yet');
   await page.goto('/templates');
-  await hydrated(page); // the chips are an island that starts when the page is idle
+  await expect(page.locator('[data-tpl-filter][data-ready]')).toHaveCount(1); // the inline script has read ?tag=
   const used = TAGS.find((tag) => list.some((t) => t.tags.includes(tag)) && list.some((t) => !t.tags.includes(tag)));
   test.skip(!used, 'every template shares one tag');
-  await page.getByRole('radio', { name: new RegExp(`^${used}$`, 'i') }).click();
+  // The keys are labels around visually hidden radios: press the key, check the radio.
+  const key = (name: string) => page.locator('[data-tpl-filter] label').filter({ hasText: new RegExp(`^${name}$`, 'i') });
+  await key(used!).click();
+  await expect(page.getByRole('radio', { name: new RegExp(`^${used}$`, 'i') })).toBeChecked();
   await expect(page).toHaveURL(new RegExp(`[?&]tag=${used}`));
   await expect(page.locator('[data-tpl]:visible')).toHaveCount(list.filter((t) => t.tags.includes(used!)).length);
   const unused = TAGS.find((tag) => !list.some((t) => t.tags.includes(tag)));
   if (unused) {
-    await page.getByRole('radio', { name: new RegExp(`^${unused}$`, 'i') }).click();
+    await key(unused).click();
     await expect(page.locator('[data-tpl]:visible')).toHaveCount(0);
     await expect(page.locator('#tpl-empty')).toBeVisible();
   }
-  await page.getByRole('radio', { name: 'All' }).click();
+  await key('All').click();
+  await expect(page.getByRole('radio', { name: 'All', exact: true })).toBeChecked();
   await expect(page.locator('[data-tpl]:visible')).toHaveCount(list.length);
   await expect(page).not.toHaveURL(/tag=/);
 });

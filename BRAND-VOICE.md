@@ -155,7 +155,7 @@ These replace the v1 home copy (S-02 story, Bangladesh band, tea line, "Refill m
 | key | en | bn |
 |---|---|---|
 | icons.h1 | Animated icons | অ্যানিমেটেড আইকন |
-| icons.count | {n} hand-drawn icons in 5 variants. Hover, tap or focus to see them move. | {n}টি হাতে আঁকা আইকন, ৫টি ভ্যারিয়েন্টে। নড়াচড়া দেখতে হোভার, ট্যাপ বা ফোকাস করুন। |
+| icons.count | {n} hand-drawn icons in 5 variants. Press one to play it. | {n}টি হাতে আঁকা আইকন, ৫টি ভ্যারিয়েন্টে। চালাতে যেকোনোটি চাপুন। |
 | icons.search.placeholder | Search {iconCount} icons | ইংরেজি বা বাংলায় আইকন খুঁজুন |
 | icons.filters | Filters | ফিল্টার |
 | icons.variant | Variant | ভ্যারিয়েন্ট |
@@ -173,6 +173,15 @@ These replace the v1 home copy (S-02 story, Bangladesh band, tea line, "Refill m
 | icons.empty.draw | Try drawing it | এঁকে দেখুন |
 | icons.empty.request | Request this icon | এই আইকনটি চান |
 | icons.tile.copy | Copy React import | React ইমপোর্ট কপি করুন |
+| icons.loved | Most loved | সবচেয়ে প্রিয় |
+| icons.style | Style | স্টাইল |
+| icons.style.title | Icon style | আইকনের স্টাইল |
+| icons.style.done | Done | হয়ে গেছে |
+| icons.seeall | See all {n} | সব {n}টি দেখুন |
+| icons.seeall.label | See all {n} {category} icons | সব {n}টি {category} আইকন দেখুন |
+| icons.jump | Jump to a category | কোনো ক্যাটাগরিতে যান |
+| icons.sheet.open | Open page | পেজ খুলুন |
+| icons.sheet.close | Close | বন্ধ করুন |
 | icons.stroke.na | Stroke width applies to outline and duotone only. | স্ট্রোক শুধু আউটলাইন আর ডুয়োটোনে কাজ করে। |
 
 ### S-04 Icon category `/icons/category/[slug]` (24)
@@ -335,6 +344,7 @@ These replace the v1 home copy (S-02 story, Bangladesh band, tea line, "Refill m
 | pal.mode.dark | Dark | ডার্ক |
 | pal.try | Try on this site | এই সাইটে দেখুন |
 | pal.try.done | This site now uses {name}. | সাইটটি এখন {name} ব্যবহার করছে। |
+| pal.try.label | Try on this site: {name} | এই সাইটে দেখুন: {name} |
 | pal.bd.spotlight | Palettes from Bangladesh: rickshaw art, monsoon, jamdani and more. | বাংলাদেশের প্যালেট: রিকশা আর্ট, বর্ষা, জামদানি আর আরও অনেক। |
 | pal.bestfor | Best for: {bestFor} | যেখানে মানায়: {bestFor} |
 
@@ -418,6 +428,26 @@ These replace the v1 home copy (S-02 story, Bangladesh band, tea line, "Refill m
 | lab.export.share | Copy share link | শেয়ার লিংক কপি |
 | lab.share.invalid | That theme link was incomplete, so we opened the default theme. | থিম লিংকটি অসম্পূর্ণ ছিল, তাই ডিফল্ট থিম খোলা হয়েছে। |
 | lab.contrast.warn | Text contrast in this mix is {ratio}:1, below AA. Try a different palette or mode. | এই মিশ্রণে লেখার কনট্রাস্ট {ratio}:1, AA-এর নিচে। অন্য প্যালেট বা মোড চেষ্টা করুন। |
+| lab.v.calm | Calm | শান্ত |
+| lab.v.precise | Precise | নিখুঁত |
+| lab.v.playful | Playful | খেলাচ্ছলে |
+| lab.v.energetic | Energetic | চনমনে |
+| lab.v.luxurious | Luxurious | বিলাসী |
+| lab.v.mechanical | Mechanical | যান্ত্রিক |
+| lab.v.organic | Organic | প্রাকৃতিক |
+| lab.v.editorial | Editorial | সম্পাদকীয় |
+| lab.v.subtle | Subtle | মৃদু |
+| lab.v.standard | Standard | সাধারণ |
+| lab.v.expressive | Expressive | জোরালো |
+| lab.v.compact | Compact | ঘন |
+| lab.v.comfortable | Comfortable | আরামদায়ক |
+| lab.v.spacious | Spacious | খোলামেলা |
+| lab.v.silent | Silent | নীরব |
+| lab.v.essential | Essential only | শুধু জরুরি |
+| lab.v.optional | Every sound | সব শব্দ |
+| lab.style.label | Style | স্টাইল |
+| lab.chip.label | {group}: {value} | {group}: {value} |
+| lab.chip.export | Copy or share | কপি বা শেয়ার |
 
 ### S-17 Agents `/agents`
 | key | en | bn |
@@ -438,6 +468,14 @@ These replace the v1 home copy (S-02 story, Bangladesh band, tea line, "Refill m
 | agents.check | Check it works | কাজ করছে কিনা দেখুন |
 | agents.check.prompt | Ask your agent: "Use ArtUI to find a bell icon and show me the React code." | আপনার এজেন্টকে বলুন: "ArtUI দিয়ে একটা বেল আইকন খুঁজে React কোড দেখাও।" |
 | agents.tools | What your agent can do | আপনার এজেন্ট যা করতে পারে |
+| agents.copy | Copy | কপি করুন |
+| agents.tools.count | {n} tools, with their inputs and an example call | {n}টি টুল, ইনপুট আর একটি উদাহরণ কলসহ |
+| agents.proofs | What your agent gets back | আপনার এজেন্ট কী ফেরত পায় |
+| agents.proof.calls | Calls | যে টুল ডাকে |
+| agents.proof.icon | Find a bell icon and give me the React code. | একটি বেল আইকন খুঁজে React কোড দাও। |
+| agents.proof.palettes | Which dark palettes do you have? | তোমাদের কোন কোন ডার্ক প্যালেট আছে? |
+| agents.proof.palettes.back | {n} dark palettes, starting with {names}. | {n}টি ডার্ক প্যালেট, শুরুতে {names}। |
+| agents.proof.template | Start my site from the saas-landing template with Astro. | Astro দিয়ে saas-landing টেমপ্লেট থেকে আমার সাইট শুরু করো। |
 | agents.examples | Try these prompts | এই প্রম্পটগুলো চেষ্টা করুন |
 | agents.ex1 | Build a pricing section with ArtUI components in the cloud-dancer-persimmon palette. | cloud-dancer-persimmon প্যালেটে ArtUI কম্পোনেন্ট দিয়ে একটা প্রাইসিং সেকশন বানাও। |
 | agents.ex2 | Find icons for a food-delivery app's bottom navigation. | একটি ফুড-ডেলিভারি অ্যাপের নিচের নেভিগেশনের জন্য আইকন খুঁজে দাও। |

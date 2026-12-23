@@ -212,7 +212,7 @@ Sections in order (all ArtUI components; islands lazy-loaded with `client:visibl
 ---
 
 ## S-03 Icons index `/icons`
-> **v2 (22 Dec 2026, `PRESS-IT.md` §6.6) replaces this section where they differ:** The index is a keyboard you scroll (4 keys per row on phones, 10–12 on desktop), opening with about 60 well-loved icons, then the full list by category. Tap plays the icon and opens a small sheet (name, variants, Copy, "Open page"). One slim sticky row: search and a single "Style" key (variant, size, stroke, colour). Search placeholder "Search 597 icons" (count from the registry); typing Bangla still finds icons. Icons load in lazy packs. Copy rows below change in the phase that rebuilds this page (then `pnpm copy:gen`); until then they describe the v1 site.
+> **v2 (22 Dec 2026, `PRESS-IT.md` §6.6) replaces this section where they differ:** The index is a keyboard you scroll (4 keys per row on phones, 10–12 on desktop), opening with about 60 well-loved icons, then the full list by category. Tap plays the icon and opens a small sheet (name, variants, Copy, "Open page"). One slim sticky row: search and a single "Style" key (variant, size, stroke, colour). Search placeholder "Search 597 icons" (count from the registry); typing Bangla still finds icons. Icons load in lazy packs. The copy rows below are the v2 page's (Polish Phase 6, 23 Dec 2026): `icons.filters`, `icons.categories` and the `icons.animate*` rows are no longer shown; every icon is in the HTML once (the loved ones first, then each under its first category), so the v1 windowing and skeleton tiles are gone.
 **Stories:** US-01, US-02, US-03, US-04, US-29, US-32 · **Features:** F1, F8, F9
 **Layout @1440:** H1 + count line; left rail (240 px) with category list (24, counts) and filters; main: control bar (search input, Variant `SegmentedControl` outline/solid/duotone/tonal/glass, Size `Slider` 16–64 step 4 default 32, Stroke `Slider` 1–3 step 0.25 default 2 (outline/duotone only), Colour picker: "Theme" / custom hex, Animate on `Select` hover/click/off), then a virtualised grid of tiles (tile 112×112, icon + name). **@390:** H1, search, a "Filters" button opening a `BottomSheet` with all controls + categories; grid 4 columns of 84×96 tiles.
 **Grid:** renders the first 96 tiles in HTML (SEO + no-JS), virtualises the rest (`content-visibility: auto` + windowing island) ⟦MEASURE: icons_grid_longtask⟧ ≤ 50 ms long tasks. Tile = link to `/icons/[name]` plus a hover "Copy" mini-button (copies the React import line). Keyboard: grid is a list of links; `Tab` reaches each; the copy mini-button is reachable via `Tab` after its link.
@@ -221,7 +221,7 @@ Sections in order (all ArtUI components; islands lazy-loaded with `client:visibl
 | key | en | bn |
 |---|---|---|
 | icons.h1 | Animated icons | অ্যানিমেটেড আইকন |
-| icons.count | {n} hand-drawn icons in 5 variants. Hover, tap or focus to see them move. | {n}টি হাতে আঁকা আইকন, ৫টি ভ্যারিয়েন্টে। নড়াচড়া দেখতে হোভার, ট্যাপ বা ফোকাস করুন। |
+| icons.count | {n} hand-drawn icons in 5 variants. Press one to play it. | {n}টি হাতে আঁকা আইকন, ৫টি ভ্যারিয়েন্টে। চালাতে যেকোনোটি চাপুন। |
 | icons.search.placeholder | Search {iconCount} icons | ইংরেজি বা বাংলায় আইকন খুঁজুন |
 | icons.filters | Filters | ফিল্টার |
 | icons.variant | Variant | ভ্যারিয়েন্ট |
@@ -240,9 +240,19 @@ Sections in order (all ArtUI components; islands lazy-loaded with `client:visibl
 | icons.empty.request | Request this icon | এই আইকনটি চান |
 | icons.tile.copy | Copy React import | React ইমপোর্ট কপি করুন |
 | icons.stroke.na | Stroke width applies to outline and duotone only. | স্ট্রোক শুধু আউটলাইন আর ডুয়োটোনে কাজ করে। |
+| icons.loved | Most loved | সবচেয়ে প্রিয় |
+| icons.style | Style | স্টাইল |
+| icons.style.title | Icon style | আইকনের স্টাইল |
+| icons.style.done | Done | হয়ে গেছে |
+| icons.seeall | See all {n} | সব {n}টি দেখুন |
+| icons.seeall.label | See all {n} {category} icons | সব {n}টি {category} আইকন দেখুন |
+| icons.jump | Jump to a category | কোনো ক্যাটাগরিতে যান |
+| icons.sheet.open | Open page | পেজ খুলুন |
+| icons.sheet.close | Close | বন্ধ করুন |
 
 **States:** loading — first 96 tiles are static HTML; the rest skeleton tiles until the island mounts. empty — `icons.empty` + buttons "Try drawing it" (`/draw`) and "Request this icon" (`/requests?type=icon&q=`). error — island fails → static first 96 remain + "See every icon by category" links. success — copy toast. offline — works fully once loaded (grid data cached). reduced-motion — icons don't animate on hover; click shows the end pose instantly. sound-on — hover/focus sound per icon; at most one sound per 120 ms.
 **Acceptance:** AC-S03-1 search "টাকা" puts `taka-sign` in the top 5. AC-S03-2 changing variant re-renders all visible tiles in ≤ 100 ms. AC-S03-3 `?q=bell&variant=solid` opens pre-filtered. AC-S03-4 grid has no horizontal overflow at 320 px.
+**Acceptance (v2, PRESS-IT §6.6):** AC-S03-5 every icon is a key in the HTML of `/icons` exactly once, about 60 loved ones first; 4 keys a row at 390 px, 10 to 12 at 1440 px. AC-S03-6 a press plays the icon and opens the sheet with its name, five variants, Copy (the React import line) and "Open page"; Escape closes it and returns to the key; without JS the key is a link to the icon's page. AC-S03-7 the sticky row is search and one Style key (variant, size, stroke, colour), kept in this tab across the icon pages. AC-S03-8 a category with no icons is in no list, menu or sitemap; its page stays, `noindex`. AC-S03-9 the animations load in packs (one per index section), never one file per icon.
 
 ---
 
@@ -480,6 +490,7 @@ Layout = S-07 filtered to one category, with an intro paragraph (`compcat.intro`
 **Stories:** US-16, US-17 · **Feature:** F5
 **Layout @1440:** H1, intro, group tabs (All + 7 groups), mode filter (All/Light/Dark), grid of palette cards (3 columns): 5-swatch strip (bg, surface, primary, accent, accent2), name, group, mode, "best for", contrast badge (text on bg ratio from data, e.g. "AAA 15.1:1"). Bangladesh group shown first after "Top 2026" with a spotlight banner (`data-palette="dhaka-rickshaw-art"`). **@390:** tabs scroll horizontally; one-column cards.
 Each card links to `/palettes/[slug]`; a "Try on this site" button sets the site palette (same as Shuffle) without leaving.
+**v2 (PRESS-IT §6.7, Polish Phase 6, 23 Dec 2026):** each card is a strip of the palette's real keys (surface, primary, accent, accent2, text) and a tiny dashboard tile in its colours, drawn on its own background; pressing that picture tries the palette on the whole site (`pal.try.label`, which starts with the visible `pal.try` words so speech input finds it). The name links to the palette page. Group tabs and the mode filter are keys (they wrap; nothing scrolls sideways). Group headings name the group only; the count sits outside the heading.
 
 | key | en | bn |
 |---|---|---|
@@ -490,12 +501,14 @@ Each card links to `/palettes/[slug]`; a "Try on this site" button sets the site
 | pal.mode.dark | Dark | ডার্ক |
 | pal.try | Try on this site | এই সাইটে দেখুন |
 | pal.try.done | This site now uses {name}. | সাইটটি এখন {name} ব্যবহার করছে। |
+| pal.try.label | Try on this site: {name} | এই সাইটে দেখুন: {name} |
 | pal.bd.spotlight | Palettes from Bangladesh: rickshaw art, monsoon, jamdani and more. | বাংলাদেশের প্যালেট: রিকশা আর্ট, বর্ষা, জামদানি আর আরও অনেক। |
 | pal.bestfor | Best for: {bestFor} | যেখানে মানায়: {bestFor} |
 
 (The spotlight line names only Bangladesh-group palettes that exist in `palettes.json`; the builder replaces the three examples with the first three Bangladesh palette names if these words don't match — PX-054.)
 **States:** loading — static. empty — filter combination with no results shows "No {mode} palettes in this group." / "এই গ্রুপে কোনো {mode} প্যালেট নেই।". error — n/a (static). success — `pal.try.done` polite announcement. offline — works. reduced-motion — swatch hover lift disabled. sound-on — `select` cue on "Try".
 **Acceptance:** AC-S10-1 68 cards; group counts match S-34 data. AC-S10-2 "Try" persists the palette in prefs.
+AC-S10-3 (v2) each card shows five keys and a dashboard tile in the palette's own colours; a group heading's accessible name is the group title alone.
 
 ---
 
@@ -599,6 +612,7 @@ The template page component alone, full viewport, no site chrome except a 40 px 
 **Stories:** US-15, US-18 · **Feature:** F4 · **Data:** ArtUI `ThemeConfig` fields `[FACT ASSET-DIGEST D2]`
 **Layout @1440:** left panel 360 px (scrolls): Palette (searchable `Combobox` of 68 with swatches; "Shuffle"), Mode (Light/Dark/System), Style pack (`Select`, 15: clean-minimal, editorial, swiss-modernist, soft-friendly, premium-luxury, neo-brutalist, glass-layered, dark-cinematic, retro-digital, organic-botanical, technical-industrial, playful-colorful, academic-institutional, clinical-trustworthy, commerce-conversion), Motion personality (`Select`, 8: calm, precise, playful, energetic, luxurious, mechanical, organic, editorial) + intensity (subtle/standard/expressive), Density (compact/comfortable/spacious), Typography script (latin/bengali/auto — ArtUI v1.1), Sound (silent/essential/optional + volume). Right: **Preview target** `SegmentedControl` — "Component sheet" (a fixed page of 24 components) / "Template" (`Select` of templates, rendered in an iframe) / "This site" (applies the theme to the whole site and stays applied while browsing, with a "Back to my theme" reset in the Display menu). Bottom bar: Export buttons — ThemeConfig JSON · CSS variables · Tailwind v4 `@theme` · Share link.
 **@390:** controls in a `BottomSheet` with a peek height of 120 px; preview fills the screen; export in an overflow menu.
+**v2 (PRESS-IT §6.7, Polish Phase 6, 23 Dec 2026):** the preview fills the screen beside the controls (desktop: it stays in view while the controls scroll with the page, so there is one scroll bar; the export keys sit with the controls and never cover the preview). Every control is a key or chip with a human name (style packs use ArtUI's own labels, the rest `lab.v.*`), never a slug. Phone: the preview on top, one row of chips below (`lab.chip.label`), each opening a short sheet with that group's keys.
 **Share link:** `/theme-lab?t={base64url(JSON of changed fields only)}`; max 2 KB; invalid → load defaults + `lab.share.invalid`.
 
 | key | en | bn |
@@ -626,6 +640,26 @@ The template page component alone, full viewport, no site chrome except a 40 px 
 | lab.export.share | Copy share link | শেয়ার লিংক কপি |
 | lab.share.invalid | That theme link was incomplete, so we opened the default theme. | থিম লিংকটি অসম্পূর্ণ ছিল, তাই ডিফল্ট থিম খোলা হয়েছে। |
 | lab.contrast.warn | Text contrast in this mix is {ratio}:1, below AA. Try a different palette or mode. | এই মিশ্রণে লেখার কনট্রাস্ট {ratio}:1, AA-এর নিচে। অন্য প্যালেট বা মোড চেষ্টা করুন। |
+| lab.v.calm | Calm | শান্ত |
+| lab.v.precise | Precise | নিখুঁত |
+| lab.v.playful | Playful | খেলাচ্ছলে |
+| lab.v.energetic | Energetic | চনমনে |
+| lab.v.luxurious | Luxurious | বিলাসী |
+| lab.v.mechanical | Mechanical | যান্ত্রিক |
+| lab.v.organic | Organic | প্রাকৃতিক |
+| lab.v.editorial | Editorial | সম্পাদকীয় |
+| lab.v.subtle | Subtle | মৃদু |
+| lab.v.standard | Standard | সাধারণ |
+| lab.v.expressive | Expressive | জোরালো |
+| lab.v.compact | Compact | ঘন |
+| lab.v.comfortable | Comfortable | আরামদায়ক |
+| lab.v.spacious | Spacious | খোলামেলা |
+| lab.v.silent | Silent | নীরব |
+| lab.v.essential | Essential only | শুধু জরুরি |
+| lab.v.optional | Every sound | সব শব্দ |
+| lab.style.label | Style | স্টাইল |
+| lab.chip.label | {group}: {value} | {group}: {value} |
+| lab.chip.export | Copy or share | কপি বা শেয়ার |
 
 **States:** loading — sheet renders with the default theme immediately; template iframe shows its screenshot until load. empty — n/a. error — export generation error → `common.copy.fail`; iframe error → `tpld.frame.error`. success — copy toasts; `lab.site.applied` once. offline — fully works (pure client). reduced-motion — previews use reduced motion regardless of the selected personality, with a note "Your device asks for reduced motion, so motion previews are paused." / "আপনার ডিভাইস কম অ্যানিমেশন চায়, তাই মোশন প্রিভিউ থামানো আছে।" (`lab.reduced`). sound-on — preview uses the chosen sound policy only when global Sound is on.
 **Acceptance:** AC-S16-1 exported JSON validates against ArtUI's `ThemeConfig` type (tsc in CI on a fixture). AC-S16-2 share link round-trips every control. AC-S16-3 "This site" persists across navigation and is cleared by reset. AC-S16-4 contrast warning appears when text-on-bg < 4.5.
@@ -636,6 +670,7 @@ The template page component alone, full viewport, no site chrome except a 40 px 
 **Stories:** US-23, US-24, US-25, US-26, US-27, US-28, US-51 · **Feature:** F7 · **Spec:** S-32 (server), S-41 (install formats)
 **Layout @1440:** H1, intro, **Endpoint card** (remote URL `https://artui.tarunno.tech/mcp` + Copy; "No key. Read-only. Rate-limited."; registry version), **Client tabs** (`Tabs`, order: Claude Code · Cursor · Codex · VS Code · Claude Desktop · Other clients · Local (npx)); each tab: steps (≤ 3), command/code block + Copy, deeplink button where one exists (Cursor), "Check it works" step with a first prompt to try, fallback JSON. **Tools list** (10 tools with one-line descriptions, input names, example call). **Example prompts** (5). **Agent skill & plugin** (Claude Code marketplace commands). **llms.txt** links. **Limits & privacy** (rate limits, counts only, no prompts stored). **Disclaimer** (`common.disclaimer.vendors`, plus "Client names are used to show compatibility only.").
 **@390:** client tabs become a `Select`; code blocks scroll horizontally with a visible scrollbar; Copy buttons stay visible.
+**v2 (PRESS-IT §6.7, Polish Phase 6, 23 Dec 2026):** the command comes first, large, and wraps on phones (never cut off; no sideways scroll). The client choice is a row of radio keys at every width (no swap to a `Select`), and every client's steps are in the HTML: without JavaScript they are all shown. Then three short proofs: a prompt, the tools the agent calls and what really comes back (run at build time through the same tool code and argument defaults as the server). The endpoint card follows; the long tool list is folded (`agents.tools.count`). Code blocks are plain text, so nothing inside an address is coloured as a comment.
 Tabs whose install format was **not** verified in Phase 0 (VS Code, Claude Desktop — ADR/PRD) are hidden; their users see "Other clients" (C-11).
 
 | key | en | bn |
@@ -656,6 +691,14 @@ Tabs whose install format was **not** verified in Phase 0 (VS Code, Claude Deskt
 | agents.check | Check it works | কাজ করছে কিনা দেখুন |
 | agents.check.prompt | Ask your agent: "Use ArtUI to find a bell icon and show me the React code." | আপনার এজেন্টকে বলুন: "ArtUI দিয়ে একটা বেল আইকন খুঁজে React কোড দেখাও।" |
 | agents.tools | What your agent can do | আপনার এজেন্ট যা করতে পারে |
+| agents.copy | Copy | কপি করুন |
+| agents.tools.count | {n} tools, with their inputs and an example call | {n}টি টুল, ইনপুট আর একটি উদাহরণ কলসহ |
+| agents.proofs | What your agent gets back | আপনার এজেন্ট কী ফেরত পায় |
+| agents.proof.calls | Calls | যে টুল ডাকে |
+| agents.proof.icon | Find a bell icon and give me the React code. | একটি বেল আইকন খুঁজে React কোড দাও। |
+| agents.proof.palettes | Which dark palettes do you have? | তোমাদের কোন কোন ডার্ক প্যালেট আছে? |
+| agents.proof.palettes.back | {n} dark palettes, starting with {names}. | {n}টি ডার্ক প্যালেট, শুরুতে {names}। |
+| agents.proof.template | Start my site from the saas-landing template with Astro. | Astro দিয়ে saas-landing টেমপ্লেট থেকে আমার সাইট শুরু করো। |
 | agents.examples | Try these prompts | এই প্রম্পটগুলো চেষ্টা করুন |
 | agents.ex1 | Build a pricing section with ArtUI components in the cloud-dancer-persimmon palette. | cloud-dancer-persimmon প্যালেটে ArtUI কম্পোনেন্ট দিয়ে একটা প্রাইসিং সেকশন বানাও। |
 | agents.ex2 | Find icons for a food-delivery app's bottom navigation. | একটি ফুড-ডেলিভারি অ্যাপের নিচের নেভিগেশনের জন্য আইকন খুঁজে দাও। |

@@ -47,9 +47,10 @@
       --hm-grey-ink: color-mix(in oklab, var(--aui-c-text-muted) 70%, var(--hm-grey));
     }
   }
-  :root[data-palette] .hm-hero { --hm-floor: var(--aui-c-brand); }
-  :root[data-palette][data-mode='dark'] .hm-hero { --hm-floor: color-mix(in oklab, var(--aui-c-canvas) 88%, var(--aui-c-brand)); }
-  @media (prefers-color-scheme: dark) { :root[data-palette][data-mode='system'] .hm-hero { --hm-floor: color-mix(in oklab, var(--aui-c-canvas) 88%, var(--aui-c-brand)); } }
+  /* A tried palette, and /bn's own (PRESS-IT §6.8), colour the floor too. */
+  :root:is([data-palette], :lang(bn)) .hm-hero { --hm-floor: var(--aui-c-brand); }
+  :root:is([data-palette], :lang(bn))[data-mode='dark'] .hm-hero { --hm-floor: color-mix(in oklab, var(--aui-c-canvas) 88%, var(--aui-c-brand)); }
+  @media (prefers-color-scheme: dark) { :root:is([data-palette], :lang(bn))[data-mode='system'] .hm-hero { --hm-floor: color-mix(in oklab, var(--aui-c-canvas) 88%, var(--aui-c-brand)); } }
 
   .hm-sheet { padding-inline: var(--aui-s-6); }
   .hm-h1 { margin: 0; font: 800 64px/60px var(--aui-font-display); letter-spacing: calc(var(--aui-tracking-display) * 1.5); color: inherit; }
@@ -258,11 +259,11 @@
     background-image: linear-gradient(var(--hm-grid) 1px, transparent 1px), linear-gradient(90deg, var(--hm-grid) 1px, transparent 1px);
     background-size: 24px 24px;
   }
-  :root[data-mode='dark']:not([data-palette]) .hm-draw { --hm-paper: var(--aui-c-canvas); --hm-grid: color-mix(in oklab, var(--aui-c-text) 14%, transparent); --hm-ink: var(--aui-c-text); }
+  :root[data-mode='dark']:not([data-palette], :lang(bn)) .hm-draw { --hm-paper: var(--aui-c-canvas); --hm-grid: color-mix(in oklab, var(--aui-c-text) 14%, transparent); --hm-ink: var(--aui-c-text); }
   @media (prefers-color-scheme: dark) {
-    :root[data-mode='system']:not([data-palette]) .hm-draw { --hm-paper: var(--aui-c-canvas); --hm-grid: color-mix(in oklab, var(--aui-c-text) 14%, transparent); --hm-ink: var(--aui-c-text); }
+    :root[data-mode='system']:not([data-palette], :lang(bn)) .hm-draw { --hm-paper: var(--aui-c-canvas); --hm-grid: color-mix(in oklab, var(--aui-c-text) 14%, transparent); --hm-ink: var(--aui-c-text); }
   }
-  :root[data-palette] .hm-draw { --hm-paper: var(--aui-c-canvas); --hm-grid: color-mix(in oklab, var(--aui-c-border) 80%, transparent); --hm-ink: var(--aui-c-text); --hm-pencil: var(--aui-c-brand); }
+  :root:is([data-palette], :lang(bn)) .hm-draw { --hm-paper: var(--aui-c-canvas); --hm-grid: color-mix(in oklab, var(--aui-c-border) 80%, transparent); --hm-ink: var(--aui-c-text); --hm-pencil: var(--aui-c-brand); }
   .hm-snap { display: grid; justify-items: center; gap: var(--aui-s-4); }
   .hm-snap__art { inline-size: min(100%, 300px); block-size: auto; aspect-ratio: 1; }
   .hm-snap__sketch { stroke: var(--hm-pencil); stroke-width: 1.7; opacity: 0.22; }
@@ -298,7 +299,10 @@
   /* ---- 4. Every icon has a sound. ---- */
   .hm-sound { padding-block: var(--aui-s-11); background: var(--aui-c-accent); color: var(--aui-c-accent-fg); }
   .hm-drums__keys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--aui-s-6); }
-  .hm-drum { --size: 140px; inline-size: 100%; }
+  .hm-drum { --size: 140px; inline-size: 100%; container-type: inline-size; }
+  /* The pad's name also follows the pad's own width, and may wrap before it spills: in a wider system font (low-data
+     /bn on Linux) "Hammer" at 31 px left its key and scrolled the page sideways. */
+  .hm-drum .key__label { font-size: min(calc(var(--size) * 0.22), 15cqi); overflow-wrap: anywhere; }
   .hm-drum svg { inline-size: 52px; block-size: 52px; }
   .hm-ask { margin-block-start: var(--aui-s-6); padding: var(--aui-s-6); border-radius: var(--aui-r-xl); background: var(--aui-c-surface); color: var(--aui-c-text); }
   .hm-ask p { margin: 0 0 var(--aui-s-4); font-weight: 640; }
@@ -373,4 +377,11 @@
   }
   :root[data-motion='reduce'] .hm-hero *, :root[data-lowdata='true'] .hm-hero *, :root[data-motion='reduce'] .hm-end *, :root[data-lowdata='true'] .hm-end * { animation: none !important; }
   @media (prefers-reduced-motion: reduce) { .hm-hero *, .hm-end *, .hm-snap * { animation: none !important; } }
+
+  /* /bn shares this page (PRESS-IT §6.8): Bangla is never letter-spaced, and its stacked conjuncts need taller lines (S-00). */
+  :lang(bn) :is(.hm-h1, .hm-h2, .hm-h3, .hm-last, .hm-line, .hm-press .key__label) { letter-spacing: normal; }
+  :lang(bn) .hm-h1 { line-height: 1.32; }
+  /* The Bangla palettes' accent is a dark teal: on the dark last section a link keeps the section's ink, underlined in it. */
+  :lang(bn) .hm-end .aui-link { color: inherit; text-decoration-color: var(--aui-c-accent); }
+  :lang(bn) :is(.hm-h2, .hm-last) { line-height: 1.38; }
 }

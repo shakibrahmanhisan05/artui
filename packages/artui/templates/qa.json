@@ -1,6 +1,6 @@
 {
   "agency": {
-    "checked": "2026-12-21",
+    "checked": "2026-12-23",
     "palette": "gallery-mono-yellow",
     "axe": {
       "light": 0,
@@ -8,7 +8,7 @@
       "other": 0
     },
     "consoleErrors": 0,
-    "cls": 0.0081,
+    "cls": 0,
     "overflow390": 0,
     "reducedHidden": 0,
     "screenshots": true,
@@ -19,7 +19,7 @@
     }
   },
   "ai-workspace": {
-    "checked": "2026-12-21",
+    "checked": "2026-12-23",
     "palette": "aubergine-night",
     "axe": {
       "light": 0,
@@ -38,7 +38,7 @@
     }
   },
   "bd-cod-storefront": {
-    "checked": "2026-12-21",
+    "checked": "2026-12-23",
     "palette": "dhaka-rickshaw-art",
     "axe": {
       "light": 0,
@@ -46,7 +46,7 @@
       "other": 0
     },
     "consoleErrors": 0,
-    "cls": 0.0563,
+    "cls": 0,
     "overflow390": 0,
     "reducedHidden": 0,
     "bengaliFonts": true,
@@ -58,7 +58,7 @@
     }
   },
   "coaching-centre": {
-    "checked": "2026-12-21",
+    "checked": "2026-12-23",
     "palette": "jamdani-ivory-indigo",
     "axe": {
       "light": 0,
@@ -66,7 +66,7 @@
       "other": 0
     },
     "consoleErrors": 0,
-    "cls": 0.0943,
+    "cls": 0.0075,
     "overflow390": 0,
     "reducedHidden": 0,
     "bengaliFonts": true,
@@ -78,7 +78,7 @@
     }
   },
   "editorial": {
-    "checked": "2026-12-21",
+    "checked": "2026-12-23",
     "palette": "jade-plum-editorial",
     "axe": {
       "light": 0,
@@ -97,7 +97,7 @@
     }
   },
   "healthcare": {
-    "checked": "2026-12-21",
+    "checked": "2026-12-23",
     "palette": "health-calm-teal-cream",
     "axe": {
       "light": 0,
@@ -116,7 +116,7 @@
     }
   },
   "mobile-app": {
-    "checked": "2026-12-21",
+    "checked": "2026-12-23",
     "palette": "festival-poster",
     "axe": {
       "light": 0,
@@ -135,7 +135,7 @@
     }
   },
   "ngo-donation": {
-    "checked": "2026-12-21",
+    "checked": "2026-12-23",
     "palette": "sundarbans-mangrove",
     "axe": {
       "light": 0,
@@ -143,7 +143,7 @@
       "other": 0
     },
     "consoleErrors": 0,
-    "cls": 0.0029,
+    "cls": 0,
     "overflow390": 0,
     "reducedHidden": 0,
     "screenshots": true,
@@ -154,7 +154,7 @@
     }
   },
   "portfolio": {
-    "checked": "2026-12-21",
+    "checked": "2026-12-23",
     "palette": "persimmon-wasabi-pop",
     "axe": {
       "light": 0,
@@ -162,7 +162,7 @@
       "other": 0
     },
     "consoleErrors": 0,
-    "cls": 0.0198,
+    "cls": 0.0051,
     "overflow390": 0,
     "reducedHidden": 0,
     "screenshots": true,
@@ -173,7 +173,7 @@
     }
   },
   "restaurant": {
-    "checked": "2026-12-21",
+    "checked": "2026-12-23",
     "palette": "food-market-tomato-basil",
     "axe": {
       "light": 0,
@@ -181,7 +181,7 @@
       "other": 0
     },
     "consoleErrors": 0,
-    "cls": 0.0023,
+    "cls": 0,
     "overflow390": 0,
     "reducedHidden": 0,
     "screenshots": true,
@@ -192,15 +192,15 @@
     }
   },
   "saas-dashboard": {
-    "checked": "2026-12-21",
-    "palette": "soft-slate-teal",
+    "checked": "2026-12-23",
+    "palette": "cobalt-citrus",
     "axe": {
       "light": 0,
       "dark": 0,
       "other": 0
     },
     "consoleErrors": 0,
-    "cls": 0.0002,
+    "cls": 0.0005,
     "overflow390": 0,
     "reducedHidden": 0,
     "screenshots": true,
@@ -211,7 +211,7 @@
     }
   },
   "saas-landing": {
-    "checked": "2026-12-21",
+    "checked": "2026-12-23",
     "palette": "cloud-dancer-persimmon",
     "axe": {
       "light": 0,
@@ -219,7 +219,7 @@
       "other": 0
     },
     "consoleErrors": 0,
-    "cls": 0.0173,
+    "cls": 0.0003,
     "overflow390": 0,
     "reducedHidden": 0,
     "screenshots": true,
@@ -230,7 +230,7 @@
     }
   },
   "storefront": {
-    "checked": "2026-12-21",
+    "checked": "2026-12-23",
     "palette": "universal-khaki-ink",
     "axe": {
       "light": 0,
@@ -238,7 +238,7 @@
       "other": 0
     },
     "consoleErrors": 0,
-    "cls": 0.0016,
+    "cls": 0,
     "overflow390": 0,
     "reducedHidden": 0,
     "screenshots": true,
@@ -249,7 +249,7 @@
     }
   },
   "university": {
-    "checked": "2026-12-21",
+    "checked": "2026-12-23",
     "palette": "ivory-bordeaux",
     "axe": {
       "light": 0,
@@ -257,7 +257,7 @@
       "other": 0
     },
     "consoleErrors": 0,
-    "cls": 0.0017,
+    "cls": 0.0001,
     "overflow390": 0,
     "reducedHidden": 0,
     "screenshots": true,

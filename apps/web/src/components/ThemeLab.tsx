@@ -1,15 +1,16 @@
-// S-16 Theme Lab island (client:load). Controls on the left (≤600 px: a BottomSheet opened from "Theme controls"; ArtUI's
-// sheet is modal, so the spec's always-visible 120 px peek would block the page — see OPEN-QUESTIONS lab_peek), the preview on
-// the right: "Component sheet" = the shared demo frame in sheet mode, driven by the full ThemeConfig over postMessage;
-// "Template" = a listed template's preview page in the same kind of frame, driven the same way (only offered when the
-// registry lists templates);
-// "This site" = the theme's tokens applied site-wide (kept across pages, cleared by reset). Exports at the bottom.
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { BottomSheet, Button, Combobox, SegmentedControl, Select, Slider, ToastProvider, useToast } from '@tarunno/artui';
+// S-16 Theme Lab island (client:load), v2 (PRESS-IT.md §6.7). Every control is a key or chip with a human name. Desktop: the
+// controls in a column that scrolls with the page, the preview beside them filling the screen and staying in view (one scroll
+// bar; the export keys sit with the controls and never cover the preview). Phone: the preview on top, one row of chips below,
+// each opening a short sheet with that group's keys. Preview targets: "Component sheet" = the shared demo frame in sheet mode,
+// driven by the full ThemeConfig over postMessage; "Template" = a listed template's preview page driven the same way; "This
+// site" = the theme's tokens applied site-wide (kept across pages, cleared by reset).
+import { useEffect, useMemo, useRef, useState, type ReactNode, type SyntheticEvent } from 'react';
+import { Combobox, Select, Slider, ToastProvider, useToast } from '@tarunno/artui';
+import Key from './site/Key.tsx';
 import { copyText } from '../lib/clipboard.ts';
 import { readPrefs, writePrefs } from '../lib/prefs.ts';
 import { applySiteTheme, resetSitePalette, sitePalette } from '../lib/site-palette.ts';
-import { DEFAULTS, DENSITIES, INTENSITIES, PACKS, PERSONALITIES, SOUNDS, decodeShare, encodeShare, type LabState } from '../lib/theme-lab-state.ts';
+import { DEFAULTS, DENSITIES, INTENSITIES, PERSONALITIES, SOUNDS, decodeShare, encodeShare, type LabState } from '../lib/theme-lab-state.ts';
 
 // The theme engine (resolve, palettes, packs) loads right after hydration rather than with the page (S-38 JS budget).
 type Engine = typeof import('../lib/theme-lab.ts');
@@ -17,33 +18,60 @@ let enginePromise: Promise<Engine> | null = null;
 const loadEngine = () => (enginePromise ??= import('../lib/theme-lab.ts'));
 
 export interface LabPalette { slug: string; name: string; strip: string[] }
+export interface LabOption { value: string; label: string }
 export type LabStrings = Record<
   'palette' | 'shuffle' | 'mode' | 'light' | 'dark' | 'system' | 'pack' | 'motion' | 'intensity' | 'density' | 'sound' | 'volume' |
   'target' | 'sheet' | 'site' | 'exJson' | 'exCss' | 'exTailwind' | 'exShare' | 'copied' | 'fail' | 'invalid' | 'reduced' |
-  'contrast' | 'applied' | 'reset' | 'controls' | 'frame' | 'notifications' | 'siteBody' | 'exportGroup' | 'template' | 'templateFrame',
+  'contrast' | 'chipExport' | 'applied' | 'reset' | 'controls' | 'frame' | 'notifications' | 'siteBody' | 'exportGroup' | 'template' | 'templateFrame' |
+  'h1' | 'intro' | 'close' | 'chip',
   string
 >;
 export interface LabTemplate { slug: string; name: string }
 type Target = 'sheet' | 'template' | 'site';
-interface Props { palettes: LabPalette[]; templates: LabTemplate[]; s: LabStrings }
+type Group = 'palette' | 'mode' | 'style' | 'motion' | 'density' | 'sound' | 'export';
+interface Props { palettes: LabPalette[]; templates: LabTemplate[]; packs: LabOption[]; names: Record<string, string>; s: LabStrings }
 
 export default function ThemeLab(props: Props) {
   return <ToastProvider label={props.s.notifications}><Lab {...props} /></ToastProvider>;
 }
 
-function Lab({ palettes, templates, s }: Props) {
+/** A row of radio keys: the chosen key stays down (styles/keys.css `.ix-radio`). */
+function Keys({ name, legend, value, options, onPick }: { name: string; legend: string; value: string; options: LabOption[]; onPick: (v: string) => void }) {
+  return (
+    <fieldset className="lab-group">
+      <legend>{legend}</legend>
+      <div className="ix-radios">
+        {options.map((o) => (
+          <label key={o.value} className="key ix-radio" data-tone="plain">
+            <input className="aui-vh" type="radio" name={name} value={o.value} checked={value === o.value} onChange={() => onPick(o.value)} />
+            <span className="key__top"><span className="key__label">{o.label}</span></span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+function Lab({ palettes, templates, packs, names, s }: Props) {
   const { toast } = useToast();
   const [st, setSt] = useState<LabState>(DEFAULTS);
   const [target, setTarget] = useState<Target>('sheet');
   const [tpl, setTpl] = useState(templates[0]?.slug ?? '');
   const [narrow, setNarrow] = useState(false);
-  const [sheetOpen, setSheetOpen] = useState(false);
+  const [open, setOpen] = useState<Group | null>(null);
   const [reduced, setReduced] = useState(false);
   const [dark, setDark] = useState(false);
   const [ready, setReady] = useState(false);
   const [onSite, setOnSite] = useState(false);
   const frame = useRef<HTMLIFrameElement>(null);
+  // One scroll bar (PRESS-IT §6.7): the preview fills the screen and still scrolls by wheel, touch and keys, but its own bar
+  // is hidden so it never stands beside the page's. Both previews are same-origin.
+  const hideBar = (f: HTMLIFrameElement | null) => { const root = f?.contentDocument?.documentElement; if (root) root.style.scrollbarWidth = 'none'; };
+  const oneBar = (e: SyntheticEvent<HTMLIFrameElement>) => hideBar(e.currentTarget);
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const chipFor = useRef<HTMLButtonElement | null>(null);
   const slugs = useMemo(() => palettes.map((p) => p.slug), [palettes]);
+  const opts = (xs: readonly string[]) => xs.map((x) => ({ value: x, label: names[x] ?? x }));
 
   useEffect(() => {
     const q = new URL(location.href).searchParams;
@@ -54,19 +82,30 @@ function Lab({ palettes, templates, s }: Props) {
       if (decoded) setSt(decoded); else toast({ title: s.invalid, tone: 'warning' });
     } else if (pal && slugs.includes(pal)) setSt((v) => ({ ...v, palette: pal }));
     setOnSite(!!sitePalette());
-    const mqN = matchMedia('(max-width: 600px)');
+    const mqN = matchMedia('(max-width: 1023px)');
     const mqR = matchMedia('(prefers-reduced-motion: reduce)');
     const mqD = matchMedia('(prefers-color-scheme: dark)');
     const f = () => { setNarrow(mqN.matches); setReduced(mqR.matches || readPrefs().motion === 'reduce'); setDark(mqD.matches); };
     f();
     for (const m of [mqN, mqR, mqD]) m.addEventListener('change', f);
-    const on = (e: MessageEvent) => { if (e.origin === location.origin && e.source === frame.current?.contentWindow && e.data?.type === 'artui-demo-ready') setReady(true); };
+    const on = (e: MessageEvent) => { if (e.origin === location.origin && e.source === frame.current?.contentWindow && e.data?.type === 'artui-demo-ready') { hideBar(frame.current); setReady(true); } };
     addEventListener('message', on);
     return () => { for (const m of [mqN, mqR, mqD]) m.removeEventListener('change', f); removeEventListener('message', on); };
   }, []);
 
   // A new frame (sheet, or another template) must announce itself again before it gets the theme.
   useEffect(() => { if (target !== 'site') setReady(false); }, [target, tpl]);
+  // Leaving the phone layout closes any open sheet.
+  useEffect(() => { if (!narrow) setOpen(null); }, [narrow]);
+  // An open sheet takes focus; Esc closes it and focus returns to its chip.
+  useEffect(() => {
+    if (!open) return;
+    const g = sheetRef.current?.querySelector(`[data-g="${open}"]`);
+    (g?.querySelector<HTMLElement>('input:checked') ?? g?.querySelector<HTMLElement>('input, button'))?.focus();
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.preventDefault(); close(); } };
+    document.addEventListener('keydown', esc);
+    return () => document.removeEventListener('keydown', esc);
+  }, [open]);
 
   const [engine, setEngine] = useState<Engine | null>(null);
   useEffect(() => { void loadEngine().then(setEngine); }, []);
@@ -102,59 +141,107 @@ function Lab({ palettes, templates, s }: Props) {
     const others = slugs.filter((x) => x !== st.palette);
     set('palette', others[Math.floor(Math.random() * others.length)]!);
   };
-  const opt = (xs: readonly string[]) => xs.map((x) => ({ value: x, label: x }));
+  function close(): void { setOpen(null); chipFor.current?.focus(); }
 
-  const controls = (
-    <div className="lab-controls">
-      <div className="lab-row">
-        <Combobox label={s.palette} value={st.palette} onValueChange={(v) => v && set('palette', v)}
-          options={palettes.map((p) => ({ value: p.slug, label: p.name, textValue: p.name, meta: <span className="lab-strip" aria-hidden="true">{p.strip.map((c, i) => <span key={i} style={{ background: c }} />)}</span> }))} />
-        <Button variant="outline" tone="neutral" onClick={shuffle}>{s.shuffle}</Button>
-      </div>
-      <SegmentedControl label={s.mode} showLabel value={st.mode} onValueChange={(v) => set('mode', v as LabState['mode'])}
-        options={[{ value: 'light', label: s.light }, { value: 'dark', label: s.dark }, { value: 'system', label: s.system }]} />
-      <Select label={s.pack} value={st.pack} onValueChange={(v) => set('pack', v as LabState['pack'])} options={opt(PACKS)} />
-      <Select label={s.motion} value={st.personality} onValueChange={(v) => set('personality', v as LabState['personality'])} options={opt(PERSONALITIES)} />
-      <SegmentedControl label={s.intensity} showLabel value={st.intensity} onValueChange={(v) => set('intensity', v as LabState['intensity'])} options={opt(INTENSITIES)} />
-      <SegmentedControl label={s.density} showLabel value={st.density} onValueChange={(v) => set('density', v as LabState['density'])} options={opt(DENSITIES)} />
-      <SegmentedControl label={s.sound} showLabel value={st.sound} onValueChange={(v) => set('sound', v as LabState['sound'])} options={opt(SOUNDS)} />
-      <Slider label={s.volume} min={0} max={1} step={0.05} value={st.volume} onValueChange={(v) => set('volume', v)} showValue format={(v) => `${Math.round(v * 100)}%`} disabled={st.sound === 'silent'} />
-    </div>
-  );
+  const modeOpts = [{ value: 'light', label: s.light }, { value: 'dark', label: s.dark }, { value: 'system', label: s.system }];
+  const targetOpts = [{ value: 'sheet', label: s.sheet }, ...(templates.length ? [{ value: 'template', label: s.template }] : []), { value: 'site', label: s.site }];
+  const palName = palettes.find((p) => p.slug === st.palette)?.name ?? st.palette;
+  const label = (o: LabOption[], v: string) => o.find((x) => x.value === v)?.label ?? v;
+
+  const groups: Record<Group, { title: string; value: string; body: ReactNode }> = {
+    palette: {
+      title: s.palette, value: palName,
+      body: (
+        <div className="lab-group lab-pal">
+          <Combobox label={s.palette} value={st.palette} onValueChange={(v) => v && set('palette', v)}
+            options={palettes.map((p) => ({ value: p.slug, label: p.name, textValue: p.name, meta: <span className="lab-strip" aria-hidden="true">{p.strip.map((c, i) => <span key={i} style={{ background: c }} />)}</span> }))} />
+          <Key tone="plain" size={44} wide onClick={shuffle}><span className="key__label">{s.shuffle}</span></Key>
+        </div>
+      ),
+    },
+    mode: { title: s.mode, value: label(modeOpts, st.mode), body: <Keys name="lab-mode" legend={s.mode} value={st.mode} options={modeOpts} onPick={(v) => set('mode', v as LabState['mode'])} /> },
+    style: { title: s.pack, value: label(packs, st.pack), body: <Keys name="lab-pack" legend={s.pack} value={st.pack} options={packs} onPick={(v) => set('pack', v as LabState['pack'])} /> },
+    motion: {
+      title: s.motion, value: `${names[st.personality] ?? st.personality} · ${names[st.intensity] ?? st.intensity}`,
+      body: (
+        <>
+          <Keys name="lab-motion" legend={s.motion} value={st.personality} options={opts(PERSONALITIES)} onPick={(v) => set('personality', v as LabState['personality'])} />
+          <Keys name="lab-intensity" legend={s.intensity} value={st.intensity} options={opts(INTENSITIES)} onPick={(v) => set('intensity', v as LabState['intensity'])} />
+        </>
+      ),
+    },
+    density: { title: s.density, value: names[st.density] ?? st.density, body: <Keys name="lab-density" legend={s.density} value={st.density} options={opts(DENSITIES)} onPick={(v) => set('density', v as LabState['density'])} /> },
+    sound: {
+      title: s.sound, value: names[st.sound] ?? st.sound,
+      body: (
+        <>
+          <Keys name="lab-sound" legend={s.sound} value={st.sound} options={opts(SOUNDS)} onPick={(v) => set('sound', v as LabState['sound'])} />
+          <div className="lab-group">
+            <Slider label={s.volume} min={0} max={1} step={0.05} value={st.volume} onValueChange={(v) => set('volume', v)} showValue format={(v) => `${Math.round(v * 100)}%`} disabled={st.sound === 'silent'} />
+          </div>
+        </>
+      ),
+    },
+    export: {
+      title: s.exportGroup, value: s.chipExport,
+      body: (
+        <div className="lab-group lab-export" role="group" aria-label={s.exportGroup}>
+          <Key tone="plain" size={44} wide onClick={() => copy((e) => e.exportJSON(st))}><span className="key__label">{s.exJson}</span></Key>
+          <Key tone="plain" size={44} wide onClick={() => copy((e) => e.exportCSS(st))}><span className="key__label">{s.exCss}</span></Key>
+          <Key tone="plain" size={44} wide onClick={() => copy((e) => e.tailwindTheme(st))}><span className="key__label">{s.exTailwind}</span></Key>
+          <Key tone="primary" size={44} wide onClick={() => copy(shareURL)}><span className="key__label">{s.exShare}</span></Key>
+        </div>
+      ),
+    },
+  };
+
+  // A chip's name is its own text, "Mode: System" (lab.chip.label), so what is seen is what is said. The colon is inline and
+  // zero-size (a hidden absolute span would make Chrome read "Mode : System"); the two lines are flex items, which give the space.
+  const chipSep = s.chip.slice(s.chip.indexOf('{group}') + '{group}'.length, s.chip.indexOf('{value}'));
+  const chips: [Group, string, string][] = (Object.keys(groups) as Group[]).map((g) => [g, groups[g].title, groups[g].value]);
 
   return (
-    <div className="lab">
-      {narrow ? (
-        <BottomSheet title={s.controls} open={sheetOpen} onOpenChange={setSheetOpen} snapPoints={[0.6, 0.92]} defaultSnap={0}
-          trigger={<Button variant="outline" tone="neutral" className="lab-open">{s.controls}</Button>}>
-          {controls}
-        </BottomSheet>
-      ) : <aside className="lab-panel" aria-label={s.controls}>{controls}</aside>}
+    <div className="lab" data-lab data-open={open ?? undefined}>
+      <header className="lab-head">
+        <h1>{s.h1}</h1>
+        <p>{s.intro}</p>
+      </header>
+      <section className="lab-panel" id="lab-panel" ref={sheetRef} aria-label={open ? undefined : s.controls}
+        role={open ? 'dialog' : undefined} aria-modal={open ? false : undefined} aria-labelledby={open ? 'lab-sheet-h' : undefined}>
+        <div className="lab-sheet__bar">
+          <h2 id="lab-sheet-h">{open ? groups[open].title : s.controls}</h2>
+          <Key tone="plain" size={40} wide data-close onClick={close}><span className="key__label">{s.close}</span></Key>
+        </div>
+        {(Object.keys(groups) as Group[]).map((g) => (
+          <div key={g} className="lab-g" data-g={g} data-on={open === g || undefined}>{groups[g].body}</div>
+        ))}
+      </section>
       <div className="lab-main">
         <div className="lab-bar">
-          <SegmentedControl label={s.target} showLabel value={target} onValueChange={(v) => setTarget(v as Target)}
-            options={[{ value: 'sheet', label: s.sheet }, ...(templates.length ? [{ value: 'template', label: s.template }] : []), { value: 'site', label: s.site }]} />
+          <Keys name="lab-target" legend={s.target} value={target} options={targetOpts} onPick={(v) => setTarget(v as Target)} />
           {target === 'template' && (
-            <Select label={s.template} value={tpl} onValueChange={setTpl} options={templates.map((x) => ({ value: x.slug, label: x.name }))} />
+            <div className="lab-tpl"><Select label={s.template} value={tpl} onValueChange={setTpl} options={templates.map((x) => ({ value: x.slug, label: x.name }))} /></div>
           )}
           {(onSite || target === 'site') && (
-            <Button variant="ghost" tone="neutral" onClick={() => { resetSitePalette(); setOnSite(false); setTarget('sheet'); }}>{s.reset}</Button>
+            <Key tone="plain" size={40} wide onClick={() => { resetSitePalette(); setOnSite(false); setTarget('sheet'); }}><span className="key__label">{s.reset}</span></Key>
           )}
         </div>
         {reduced && <p className="lab-note" role="note">{s.reduced}</p>}
         {ratio < 4.5 && <p className="lab-warn" role="status">{s.contrast.replace('{ratio}', ratio.toFixed(1))}</p>}
-        {target === 'sheet' && <iframe ref={frame} className="lab-frame" src="/frame/component?sheet=1" title={s.frame} />}
+        {target === 'sheet' && <iframe ref={frame} className="lab-frame" src="/frame/component?sheet=1" title={s.frame} onLoad={oneBar} />}
         {target === 'template' && (
-          <iframe key={tpl} ref={frame} className="lab-frame" src={`/templates/${tpl}/preview`}
+          <iframe key={tpl} ref={frame} className="lab-frame" src={`/templates/${tpl}/preview`} onLoad={oneBar}
             title={s.templateFrame.replace('{name}', templates.find((x) => x.slug === tpl)?.name ?? tpl)} />
         )}
         {target === 'site' && <p className="lab-site-note">{s.siteBody}</p>}
-        <div className="lab-export" role="group" aria-label={s.exportGroup}>
-          <Button variant="outline" tone="neutral" onClick={() => copy((e) => e.exportJSON(st))}>{s.exJson}</Button>
-          <Button variant="outline" tone="neutral" onClick={() => copy((e) => e.exportCSS(st))}>{s.exCss}</Button>
-          <Button variant="outline" tone="neutral" onClick={() => copy((e) => e.tailwindTheme(st))}>{s.exTailwind}</Button>
-          <Button onClick={() => copy(shareURL)}>{s.exShare}</Button>
-        </div>
+      </div>
+      <div className="lab-chips" role="group" aria-label={s.controls}>
+        {chips.map(([g, title, value]) => (
+          <button key={g} type="button" className="key lab-chip" data-tone="plain" aria-expanded={open === g} aria-controls="lab-panel"
+            onClick={(e) => { chipFor.current = e.currentTarget; setOpen(open === g ? null : g); }}>
+            <span className="key__top"><span className="lab-chip__g">{title}<span className="lab-chip__sep">{chipSep.trim()}</span></span><span className="lab-chip__v">{value}</span></span>
+          </button>
+        ))}
       </div>
     </div>
   );

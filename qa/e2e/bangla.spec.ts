@@ -1,9 +1,11 @@
 // PHASE-11 T7/T8: S-21 /bn and S-22 /bn/guide.
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { expect, test, type Page } from '@playwright/test';
 import { INSTALL, cliAdd, cliCreate } from '../../packages/registry/src/install.ts';
 import { mockConvex } from './_convex.ts';
-import { captureClipboard, copied, expectAxeClean, hydrated, readOut, watchConsole } from './_helpers.ts';
+import { captureClipboard, copied, expectAxeClean, hydrated, readOut, ROOT, watchConsole } from './_helpers.ts';
 
 /** Elements with Bangla text of their own whose computed letter-spacing isn't normal. */
 const spaced = (page: Page) => page.evaluate(() => [...document.querySelectorAll<HTMLElement>('body *')]
@@ -20,11 +22,74 @@ for (const url of ['/bn', '/bn/guide']) {
     await expect(page.locator('html')).toHaveAttribute('lang', 'bn');
     await expect(page.locator('h1:visible')).toHaveText(/[\u0980-\u09FF]/);
     expect(await spaced(page)).toEqual([]);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    // Same check as before; the message names what sticks out (an overflow seen only on CI's Linux fonts was blind).
+    const side = await page.evaluate(() => {
+      const w = innerWidth;
+      const who = [...document.querySelectorAll('body *')].filter((el) => {
+        if (el.getBoundingClientRect().right <= w + 0.5) return false;
+        for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) if (getComputedStyle(a).overflowX !== 'visible') return false;
+        return true;
+      }).slice(0, 6).map((el) => `${el.tagName}.${el.getAttribute('class') ?? ''} "${(el.textContent ?? '').trim().slice(0, 24)}"`);
+      return { over: document.documentElement.scrollWidth - w, who };
+    });
+    expect(side.over, `sideways scroll from: ${side.who.join(' | ')}`).toBeLessThanOrEqual(0);
     await expectAxeClean(page);
     expect(errors()).toEqual([]);
   });
 }
+
+// PRESS-IT §6.8: /bn is the v2 home in Bangla: the same keys, layout and dashboard, with its own palette, Bengali fonts and
+// low-data default. Its Bangladesh sections sit before the last screen.
+test('/bn has the home\u2019s sections in the same order, the same board and dashboard, in its own palette and fonts', async ({ page }) => {
+  await mockConvex(page);
+  const look = async (url: string) => {
+    await page.goto(url);
+    return page.evaluate(() => ({
+      sections: [...document.querySelectorAll('main section[class^="hm-"]')].map((el) => el.className.split(' ')[0]),
+      keys: document.querySelectorAll('.hm-board .key').length,
+      dash: document.querySelectorAll('.hm-dash [class*="aui-"]').length > 0,
+      canvas: getComputedStyle(document.documentElement).getPropertyValue('--aui-c-canvas').trim().toLowerCase(),
+      display: getComputedStyle(document.querySelector('h1')!).fontFamily,
+      lowdata: document.documentElement.dataset.lowdata ?? '',
+    }));
+  };
+  const en = await look('/');
+  const bn = await look('/bn');
+  expect(bn.sections).toEqual(en.sections);
+  expect(bn.sections).toEqual(expect.arrayContaining(['hm-hero', 'hm-looks', 'hm-draw', 'hm-end']));
+  expect(bn.keys).toBe(en.keys);
+  expect(bn.keys).toBeGreaterThan(20);
+  expect(bn.dash).toBe(true);
+  const rickshaw = JSON.parse(readFileSync(path.join(ROOT, 'packages/registry/out/palettes/dhaka-rickshaw-art.json'), 'utf8')).colors.bg.toLowerCase();
+  expect(bn.canvas).toBe(rickshaw);
+  expect(en.canvas).not.toBe(rickshaw);
+  // Low data is the default here: system fonts, nothing to download. With it off, the Bengali faces.
+  expect(bn.lowdata).toBe('true');
+  expect(en.lowdata).not.toBe('true');
+  expect(bn.display).toMatch(/^system-ui/);
+  await page.evaluate(() => localStorage.setItem('artui:prefs', JSON.stringify({ lowData: false })));
+  const full = await look('/bn');
+  expect(full.lowdata).not.toBe('true');
+  expect(full.display).toMatch(/^"?Noto Serif Bengali/);
+  expect(full.sections).toEqual(en.sections);
+  // Numbers in its Bangla lines are in Bangla digits (S-00); Latin digits stay only in code, names and the demo dashboard.
+  const latinNumbers = await page.evaluate(() => {
+    const out: string[] = [];
+    const walk = document.createTreeWalker(document.querySelector('main')!, NodeFilter.SHOW_TEXT);
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      const text = n.textContent!.replace(/\b01X{3,}\b/g, ''); // the phone number pattern people type, not a number
+      if (/[\u0980-\u09FF]/.test(text) && /\d/.test(text) && !n.parentElement!.closest('code, pre, .hm-dash, [lang="en"], input')) out.push(text.trim());
+    }
+    return out;
+  });
+  expect(latinNumbers).toEqual([]);
+  // Its own Bangladesh sections come before the last screen.
+  await expect(page.locator('.bn-taka')).toBeVisible();
+  expect(await page.evaluate(() => {
+    const taka = document.querySelector('.bn-taka')!, end = document.querySelector('.hm-end')!;
+    return Boolean(taka.compareDocumentPosition(end) & Node.DOCUMENT_POSITION_FOLLOWING);
+  })).toBe(true);
+});
 
 test('AC-S21-2: the Bangla headline leaves room for stacked conjuncts', async ({ page }) => {
   await mockConvex(page);

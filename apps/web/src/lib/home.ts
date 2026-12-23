@@ -10,6 +10,9 @@ import { applySitePalette, resetSitePalette, sitePalette } from './site-palette.
 const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
 const all = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => [...root.querySelectorAll<T>(sel)];
 const calm = () => reducedMotion() || lowDataOn();
+/** Bangla digits on /bn (S-00), as the build writes them. */
+// Built from code points (U+09E6 is Bangla zero) so English pages' scripts carry no Bangla characters (PRESS-IT §7).
+const digits = (n: number) => (document.documentElement.lang === 'bn' ? String(n).replace(/\d/g, (d) => String.fromCharCode(0x09e6 + Number(d))) : String(n));
 const soundOn = () => readPrefs().sound === true;
 /** Runs `fn` once, when the element is about to scroll into view. */
 function whenNear(el: Element, fn: () => void, margin = '200px') {
@@ -285,7 +288,7 @@ function livePad(section: HTMLElement, wrap: HTMLElement) {
           li.querySelector('.key__label')!.textContent = nice(name);
           return li;
         }));
-        if (final && found[0]) say.textContent = text.live!.replace('{n}', String(Math.min(12, found.length))).replace('{name}', nice(found[0].name));
+        if (final && found[0]) say.textContent = text.live!.replace('{n}', digits(Math.min(12, found.length))).replace('{name}', nice(found[0].name));
       },
     });
     clear.addEventListener('click', () => pad.clear());

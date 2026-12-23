@@ -1,47 +1,56 @@
 ---
-// S-13 template cards: static HTML, TemplateFilter only hides cards. The first two screenshots load eagerly.
+// S-13 template cards, v2 (PRESS-IT.md §6.7): real pictures from the first paint, never grey (the picture box is the template's
+// own background colour until the image arrives). The first two are large, the rest smaller; phones see the phone picture.
+// Static HTML: the tag keys (TemplateTags.astro) only hide cards.
 import { Image } from 'astro:assets';
-import { ScenePlaceholder, Tag } from '@tarunno/artui';
+import { ScenePlaceholder } from '@tarunno/artui';
+import { STYLE_PACKS } from '@tarunno/artui/core/theme/packs';
+import Key from './Key.astro';
 import { t } from '../../i18n/index.ts';
 import { palette } from '../../lib/registry.ts';
 import { templateShot } from '../../lib/template-shots.ts';
 import type { TemplateRecord } from 'registry/types';
 
-interface Props { items: TemplateRecord[] }
-const { items } = Astro.props;
-const packName = (p: string) => p.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
+interface Props { items: TemplateRecord[]; big?: number }
+const { items, big = 2 } = Astro.props;
+const packName = (p: string) => (STYLE_PACKS as Record<string, { label: string } | undefined>)[p]?.label ?? p;
 ---
 <ul class="tpl-grid" role="list">
   {items.map((tpl, i) => {
     const desktop = templateShot(tpl.slug, 'desktop');
     const phone = templateShot(tpl.slug, 'phone');
-    const loading = i < 2 ? 'eager' : 'lazy';
+    const large = i < big;
+    const loading = i < 3 ? 'eager' : 'lazy';
     const swatches = tpl.recommendedPalettes.slice(0, 3).map((slug) => palette(slug));
+    const bg = swatches[0]?.colors.bg;
     return (
-      <li class="tpl-card" data-tpl data-tags={tpl.tags.join(' ')}>
-        <a class="tpl-card__shots" href={`/templates/${tpl.slug}`} tabindex="-1" aria-hidden="true">
+      <li class:list={['tpl-card', large && 'tpl-card--big']} data-tpl data-tags={tpl.tags.join(' ')}>
+        <a class="tpl-card__shots" href={`/templates/${tpl.slug}`} tabindex="-1" aria-hidden="true" style={bg ? `--tpl-bg:${bg}` : undefined}>
           {desktop
-            ? <Image class="tpl-card__desktop" src={desktop} alt="" width={560} height={350} densities={[1, 2]} format="webp" loading={loading} />
+            ? <Image class="tpl-card__desktop" src={desktop} alt="" width={large ? 720 : 480} height={large ? 450 : 300} densities={[1, 2]} format="webp" loading={loading} fetchpriority={i === 0 ? 'high' : undefined} />
             : <ScenePlaceholder scene="devices" className="tpl-card__desktop" />}
-          {phone && <Image class="tpl-card__phone" src={phone} alt="" width={120} height={260} densities={[1, 2]} format="webp" loading={loading} />}
+          {/* On phones the first phone picture is the largest paint (the wide one is hidden there): it asks first too. */}
+          {phone && <Image class="tpl-card__phone" src={phone} alt="" width={360} height={779} densities={[1, 2]} format="webp" loading={loading} fetchpriority={i === 0 ? 'high' : undefined} />}
         </a>
-        <h2 class="tpl-card__name"><a href={`/templates/${tpl.slug}`}>{tpl.name}</a></h2>
-        <p class="tpl-card__desc">{tpl.description}</p>
-        <div class="tpl-card__facts">
-          <Tag>{packName(tpl.stylePack)}</Tag>
-          <ul class="tpl-card__pals" role="list" aria-label={t('tpld.palettes')}>
-            {swatches.map((p) => (
-              <li>
-                <span class="tpl-swatch" aria-hidden="true">{(['bg', 'surface', 'primary', 'accent'] as const).map((c) => <span style={`background:${p.colors[c]}`} />)}</span>
-                <span class="aui-vh">{p.name}</span>
-              </li>
-            ))}
-          </ul>
+        <div class="tpl-card__text">
+          <h2 class="tpl-card__name"><a href={`/templates/${tpl.slug}`}>{tpl.name}</a></h2>
+          <p class="tpl-card__desc">{tpl.description}</p>
+          <div class="tpl-card__facts">
+            <span class="tpl-card__pack">{packName(tpl.stylePack)}</span>
+            <ul class="tpl-card__pals" role="list" aria-label={t('tpld.palettes')}>
+              {swatches.map((p) => (
+                <li>
+                  <span class="tpl-swatch" aria-hidden="true">{(['bg', 'surface', 'primary', 'accent'] as const).map((c) => <span style={`background:${p.colors[c]}`} />)}</span>
+                  <span class="aui-vh">{p.name}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <p class="tpl-card__go keys">
+            <Key href={`/templates/${tpl.slug}/preview`} tone="plain" size={40} wide><span class="key__label">{t('tpl.preview')}<span class="aui-vh">: {tpl.name}</span></span></Key>
+            <Key href={`/templates/${tpl.slug}#use`} tone="primary" size={40} wide><span class="key__label">{t('tpl.use')}<span class="aui-vh">: {tpl.name}</span></span></Key>
+          </p>
         </div>
-        <p class="tpl-card__go">
-          <a class="aui-btn" data-variant="outline" data-tone="neutral" href={`/templates/${tpl.slug}/preview`}><span class="aui-btn__content">{t('tpl.preview')}<span class="aui-vh">: {tpl.name}</span></span></a>
-          <a class="aui-btn" data-variant="soft" data-tone="brand" href={`/templates/${tpl.slug}#use`}><span class="aui-btn__content">{t('tpl.use')}<span class="aui-vh">: {tpl.name}</span></span></a>
-        </p>
       </li>
     );
   })}

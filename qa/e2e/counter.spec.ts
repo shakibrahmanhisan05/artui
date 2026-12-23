@@ -26,7 +26,7 @@ test('the count stays hidden below 10; Copy shows the new total and the batch re
   });
   await page.clock.install();
   await page.goto('/icons/bell');
-  await page.waitForSelector('astro-island:not([ssr]) .icon-stage', { state: 'attached' });
+  await page.waitForSelector('[data-ip][data-ready]', { state: 'attached' });
   const live = page.locator('.live-count');
   await expect.poll(() => reads.filter((p) => p === 'counters:item').length).toBeGreaterThan(0);
   await expect(live).toHaveText(''); // 9 → hidden (AC-S39-2)

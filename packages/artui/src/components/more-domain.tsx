@@ -398,7 +398,7 @@ export function ConfigEditor({ label = 'Configuration', value, savedValue, onVal
       <div className="aui-cfg__editor" dir="ltr" style={{ height }} data-invalid={err ? '' : undefined}>
         <ol className="aui-cfg__gutter aui-num" aria-hidden="true">{Array.from({ length: lines }, (_, i) => <li key={i}>{i + 1}</li>)}</ol>
         <div className="aui-cfg__area">
-          <pre ref={pre} className="aui-cfg__hl" aria-hidden="true"><code>{language === 'text' ? value : highlight(value)}{'\n'}</code></pre>
+          <pre ref={pre} className="aui-cfg__hl" aria-hidden="true"><code>{language === 'text' ? value : highlight(value, language)}{'\n'}</code></pre>
           <textarea ref={ta} aria-label={label} aria-invalid={!!err || undefined} aria-describedby="aui-cfg-help" spellCheck={false} value={value} wrap="off"
             onChange={(e) => onValueChange(e.target.value)} onScroll={(e) => { if (pre.current) { pre.current.scrollTop = e.currentTarget.scrollTop; pre.current.scrollLeft = e.currentTarget.scrollLeft; } }}
             onKeyDown={(e) => {

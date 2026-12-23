@@ -102,6 +102,19 @@
   .key[data-size='xl'] { --size: 96px; }
   .key[data-wide] .key__top { grid-auto-flow: column; justify-content: center; }
 
+  /* A toggle key that is on (aria-pressed) stays down, in the primary colour; some keys set their own colour. */
+  .key[aria-pressed='true'] { --top: var(--aui-c-brand); --ink: var(--aui-c-brand-fg); }
+  .key[aria-pressed='true'] .key__top { transform: translateY(var(--travel)); }
+
+  /* Radio keys (a label.key around a visually hidden radio): the chosen key stays down, in the primary colour. */
+  .ix-radios { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+  .ix-radio { --size: 40px; }
+  .ix-radio .key__top { padding-inline: 13px; }
+  .ix-radio .key__label { font-size: 14.5px; }
+  .ix-radio:has(input:checked) { --top: var(--aui-c-brand); --ink: var(--aui-c-brand-fg); }
+  .ix-radio:has(input:checked) .key__top { transform: translateY(var(--travel)); }
+  .ix-radio:has(input:focus-visible) { outline: 2px solid var(--aui-c-focus-ring); outline-offset: 4px; }
+
   /* A row of keys: the gap is 12 % of the size. */
   .keys { display: flex; flex-wrap: wrap; gap: calc(var(--size, 56px) * 0.12); align-items: end; }
 

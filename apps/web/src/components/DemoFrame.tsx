@@ -78,6 +78,7 @@ export default function DemoFrame({ errorText }: { errorText: string }) {
   if (!st) return null;
   const set = new URLSearchParams(location.search).get('set');
   const sheet = st.name === '' && new URLSearchParams(location.search).get('sheet') === '1';
+  const embedded = parent !== window;
   const demo = DEMOS[st.name];
   const prefs = readPrefs();
   // S-08 states: reduced-motion → motion.preference 'reduced'; sound-on → policy 'optional', otherwise 'silent'.
@@ -103,7 +104,9 @@ export default function DemoFrame({ errorText }: { errorText: string }) {
               </div>
             </div>
           ))
-        ) : sheet ? (
+        ) : sheet && embedded && !st.config ? null : sheet ? (
+          // In Theme Lab the sheet waits for the lab's theme and is drawn once in it: drawn first in the site's theme, it
+          // reflowed when the lab's arrived (CLS 0.1 on phones) and cost a second full render.
           <div className="demo-sheet">
             {SHEET.filter((n) => DEMOS[n]).map((n) => (
               <section key={n} className={`demo-sheet__cell${DEMOS[n]!.wide ? ' demo-sheet__cell--wide' : ''}`} aria-label={n}>

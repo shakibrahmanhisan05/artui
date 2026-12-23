@@ -1,0 +1,17 @@
+---
+// /agents code block, v2 (PRESS-IT.md §6.7): static HTML in ArtUI's CodeBlock markup, plain text (nothing in an address can
+// look like a comment), wrapping instead of scrolling sideways, with a Copy key. The page script copies it and counts an
+// install copy for `client` (S-39 `install:{client}:install_copy`).
+import Key from './Key.astro';
+import { t } from '../../i18n/index.ts';
+
+interface Props { client: string; title: string; code: string; language: string; big?: boolean }
+const { client, title, code, language, big } = Astro.props;
+---
+<figure class:list={['aui-code', 'ag-code', big && 'ag-code--big']} data-wrap data-client={client}>
+  <figcaption class="aui-code__bar">
+    <span class="aui-code__title">{title}</span>
+    <Key tone="plain" size={36} wide data-copy aria-label={`${t('agents.copy')}: ${title}`}><span class="key__label">{t('agents.copy')}</span></Key>
+  </figcaption>
+  <pre dir="ltr" tabindex="0" role="region" aria-label={`${language} code`} class="aui-code__pre"><code>{code}</code></pre>
+</figure>

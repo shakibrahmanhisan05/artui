@@ -1,0 +1,83 @@
+/* Palettes (PRESS-IT.md §6.7): /palettes, its group pages and the cards on a palette page. Each card is a strip of the
+   palette's real keys and a tiny dashboard tile in its colours, on its own background; pressing it tries the palette. */
+@layer site {
+  .pal-head { padding-block: var(--aui-s-5) var(--aui-s-2); }
+  .pal-head h1 { margin: 0 0 var(--aui-s-2); }
+  .pal-head p { margin: 0; max-inline-size: 62ch; color: var(--aui-c-text-muted); }
+  .crumbs { font-size: 15px; padding-block: var(--aui-s-4) 0; }
+  .crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: var(--aui-s-2); padding: 0; margin: 0; }
+  .crumbs li + li::before { content: '/'; margin-inline-end: var(--aui-s-2); color: var(--aui-c-text-subtle); }
+  .crumbs a { color: var(--aui-c-text-muted); }
+
+  /* ---- group keys and the Light/Dark keys: they wrap ---- */
+  .pf { display: grid; gap: var(--aui-s-4); margin-block: var(--aui-s-4) var(--aui-s-6); }
+  .pf__groups ul { list-style: none; margin: 0; padding: 0; --size: 40px; gap: 8px; }
+  .pf__groups .key .key__top { padding-inline: 14px; }
+  .pf__groups .key__label { font-size: 15px; }
+  .pf__mode { display: flex; flex-wrap: wrap; align-items: center; gap: var(--aui-s-3); margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+  .pf__mode legend { float: inline-start; margin-inline-end: var(--aui-s-2); padding: 0; font-weight: 600; font-size: 15px; }
+  :root:not([data-js]) .pf__mode { display: none; }
+  .pf__reset { margin: 0; }
+  .pf__reset:has([hidden]) { display: none; }
+  .pal-reset { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+  .pf__empty { margin: 0 0 var(--aui-s-6); padding: var(--aui-s-5); border: 1px dashed var(--aui-c-border-strong); border-radius: 16px; }
+  .pf__empty[hidden] { display: none; }
+
+  /* ---- sections ---- */
+  .pal-section { margin-block-end: var(--aui-s-10); }
+  .pal-section[hidden] { display: none; }
+  .pal-section__head { display: flex; align-items: baseline; gap: var(--aui-s-3); margin-block-end: var(--aui-s-4); }
+  main .pal-section__head h2 { margin: 0; font-size: 26px; line-height: 32px; }
+  @media (min-width: 1024px) { main .pal-section__head h2 { font-size: 32px; line-height: 38px; } }
+  .pal-section__head h2 a { color: inherit; text-decoration: none; }
+  .pal-section__head h2 a:hover { text-decoration: underline; text-underline-offset: 0.15em; }
+  .pal-section__count { font-family: var(--aui-font-code); font-size: 15px; color: var(--aui-c-text-muted); }
+  .pal-spot { margin: 0 0 var(--aui-s-4); padding: var(--aui-s-4) var(--aui-s-5); border-radius: 18px; background: var(--spot-bg); color: var(--spot-text); border-inline-start: 6px solid var(--spot-primary); box-shadow: inset 0 -4px 0 var(--spot-accent2); font-family: var(--aui-font-display); font-size: 18px; }
+
+  /* ---- the card ---- */
+  .pc-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--aui-s-6) var(--aui-s-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .pc { display: grid; gap: var(--aui-s-3); align-content: start; min-inline-size: 0; }
+  .pc[hidden] { display: none; }
+  .pc__try {
+    position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr); align-items: center; gap: 14px;
+    box-sizing: border-box; inline-size: 100%; padding: 16px 16px 18px; margin: 0;
+    border: 1px solid var(--p-border); border-radius: 20px; background: var(--p-bg); color: var(--p-text);
+    font: inherit; text-align: start; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .pc__try:focus-visible { outline: 2px solid var(--aui-c-focus-ring); outline-offset: 3px; }
+  .pc__try[aria-pressed='true'] { box-shadow: 0 0 0 3px var(--aui-c-brand); }
+  /* five real keys in the palette's colours */
+  .pc__keys { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; align-items: end; }
+  .pc__key { --size: 100%; --depth: 6px; --travel: 4px; --radius: 9px; min-inline-size: 0; min-block-size: 0; inline-size: 100%; aspect-ratio: 1 / 1.12; pointer-events: none; }
+  .pc__key .key__top { min-block-size: 0; block-size: 100%; padding: 0; }
+  .pc__key .key__top::before { inset: 3px 18% auto; block-size: 2px; }
+  .pc__try:active .pc__key .key__top { transform: translateY(var(--travel)); transition: transform 55ms ease-in; }
+  /* the tiny dashboard tile */
+  .pc__dash { display: grid; gap: 6px; padding: 9px 10px 8px; border: 1px solid var(--p-border); border-radius: 12px; background: var(--p-surface); }
+  .pc__dash-head { display: flex; align-items: center; gap: 5px; }
+  .pc__dash-dot { inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--p-primary); flex: none; }
+  .pc__dash-title { flex: 1 1 auto; block-size: 5px; border-radius: 3px; background: var(--p-text); opacity: 0.85; max-inline-size: 46%; }
+  .pc__dash-pill { inline-size: 22px; block-size: 9px; border-radius: 5px; background: var(--p-accent); margin-inline-start: auto; flex: none; }
+  .pc__dash-chart { display: block; inline-size: 100%; block-size: 44px; overflow: visible; }
+  .pc__bar { fill: var(--p-primary); opacity: 0.9; }
+  .pc__bar--hi { fill: var(--p-accent2); opacity: 1; }
+  .pc__line { fill: none; stroke: var(--p-accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .pc__hint {
+    position: absolute; inset-block-end: -11px; inset-inline-end: 14px;
+    padding: 2px 10px; border-radius: 999px; border: 1px solid var(--p-border);
+    background: var(--p-primary); color: var(--p-on-primary); font-size: 12.5px; font-weight: 640; line-height: 18px;
+  }
+  .pc__try[aria-pressed='true'] .pc__hint { display: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .pc__try .pc__hint { opacity: 0; transition: opacity 120ms ease-out; }
+    .pc__try:is(:hover, :focus-visible) .pc__hint { opacity: 1; }
+  }
+  .pc__text { display: grid; gap: 4px; min-inline-size: 0; }
+  main .pc__name { margin: 0; font-size: 19px; line-height: 24px; }
+  .pc__name a { color: var(--aui-c-text); text-decoration: none; }
+  .pc__name a:hover { text-decoration: underline; text-underline-offset: 0.15em; }
+  .pc__meta, .pc__best { margin: 0; font-size: 14.5px; color: var(--aui-c-text-muted); }
+  .pc__best { color: var(--aui-c-text); }
+  :root[data-motion='reduce'] .pc__key .key__top, :root[data-lowdata='true'] .pc__key .key__top { transition: none; }
+  @media (prefers-reduced-motion: reduce) { .pc__key .key__top, .pc__hint { transition: none; } }
+}

@@ -1,27 +1,26 @@
 ---
-// S-04 Icon category (24): the S-03 browser with the category pre-selected and every icon of it in the HTML, a generated
-// intro (≤ 160 chars), breadcrumbs + BreadcrumbList JSON-LD, and 3 related categories. `bangladesh` shows the empty
-// state until the Bangladesh pack lands.
+// S-04 Icon category (24), v2 (PRESS-IT.md §6.6): the same keyboard with every icon of the category in the HTML, a
+// generated intro (≤ 160 chars), breadcrumbs + BreadcrumbList JSON-LD and 3 related categories. A category with no
+// icons yet (Bangladesh & South Asia) keeps its page, noindex, with its note and an empty state; no list links to it.
 import Base from '../../../layouts/Base.astro';
-import '../../../styles/library.css';
-import '@tarunno/artui/styles/pickers.css';
-import IconsBrowser from '../../../components/IconsBrowser.tsx';
+import IconsBoard from '../../../components/site/IconsBoard.astro';
+import Key from '../../../components/site/Key.astro';
+import '../../../styles/icons.css';
 import { t } from '../../../i18n/index.ts';
-import { icons, meta } from '../../../lib/registry.ts';
-import { allIconCategories, browserStrings, categoryIntro, iconRows, relatedCategories } from '../../../lib/icon-catalog.ts';
+import { icons } from '../../../lib/registry.ts';
+import { allIconCategories, categoryIntro, packOf, relatedCategories } from '../../../lib/icon-catalog.ts';
 import { breadcrumbs, clip } from '../../../lib/seo.ts';
 
 export function getStaticPaths() {
   return allIconCategories().map((c) => ({ params: { slug: c.slug } }));
 }
 const { slug } = Astro.params as { slug: string };
-const cats = allIconCategories();
-const cat = cats.find((c) => c.slug === slug)!;
+const cat = allIconCategories().find((c) => c.slug === slug)!;
 const members = icons().filter((r) => (r.categories as string[]).includes(slug));
 const intro = categoryIntro(cat.title, members.map((r) => r.displayName));
 const h1 = t('iconcat.h1', { category: cat.title });
 const description = members.length ? t('seo.desc.iconcat', { count: members.length, category: cat.title }) : t('iconcat.bd.note');
-const related = relatedCategories(slug, cats);
+const related = relatedCategories(slug);
 ---
 <Base title={t('seo.title.iconcat', { category: cat.title })} description={clip(description)} current="icons" h1={h1} noindex={members.length === 0}
   ld={[breadcrumbs([{ name: t('shell.nav.icons'), path: '/icons' }, { name: cat.title }])]}>
@@ -32,12 +31,22 @@ const related = relatedCategories(slug, cats);
         <li aria-current="page">{cat.title}</li>
       </ol>
     </nav>
-    <header class="icons-head">
+    <header class="ix-head">
       <h1>{h1}</h1>
-      {intro && <p class="muted" data-testid="iconcat-intro">{intro}</p>}
-      {slug === 'bangladesh' && <p class="iconcat-note">{t('iconcat.bd.note')}</p>}
+      {intro && <p data-testid="iconcat-intro">{intro}</p>}
+      {slug === 'bangladesh' && <p class="ix-note">{t('iconcat.bd.note')}</p>}
     </header>
-    <IconsBrowser client:idle icons={iconRows(members)} total={meta().counts.icons} categories={cats} preset={slug} ssrCount={Math.max(members.length, 1)} s={browserStrings()} />
+    {members.length > 0 ? (
+      <IconsBoard sections={[{ id: slug, title: h1, icons: members }]} packs={packOf()} scope={slug} headings={false} />
+    ) : (
+      <div class="ix-empty">
+        <h2 class="ix-empty__title">{t('iconcat.empty')}</h2>
+        <div class="keys">
+          <Key href="/icons" tone="plain" size={48} wide><span class="key__label">{t('icons.all')}</span></Key>
+          <Key href={`/requests?type=icon&q=${encodeURIComponent(cat.title)}`} tone="primary" size={48} wide><span class="key__label">{t('icons.empty.request')}</span></Key>
+        </div>
+      </div>
+    )}
     <section class="iconcat-related" aria-labelledby="h-related">
       <h2 id="h-related">{t('iconcat.related')}</h2>
       <ul role="list">
