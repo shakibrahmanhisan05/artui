@@ -29,7 +29,8 @@ const packName = (p: string) => (STYLE_PACKS as Record<string, { label: string }
           {desktop
             ? <Image class="tpl-card__desktop" src={desktop} alt="" width={large ? 720 : 480} height={large ? 450 : 300} densities={[1, 2]} format="webp" loading={loading} fetchpriority={i === 0 ? 'high' : undefined} />
             : <ScenePlaceholder scene="devices" className="tpl-card__desktop" />}
-          {phone && <Image class="tpl-card__phone" src={phone} alt="" width={360} height={779} densities={[1, 2]} format="webp" loading={loading} />}
+          {/* On phones the first phone picture is the largest paint (the wide one is hidden there): it asks first too. */}
+          {phone && <Image class="tpl-card__phone" src={phone} alt="" width={360} height={779} densities={[1, 2]} format="webp" loading={loading} fetchpriority={i === 0 ? 'high' : undefined} />}
         </a>
         <div class="tpl-card__text">
           <h2 class="tpl-card__name"><a href={`/templates/${tpl.slug}`}>{tpl.name}</a></h2>

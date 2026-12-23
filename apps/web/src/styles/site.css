@@ -73,8 +73,23 @@
   .err__search .aui-btn { min-height: 44px; }
   .page .err__label { font: 600 var(--aui-fs-sm) / 1.4 var(--aui-font-ui); color: var(--aui-c-text-muted); margin: 0 0 var(--aui-s-3); }
   .err__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--aui-s-2); font-size: var(--aui-fs-lg); }
-  .err__list a, .err__links a { display: inline-flex; align-items: center; min-height: 32px; }
+  .err__list a:not(.key), .err__links a:not(.key) { display: inline-flex; align-items: center; min-height: 32px; }
   .err__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--aui-s-4) var(--aui-s-7); }
+  /* 404 v2: a grey board with one missing key; the suggestions and links are keys */
+  .err__board {
+    --size: 34px; display: grid; grid-template-columns: repeat(8, var(--size)); gap: 7px; inline-size: max-content; max-inline-size: 100%;
+    padding: 14px; border-radius: 18px; background: color-mix(in oklab, var(--aui-c-text) 9%, var(--aui-c-canvas));
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--aui-c-text) 14%, var(--aui-c-canvas));
+  }
+  .err__board .err__key { --size: inherit; cursor: default; pointer-events: none; }
+  .err__hole {
+    inline-size: var(--size); block-size: calc(var(--size) * 1.12); border-radius: calc(var(--size) * 0.22);
+    background: color-mix(in oklab, var(--aui-c-text) 26%, var(--aui-c-canvas));
+    box-shadow: inset 0 3px 6px color-mix(in oklab, var(--aui-c-text) 30%, transparent);
+  }
+  @media (max-width: 400px) { .err__board { --size: 30px; } .err__board { gap: 6px; padding: 12px; } }
+  .err__keys { display: flex; flex-wrap: wrap; gap: var(--aui-s-3); font-size: inherit; }
+  .err[data-err='404'] .err__links { gap: var(--aui-s-3); }
   /* Phase 11 — shared page parts (support, hire, requests, supporters, legal, changelog, admin). */
   .page { padding-block: var(--aui-s-9) var(--aui-s-12); display: grid; gap: var(--aui-s-9); }
   .page > * { min-width: 0; }

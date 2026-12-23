@@ -1,6 +1,7 @@
-// S-25 supporters wall: approved names only, never an amount, and the "Add my name" form.
+// S-25 supporters wall: approved names only, never an amount, and the "Add my name" form. The empty wall points to /support
+// with a quiet text link only (PRESS-IT §6.8: no loud button there until the support details exist).
 import { useEffect, useRef, useState } from 'react';
-import { Alert, Badge, Button, EmptyState, Select, Skeleton, TextField } from '@tarunno/artui';
+import { Alert, Badge, Button, EmptyState, Select, TextField } from '@tarunno/artui';
 import { SUPPORTER_FIELDS, SUPPORT_CHANNELS, isHttpsUrl, validateSupporter, type SupportChannel, type SupporterField } from 'validation';
 import { useLiveList } from '../../lib/live-list.ts';
 import { FormDialog } from './FormDialog.tsx';
@@ -57,8 +58,9 @@ export default function SupportersWall({ strings: s }: { strings: SupporterStrin
           : <SupporterForm s={s} onDone={() => setSent(true)} />}
       </FormDialog>
       {failed && <Alert tone="warning" live="polite">{failed} <Button size="sm" variant="ghost" onClick={list.retry}>{s.retry}</Button></Alert>}
-      {list.state === 'loading' && <div role="status" aria-label={s.loading} className="wall">{Array.from({ length: 6 }, (_, i) => <Skeleton key={i} height="112px" />)}</div>}
-      {live && !list.items.length && <EmptyState title={s.empty} headingLevel={2} actions={<Button href="/support" variant="outline">{s.supportLink}</Button>} />}
+      {/* v2 (PRESS-IT §6.8): no grey blocks while the names load; one quiet line, then the names when they arrive. */}
+      {list.state === 'loading' && <p role="status" className="board__wait">{s.loading}</p>}
+      {live && !list.items.length && <EmptyState title={s.empty} headingLevel={2} actions={<a className="aui-link" href="/support">{s.supportLink}</a>} />}
       {list.items.length > 0 && (
         <ul className="wall">
           {list.items.map((x, i) => (

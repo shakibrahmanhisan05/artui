@@ -1,0 +1,10 @@
+---
+// The v2 home's <head> pieces (styles inlined for the static dashboard), for `/` and `/bn`.
+import { homeDashboard } from '../../lib/home-page.ts';
+const { css } = homeDashboard();
+---
+{/* A visitor who has pressed before sees the board in colour from the first paint (no flash of grey). */}
+<script is:inline>try{if(localStorage.getItem('artui:pressed'))document.documentElement.dataset.pressed=''}catch(e){}</script>
+<style is:inline set:html={css}></style>
+{/* Without JS nothing marks the dashboard as seen: show its end state, as reduced motion does. */}
+<noscript><style is:inline>.hm-dash *{animation:none!important}</style></noscript>

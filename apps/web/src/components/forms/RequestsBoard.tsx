@@ -1,6 +1,6 @@
 // S-24 requests board: approved requests with votes, and the new-request form.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Alert, Badge, Button, EmptyState, RadioGroup, RequiredMark, Skeleton, Tabs, TextField, Textarea, cue } from '@tarunno/artui';
+import { Alert, Badge, Button, EmptyState, RadioGroup, RequiredMark, Tabs, TextField, Textarea, cue } from '@tarunno/artui';
 import { REQUEST_FIELDS, REQUEST_TYPES, validateRequest, type RequestField, type RequestType } from 'validation';
 import { ConvexCallError, callConvex } from '../../lib/convex.ts';
 import { sessionKey } from '../../lib/counter.ts';
@@ -133,7 +133,8 @@ export default function RequestsBoard({ strings: s }: { strings: RequestStrings 
     <div className="board__panel">
       {failed && <Alert tone="warning" live="polite">{failed} <Button size="sm" variant="ghost" onClick={list.retry}>{s.retry}</Button></Alert>}
       {voteError && <Alert tone="danger" live="assertive">{voteError}</Alert>}
-      {list.state === 'loading' && <div role="status" aria-label={s.loading} className="board__list">{Array.from({ length: 5 }, (_, i) => <Skeleton key={i} height="72px" />)}</div>}
+      {/* v2 (PRESS-IT §6.8): no grey blocks while the list loads; one quiet line, then the requests when they arrive. */}
+      {list.state === 'loading' && <p role="status" className="board__wait">{s.loading}</p>}
       {live && !list.items.length && <EmptyState title={s.empty} headingLevel={2} actions={<Button variant="outline" onClick={openForm}>{s.new}</Button>} />}
       {list.items.length > 0 && (
         <ul className="board__list" onPointerEnter={() => void wake()}>

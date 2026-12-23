@@ -4,18 +4,25 @@
 // service worker /bn/offline.
 import Base from '../../layouts/Base.astro';
 import BaseBn from '../../layouts/BaseBn.astro';
-import { t, type Key, type Lang } from '../../i18n/index.ts';
+import Key from './Key.astro';
+import { t, type Key as I18nKey, type Lang } from '../../i18n/index.ts';
 interface Props { kind: '404' | '500' | 'offline'; lang?: Lang }
 const { kind, lang: only = 'en' } = Astro.props;
 const langs: Lang[] = [only];
 const Layout = only === 'bn' ? BaseBn : Base;
-const links: [Key, string][] = [['shell.nav.icons', '/icons'], ['shell.nav.components', '/components'], ['shell.nav.palettes', '/palettes']];
+const links: [I18nKey, string][] = [['shell.nav.icons', '/icons'], ['shell.nav.components', '/components'], ['shell.nav.palettes', '/palettes']];
 ---
 <Layout title={t('seo.title.page', { title: t(`err.${kind}.h1`, {}, only) }, only)} lang={only} noindex>
   {langs.map((lang) => {
-    const tl = (k: Key) => t(k, {}, lang);
+    const tl = (k: I18nKey) => t(k, {}, lang);
     return (
       <section class="site-container page err" data-err={kind}>
+        {kind === '404' && (
+          /* v2 (PRESS-IT §6.8): a grey board with one key missing; decoration only. */
+          <div class="err__board" aria-hidden="true">
+            {Array.from({ length: 24 }, (_, i) => (i === 11 ? <span class="err__hole" /> : <span class="key err__key" data-tone="grey"><span class="key__top" /></span>))}
+          </div>
+        )}
         <div class="page-head">
           <h1>{tl(`err.${kind}.h1`)}</h1>
           <p class="page-lede" data-err-body>{tl(`err.${kind}.body`)}</p>
@@ -29,15 +36,17 @@ const links: [Key, string][] = [['shell.nav.icons', '/icons'], ['shell.nav.compo
             </form>
             <div data-err-suggest hidden>
               <h2 class="err__label">{tl('err.404.suggest')}</h2>
-              <ul class="err__list"></ul>
+              <ul class="err__list err__keys"></ul>
             </div>
           </Fragment>
         )}
         {kind === 'offline' && <ul class="err__list" data-err-saved></ul>}
         <nav class="err__links" aria-label={tl('shell.search.pages')}>
           {kind !== '404' && <a class="aui-btn" data-variant="outline" data-size="md" href="" data-err-retry><span class="aui-btn__content">{tl('common.retry')}</span></a>}
-          {kind !== 'offline' && links.map(([key, href]) => <a class="aui-link" href={href}>{tl(key)}</a>)}
-          {kind === '404' && <a class="aui-link" href={lang === 'bn' ? '/bn' : '/'}>{tl('err.home')}</a>}
+          {kind === '500' && links.map(([key, href]) => <a class="aui-link" href={href}>{tl(key)}</a>)}
+          {/* 404: the closest real pages are keys (PRESS-IT §6.8). */}
+          {kind === '404' && links.map(([key, href]) => <Key href={href} tone="plain" size={44} wide><span class="key__label">{tl(key)}</span></Key>)}
+          {kind === '404' && <Key href={lang === 'bn' ? '/bn' : '/'} tone="plain" size={44} wide><span class="key__label">{tl('err.home')}</span></Key>}
         </nav>
       </section>
     );
@@ -49,6 +58,25 @@ const links: [Key, string][] = [['shell.nav.icons', '/icons'], ['shell.nav.compo
   import { openSearch } from '../../lib/search-event.ts';
 
   const page = document.querySelector<HTMLElement>('.err');
+  /** A suggestion on the 404 page: a key, like the static links under it. */
+  const keyLink = (href: string, text: string) => {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.className = 'key';
+    a.dataset.tone = 'plain';
+    a.dataset.wide = '';
+    a.style.setProperty('--size', '44px');
+    a.href = href;
+    const top = document.createElement('span');
+    top.className = 'key__top';
+    const label = document.createElement('span');
+    label.className = 'key__label';
+    label.textContent = text;
+    top.append(label);
+    a.append(top);
+    li.append(a);
+    return li;
+  };
   const link = (href: string, text: string) => {
     const li = document.createElement('li');
     const a = document.createElement('a');
@@ -72,7 +100,7 @@ const links: [Key, string][] = [['shell.nav.icons', '/icons'], ['shell.nav.compo
     if (section && last) {
       loadNames().then((names) => {
         const near = closest(last.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase(), names.filter((n) => n.type === section), 3);
-        page.querySelector('[data-err-suggest] ul')!.replaceChildren(...near.map((n) => link(n.href, n.name)));
+        page.querySelector('[data-err-suggest] ul')!.replaceChildren(...near.map((n) => keyLink(n.href, n.name)));
         page.querySelector<HTMLElement>('[data-err-suggest]')!.hidden = !near.length;
       }).catch(() => { /* the links and the search box are still there */ });
     }
