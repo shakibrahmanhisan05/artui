@@ -231,18 +231,31 @@ function sendAndCopy(section: HTMLElement) {
     const send = t.closest<HTMLElement>('[data-send]');
     const copy = t.closest<HTMLElement>('[data-copy]');
     if (!send && !copy) return;
-    const note = $('[role="status"].hm-note', (send ?? copy)!.closest('[data-agent], .hm-hero')!)!;
+    const key = (send ?? copy)!;
+    const note = $('[role="status"].hm-note', key.closest('[data-agent], .hm-hero')!)!;
+    /** In the hero the note is a chip just above the key (home.css); a done message goes after a while, a failure
+     *  (which may hold the link to copy by hand) stays. */
+    const say = (msg: string, done: boolean) => {
+      note.textContent = msg;
+      window.clearTimeout(Number(note.dataset.timer));
+      if (!note.matches('.hm-hero > .hm-note')) return;
+      const box = note.parentElement!.getBoundingClientRect(), r = key.getBoundingClientRect();
+      note.style.left = `${Math.max(16, Math.min(r.left - box.left, box.width - note.offsetWidth - 16))}px`;
+      note.style.top = `${r.top - box.top}px`;
+      if (done) note.dataset.timer = String(window.setTimeout(() => { note.textContent = ''; }, 4000));
+    };
     if (send) {
       const url = location.origin + (send.dataset.sendPath ?? '/');
       if (navigator.share) {
         try { await navigator.share({ title: text.sendTitle, url }); return; } catch (err) { if ((err as Error).name === 'AbortError') return; }
       }
-      note.textContent = (await copyText(url)) ? text.sent! : text.sendFail!.replace('{url}', url);
+      const sent = await copyText(url);
+      say(sent ? text.sent! : text.sendFail!.replace('{url}', url), sent);
       return;
     }
     const ok = await copyText(copy!.dataset.copy!);
     if (ok) void trackEvent(`install:${copy!.dataset.client}:install_copy`);
-    note.textContent = ok ? text.copyDone! : text.copyFail!;
+    say(ok ? text.copyDone! : text.copyFail!, ok);
     if (!ok) { const code = $('code', copy!.parentElement!.closest('.hm-panel, .hm-cmd')!); if (code) getSelection()?.selectAllChildren(code); }
   });
 }

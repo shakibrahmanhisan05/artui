@@ -2,7 +2,7 @@
 // Lighthouse CI. The page is laid out twice (phones / 960 px and up); tests that need one layout set its size.
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { INSTALL } from '../../packages/registry/src/install.ts';
 import { mockConvex } from './_convex.ts';
 import { ROOT, captureClipboard, copied, expectAxeClean, meta, readOut, watchConsole } from './_helpers.ts';
@@ -173,7 +173,35 @@ test('"Send this to my computer" copies the link and says what to do with it whe
   const hero = page.locator('.hm-hero');
   await hero.getByRole('button', { name: 'Send this to my computer' }).click();
   await expect.poll(async () => (await copied(page)).at(-1)).toBe(new URL('/', page.url()).href);
-  await expect(hero.locator('[data-hero-live]')).toHaveText('Link copied. Paste it into a message to yourself.');
+  const note = hero.locator('[data-hero-live]');
+  await expect(note).toHaveText('Link copied. Paste it into a message to yourself.');
+  await expectJustAbove(page, note, hero.getByRole('button', { name: 'Send this to my computer' }));
+});
+
+/** A message chip a visitor can see: inside the window, just above the key it is about, and overlapping it sideways. */
+async function expectJustAbove(page: Page, note: Locator, key: Locator) {
+  const [n, k] = [(await note.boundingBox())!, (await key.boundingBox())!];
+  const vp = page.viewportSize()!;
+  expect(n.y, 'in the window').toBeGreaterThanOrEqual(0);
+  expect(n.x, 'in the window').toBeGreaterThanOrEqual(0);
+  expect(n.x + n.width, 'in the window').toBeLessThanOrEqual(vp.width);
+  expect(n.y + n.height, 'above the key').toBeLessThanOrEqual(k.y);
+  expect(k.y - (n.y + n.height), 'just above it').toBeLessThan(16);
+  expect(Math.min(n.x + n.width, k.x + k.width) - Math.max(n.x, k.x), 'over the key').toBeGreaterThan(0);
+}
+
+test('wide screens: Copy in the hero says "Copied" just above the key, and the chip goes after a while', async ({ page }) => {
+  await captureClipboard(page);
+  await mockConvex(page, totals);
+  await page.setViewportSize(WIDE);
+  await page.goto('/');
+  const hero = page.locator('.hm-hero');
+  const copy = hero.locator('.hm-cmd').getByRole('button', { name: /^Copy/ });
+  await copy.click();
+  const note = hero.locator('[data-hero-live]');
+  await expect(note).toHaveText('Copied');
+  await expectJustAbove(page, note, copy);
+  await expect(note).toHaveText('', { timeout: 6000 });
 });
 
 test('AC-S02-2: a palette key re-skins the page, says so and lasts; "ArtUI\'s own" takes it off; light keys in light mode', async ({ page }) => {

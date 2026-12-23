@@ -139,10 +139,18 @@
   .hm-name a { color: inherit; text-underline-offset: 0.2em; }
   .hm-acts { display: flex; flex-wrap: wrap; gap: var(--aui-s-4); padding-inline: var(--aui-s-6); }
   .hm-acts .key { --size: 48px; }
-  .hm-hero > .hm-note { margin: 0; padding-inline: var(--aui-s-6); }
+  /* What Send or Copy did: a chip just above the key that was pressed, like a key's name (lib/home.ts places it). Below
+     the keys it fell under the fold on phones; on wide screens it sat in the far corner. Empty, it stays in the page,
+     invisible, so screen readers still hear it change. */
+  .hm-hero > .hm-note {
+    position: absolute; z-index: 4; margin: 0; translate: 0 calc(-100% - 6px); box-sizing: border-box;
+    inline-size: max-content; max-inline-size: calc(100vw - 2 * var(--aui-s-6)); padding: 6px 12px; border-radius: var(--aui-r-md);
+    background: var(--aui-c-surface); color: var(--aui-c-text); font-weight: 600;
+  }
+  .hm-hero > .hm-note:empty { padding: 0; }
   /* Tablets: the board no longer runs off the sides, so the heading and the keys below line up with its edges. */
   @media (min-width: 600px) and (max-width: 959.98px) {
-    .hm-sheet, .hm-acts, .hm-hero > .hm-note { box-sizing: border-box; inline-size: calc(5 * var(--cell) + 4 * var(--gap)); margin-inline: auto; padding-inline: 0; }
+    .hm-sheet, .hm-acts { box-sizing: border-box; inline-size: calc(5 * var(--cell) + 4 * var(--gap)); margin-inline: auto; padding-inline: 0; }
   }
   .hm-snd__on { display: none; }
   .hm-soundkey[aria-pressed='true'] .hm-snd__on { display: contents; }
@@ -182,7 +190,6 @@
     .hm-cmd { display: flex; gap: var(--aui-s-5); align-items: start; margin-block-start: var(--aui-s-7); }
     .hm-cmd .hm-code { flex: 1; }
     .hm-browse { margin: var(--aui-s-6) 0 0; }
-    .hm-hero > .hm-note { position: absolute; inset-inline-end: var(--aui-s-8); inset-block-end: var(--aui-s-6); z-index: 3; }
   }
   @media (min-width: 960px) and (prefers-color-scheme: dark) {
     :root[data-mode='system'] .hm-k[data-t='surface'] { --top: var(--aui-c-surface-elevated); }
