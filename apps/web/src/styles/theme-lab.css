@@ -1,0 +1,85 @@
+/* Theme Lab v2 (PRESS-IT.md §6.7, S-16). Desktop: controls in a column that scrolls with the page; the preview beside it fills
+   the screen and stays in view, so there is one scroll bar and nothing covers the preview. Below 1024 px: one screen under the header,
+   the preview on top and one row of chips under it, and the control column becomes a short sheet showing only the chip's group. */
+@layer site {
+  .lab-wrap { box-sizing: border-box; inline-size: 100%; max-inline-size: 1680px; margin-inline: auto; padding-inline: 16px; }
+  .lab { display: grid; gap: 12px; padding-block: 14px 28px; }
+  .lab-head h1 { margin: 0 0 6px; font-size: 30px; line-height: 34px; }
+  .lab-head p { margin: 0; max-inline-size: 46ch; font-size: 15px; line-height: 22px; color: var(--aui-c-text-muted); }
+
+  .lab-panel { display: grid; gap: 22px; align-content: start; min-inline-size: 0; }
+  .lab-g { display: grid; gap: 16px; min-inline-size: 0; }
+  .lab-group { display: block; margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+  .lab-group > legend { float: inline-start; inline-size: 100%; padding: 0; margin: 0 0 8px; font: 640 14.5px/1.25 var(--aui-font-ui); color: var(--aui-c-text); }
+  .lab-group > legend + * { clear: both; }
+  .lab-group .ix-radios { gap: 8px 7px; }
+  .lab-group .ix-radio { --size: 38px; }
+  .lab-group .ix-radio .key__top { padding-inline: 12px; }
+  .lab-group .ix-radio .key__label { font-size: 14px; }
+  .lab-pal { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; }
+  .lab-strip { display: inline-grid; grid-template-columns: repeat(5, 10px); height: 12px; border-radius: 3px; overflow: hidden; vertical-align: middle; }
+  .lab-export { display: flex; flex-wrap: wrap; gap: 8px; }
+  .lab-export .key__label { font-size: 14.5px; }
+
+  .lab-main { display: flex; flex-direction: column; gap: 10px; min-inline-size: 0; }
+  .lab-bar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; }
+  .lab-bar > .lab-group > legend { float: none; inline-size: auto; }
+  .lab-tpl { min-inline-size: 220px; }
+  .lab-frame { display: block; flex: 1 1 auto; inline-size: 100%; min-block-size: 420px; border: 1px solid var(--aui-c-border); border-radius: 16px; background: var(--aui-c-surface); }
+  .lab-note, .lab-warn, .lab-site-note { margin: 0; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--aui-c-border); background: var(--aui-c-surface); font-size: 15px; }
+  .lab-warn { border-color: var(--aui-c-warning); }
+  .lab-sheet__bar, .lab-chips { display: none; }
+
+  @media (min-width: 1024px) {
+    .lab-wrap { padding-inline: 24px; }
+    .lab {
+      grid-template-columns: 340px minmax(0, 1fr); grid-template-rows: auto 1fr;
+      grid-template-areas: 'head main' 'panel main'; column-gap: 28px; row-gap: 22px; padding-block: 20px 40px;
+    }
+    .lab-head { grid-area: head; }
+    .lab-head h1 { font-size: 40px; line-height: 44px; }
+    .lab-panel { grid-area: panel; }
+    .lab-main { grid-area: main; position: sticky; inset-block-start: 77px; block-size: calc(100dvh - 93px); align-self: start; }
+  }
+  @media (min-width: 1360px) { .lab { grid-template-columns: 380px minmax(0, 1fr); } }
+
+  @media (max-width: 1023px) {
+    /* one screen under the header: title, preview keys, the preview, then the chips */
+    .lab { display: flex; flex-direction: column; block-size: calc(100dvh - 65px); min-block-size: 600px; box-sizing: border-box; padding-block: 12px 0; gap: 10px; }
+    .lab-head h1 { font-size: 26px; line-height: 30px; margin-block-end: 2px; }
+    .lab-head p { font-size: 14px; line-height: 20px; }
+    .lab-main { flex: 1 1 auto; min-block-size: 0; }
+    .lab-bar > .lab-group > legend { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .lab-bar .ix-radio { --size: 36px; }
+    .lab-bar .ix-radio .key__label { font-size: 13.5px; }
+    .lab-frame { min-block-size: 0; border-radius: 12px; }
+    /* one row of chips under the preview; it slides sideways without a visible bar */
+    .lab-chips {
+      display: flex; flex: none; gap: 8px; margin-inline: -16px; padding: 4px 16px calc(12px + env(safe-area-inset-bottom));
+      overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; scroll-padding-inline: 16px; background: var(--aui-c-canvas);
+    }
+    .lab-chips::-webkit-scrollbar { display: none; }
+    .lab-chip { --size: 54px; flex: none; }
+    .lab-chip .key__top { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding-inline: 14px; }
+    .lab-chip__g { font: 600 11.5px/1.1 var(--aui-font-ui); opacity: 0.78; }
+    .lab-chip__sep { font-size: 0; }
+    .lab-chip__v { max-inline-size: 15ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 660 14px/1.2 var(--aui-font-ui); }
+    .lab-chip[aria-expanded='true'] { --top: var(--aui-c-brand); --ink: var(--aui-c-brand-fg); }
+    .lab-chip[aria-expanded='true'] .key__top { transform: translateY(var(--travel)); }
+    /* the short sheet: only the chip's group */
+    .lab-panel {
+      position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 45; gap: 0; max-block-size: min(56dvh, 520px); overflow: auto; overscroll-behavior: contain;
+      padding: 0 16px calc(18px + env(safe-area-inset-bottom)); background: var(--aui-c-surface); color: var(--aui-c-text);
+      border-block-start: 1px solid var(--aui-c-border-strong); border-radius: 20px 20px 0 0;
+      box-shadow: 0 -14px 44px color-mix(in oklab, var(--aui-c-text) 20%, transparent);
+    }
+    .lab:not([data-open]) .lab-panel { display: none; }
+    .lab-g:not([data-on]) { display: none; }
+    .lab-sheet__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; position: sticky; inset-block-start: 0; z-index: 1; padding-block: 12px 10px; background: var(--aui-c-surface); }
+    main .lab-sheet__bar h2 { margin: 0; font-size: 19px; line-height: 24px; }
+    .lab-g > .lab-group:first-child > legend { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .lab-group .ix-radio { --size: 44px; }
+    .lab-group .ix-radio .key__label { font-size: 15px; }
+  }
+  @media (min-width: 768px) and (max-width: 1023px) { .lab-wrap { padding-inline: 32px; } .lab-chips { margin-inline: -32px; padding-inline: 32px; } }
+}

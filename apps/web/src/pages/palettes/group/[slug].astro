@@ -1,11 +1,10 @@
 ---
 // S-12 Palette group: S-10 filtered to one group; unique metadata per group (AC-S12-1). English only, Bangladesh too (PRESS-IT.md §7).
-import { Breadcrumbs, SegmentedNavigation } from '@tarunno/artui';
 import Base from '../../../layouts/Base.astro';
-import '../../../styles/library.css';
+import '../../../styles/palettes.css';
 import PaletteCards from '../../../components/site/PaletteCards.astro';
+import PaletteFilter from '../../../components/site/PaletteFilter.astro';
 import PaletteTry from '../../../components/site/PaletteTry.astro';
-import PaletteModeFilter from '../../../components/PaletteModeFilter.tsx';
 import { t } from '../../../i18n/index.ts';
 import { orderGroups } from '../../../lib/palette-ui.ts';
 import { paletteGroups, palettes } from '../../../lib/registry.ts';
@@ -20,25 +19,20 @@ const g = groups.find((x) => x.slug === slug)!;
 const items = palettes().filter((p) => p.group === slug);
 const h1 = t('palgroup.h1', { group: g.title });
 const intro = t('palgroup.intro', { count: items.length, group: g.title });
-const modeStrings = { label: t('pal.mode.label'), all: t('pal.mode.all'), light: t('pal.mode.light'), dark: t('pal.mode.dark'), empty: t('pal.empty') };
 ---
 <Base title={t('seo.title.page', { title: h1 })} description={clip(intro)} current="palettes" ld={[breadcrumbs([{ name: t('shell.nav.palettes'), path: '/palettes' }, { name: g.title }])]} h1={h1}>
   <div class="site-container">
-    <div class="crumbs-wrap">
-      <Breadcrumbs label={t('shell.breadcrumb')} items={[{ label: t('pal.h1'), href: '/palettes' }, { label: g.title }]} />
-    </div>
-    <header class="icons-head">
+    <nav class="crumbs" aria-label={t('shell.breadcrumb')}>
+      <ol>
+        <li><a href="/palettes">{t('pal.h1')}</a></li>
+        <li aria-current="page">{g.title}</li>
+      </ol>
+    </nav>
+    <header class="pal-head">
       <h1>{h1}</h1>
-      <p class="muted">{intro}</p>
+      <p>{intro}</p>
     </header>
-    <div class="pal-controls">
-      <div class="pal-groups">
-        <SegmentedNavigation label={t('pal.groups')} items={[{ label: t('pal.group.all'), href: '/palettes' }, ...groups.map((x) => ({ label: x.title, href: `/palettes/group/${x.slug}`, current: x.slug === slug }))]} />
-      </div>
-      <PaletteModeFilter client:idle s={modeStrings} />
-      <p><button type="button" class="aui-link pal-reset" data-try-reset hidden>{t('lab.site.reset')}</button></p>
-    </div>
-    <p class="icons-empty" id="pal-empty" hidden></p>
+    <PaletteFilter groups={groups} current={slug} />
     <section class="pal-section" data-pal-section aria-label={h1}>
       <PaletteCards items={items} groups={groups} />
     </section>

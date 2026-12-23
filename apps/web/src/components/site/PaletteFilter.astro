@@ -1,0 +1,56 @@
+---
+// S-10/S-12 group keys and the Light/Dark filter, v2 (PRESS-IT.md §6.7): keys that wrap, no island. The cards stay in
+// the static HTML; the filter only hides them and mirrors ?mode= in the address.
+import Key from './Key.astro';
+import { t } from '../../i18n/index.ts';
+
+interface Props { groups: { slug: string; title: string }[]; current?: string }
+const { groups, current } = Astro.props;
+const links = [{ href: '/palettes', title: t('pal.group.all'), on: !current }, ...groups.map((g) => ({ href: `/palettes/group/${g.slug}`, title: g.title, on: g.slug === current }))];
+const modes = [['all', t('pal.mode.all')], ['light', t('pal.mode.light')], ['dark', t('pal.mode.dark')]] as const;
+---
+<div class="pf">
+  <nav class="pf__groups" aria-label={t('pal.groups')}>
+    <ul class="keys" role="list">
+      {links.map((l) => (
+        <li><Key href={l.href} tone={l.on ? 'primary' : 'plain'} size={40} wide aria-current={l.on ? 'page' : undefined} data-down={l.on ? '' : undefined}><span class="key__label">{l.title}</span></Key></li>
+      ))}
+    </ul>
+  </nav>
+  <fieldset class="pf__mode" data-pal-mode data-empty={t('pal.empty')} data-light={t('pal.mode.light')} data-dark={t('pal.mode.dark')}>
+    <legend>{t('pal.mode.label')}</legend>
+    <div class="ix-radios">
+      {modes.map(([v, label], i) => (
+        <label class="key ix-radio" data-tone="plain"><input class="aui-vh" type="radio" name="pal-mode" value={v} checked={i === 0} /><span class="key__top"><span class="key__label">{label}</span></span></label>
+      ))}
+    </div>
+  </fieldset>
+  <p class="pf__reset"><button type="button" class="aui-link pal-reset" data-try-reset hidden>{t('lab.site.reset')}</button></p>
+</div>
+<p class="pf__empty" id="pal-empty" role="status" hidden></p>
+<script>
+  const box = document.querySelector<HTMLElement>('[data-pal-mode]');
+  if (box) {
+    const apply = (mode: string) => {
+      let shown = 0;
+      for (const li of document.querySelectorAll<HTMLElement>('[data-pal]')) {
+        const hit = mode === 'all' || li.dataset.mode === mode;
+        li.hidden = !hit;
+        if (hit) shown++;
+      }
+      for (const sec of document.querySelectorAll<HTMLElement>('[data-pal-section]')) sec.hidden = !sec.querySelector('[data-pal]:not([hidden])');
+      const empty = document.getElementById('pal-empty')!;
+      empty.hidden = shown > 0;
+      empty.textContent = shown > 0 ? '' : box.dataset.empty!.replace('{mode}', (mode === 'dark' ? box.dataset.dark! : box.dataset.light!).toLowerCase());
+      const u = new URL(location.href);
+      if (mode === 'all') u.searchParams.delete('mode'); else u.searchParams.set('mode', mode);
+      if (u.href !== location.href) history.replaceState(history.state, '', u);
+    };
+    box.addEventListener('change', (e) => apply((e.target as HTMLInputElement).value));
+    const m = new URL(location.href).searchParams.get('mode');
+    if (m === 'light' || m === 'dark') {
+      box.querySelector<HTMLInputElement>(`input[value="${m}"]`)!.checked = true;
+      apply(m);
+    }
+  }
+</script>

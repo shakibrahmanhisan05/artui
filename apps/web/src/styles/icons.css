@@ -51,15 +51,6 @@
   .ix-colour[hidden] { display: none; }
   .ix-colour input { inline-size: 48px; block-size: 44px; padding: 0; border: 1px solid var(--aui-c-border-strong); border-radius: 10px; background: none; cursor: pointer; }
 
-  /* Radio keys: a chosen key stays down, in the primary colour. */
-  .ix-radios { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
-  .ix-radio { --size: 40px; }
-  .ix-radio .key__top { padding-inline: 12px; }
-  .ix-radio .key__label { font-size: 14px; }
-  .ix-radio:has(input:checked) { --top: var(--aui-c-brand); --ink: var(--aui-c-brand-fg); }
-  .ix-radio:has(input:checked) .key__top { transform: translateY(var(--travel)); }
-  .ix-radio:has(input:focus-visible) { outline: 2px solid var(--aui-c-focus-ring); outline-offset: 4px; }
-
   .ix-status { margin: 0; color: var(--aui-c-text-muted); font-size: 15px; }
   .ix-status:not(:empty) { margin-block: var(--aui-s-1) var(--aui-s-3); }
   .ix-empty { display: grid; gap: var(--aui-s-4); justify-items: start; padding-block: var(--aui-s-6); }

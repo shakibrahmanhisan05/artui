@@ -1,32 +1,45 @@
 ---
-// S-10/S-12 palette cards. Static links; "Try on this site" is handled by PaletteTry (delegated, no island).
-import { Button, StatusBadge } from '@tarunno/artui';
+// S-10/S-12 palette cards, v2 (PRESS-IT.md §6.7): each palette is a strip of its real keys (surface, primary, accent,
+// accent2, text) and a tiny dashboard tile in its colours, drawn on its own background. Pressing that picture tries the
+// palette on the whole site (PaletteTry handles [data-try], no island); the name links to the palette's page.
 import { t } from '../../i18n/index.ts';
-import { ratioText, STRIP, wcagLevel } from '../../lib/palette-ui.ts';
+import { ratioText, wcagLevel } from '../../lib/palette-ui.ts';
 import type { PaletteGroup, PaletteRecord } from 'registry/types';
 
 interface Props { items: PaletteRecord[]; groups: PaletteGroup[]; headingLevel?: 2 | 3 }
 const { items, groups, headingLevel = 2 } = Astro.props;
 const H = `h${headingLevel}` as 'h2' | 'h3';
 const groupTitle = new Map(groups.map((g) => [g.slug, g.title]));
+const KEYS = ['surface', 'primary', 'accent', 'accent2', 'text'] as const;
+/** The tiny dashboard: a fixed shape (no numbers), so every palette is compared on the same picture. */
+const BARS = [38, 62, 48, 80, 56, 92, 70];
+const LINE = 'M4 30 L18 24 L32 27 L46 15 L60 18 L74 8 L88 11';
 ---
-<ul class="pal-grid" role="list">
+<ul class="pc-grid" role="list">
   {items.map((p) => {
+    const c = p.colors;
     const ratio = p.contrast.text_on_bg;
     const level = wcagLevel(ratio);
+    const vars = `--p-bg:${c.bg};--p-surface:${c.surface};--p-text:${c.text};--p-muted:${c.muted};--p-border:${c.border};--p-primary:${c.primary};--p-on-primary:${c.on_primary};--p-accent:${c.accent};--p-accent2:${c.accent2}`;
     return (
-      <li class="pal-card" data-pal data-mode={p.mode} data-group={p.group}>
-        <a class="pal-card__link" href={`/palettes/${p.slug}`}>
-          <span class="pal-strip" aria-hidden="true">
-            {STRIP.map((role) => <span style={`background:${p.colors[role]}`}></span>)}
+      <li class="pc" data-pal data-mode={p.mode} data-group={p.group} style={vars}>
+        <button type="button" class="pc__try" data-try={p.slug} data-name={p.name} aria-label={t('pal.try.label', { name: p.name })}>
+          <span class="pc__keys" aria-hidden="true">
+            {KEYS.map((role) => <span class="key pc__key" style={`--top:${c[role]}`}><span class="key__top"></span></span>)}
           </span>
-          <H class="pal-card__name">{p.name}</H>
-        </a>
-        <p class="pal-card__meta muted">{groupTitle.get(p.group)} · {p.mode === 'dark' ? t('pal.mode.dark') : t('pal.mode.light')}</p>
-        <p class="pal-card__best">{t('pal.bestfor', { bestFor: p.best_for })}</p>
-        <div class="pal-card__foot">
-          <StatusBadge size="sm" status={level ? 'success' : 'warning'}>{level ? `${level} ${ratioText(ratio)}` : ratioText(ratio)}</StatusBadge>
-          <Button size="sm" variant="outline" tone="neutral" data-try={p.slug} data-name={p.name}>{t('pal.try')}</Button>
+          <span class="pc__dash" aria-hidden="true">
+            <span class="pc__dash-head"><span class="pc__dash-dot"></span><span class="pc__dash-title"></span><span class="pc__dash-pill"></span></span>
+            <svg class="pc__dash-chart" viewBox="0 0 92 40" preserveAspectRatio="none" focusable="false">
+              {BARS.map((h, i) => <rect x={4 + i * 12.6} y={40 - h * 0.4} width="8" height={h * 0.4} rx="2" class={i === 5 ? 'pc__bar pc__bar--hi' : 'pc__bar'} />)}
+              <path d={LINE} class="pc__line" />
+            </svg>
+          </span>
+          <span class="pc__hint">{t('pal.try')}</span>
+        </button>
+        <div class="pc__text">
+          <H class="pc__name"><a href={`/palettes/${p.slug}`}>{p.name}</a></H>
+          <p class="pc__meta">{groupTitle.get(p.group)} · {p.mode === 'dark' ? t('pal.mode.dark') : t('pal.mode.light')} · <span class="tabular">{level ? `${level} ${ratioText(ratio)}` : ratioText(ratio)}</span></p>
+          <p class="pc__best">{t('pal.bestfor', { bestFor: p.best_for })}</p>
         </div>
       </li>
     );

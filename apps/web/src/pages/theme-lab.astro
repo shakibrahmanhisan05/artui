@@ -2,13 +2,19 @@
 // S-16 Theme Lab. Everything runs in the browser (offline-capable); the component sheet reuses the shared demo frame.
 import Base from '../layouts/Base.astro';
 import '../styles/library.css';
+import '../styles/theme-lab.css';
 import '@tarunno/artui/styles/pickers.css';
 import ThemeLab from '../components/ThemeLab.tsx';
-import { t } from '../i18n/index.ts';
+import { t, type Key } from '../i18n/index.ts';
 import { STRIP } from '../lib/palette-ui.ts';
 import { palettes, templates } from '../lib/registry.ts';
+import { STYLE_PACKS } from '@tarunno/artui/core/theme/packs';
+import { DENSITIES, INTENSITIES, PACKS, PERSONALITIES, SOUNDS } from '../lib/theme-lab-state.ts';
 
 const tpls = templates().map((x) => ({ slug: x.slug, name: x.name }));
+// Human names only (PRESS-IT §6.7): style packs carry ArtUI's own labels; the other choices have copy keys.
+const packs = PACKS.map((p) => ({ value: p, label: STYLE_PACKS[p].label }));
+const names = Object.fromEntries([...PERSONALITIES, ...INTENSITIES, ...DENSITIES, ...SOUNDS].map((v) => [v, t(`lab.v.${v}` as Key)]));
 const list = palettes().map((p) => ({ slug: p.slug, name: p.name, strip: STRIP.map((r) => p.colors[r]) }));
 const s = {
   palette: t('lab.palette'), shuffle: t('lab.shuffle'), mode: t('lab.mode'), light: t('shell.display.theme.light'), dark: t('shell.display.theme.dark'),
@@ -17,15 +23,11 @@ const s = {
   exJson: t('lab.export.json'), exCss: t('lab.export.css'), exTailwind: t('lab.export.tailwind'), exShare: t('lab.export.share'),
   copied: t('common.copy.done'), fail: t('common.copy.fail'), invalid: t('lab.share.invalid'), reduced: t('lab.reduced'),
   contrast: t('lab.contrast.warn', { ratio: '{ratio}' }), applied: t('lab.site.applied'), reset: t('lab.site.reset'), controls: t('lab.controls'),
-  frame: t('lab.frame'), template: t('lab.target.template'), templateFrame: t('tpld.frame', { name: '{name}' }), notifications: t('comp.notifications'), siteBody: t('lab.site.body'), exportGroup: t('lab.export'),
+  frame: t('lab.frame'), template: t('lab.target.template'), templateFrame: t('tpld.frame', { name: '{name}' }), notifications: t('comp.notifications'), siteBody: t('lab.site.body'), exportGroup: t('lab.export'), h1: t('lab.h1'), intro: t('lab.intro'), close: t('icons.sheet.close'), chip: t('lab.chip.label', { group: '{group}', value: '{value}' }), chipExport: t('lab.chip.export'),
 };
 ---
 <Base title={t('seo.title.page', { title: t('lab.h1') })} description={t('lab.intro')} current="themelab">
-  <div class="site-container">
-    <header class="icons-head lab-head">
-      <h1>{t('lab.h1')}</h1>
-      <p class="muted">{t('lab.intro')}</p>
-    </header>
-    <ThemeLab client:load palettes={list} templates={tpls} s={s} />
+  <div class="lab-wrap">
+    <ThemeLab client:load palettes={list} templates={tpls} packs={packs} names={names} s={s} />
   </div>
 </Base>

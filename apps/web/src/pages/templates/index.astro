@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import '../../styles/library.css';
 import '../../styles/templates.css';
 import TemplateCards from '../../components/site/TemplateCards.astro';
-import TemplateFilter from '../../components/TemplateFilter.tsx';
+import TemplateTags from '../../components/site/TemplateTags.astro';
 import { t } from '../../i18n/index.ts';
 import { meta, templates } from '../../lib/registry.ts';
 
@@ -15,12 +15,12 @@ const options = [{ value: 'all', label: t('tpl.filter.all') }, ...TAGS.map((tag)
 ---
 <Base title={t('seo.title.page', { title: t('tpl.h1') })} description={t('tpl.intro')} current="templates">
   <div class="site-container">
-    <header class="icons-head">
+    <header class="tpl-head">
       <h1>{t('tpl.h1')}</h1>
-      <p class="muted">{t('tpl.intro')}</p>
-      {all.length > 0 && <p class="tabular" data-testid="templates-count">{t('tpl.count', { n: all.length })}</p>}
+      <p>{t('tpl.intro')}</p>
+      {all.length > 0 && <p class="tpl-head__count" data-testid="templates-count">{t('tpl.count', { n: all.length })}</p>}
     </header>
-    {all.length > 0 && <div class="tpl-filter"><TemplateFilter client:idle label={t('tpl.filter')} options={options} /></div>}
+    {all.length > 0 && <TemplateTags options={options} />}
     <p class="icons-empty" id="tpl-empty" role="status" hidden={all.length > 0}>{t('tpl.empty')} <a class="aui-link" href="/requests?type=template">{t('tpl.empty.request')}</a></p>
     <TemplateCards items={all} />
     <p class="muted tpl-demo">{t('tpl.demo.label')}</p>

@@ -1,0 +1,38 @@
+---
+// S-13 tag filter, v2 (PRESS-IT.md §6.7): radio keys that wrap, no island. The cards stay in the static HTML; the filter only
+// hides them, shows #tpl-empty for a tag with none and mirrors ?tag= in the address. Without JavaScript it is not shown.
+import { t } from '../../i18n/index.ts';
+
+interface Props { options: { value: string; label: string }[] }
+const { options } = Astro.props;
+---
+<fieldset class="tpl-filter" data-tpl-filter>
+  <legend>{t('tpl.filter')}</legend>
+  <div class="ix-radios">
+    {options.map((o, i) => (
+      <label class="key ix-radio" data-tone="plain"><input class="aui-vh" type="radio" name="tpl-tag" value={o.value} checked={i === 0} /><span class="key__top"><span class="key__label">{o.label}</span></span></label>
+    ))}
+  </div>
+</fieldset>
+<script>
+  const box = document.querySelector<HTMLElement>('[data-tpl-filter]');
+  if (box) {
+    const apply = (tag: string) => {
+      let shown = 0;
+      for (const li of document.querySelectorAll<HTMLElement>('[data-tpl]')) {
+        li.hidden = tag !== 'all' && !li.dataset.tags!.split(' ').includes(tag);
+        if (!li.hidden) shown++;
+      }
+      const empty = document.getElementById('tpl-empty');
+      if (empty) empty.hidden = shown > 0;
+      const u = new URL(location.href);
+      if (tag === 'all') u.searchParams.delete('tag'); else u.searchParams.set('tag', tag);
+      if (u.href !== location.href) history.replaceState(history.state, '', u);
+    };
+    box.addEventListener('change', (e) => apply((e.target as HTMLInputElement).value));
+    const q = new URL(location.href).searchParams.get('tag');
+    const pick = q ? box.querySelector<HTMLInputElement>(`input[value="${CSS.escape(q)}"]`) : null;
+    if (pick) { pick.checked = true; apply(q!); }
+    box.dataset.ready = '';
+  }
+</script>

@@ -1,16 +1,26 @@
 ---
-// S-17 Agents: every install string comes from registry/install.ts (AC-S41-1), the tool list and example calls from
-// mcp-core (the same definitions the servers run), the rate from the constant the Worker uses (AC-S17-3).
+// S-17 Agents, v2 (PRESS-IT.md §6.7): every install string comes from registry/install.ts (AC-S41-1), the tool list and
+// example calls from mcp-core (the same definitions the servers run), the rate from the constant the Worker uses (AC-S17-3).
+// The command comes first and large; the client keys and every client's steps are static HTML (no island). The three proofs
+// are real: the build runs those tools through the server's own argument check against this registry.
+import path from 'node:path';
 import { CodeBlock } from '@tarunno/artui';
+import { Registry, validateArgs } from 'mcp-core';
 import { TOOL_EXAMPLES } from 'mcp-core/examples';
+import { fsSource } from 'mcp-core/node';
 import { TOOLS } from 'mcp-core/tools';
+import { SITE } from 'mcp-core/data';
 import { AGENT_CLIENTS, CURSOR_DEEPLINK_SHOWN, INSTALL, MCP_RATE_PER_MIN } from 'registry/install';
 import Base from '../layouts/Base.astro';
 import '../styles/library.css';
 import '@tarunno/artui/styles/content.css'; // CodeBlock (install commands, tool examples)
-import AgentsInstall, { TrackedCode, type Block, type ClientPanel } from '../components/AgentsInstall.tsx';
+import AgentCode from '../components/site/AgentCode.astro';
+import Key from '../components/site/Key.astro';
 import { t, type Key } from '../i18n/index.ts';
 import { meta } from '../lib/registry.ts';
+
+interface Block { title: string; code: string; language: string }
+interface ClientPanel { id: string; label: string; steps: { text: string; blocks: Block[] }[]; cursor?: { deeplink: string; fallback: Block } }
 
 const registryVersion = meta().registryVersion;
 const terminal = t('agents.code.terminal');
@@ -48,10 +58,6 @@ const panels: ClientPanel[] = AGENT_CLIENTS.filter((c) => c.shown).map((c) => ({
   label: t(`agents.tab.${c.tab}` as Key),
   ...panelFor[c.id]!,
 }));
-const s = {
-  tabs: t('agents.tabs'), check: t('agents.check'), checkPrompt: t('agents.check.prompt'),
-  cursorButton: t('agents.cursor.button'), cursorFallback: t('agents.cursor.fallback'),
-};
 
 const tools = TOOLS.map((tool) => {
   const props = tool.inputSchema.properties as Record<string, unknown>;
@@ -64,37 +70,99 @@ const tools = TOOLS.map((tool) => {
   };
 });
 const examples = (['agents.ex1', 'agents.ex2', 'agents.ex3', 'agents.ex4', 'agents.ex5'] as const).map((k) => t(k));
+
+// Three proofs, run at build time exactly as the server runs them (validateArgs fills the same defaults).
+const reg = new Registry(meta(), fsSource(path.resolve(process.cwd(), '../../packages/registry/out'), SITE));
+const call = async (name: string, args: Record<string, unknown>) => {
+  const tool = TOOLS.find((x) => x.name === name)!;
+  const v = validateArgs(tool.inputSchema, args);
+  if (!v.ok) throw new Error(`${name}: ${v.error}`);
+  return (await tool.run(v.value, reg)) as Record<string, unknown>;
+};
+const found = (await call('search_icons', { query: 'bell', limit: 3 })).results as { name: string }[];
+const icon = await call('get_icon', { name: found[0]!.name, format: 'react' });
+const dark = (await call('list_palettes', { mode: 'dark' })).palettes as { name: string }[];
+const start = await call('get_template', { slug: 'saas-landing', target: 'astro' });
+const proofs = [
+  { ask: t('agents.proof.icon'), tools: ['search_icons', 'get_icon'], back: String(icon.code).split('\n').filter(Boolean).slice(0, 2).join('\n'), code: true },
+  { ask: t('agents.proof.palettes'), tools: ['list_palettes'], back: t('agents.proof.palettes.back', { n: dark.length, names: dark.slice(0, 3).map((p) => p.name).join(', ') }), code: false },
+  { ask: t('agents.proof.template'), tools: ['get_template'], back: String(start.command), code: true },
+];
 ---
 <Base title={t('seo.title.page', { title: t('agents.h1') })} description={t('agents.intro')} current="agents">
-  <div class="site-container agents">
+  <div class="site-container agents" data-agents data-done={t('common.copy.done')} data-fail={t('common.copy.fail')}>
     <header class="agents-head">
       <h1>{t('agents.h1')}</h1>
       <p class="agents-intro">{t('agents.intro')}</p>
     </header>
 
+    <section class="agents-install" aria-labelledby="install">
+      <h2 id="install" class="aui-visually-hidden">{t('agents.tabs')}</h2>
+      <fieldset class="ag-clients" data-ag-clients>
+        <legend>{t('agents.tabs')}</legend>
+        <div class="ix-radios">
+          {panels.map((p, i) => (
+            <label class="key ix-radio" data-tone="plain"><input class="aui-vh" type="radio" name="ag-client" value={p.id} checked={i === 0} /><span class="key__top"><span class="key__label">{p.label}</span></span></label>
+          ))}
+        </div>
+      </fieldset>
+      {panels.map((p, i) => (
+        <div class="agents-panel" data-panel={p.id} data-on={i === 0 ? '' : undefined} role="group" aria-label={p.label}>
+          {p.cursor && (
+            <div class="agents-cursor">
+              <Key href={p.cursor.deeplink} tone="primary" size={48} wide data-cursor-link><span class="key__label">{t('agents.cursor.button')}</span></Key>
+              <button type="button" class="aui-link ag-fallback" aria-expanded="false" aria-controls={`ag-fb-${p.id}`} data-fallback>{t('agents.cursor.fallback')}</button>
+              <div id={`ag-fb-${p.id}`} hidden><AgentCode client={p.id} {...p.cursor.fallback} /></div>
+            </div>
+          )}
+          {p.steps.map((step, n) => (
+            <div class="agents-step">
+              <p>{step.text}</p>
+              {step.blocks.map((b) => <AgentCode client={p.id} big={i === 0 && n === 0} {...b} />)}
+            </div>
+          ))}
+          <div class="agents-check">
+            <h3>{t('agents.check')}</h3>
+            <p>{t('agents.check.prompt')}</p>
+          </div>
+        </div>
+      ))}
+      <p class="aui-vh" role="status" aria-live="polite" data-copy-live></p>
+    </section>
+
+    <section class="agents-block ag-proofs" aria-labelledby="proofs">
+      <h2 id="proofs">{t('agents.proofs')}</h2>
+      <ol class="ag-proofs__list" role="list">
+        {proofs.map((p) => (
+          <li class="ag-proof">
+            <p class="ag-proof__ask">{p.ask}</p>
+            <p class="ag-proof__calls"><span>{t('agents.proof.calls')}</span> {p.tools.map((x) => <code>{x}</code>)}</p>
+            {p.code ? <pre class="ag-proof__back" dir="ltr"><code>{p.back}</code></pre> : <p class="ag-proof__back">{p.back}</p>}
+          </li>
+        ))}
+      </ol>
+    </section>
+
     <section class="agents-endpoint" aria-labelledby="endpoint">
       <h2 id="endpoint">{t('agents.endpoint')}</h2>
-      <TrackedCode client:visible client="generic" block={{ title: t('agents.code.transport'), code: INSTALL.remoteUrl, language: 'text' }} />
+      <AgentCode client="generic" title={t('agents.code.transport')} code={INSTALL.remoteUrl} language="text" />
       <p class="muted tabular">{t('agents.endpoint.note', { registryVersion })}</p>
     </section>
 
-    <section class="agents-block" aria-labelledby="install">
-      <h2 id="install" class="aui-visually-hidden">{t('agents.tabs')}</h2>
-      <AgentsInstall client:visible panels={panels} s={s} />
-    </section>
-
     <section class="agents-block" aria-labelledby="tools">
-      <h2 id="tools">{t('agents.tools')}</h2>
-      <ul class="agents-tools">
-        {tools.map((tool) => (
-          <li class="agents-tool">
-            <h3><code>{tool.name}</code></h3>
-            <p>{tool.description}</p>
-            <p class="agents-tool__inputs"><span class="muted">{t('agents.tools.inputs')}:</span> {tool.inputs.length ? tool.inputs.map((i, n) => <>{n > 0 && ', '}<code>{i}</code></>) : '—'}</p>
-            <CodeBlock code={tool.example} language="json" title={t('agents.tools.example')} copy={false} />
-          </li>
-        ))}
-      </ul>
+      <details class="ag-fold">
+        <summary><h2 id="tools">{t('agents.tools')}</h2><span class="ag-fold__n">{t('agents.tools.count', { n: tools.length })}</span></summary>
+        <ul class="agents-tools">
+          {tools.map((tool) => (
+            <li class="agents-tool">
+              <h3><code>{tool.name}</code></h3>
+              <p>{tool.description}</p>
+              <p class="agents-tool__inputs"><span class="muted">{t('agents.tools.inputs')}:</span> {tool.inputs.length ? tool.inputs.map((i, n) => <>{n > 0 && ', '}<code>{i}</code></>) : '—'}</p>
+              <CodeBlock code={tool.example} language="json" title={t('agents.tools.example')} copy={false} />
+            </li>
+          ))}
+        </ul>
+      </details>
     </section>
 
     <section class="agents-block" aria-labelledby="examples">
@@ -107,7 +175,7 @@ const examples = (['agents.ex1', 'agents.ex2', 'agents.ex3', 'agents.ex4', 'agen
     <section class="agents-block" id="plugin" aria-labelledby="plugin-h">
       <h2 id="plugin-h">{t('agents.plugin')}</h2>
       <p>{t('agents.plugin.body')}</p>
-      <TrackedCode client:visible client="claude-code" block={{ title: 'Claude Code', code: INSTALL.claudePlugin.join('\n'), language: 'text' }} />
+      <AgentCode client="claude-code" title="Claude Code" code={INSTALL.claudePlugin.join('\n')} language="text" />
     </section>
 
     <section class="agents-block" aria-labelledby="llms">
@@ -130,3 +198,45 @@ const examples = (['agents.ex1', 'agents.ex2', 'agents.ex3', 'agents.ex4', 'agen
     </footer>
   </div>
 </Base>
+<script>
+  import { copyText } from '../lib/clipboard.ts';
+  import { trackEvent } from '../lib/counter.ts';
+  const root = document.querySelector<HTMLElement>('[data-agents]')!;
+  const live = root.querySelector<HTMLElement>('[data-copy-live]')!;
+  // Client keys show one client's steps (without JavaScript every client's steps stay shown).
+  root.querySelector('[data-ag-clients]')?.addEventListener('change', (e) => {
+    const id = (e.target as HTMLInputElement).value;
+    for (const p of root.querySelectorAll<HTMLElement>('[data-panel]')) p.toggleAttribute('data-on', p.dataset.panel === id);
+  });
+  root.addEventListener('click', async (e) => {
+    const el = e.target as HTMLElement;
+    const copy = el.closest<HTMLElement>('[data-copy]');
+    if (copy) {
+      const fig = copy.closest<HTMLElement>('.ag-code')!;
+      const ok = await copyText(fig.querySelector('code')!.textContent ?? '');
+      void trackEvent(`install:${fig.dataset.client}:install_copy`);
+      live.textContent = '';
+      live.textContent = ok ? root.dataset.done! : root.dataset.fail!;
+      return;
+    }
+    const fb = el.closest<HTMLButtonElement>('[data-fallback]');
+    if (fb) {
+      const open = fb.getAttribute('aria-expanded') !== 'true';
+      fb.setAttribute('aria-expanded', String(open));
+      document.getElementById(fb.getAttribute('aria-controls')!)!.hidden = !open;
+      return;
+    }
+    // Cursor: if the window doesn't lose focus within 2 s of pressing the deeplink, the app didn't open, so the mcp.json
+    // fallback opens (S-17 error state).
+    const link = el.closest<HTMLAnchorElement>('[data-cursor-link]');
+    if (link) {
+      void trackEvent('install:cursor:install_copy');
+      let left = false;
+      addEventListener('blur', () => { left = true; }, { once: true });
+      setTimeout(() => {
+        const b = link.parentElement!.querySelector<HTMLButtonElement>('[data-fallback]')!;
+        if (!left && document.hasFocus() && b.getAttribute('aria-expanded') !== 'true') b.click();
+      }, 2000);
+    }
+  });
+</script>

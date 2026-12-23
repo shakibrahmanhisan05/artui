@@ -1,11 +1,13 @@
 ---
 // S-11 Palette detail. Colours, contrast and exports come straight from the registry (palettes package output);
 // contrast numbers are the data values (AC-S11-2), exports are byte-equal (AC-S11-1).
-import { Breadcrumbs, Button, Tag } from '@tarunno/artui';
+import { Tag } from '@tarunno/artui';
 import { getPalette, partnerOf } from '@tarunno/artui';
 import Base from '../../layouts/Base.astro';
 import '@tarunno/artui/styles/content.css'; // CodeBlock in the export section (without it the code box widens the page on phones)
 import '../../styles/library.css';
+import '../../styles/palettes.css';
+import Key from '../../components/site/Key.astro';
 import PaletteCards from '../../components/site/PaletteCards.astro';
 import PaletteTry from '../../components/site/PaletteTry.astro';
 import PaletteExport from '../../components/PaletteExport.tsx';
@@ -55,9 +57,13 @@ const ld = [
 ---
 <Base title={t('seo.title.palette', { name: p.name })} description={desc} current="palettes" ld={ld} image={ogImage('palette', slug)} h1={p.name}>
   <div class="site-container">
-    <div class="crumbs-wrap">
-      <Breadcrumbs label={t('shell.breadcrumb')} items={[{ label: t('pal.h1'), href: '/palettes' }, { label: group.title, href: `/palettes/group/${group.slug}` }, { label: p.name }]} />
-    </div>
+    <nav class="crumbs" aria-label={t('shell.breadcrumb')}>
+      <ol>
+        <li><a href="/palettes">{t('pal.h1')}</a></li>
+        <li><a href={`/palettes/group/${group.slug}`}>{group.title}</a></li>
+        <li aria-current="page">{p.name}</li>
+      </ol>
+    </nav>
     <header class="comp-head">
       <h1>{p.name}</h1>
       <p class="comp-head__desc">{p.vibe}</p>
@@ -67,8 +73,8 @@ const ld = [
       </div>
       <p>{t('pal.bestfor', { bestFor: p.best_for })}</p>
       <div class="comp-head__badges">
-        <Button data-try={p.slug} data-name={p.name}>{t('pal.try')}</Button>
-        <Button variant="outline" tone="neutral" href={`/theme-lab?palette=${p.slug}`}>{t('pald.themelab')}</Button>
+        <Key tone="primary" size={48} wide data-try={p.slug} data-name={p.name}><span class="key__label">{t('pal.try')}</span></Key>
+        <Key tone="plain" size={48} wide href={`/theme-lab?palette=${p.slug}`}><span class="key__label">{t('pald.themelab')}</span></Key>
         <button type="button" class="aui-link pal-reset" data-try-reset hidden>{t('lab.site.reset')}</button>
       </div>
     </header>
@@ -97,8 +103,8 @@ const ld = [
       <h2 id="h-preview">{t('pald.preview')}</h2>
       {partner && (
         <div class="pal-pair" role="group" aria-label={t('pald.pairing')}>
-          <button type="button" class="aui-btn" data-variant="soft" data-tone="neutral" data-size="sm" aria-pressed="true" data-frame={`/frame/palette/${p.slug}`}>{t('pald.pairing.own')} · {modeLabel(p.mode)}</button>
-          <button type="button" class="aui-btn" data-variant="soft" data-tone="neutral" data-size="sm" aria-pressed="false" data-frame={`/frame/palette/${partner.slug}`}>{partner.name} · {modeLabel(partner.mode)}</button>
+          <Key tone="plain" size={40} wide aria-pressed="true" data-frame={`/frame/palette/${p.slug}`}><span class="key__label">{t('pald.pairing.own')} · {modeLabel(p.mode)}</span></Key>
+          <Key tone="plain" size={40} wide aria-pressed="false" data-frame={`/frame/palette/${partner.slug}`}><span class="key__label">{partner.name} · {modeLabel(partner.mode)}</span></Key>
         </div>
       )}
       <iframe class="pal-preview" src={`/frame/palette/${p.slug}`} title={t('pald.preview.frame', { name: p.name })} loading="lazy"></iframe>
