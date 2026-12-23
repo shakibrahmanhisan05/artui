@@ -45,6 +45,27 @@ for (const url of ['/about', '/privacy', '/bn/privacy', '/license', '/changelog'
   });
 }
 
+test('footer: the ArtUI wordmark sits under the lines as a watermark you can see, in the theme colours, out of the way', async ({ page }) => {
+  for (const scheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.goto('/');
+    const mark = page.locator('footer.sf .sf__mark');
+    await mark.scrollIntoViewIfNeeded();
+    await expect(mark).toBeVisible();
+    const m = await mark.evaluate((el) => {
+      const r = el.getBoundingClientRect(), lines = el.parentElement!.querySelector('.sf__lines')!.getBoundingClientRect();
+      const s = getComputedStyle(el), i = getComputedStyle(el.querySelector('.sf__mark-i')!);
+      return { w: r.width, belowLines: r.top >= lines.bottom, pe: s.pointerEvents, hidden: el.querySelector('svg')!.getAttribute('aria-hidden'), letters: s.color, i: i.fill };
+    });
+    expect(m.w, `${scheme}: wide enough to read`).toBeGreaterThan(300);
+    expect(m.belowLines).toBe(true);
+    expect(m.pe).toBe('none');
+    expect(m.hidden).toBe('true');
+    expect(m.letters, `${scheme}: letters are a see-through text colour`).toMatch(/\/ 0\.2\)$/);
+    expect(m.i, `${scheme}: the I is a see-through accent, not black`).toMatch(/\/ 0\.6\)$/);
+  }
+});
+
 test('AC-S29-1 / AC-S29-2: /icons/belll is a 404 that suggests bell; its search opens with the word', async ({ page }) => {
   const res = await page.goto('/icons/belll');
   expect(res!.status()).toBe(404);
