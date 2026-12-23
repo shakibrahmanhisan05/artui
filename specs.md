@@ -212,7 +212,7 @@ Sections in order (all ArtUI components; islands lazy-loaded with `client:visibl
 ---
 
 ## S-03 Icons index `/icons`
-> **v2 (22 Dec 2026, `PRESS-IT.md` §6.6) replaces this section where they differ:** The index is a keyboard you scroll (4 keys per row on phones, 10–12 on desktop), opening with about 60 well-loved icons, then the full list by category. Tap plays the icon and opens a small sheet (name, variants, Copy, "Open page"). One slim sticky row: search and a single "Style" key (variant, size, stroke, colour). Search placeholder "Search 597 icons" (count from the registry); typing Bangla still finds icons. Icons load in lazy packs. Copy rows below change in the phase that rebuilds this page (then `pnpm copy:gen`); until then they describe the v1 site.
+> **v2 (22 Dec 2026, `PRESS-IT.md` §6.6) replaces this section where they differ:** The index is a keyboard you scroll (4 keys per row on phones, 10–12 on desktop), opening with about 60 well-loved icons, then the full list by category. Tap plays the icon and opens a small sheet (name, variants, Copy, "Open page"). One slim sticky row: search and a single "Style" key (variant, size, stroke, colour). Search placeholder "Search 597 icons" (count from the registry); typing Bangla still finds icons. Icons load in lazy packs. The copy rows below are the v2 page's (Polish Phase 6, 23 Dec 2026): `icons.filters`, `icons.categories` and the `icons.animate*` rows are no longer shown; every icon is in the HTML once (the loved ones first, then each under its first category), so the v1 windowing and skeleton tiles are gone.
 **Stories:** US-01, US-02, US-03, US-04, US-29, US-32 · **Features:** F1, F8, F9
 **Layout @1440:** H1 + count line; left rail (240 px) with category list (24, counts) and filters; main: control bar (search input, Variant `SegmentedControl` outline/solid/duotone/tonal/glass, Size `Slider` 16–64 step 4 default 32, Stroke `Slider` 1–3 step 0.25 default 2 (outline/duotone only), Colour picker: "Theme" / custom hex, Animate on `Select` hover/click/off), then a virtualised grid of tiles (tile 112×112, icon + name). **@390:** H1, search, a "Filters" button opening a `BottomSheet` with all controls + categories; grid 4 columns of 84×96 tiles.
 **Grid:** renders the first 96 tiles in HTML (SEO + no-JS), virtualises the rest (`content-visibility: auto` + windowing island) ⟦MEASURE: icons_grid_longtask⟧ ≤ 50 ms long tasks. Tile = link to `/icons/[name]` plus a hover "Copy" mini-button (copies the React import line). Keyboard: grid is a list of links; `Tab` reaches each; the copy mini-button is reachable via `Tab` after its link.
@@ -221,7 +221,7 @@ Sections in order (all ArtUI components; islands lazy-loaded with `client:visibl
 | key | en | bn |
 |---|---|---|
 | icons.h1 | Animated icons | অ্যানিমেটেড আইকন |
-| icons.count | {n} hand-drawn icons in 5 variants. Hover, tap or focus to see them move. | {n}টি হাতে আঁকা আইকন, ৫টি ভ্যারিয়েন্টে। নড়াচড়া দেখতে হোভার, ট্যাপ বা ফোকাস করুন। |
+| icons.count | {n} hand-drawn icons in 5 variants. Press one to play it. | {n}টি হাতে আঁকা আইকন, ৫টি ভ্যারিয়েন্টে। চালাতে যেকোনোটি চাপুন। |
 | icons.search.placeholder | Search {iconCount} icons | ইংরেজি বা বাংলায় আইকন খুঁজুন |
 | icons.filters | Filters | ফিল্টার |
 | icons.variant | Variant | ভ্যারিয়েন্ট |
@@ -240,9 +240,19 @@ Sections in order (all ArtUI components; islands lazy-loaded with `client:visibl
 | icons.empty.request | Request this icon | এই আইকনটি চান |
 | icons.tile.copy | Copy React import | React ইমপোর্ট কপি করুন |
 | icons.stroke.na | Stroke width applies to outline and duotone only. | স্ট্রোক শুধু আউটলাইন আর ডুয়োটোনে কাজ করে। |
+| icons.loved | Most loved | সবচেয়ে প্রিয় |
+| icons.style | Style | স্টাইল |
+| icons.style.title | Icon style | আইকনের স্টাইল |
+| icons.style.done | Done | হয়ে গেছে |
+| icons.seeall | See all {n} | সব {n}টি দেখুন |
+| icons.seeall.label | See all {n} {category} icons | সব {n}টি {category} আইকন দেখুন |
+| icons.jump | Jump to a category | কোনো ক্যাটাগরিতে যান |
+| icons.sheet.open | Open page | পেজ খুলুন |
+| icons.sheet.close | Close | বন্ধ করুন |
 
 **States:** loading — first 96 tiles are static HTML; the rest skeleton tiles until the island mounts. empty — `icons.empty` + buttons "Try drawing it" (`/draw`) and "Request this icon" (`/requests?type=icon&q=`). error — island fails → static first 96 remain + "See every icon by category" links. success — copy toast. offline — works fully once loaded (grid data cached). reduced-motion — icons don't animate on hover; click shows the end pose instantly. sound-on — hover/focus sound per icon; at most one sound per 120 ms.
 **Acceptance:** AC-S03-1 search "টাকা" puts `taka-sign` in the top 5. AC-S03-2 changing variant re-renders all visible tiles in ≤ 100 ms. AC-S03-3 `?q=bell&variant=solid` opens pre-filtered. AC-S03-4 grid has no horizontal overflow at 320 px.
+**Acceptance (v2, PRESS-IT §6.6):** AC-S03-5 every icon is a key in the HTML of `/icons` exactly once, about 60 loved ones first; 4 keys a row at 390 px, 10 to 12 at 1440 px. AC-S03-6 a press plays the icon and opens the sheet with its name, five variants, Copy (the React import line) and "Open page"; Escape closes it and returns to the key; without JS the key is a link to the icon's page. AC-S03-7 the sticky row is search and one Style key (variant, size, stroke, colour), kept in this tab across the icon pages. AC-S03-8 a category with no icons is in no list, menu or sitemap; its page stays, `noindex`. AC-S03-9 the animations load in packs (one per index section), never one file per icon.
 
 ---
 

@@ -155,7 +155,7 @@ These replace the v1 home copy (S-02 story, Bangladesh band, tea line, "Refill m
 | key | en | bn |
 |---|---|---|
 | icons.h1 | Animated icons | অ্যানিমেটেড আইকন |
-| icons.count | {n} hand-drawn icons in 5 variants. Hover, tap or focus to see them move. | {n}টি হাতে আঁকা আইকন, ৫টি ভ্যারিয়েন্টে। নড়াচড়া দেখতে হোভার, ট্যাপ বা ফোকাস করুন। |
+| icons.count | {n} hand-drawn icons in 5 variants. Press one to play it. | {n}টি হাতে আঁকা আইকন, ৫টি ভ্যারিয়েন্টে। চালাতে যেকোনোটি চাপুন। |
 | icons.search.placeholder | Search {iconCount} icons | ইংরেজি বা বাংলায় আইকন খুঁজুন |
 | icons.filters | Filters | ফিল্টার |
 | icons.variant | Variant | ভ্যারিয়েন্ট |
@@ -173,6 +173,15 @@ These replace the v1 home copy (S-02 story, Bangladesh band, tea line, "Refill m
 | icons.empty.draw | Try drawing it | এঁকে দেখুন |
 | icons.empty.request | Request this icon | এই আইকনটি চান |
 | icons.tile.copy | Copy React import | React ইমপোর্ট কপি করুন |
+| icons.loved | Most loved | সবচেয়ে প্রিয় |
+| icons.style | Style | স্টাইল |
+| icons.style.title | Icon style | আইকনের স্টাইল |
+| icons.style.done | Done | হয়ে গেছে |
+| icons.seeall | See all {n} | সব {n}টি দেখুন |
+| icons.seeall.label | See all {n} {category} icons | সব {n}টি {category} আইকন দেখুন |
+| icons.jump | Jump to a category | কোনো ক্যাটাগরিতে যান |
+| icons.sheet.open | Open page | পেজ খুলুন |
+| icons.sheet.close | Close | বন্ধ করুন |
 | icons.stroke.na | Stroke width applies to outline and duotone only. | স্ট্রোক শুধু আউটলাইন আর ডুয়োটোনে কাজ করে। |
 
 ### S-04 Icon category `/icons/category/[slug]` (24)
