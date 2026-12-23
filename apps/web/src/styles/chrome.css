@@ -128,6 +128,11 @@
   @media (pointer: coarse) { .sf__groups a { min-block-size: 44px; } }
   .sf__lines { grid-column: 1 / -1; display: grid; gap: 6px; padding-block-start: 20px; border-block-start: 1px solid var(--aui-c-border); font-size: 14px; color: var(--aui-c-text-muted); }
   .sf__lines p { margin: 0; }
+  /* The ArtUI wordmark as a watermark under the lines: big, quiet, in the theme's colours (so it shows in dark mode and
+     follows Shuffle), never in the way of a tap or a text selection. */
+  .sf__mark { grid-column: 1 / -1; justify-self: center; inline-size: min(100%, 760px); line-height: 0; color: color-mix(in oklab, var(--aui-c-text) 20%, transparent); pointer-events: none; user-select: none; }
+  .sf__mark svg { display: block; inline-size: 100%; block-size: auto; }
+  .sf__mark .sf__mark-i { fill: color-mix(in oklab, var(--aui-c-accent2) 60%, transparent); }
 
   @media (prefers-reduced-motion: reduce) { .sh-sheet:popover-open { animation: none; } }
   :root:is([data-motion='reduce'], [data-lowdata='true']) .sh-sheet:popover-open { animation: none; }
