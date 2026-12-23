@@ -145,6 +145,23 @@ test('S-14 reduced motion reaches the frame', async ({ page }) => {
   await expect(page.locator('.tpl-stage__frame')).toHaveAttribute('src', /[?&]motion=reduce/, { timeout: 20_000 });
 });
 
+test('S-14 low data: the stage keeps its picture and waits for a small "Preview" key, which then loads the frame', async ({ page }) => {
+  test.skip(!list.length, 'no templates listed yet');
+  await page.addInitScript(() => localStorage.setItem('artui:prefs', JSON.stringify({ lowData: true })));
+  await page.goto(`/templates/${list[0]!.slug}`);
+  const key = page.locator('.tpl-stage__load');
+  await expect(key).toBeVisible();
+  await expect(page.locator('.tpl-stage__frame')).toHaveCount(0);
+  // It sits in the middle at its own size: it once filled the stage's height as a bar across the picture.
+  const [k, st] = [(await key.boundingBox())!, (await page.locator('.tpl-stage').boundingBox())!];
+  expect(k.height).toBeLessThan(80);
+  expect(Math.abs(k.y + k.height / 2 - (st.y + st.height / 2))).toBeLessThan(2);
+  expect(Math.abs(k.x + k.width / 2 - (st.x + st.width / 2))).toBeLessThan(2);
+  await key.click();
+  await expect(page.locator('.tpl-stage__frame')).toHaveCount(1);
+  await expect(page.locator('.tpl-stage')).toHaveAttribute('data-state', 'ready', { timeout: 20_000 });
+});
+
 test('S-15: the preview is noindex, points its canonical at the template page, and its bar can be hidden', async ({ page }) => {
   test.skip(!list.length, 'no templates listed yet');
   const t = list[0]!;

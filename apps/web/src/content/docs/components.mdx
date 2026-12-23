@@ -139,7 +139,7 @@ You can import any of them from `@tarunno/artui`. Presets and aliases add no cod
 
 ## Status meanings
 
-Every component page and the [components index](/components) show a status badge.
+Each component page says whether it is behaviour-tested, in its "Keyboard, screen readers, motion and sound" section, and every shelf page on [/components](/components) has an "Only behaviour-tested" switch. The registry's `status` field holds one of three values:
 
 | Status | Meaning |
 |---|---|
@@ -151,7 +151,7 @@ A preset or an alias counts as tested when the component it points to is. The st
 
 ## Find and read components
 
-- Search and filter on [/components](/components).
+- Search, or browse the shelves, on [/components](/components); [/components/all](/components/all) lists every item A to Z.
 - Each component page lists props with types and defaults, states, keyboard behaviour, ARIA, motion with its reduced-motion behaviour, and sound.
 - The same data is machine-readable: `@tarunno/artui/docs/<Name>.json`, and `@tarunno/artui/registry` for the full catalogue.
 - From a terminal, `npx @tarunno/artui-cli search "date picker"`. From an agent, the `search_components` and `get_component` tools in [MCP](/docs/mcp).

@@ -73,7 +73,10 @@
   .hm-k { --size: var(--cell); grid-row: var(--pr); grid-column: var(--pc); }
   .hm-k[data-w] { display: none; }
   .hm-k svg { inline-size: calc(var(--size) * 0.46); block-size: auto; position: relative; z-index: 1; }
-  .hm-ico { display: contents; }
+  /* Its own box, sized like the icon and contained: when Articon swaps in the moving icon, only this box is laid out
+     again, not the board and the page around it. */
+  .hm-ico { position: relative; z-index: 1; display: block; inline-size: calc(var(--size) * 0.46); block-size: calc(var(--size) * 0.46); contain: size layout style; }
+  .hm-k .hm-ico svg { inline-size: 100%; }
   .hm-k .key__top { z-index: 1; }
   .hm-k .key__top::before { z-index: 2; }
   .hm-press { --size: calc(var(--cell) * 2 + var(--gap)); grid-row: 2 / span 2; grid-column: 2 / span 2; }
@@ -92,27 +95,41 @@
     :root[data-mode='system'] .hm-k[data-tp='text'] { --ink: var(--aui-c-canvas); }
   }
 
-  /* Grey until pressed: a cover on the top and one on the side, faded out key by key (--d, set by lib/home.ts). */
-  .hm-k { color: color-mix(in oklab, var(--ink) calc(100% - var(--hm-off, 0) * 100%), var(--hm-grey-ink)); transition: color var(--hm-fade, 280ms) ease-out var(--d, 0s); }
+  /* Grey until pressed: a cover on the top and one on the side. lib/home.ts lights each key ([data-on]) as the wave
+     reaches it: its covers fade out (opacity, run off the main thread) and its ink turns at once. Measured at 4x CPU:
+     a colour fade on every key re-laid out the page each frame, an inherited "off" flag restyled every shape in every
+     key, and each new fading cover re-sorted all of the page's layers; each cost a frame of 50 to 400 ms. So the grey
+     state is set by plain rules (below), and while the wave can still run each cover keeps a layer of its own. */
+  .hm-k { color: var(--ink); }
   .hm-k::after, .hm-k .key__top::after {
     content: ''; position: absolute; border-radius: inherit; pointer-events: none;
-    opacity: var(--hm-off, 0); transition: opacity var(--hm-fade, 280ms) ease-out var(--d, 0s);
+    opacity: 0; transition: opacity var(--hm-fade, 280ms) ease-out;
   }
+  .hm-board[data-prime] .hm-k:not([data-settled])::after, .hm-board[data-prime] .hm-k:not([data-settled]) .key__top::after { will-change: opacity; }
   .hm-k::after { inset: var(--depth) 0 0; background: color-mix(in oklab, var(--hm-grey) 66%, black); }
   .hm-k .key__top::after {
     inset: 0;
     background: linear-gradient(135deg, color-mix(in oklab, var(--hm-grey) calc(100% - var(--hm-grey-lift, 14%)), white) 0%, var(--hm-grey) 58%);
     box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--hm-grey) 70%, black);
   }
-  :root:not([data-pressed]) .hm-board:not([data-lit]) .hm-k { --hm-off: 1; }
-  :root:not([data-pressed]) .hm-board:not([data-lit]) .hm-k:is([data-near='both'], [data-near='phone']) { --hm-off: 0; }
-  :root[data-motion='reduce'] .hm-k, :root[data-lowdata='true'] .hm-k { --hm-fade: 150ms; --d: 0s !important; }
-  @media (prefers-reduced-motion: reduce) { .hm-k { --hm-fade: 150ms; --d: 0s !important; } }
+  /* Grey: not lit yet, and not one of the keys round "Press me" (data-near, for each grid). */
+  @media (max-width: 959.98px) {
+    :root:not([data-pressed]) .hm-k:not([data-on], [data-near='both'], [data-near='phone']) { color: var(--hm-grey-ink); }
+    :root:not([data-pressed]) .hm-k:not([data-on], [data-near='both'], [data-near='phone'])::after,
+    :root:not([data-pressed]) .hm-k:not([data-on], [data-near='both'], [data-near='phone']) .key__top::after { opacity: 1; }
+  }
+  @media (min-width: 960px) {
+    :root:not([data-pressed]) .hm-k:not([data-on], [data-near='both'], [data-near='wide']) { color: var(--hm-grey-ink); }
+    :root:not([data-pressed]) .hm-k:not([data-on], [data-near='both'], [data-near='wide'])::after,
+    :root:not([data-pressed]) .hm-k:not([data-on], [data-near='both'], [data-near='wide']) .key__top::after { opacity: 1; }
+  }
+  :root[data-motion='reduce'] .hm-k, :root[data-lowdata='true'] .hm-k { --hm-fade: 150ms; }
+  @media (prefers-reduced-motion: reduce) { .hm-k { --hm-fade: 150ms; } }
 
   /* "Press me" dips once if nobody has pressed it after 1.5 s. */
   .hm-press[data-dip] .key__top { animation: hm-dip 560ms ease-in-out 1; }
   @keyframes hm-dip { 0%, 100% { transform: none; } 35%, 55% { transform: translateY(var(--travel)); } }
-  .hm-board[data-live] .hm-k { cursor: pointer; }
+  :root[data-js] .hm-k { cursor: pointer; } /* every key presses, from the first */
 
   .hm-name {
     position: absolute; z-index: 4; margin: 0; translate: -50% calc(-100% - 6px);
@@ -122,10 +139,19 @@
   .hm-name a { color: inherit; text-underline-offset: 0.2em; }
   .hm-acts { display: flex; flex-wrap: wrap; gap: var(--aui-s-4); padding-inline: var(--aui-s-6); }
   .hm-acts .key { --size: 48px; }
-  .hm-hero > .hm-note { margin: 0; padding-inline: var(--aui-s-6); }
+  /* What Send or Copy did: a chip just above the key that was pressed, like a key's name (lib/home.ts places it). Below
+     the keys it fell under the fold on phones; on wide screens it sat in the far corner. Empty, it stays in the page,
+     invisible, so screen readers still hear it change. */
+  .hm-hero > .hm-note {
+    position: absolute; z-index: 4; margin: 0; translate: 0 calc(-100% - 6px); box-sizing: border-box;
+    inline-size: max-content; max-inline-size: calc(100vw - 2 * var(--aui-s-6)); padding: 6px 12px; border-radius: var(--aui-r-md);
+    background: var(--aui-c-surface); color: var(--aui-c-text); font-weight: 600;
+  }
+  .hm-hero > .hm-note:empty { padding: 0; }
+  .hm-hero > .hm-note[data-done] { pointer-events: none; } /* over the board's bottom row on phones: taps go through it */
   /* Tablets: the board no longer runs off the sides, so the heading and the keys below line up with its edges. */
   @media (min-width: 600px) and (max-width: 959.98px) {
-    .hm-sheet, .hm-acts, .hm-hero > .hm-note { box-sizing: border-box; inline-size: calc(5 * var(--cell) + 4 * var(--gap)); margin-inline: auto; padding-inline: 0; }
+    .hm-sheet, .hm-acts { box-sizing: border-box; inline-size: calc(5 * var(--cell) + 4 * var(--gap)); margin-inline: auto; padding-inline: 0; }
   }
   .hm-snd__on { display: none; }
   .hm-soundkey[aria-pressed='true'] .hm-snd__on { display: contents; }
@@ -153,8 +179,6 @@
     .hm-k[data-t='text'] { --top: var(--aui-c-text); --ink: var(--aui-c-accent); }
     :root[data-mode='dark'] .hm-k[data-t='surface'] { --top: var(--aui-c-surface-elevated); }
     :root[data-mode='dark'] .hm-k[data-t='text'] { --ink: var(--aui-c-canvas); }
-    :root:not([data-pressed]) .hm-board:not([data-lit]) .hm-k[data-near='phone'] { --hm-off: 1; }
-    :root:not([data-pressed]) .hm-board:not([data-lit]) .hm-k[data-near='wide'] { --hm-off: 0; }
     .hm-sheet {
       position: absolute; z-index: 3;
       inset-inline-start: max(var(--aui-s-8), calc((100vw - 1264px) / 2 + 16px)); inset-block-end: var(--aui-s-9);
@@ -167,7 +191,6 @@
     .hm-cmd { display: flex; gap: var(--aui-s-5); align-items: start; margin-block-start: var(--aui-s-7); }
     .hm-cmd .hm-code { flex: 1; }
     .hm-browse { margin: var(--aui-s-6) 0 0; }
-    .hm-hero > .hm-note { position: absolute; inset-inline-end: var(--aui-s-8); inset-block-end: var(--aui-s-6); z-index: 3; }
   }
   @media (min-width: 960px) and (prefers-color-scheme: dark) {
     :root[data-mode='system'] .hm-k[data-t='surface'] { --top: var(--aui-c-surface-elevated); }
@@ -203,8 +226,10 @@
   @media (min-width: 960px) { .hm-h2 { font-size: 64px; } }
 
   /* The dashboard (HomeDashboard.tsx): the saas-dashboard template's layout rules, under its own names. Its parts
-     wait until it is seen, then draw once (lib/home.ts sets data-seen). */
-  .hm-dash:not([data-seen]) .hm-dash__frame * { animation-play-state: paused; }
+     wait, paused, until it is seen; then lib/home.ts sets data-seen (the tiles rise) and starts each animation itself.
+     (A rule keyed on data-seen restyled all of the picture's elements in one long task, for 29 animations.) Without
+     JavaScript, HomeHead's noscript style removes them all. */
+  .hm-dash .hm-dash__frame * { animation-play-state: paused; }
   .hm-dash[data-seen] .hd-tile, .hm-dash[data-seen] .aui-stat { animation: hm-rise 420ms var(--aui-ease) both; }
   .hm-dash[data-seen] .aui-stat:nth-child(2) { animation-delay: 90ms; }
   .hm-dash[data-seen] .aui-stat:nth-child(3) { animation-delay: 180ms; }

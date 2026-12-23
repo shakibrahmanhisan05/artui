@@ -149,9 +149,13 @@ export function picksOf(shelf: Shelf): ComponentEntry[] {
   }
 }
 
+/** A category name inside a sentence: lower-case first letter, unless it opens with an acronym ("AI product…"). */
+export const midSentence = (title: string) => (/^[A-Z]{2}/.test(title) ? title : title.charAt(0).toLowerCase() + title.slice(1));
+
 // ---- the component page's one sentence (PRESS-IT.md §6.5) ----
 const LINES: Record<string, string | undefined> = lines.lines;
-const FILLER = / is a component in the .+ category\.$/;
+// Both generated forms: "X is a component in the Y category." and "… category (Subgroup)."
+const FILLER = / is a component in the .+ category\b/;
 /** One true sentence: the written one, else the registry description's first sentence, else nothing (never filler). */
 export function componentLine(c: { name: string; description: string }): string | null {
   const own = LINES[c.name];

@@ -80,7 +80,7 @@ self.addEventListener('message', (e) => {
     e.waitUntil(caches.open(DRAW)
       .then(async (c) => { if (!(await c.match('/data/registry/draw/features.bin.gz'))) await c.addAll(DRAW_LIST); })
       .then(() => saveFiles(DRAW, m.urls))
-      .then(() => e.source && e.source.postMessage({ type: 'draw-offline-ready' }))
+      .then(() => m.reply !== false && e.source && e.source.postMessage({ type: 'draw-offline-ready' }))
       .catch(() => undefined));
   }
 });

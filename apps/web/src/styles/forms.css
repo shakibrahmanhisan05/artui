@@ -55,6 +55,8 @@
   .board { display: grid; gap: var(--aui-s-7); align-content: start; min-block-size: 70vh; } /* the footer stays put when the list loads (S-38 CLS) */
   .board > * { min-width: 0; }
   .board__wait { margin: 0; font-size: var(--aui-fs-sm); color: var(--aui-c-text-muted); }
+  /* Without scripts the list never comes, so the page doesn't say it is loading. */
+  :root:not([data-js]) .board__wait { display: none; }
   .board__panel { display: grid; gap: var(--aui-s-4); padding-block-start: var(--aui-s-5); }
   .board__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--aui-s-5); }
   .board__item { display: grid; gap: var(--aui-s-5); padding: var(--aui-s-6); border: var(--aui-bw) solid var(--aui-c-border); border-radius: var(--aui-r-surface); background: var(--aui-c-surface); scroll-margin-top: 88px; }

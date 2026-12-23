@@ -3,6 +3,10 @@
 
 @layer site {
   html { background: var(--aui-c-canvas); color: var(--aui-c-text); }
+  /* A frame whose colour scheme differs from its page's root gets an opaque white canvas. Our frame pages (demos, the
+     Theme Lab sheet, palette and template previews) leave their root at the default (light) and paint their own
+     backgrounds, so every frame says light too: with the system in dark, the live Dashboards shelf was a white box. */
+  iframe { color-scheme: light; }
   body {
     margin: 0;
     font-family: var(--aui-font-body);
