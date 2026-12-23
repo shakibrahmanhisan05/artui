@@ -92,4 +92,6 @@ export const pendingBn: Partial<Record<keyof typeof pending, string>> = {
   'guide.bangla.search': 'আইকন খোঁজা বাংলা শব্দেও চলে:',
   'guide.bangla.money': 'টাকা আর সংখ্যা বাংলাদেশি নিয়মে, বাংলা অঙ্কে:',
   'guide.bangla.renders': 'এটা দেখাবে {amount}।',
+  // v2 /bn home (23 Dec 2026, PRESS-IT §6.8): draft for Hisan's proofread.
+  'draw.live': '{n}টি মিল, সবচেয়ে কাছের: {name}',
 };
