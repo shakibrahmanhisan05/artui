@@ -148,6 +148,7 @@
     background: var(--aui-c-surface); color: var(--aui-c-text); font-weight: 600;
   }
   .hm-hero > .hm-note:empty { padding: 0; }
+  .hm-hero > .hm-note[data-done] { pointer-events: none; } /* over the board's bottom row on phones: taps go through it */
   /* Tablets: the board no longer runs off the sides, so the heading and the keys below line up with its edges. */
   @media (min-width: 600px) and (max-width: 959.98px) {
     .hm-sheet, .hm-acts { box-sizing: border-box; inline-size: calc(5 * var(--cell) + 4 * var(--gap)); margin-inline: auto; padding-inline: 0; }

@@ -76,17 +76,20 @@ function hero(section: HTMLElement) {
   let waved = false; // the wave has run this visit: keys out of sight then are lit when they come into view
   /** On wide screens the keys under the sheet or below the fold are hidden and skipped by the arrow keys. */
   const cover = () => {
-    if (!wide.matches) { for (const k of keys) k.removeAttribute('data-under'); return; }
-    const s = sheet.getBoundingClientRect(), h = section.getBoundingClientRect();
-    const rects = keys.map((k) => k.getBoundingClientRect());
-    keys.forEach((k, i) => {
-      const r = rects[i]!;
-      const ox = Math.max(0, Math.min(r.right, s.right + 8) - Math.max(r.left, s.left - 8));
-      const oy = Math.max(0, Math.min(r.bottom, s.bottom + 8) - Math.max(r.top, s.top - 8));
-      const under = ox * oy > 0.15 * r.width * r.height || r.top + r.height / 2 > h.bottom;
-      k.toggleAttribute('data-under', under);
-    });
-    if (waved) for (const k of keys) if (!k.hasAttribute('data-on')) { k.dataset.on = ''; k.dataset.settled = ''; } // keys a resize brought into view
+    if (!wide.matches) for (const k of keys) k.removeAttribute('data-under');
+    else {
+      const s = sheet.getBoundingClientRect(), h = section.getBoundingClientRect();
+      const rects = keys.map((k) => k.getBoundingClientRect());
+      keys.forEach((k, i) => {
+        const r = rects[i]!;
+        const ox = Math.max(0, Math.min(r.right, s.right + 8) - Math.max(r.left, s.left - 8));
+        const oy = Math.max(0, Math.min(r.bottom, s.bottom + 8) - Math.max(r.top, s.top - 8));
+        const under = ox * oy > 0.15 * r.width * r.height || r.top + r.height / 2 > h.bottom;
+        k.toggleAttribute('data-under', under);
+      });
+    }
+    // Keys a resize brought into view (either way across 960 px) come lit; hidden ones stay as they are (a restyle each).
+    if (waved) for (const k of keys) if (!k.hasAttribute('data-on') && !k.hasAttribute('data-under') && k.offsetParent !== null) { k.dataset.on = ''; k.dataset.settled = ''; }
   };
   new ResizeObserver(() => requestAnimationFrame(cover)).observe(section);
 
@@ -237,6 +240,7 @@ function sendAndCopy(section: HTMLElement) {
      *  (which may hold the link to copy by hand) stays. */
     const say = (msg: string, done: boolean) => {
       note.textContent = msg;
+      note.toggleAttribute('data-done', done);
       window.clearTimeout(Number(note.dataset.timer));
       if (!note.matches('.hm-hero > .hm-note')) return;
       const box = note.parentElement!.getBoundingClientRect(), r = key.getBoundingClientRect();

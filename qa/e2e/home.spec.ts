@@ -152,6 +152,9 @@ test('the press lights the keys in sight nearest first, a few at a time; keys ou
   await page.setViewportSize({ width: 1600, height: 1300 });
   await expect.poll(async () => (await boardState(page)).some((k) => dark.includes(k.name)), { timeout: 3000 }).toBe(true);
   await expect.poll(async () => (await boardState(page)).filter((k) => k.cover > 0.01).length, { timeout: 3000 }).toBe(0);
+  // Narrower than 960 px (a tablet turned upright): no key in view is grey.
+  await page.setViewportSize({ width: 900, height: 1000 });
+  await expect.poll(async () => (await boardState(page)).filter((k) => k.cover > 0.01).map((k) => k.name), { timeout: 3000 }).toEqual([]);
 });
 
 test('nobody presses: Press me dips once by itself after 1.5 s', async ({ page }) => {
