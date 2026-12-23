@@ -19,6 +19,32 @@ test('AC-S10-1: 68 cards, group counts match the data', async ({ page }) => {
   expect(errors()).toEqual([]);
 });
 
+test('AC-S10-3 (v2): each card is five keys and a dashboard tile in its own colours; group headings name the group only', async ({ page }) => {
+  await page.goto('/palettes');
+  const p = readOut<Detail>('palettes/transformative-teal.json');
+  const card = page.locator('[data-pal]', { has: page.locator('[data-try="transformative-teal"]') });
+  const rgb = (hex: string) => { const n = parseInt(hex.slice(1), 16); return `rgb(${n >> 16}, ${(n >> 8) & 255}, ${n & 255})`; };
+  const keys = card.locator('.pc__key .key__top');
+  await expect(keys).toHaveCount(5);
+  const tops = await keys.evaluateAll((els) => els.map((e) => getComputedStyle(e.parentElement!).getPropertyValue('--top').trim().toUpperCase()));
+  expect(tops).toEqual(['surface', 'primary', 'accent', 'accent2', 'text'].map((r) => p.colors[r]!.toUpperCase()));
+  await expect(card.locator('.pc__try')).toHaveCSS('background-color', rgb(p.colors.bg!));
+  await expect(card.locator('.pc__dash')).toHaveCSS('background-color', rgb(p.colors.surface!));
+  await expect(card.getByRole('button', { name: `Try on this site: ${p.name}`, exact: true })).toBeVisible();
+  await expect(card.getByRole('link', { name: p.name })).toHaveAttribute('href', '/palettes/transformative-teal');
+  for (const g of groups as { slug: string; title: string }[]) {
+    expect(await page.locator(`#h-${g.slug}`).evaluate((el) => el.textContent?.trim()), g.slug).toBe(g.title);
+  }
+  await expect(page.getByRole('heading', { level: 2, name: 'Top 2026', exact: true })).toBeVisible();
+  // The mode keys filter without an island and mirror ?mode=.
+  await page.locator('[data-pal-mode] label', { hasText: 'Dark' }).click();
+  await expect(page).toHaveURL(/\?mode=dark$/);
+  await expect(page.locator('[data-pal][data-mode="light"]').first()).toBeHidden();
+  await expect(page.locator('[data-pal][data-mode="dark"]').first()).toBeVisible();
+  // Everything wraps: the page never scrolls sideways.
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+});
+
 test('AC-S10-2: "Try on this site" persists the palette in prefs and survives navigation; reset clears it', async ({ page }) => {
   await page.goto('/palettes');
   await hydrated(page);
@@ -63,7 +89,7 @@ test('AC-S12-1: group pages have unique titles and descriptions; the Bangladesh 
   expect(new Set(titles).size).toBe(html.length);
   expect(new Set(descs).size).toBe(html.length);
   await page.goto('/palettes/group/bangladesh');
-  await expect(page.locator('main .icons-head p')).toContainText('Bangladesh');
+  await expect(page.locator('main .pal-head p')).toContainText('Bangladesh');
   await expect(page.locator('main [lang="bn"]')).toHaveCount(0);
 });
 
