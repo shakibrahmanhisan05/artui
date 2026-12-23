@@ -1,0 +1,148 @@
+---
+// The icons keyboard (PRESS-IT.md §6.6), shared by /icons and the category pages: one slim sticky row (search and a
+// Style key), then the icons as keys in sections, every one in the HTML. Pressing a key plays it and opens a small
+// sheet (name, variants, Copy, Open page); hovering plays it on desktop. Static HTML; lib/icons-board.ts adds the
+// behaviour, and the animations arrive in lazy packs. Without JS every key is a link to its page.
+import IconKey from './IconKey.astro';
+import Key from './Key.astro';
+import { t } from '../../i18n/index.ts';
+import { bandTones } from '../../lib/home-data.ts';
+import type { IconSection } from '../../lib/icon-catalog.ts';
+import { VARIANTS } from '../../lib/icon-code.ts';
+import { icons } from '../../lib/registry.ts';
+
+interface Props {
+  sections: IconSection[];
+  /** name → lazy pack id */
+  packs: Map<string, string>;
+  /** A category page searches only its own icons. */
+  scope?: string;
+  /** Show a section's heading (the index); a category page's single section sits under its H1. */
+  headings?: boolean;
+  /** The "Jump to a category" keys after the loved keys (the index). */
+  jump?: { slug: string; title: string }[];
+}
+const { sections, packs, scope, headings = true, jump } = Astro.props;
+const total = icons().length;
+const variantName = (v: string) => t(`icons.variant.${v}` as Parameters<typeof t>[0]);
+const strings = {
+  results: t('icons.results'), empty: t('icons.empty'), copied: t('common.copy.done'), copyFail: t('common.copy.fail'),
+};
+const lovedPhone = (n: number) => bandTones(4, n, 7);
+const lovedWide = (n: number) => bandTones(12, n, 11);
+---
+<div class="ix" data-ix data-scope={scope} data-s={JSON.stringify(strings)}>
+  <div class="ix-bar">
+    <form class="ix-search" role="search" action={scope ? `/icons/category/${scope}` : '/icons'} method="get">
+      <svg class="ix-search__icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/sprites/outline.svg#search" /></svg>
+      <input class="ix-search__field" type="search" name="q" autocomplete="off" spellcheck="false"
+        placeholder={t('icons.search.placeholder', { iconCount: total })} aria-label={t('icons.search.placeholder', { iconCount: total })} />
+    </form>
+    <Key tone="plain" size={44} wide class="ix-style" aria-expanded="false" aria-controls="ix-style" data-style-key>
+      <svg width="20" height="20" aria-hidden="true" focusable="false"><use href="/sprites/outline.svg#sliders-horizontal" /></svg>
+      <span class="key__label">{t('icons.style')}</span>
+    </Key>
+    <div class="ix-style-box" id="ix-style" role="group" aria-labelledby="ix-style-title" hidden>
+      <h2 class="ix-style-box__title" id="ix-style-title">{t('icons.style.title')}</h2>
+      <fieldset class="ix-field">
+        <legend>{t('icons.variant')}</legend>
+        <div class="ix-radios">
+          {VARIANTS.map((v, i) => (
+            <label class="key ix-radio" data-tone="plain"><input class="aui-vh" type="radio" name="ix-variant" value={v} checked={i === 0} /><span class="key__top"><span class="key__label">{variantName(v)}</span></span></label>
+          ))}
+        </div>
+      </fieldset>
+      <div class="ix-field ix-range">
+        <label for="ix-size">{t('icons.size')}</label> <output for="ix-size" data-out="size">32px</output>
+        <input type="range" id="ix-size" name="size" min="16" max="40" step="4" value="32" />
+      </div>
+      <div class="ix-field ix-range">
+        <label for="ix-stroke">{t('icons.stroke')}</label> <output for="ix-stroke" data-out="stroke">2</output>
+        <input type="range" id="ix-stroke" name="stroke" min="1" max="3" step="0.25" value="2" aria-describedby="ix-stroke-na" />
+      </div>
+      <p class="ix-hint" id="ix-stroke-na" hidden>{t('icons.stroke.na')}</p>
+      <fieldset class="ix-field">
+        <legend>{t('icons.colour')}</legend>
+        <div class="ix-radios">
+          <label class="key ix-radio" data-tone="plain"><input class="aui-vh" type="radio" name="ix-colour" value="theme" checked /><span class="key__top"><span class="key__label">{t('icons.colour.theme')}</span></span></label>
+          <label class="key ix-radio" data-tone="plain"><input class="aui-vh" type="radio" name="ix-colour" value="custom" /><span class="key__top"><span class="key__label">{t('icons.colour.custom')}</span></span></label>
+          <label class="ix-colour" hidden><span class="aui-vh">{t('icons.colour.pick')}</span><input type="color" name="hex" value="#1d4ed8" /></label>
+        </div>
+      </fieldset>
+      <Key tone="primary" size={44} wide class="ix-style-box__done" data-style-done><span class="key__label">{t('icons.style.done')}</span></Key>
+    </div>
+  </div>
+
+  <p class="ix-status" aria-live="polite" data-status></p>
+  <section class="ix-results" aria-labelledby="ix-status-h" hidden data-results>
+    <h2 class="aui-vh" id="ix-status-h" data-results-h></h2>
+    <div class="ik-wrap"><ul class="ik-grid" role="list" data-results-list></ul></div>
+    <div class="ix-empty" hidden data-empty>
+      <h2 class="ix-empty__title" data-empty-h></h2>
+      <div class="keys">
+        <Key href="/draw" tone="plain" size={48} wide><span class="key__label">{t('icons.empty.draw')}</span></Key>
+        <Key href="/requests?type=icon" tone="primary" size={48} wide data-request><span class="key__label">{t('icons.empty.request')}</span></Key>
+      </div>
+    </div>
+  </section>
+
+  <div class="ix-browse" data-browse>
+    {sections.map((s, i) => {
+      const tp = s.id === 'loved' ? lovedPhone(s.icons.length) : [];
+      const tw = s.id === 'loved' ? lovedWide(s.icons.length) : [];
+      return (
+        <>
+          <section class="ix-sec" id={`s-${s.id}`} style={`--n:${s.icons.length}`} aria-labelledby={headings ? `h-${s.id}` : undefined} aria-label={headings ? undefined : s.title} data-sec={s.id}>
+            {headings && (
+              <div class="ix-sec__head">
+                <h2 id={`h-${s.id}`}>{s.title}</h2>
+                {s.slug && <a class="ix-sec__all" href={`/icons/category/${s.slug}`} aria-label={t('icons.seeall.label', { n: s.count ?? 0, category: s.title })}>{t('icons.seeall', { n: s.count ?? 0 })}</a>}
+              </div>
+            )}
+            <div class="ik-wrap">
+              <ul class="ik-grid" role="list" data-loved={s.id === 'loved' ? '' : undefined}>
+                {s.icons.map((r, j) => <IconKey name={r.name} component={r.component} pack={packs.get(r.name) ?? s.id} tone={tw[j] ?? 'surface'} tonePhone={tp[j]} />)}
+              </ul>
+            </div>
+          </section>
+          {i === 0 && jump && jump.length > 0 && (
+            <nav class="ix-jump" aria-labelledby="ix-jump-h">
+              <h2 class="ix-jump__title" id="ix-jump-h">{t('icons.jump')}</h2>
+              <ul role="list">
+                {jump.map((c) => <li><a href={`#s-${c.slug}`}>{c.title}</a></li>)}
+              </ul>
+            </nav>
+          )}
+        </>
+      );
+    })}
+  </div>
+
+  <dialog class="ix-sheet" aria-labelledby="ix-sheet-name" data-sheet>
+    <button type="button" class="ix-sheet__glyph" aria-label={t('icon.play')} data-sheet-glyph></button>
+    <div class="ix-sheet__body">
+      <div class="ix-sheet__head">
+        <h2 class="ix-sheet__name" id="ix-sheet-name" data-sheet-name></h2>
+        <p class="ix-sheet__comp"><code data-sheet-comp></code></p>
+      </div>
+      <div class="ix-radios ix-sheet__variants" role="radiogroup" aria-label={t('icons.variant')}>
+        {VARIANTS.map((v, i) => (
+          <label class="key ix-radio ix-vkey" data-tone="plain"><input class="aui-vh" type="radio" name="ix-sheet-variant" value={v} checked={i === 0} /><span class="key__top"><span class="ix-vkey__g" data-vglyph={v}></span><span class="ix-vkey__n">{variantName(v)}</span></span></label>
+        ))}
+      </div>
+      <div class="keys ix-sheet__actions">
+        <Key tone="primary" size={44} wide data-sheet-copy><span class="key__label">{t('icons.tile.copy')}</span></Key>
+        <Key href="/icons" tone="plain" size={44} wide data-sheet-open><span class="key__label">{t('icons.sheet.open')}</span></Key>
+      </div>
+      <p class="ix-sheet__note" role="status" data-sheet-note></p>
+    </div>
+    <button type="button" class="ix-sheet__x" aria-label={t('icons.sheet.close')} data-sheet-close>
+      <svg width="20" height="20" aria-hidden="true" focusable="false"><use href="/sprites/outline.svg#x" /></svg>
+    </button>
+  </dialog>
+</div>
+
+<script>
+  import { iconsBoard } from '../../lib/icons-board.ts';
+  iconsBoard();
+</script>

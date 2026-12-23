@@ -1,22 +1,23 @@
 ---
-// S-03 Icons index: count from meta.json; the grid island renders the first 96 tiles on the server (SEO, no-JS) and
-// windows the rest; search uses the shared scorer (ADR-05), loaded on first use.
+// S-03 Icons index, v2 (PRESS-IT.md §6.6): a keyboard you scroll. A small H1 and one line, the slim sticky row (search
+// and Style), the loved keys first, then every other icon once under its first category; all of them in the HTML.
 import Base from '../../layouts/Base.astro';
-import '../../styles/library.css';
-import '@tarunno/artui/styles/pickers.css';
-import IconsBrowser from '../../components/IconsBrowser.tsx';
+import IconsBoard from '../../components/site/IconsBoard.astro';
+import '../../styles/icons.css';
 import { t } from '../../i18n/index.ts';
 import { meta } from '../../lib/registry.ts';
-import { allIconCategories, browserStrings, iconRows } from '../../lib/icon-catalog.ts';
+import { indexSections, packOf, shownIconCategories } from '../../lib/icon-catalog.ts';
 
 const n = meta().counts.icons;
+const sections = indexSections();
+const jump = shownIconCategories().map((c) => ({ slug: c.slug, title: c.title }));
 ---
 <Base title={t('seo.title.page', { title: t('icons.h1') })} description={t('icons.count', { n })} current="icons">
   <div class="site-container">
-    <header class="icons-head">
+    <header class="ix-head">
       <h1>{t('icons.h1')}</h1>
-      <p class="muted" data-testid="icons-count">{t('icons.count', { n })}</p>
+      <p data-testid="icons-count">{t('icons.count', { n })}</p>
     </header>
-    <IconsBrowser client:idle icons={iconRows()} total={n} categories={allIconCategories()} ssrCount={96} s={browserStrings()} />
+    <IconsBoard sections={sections} packs={packOf()} jump={jump} />
   </div>
 </Base>

@@ -27,9 +27,9 @@ const SETS: Record<string, Shot[]> = {
     ['icons-q-taka', '/icons?q=taka'],
     ['icons-q-rickshaw', '/icons?q=rickshaw'],
     ['icons-variant-glass', '/icons?variant=glass'],
-    ['icons-tile-copy', '/icons?q=bell', async (page) => {
-      await page.locator('.icon-cell').first().hover();
-      await page.locator('.icon-tile__copy').first().click();
+    ['icons-sheet', '/icons?q=bell', async (page) => {
+      await page.locator('[data-results-list] .ik').first().click();
+      await page.getByRole('dialog').getByRole('button', { name: 'Copy React import' }).click();
     }],
     ['icons-display-menu', '/icons?q=bell', async (page) => {
       const display = page.getByRole('button', { name: 'Display' });

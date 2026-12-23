@@ -1,15 +1,20 @@
 ---
-// S-05 Icon detail: breadcrumbs; preview + controls + Copy tabs (IconWorkbench, client:idle) with the static facts
-// (H1, description, tag chips, Bangla keywords) server-rendered inside it; then Motion and sound, Accessibility,
-// Related icons (8), Used in templates (hidden when none) and the Variants strip. JSON-LD per SEO-PLAN §3.
+// S-05 Icon detail, v2 (PRESS-IT.md §6.6): the icon is one huge key (280 px on a phone, 480 px on desktop); pressing it
+// plays it, with sound if sound is on. The five variants are five keys; Copy and Download sit directly below. The code
+// formats, size, stroke and colour wrap and never scroll sideways. Motion and accessibility facts are folded. Static
+// HTML; lib/icon-page.ts adds the behaviour, with the icon's own definition inline (no extra request). JSON-LD per
+// SEO-PLAN §3.
 import Base from '../../layouts/Base.astro';
-import '../../styles/library.css';
-import IconWorkbench from '../../components/IconWorkbench.tsx';
+import IconKey from '../../components/site/IconKey.astro';
+import Key from '../../components/site/Key.astro';
+import '../../styles/icons.css';
+import * as articonDefs from '@tarunno/articon/icons';
+import type { IconDef } from '@tarunno/articon';
 import { t } from '../../i18n/index.ts';
 import { INSTALL, REPO_URL } from '../../config/site.ts';
 import { icons, icon, meta, templates } from '../../lib/registry.ts';
-import { allIconCategories, relatedIcons } from '../../lib/icon-catalog.ts';
-import { SITE, VARIANTS, type IconVariant } from '../../lib/icon-code.ts';
+import { allIconCategories, packOf, relatedIcons } from '../../lib/icon-catalog.ts';
+import { reactCode, SITE, VARIANTS, type IconVariant } from '../../lib/icon-code.ts';
 import { clip, ogImage } from '../../lib/seo.ts';
 
 export function getStaticPaths() {
@@ -17,29 +22,28 @@ export function getStaticPaths() {
 }
 const { name } = Astro.params as { name: string };
 const rec = icon(name);
+const def = (Object.values(articonDefs) as IconDef[]).find((d) => d.name === name);
+if (!def) throw new Error(`/icons/${name}: no Articon definition`);
 const version = meta().packages['@tarunno/articon'] ?? '0.1.0';
-const cats = allIconCategories();
-const cat = cats.find((c) => c.slug === rec.categories[0]);
+const cat = allIconCategories().find((c) => c.slug === rec.categories[0]);
 const related = relatedIcons(rec);
+const packs = packOf();
 const usedIn = templates().filter((tpl) => rec.usedInTemplates.includes(tpl.slug));
 const variantName = (v: IconVariant) => t(`icons.variant.${v}`);
 const trigger = rec.defaultTrigger === 'click' ? t('icons.animate.click') : t('icons.animate.hover');
+const FORMATS = ['react', 'jsx', 'svg', 'html', 'vue', 'agent'] as const;
+const formatName = (f: (typeof FORMATS)[number]) => t(`icon.copy.${f}`);
 
-const s = {
-  play: t('icon.play'), soundPreview: t('icon.sound.preview'), soundHint: t('icon.sound.preview.hint'), preview: t('icon.preview'),
-  variant: t('icons.variant'),
-  variants: Object.fromEntries(VARIANTS.map((v) => [v, variantName(v)])) as Record<IconVariant, string>,
-  size: t('icons.size'), stroke: t('icons.stroke'), strokeNa: t('icons.stroke.na'),
-  colour: t('icons.colour'), colourTheme: t('icons.colour.theme'), colourCustom: t('icons.colour.custom'), colourPick: t('icons.colour.pick'),
-  formats: t('icon.copy.formats'),
-  tabs: { react: t('icon.copy.react'), jsx: t('icon.copy.jsx'), svg: t('icon.copy.svg'), html: t('icon.copy.html'), vue: t('icon.copy.vue'), agent: t('icon.copy.agent') },
-  copy: t('icon.copy.button'), copied: t('common.copy.done'), copyFail: t('common.copy.fail'), vueNote: t('icon.copy.vue.note'),
-  download: t('icon.download.svg'), downloadFail: t('icon.download.fail'), copies: t('icon.copies'), unavailable: t('common.live.unavailable'),
+const data = {
+  name: rec.name, component: rec.component, version, def, svgs: rec.svg,
+  facts: { name: rec.name, displayName: rec.displayName, component: rec.component, durationMs: rec.durationMs, animatedParts: rec.animatedParts, suggestedLabel: rec.a11y.suggestedLabel },
+  s: {
+    copy: t('icon.copy.button'), copied: t('common.copy.done'), copyFail: t('common.copy.fail'), downloadFail: t('icon.download.fail'),
+    copies: t('icon.copies'), unavailable: t('common.live.unavailable'),
+    formats: Object.fromEntries(FORMATS.map((f) => [f, formatName(f)])),
+  },
 };
-const facts = {
-  name: rec.name, displayName: rec.displayName, component: rec.component, durationMs: rec.durationMs,
-  animatedParts: rec.animatedParts, suggestedLabel: rec.a11y.suggestedLabel,
-};
+const json = JSON.stringify(data).replace(/</g, '\\u003c');
 
 const title = t('seo.title.icon', { displayName: rec.displayName });
 const description = rec.description ? t('seo.desc.icon', { description: rec.description }) : rec.motionSummary;
@@ -77,21 +81,75 @@ const ld = {
         <li aria-current="page">{rec.displayName}</li>
       </ol>
     </nav>
-    <IconWorkbench client:idle name={rec.name} facts={facts} version={version} svgs={rec.svg} s={s}>
-      <h1>{rec.displayName}</h1>
-      {rec.description && <p class="icon-desc">{rec.description}</p>}
-      {rec.tags.length > 0 && (
-        <ul class="icon-tags" role="list" aria-label={t('icon.tags')}>
-          {rec.tags.map((tag) => <li><a class="aui-tag" href={`/icons?q=${encodeURIComponent(tag)}`}>{tag}</a></li>)}
-        </ul>
-      )}
-      <p class="icon-install"><span class="muted">{t('icon.install')}</span> <code>{INSTALL.articon}</code></p>
-    </IconWorkbench>
 
-    <section class="icon-section" aria-labelledby="h-motion">
-      <h2 id="h-motion">{t('icon.motion.title')}</h2>
-      <p class="muted">{rec.motionSummary}</p>
-      <table class="icon-spec">
+    <div class="ip" data-ip>
+      <header class="ip-head">
+        <h1>{rec.displayName}</h1>
+        {rec.description && <p class="ip-desc">{rec.description}</p>}
+      </header>
+
+      <div class="ip-stage">
+        <button type="button" class="key ip-key" data-tone="surface" data-icon-key aria-label={t('icon.play')} data-play>
+          <span class="key__top"><span class="ip-key__g" data-glyph set:html={rec.svg.outline} /></span>
+        </button>
+        <fieldset class="ip-variants">
+          <legend class="aui-vh">{t('icons.variant')}</legend>
+          {VARIANTS.map((v, i) => (
+            <label class="key ix-radio ip-vkey" data-tone="plain">
+              <input class="aui-vh" type="radio" name="ip-variant" value={v} checked={i === 0} />
+              <span class="key__top"><span class="ip-vkey__g" set:html={rec.svg[v]} /><span class="ip-vkey__n">{variantName(v)}</span></span>
+            </label>
+          ))}
+        </fieldset>
+        <div class="keys ip-actions">
+          <Key tone="primary" size={48} wide data-testid="icon-copy" data-copy><span class="key__label" data-copy-label>{t('icon.copy.button')} {formatName('react')}</span></Key>
+          <Key tone="plain" size={48} wide data-testid="icon-download" data-download><span class="key__label">{t('icon.download.svg')}</span></Key>
+        </div>
+        <p class="ip-note" role="status" data-note></p>
+        <textarea class="copy-fallback" readonly rows="4" aria-label={t('icon.copy.button')} hidden data-fallback></textarea>
+      </div>
+
+      <div class="ip-code">
+        <div class="ix-radios ip-formats" role="radiogroup" aria-label={t('icon.copy.formats')}>
+          {FORMATS.map((f, i) => (
+            <label class="key ix-radio" data-tone="plain"><input class="aui-vh" type="radio" name="ip-format" value={f} checked={i === 0} /><span class="key__top"><span class="key__label">{formatName(f)}</span></span></label>
+          ))}
+        </div>
+        <pre class="code-box ip-codebox" tabindex="0" aria-label={formatName('react')} data-testid="icon-code"><code data-code>{reactCode(rec.component, 'outline', 32)}</code></pre>
+        <p class="ip-codenote" hidden data-vue-note>{t('icon.copy.vue.note')}</p>
+        <div class="ip-controls" role="group" aria-label={t('icon.preview')}>
+          <div class="ix-field ix-range">
+            <label for="ip-size">{t('icons.size')}</label> <output for="ip-size" data-out="size">32px</output>
+            <input type="range" id="ip-size" name="size" min="16" max="64" step="4" value="32" />
+          </div>
+          <div class="ix-field ix-range">
+            <label for="ip-stroke">{t('icons.stroke')}</label> <output for="ip-stroke" data-out="stroke">2</output>
+            <input type="range" id="ip-stroke" name="stroke" min="1" max="3" step="0.25" value="2" aria-describedby="ip-stroke-na" />
+          </div>
+          <fieldset class="ix-field">
+            <legend>{t('icons.colour')}</legend>
+            <div class="ix-radios">
+              <label class="key ix-radio" data-tone="plain"><input class="aui-vh" type="radio" name="ip-colour" value="theme" checked /><span class="key__top"><span class="key__label">{t('icons.colour.theme')}</span></span></label>
+              <label class="key ix-radio" data-tone="plain"><input class="aui-vh" type="radio" name="ip-colour" value="custom" /><span class="key__top"><span class="key__label">{t('icons.colour.custom')}</span></span></label>
+              <label class="ix-colour" hidden><span class="aui-vh">{t('icons.colour.pick')}</span><input type="color" name="hex" value="#1d4ed8" /></label>
+            </div>
+          </fieldset>
+          <p class="ix-hint" id="ip-stroke-na" hidden>{t('icons.stroke.na')}</p>
+        </div>
+        {rec.tags.length > 0 && (
+          <ul class="ip-tags" role="list" aria-label={t('icon.tags')}>
+            {rec.tags.map((tag) => <li><a href={`/icons?q=${encodeURIComponent(tag)}`}>{tag}</a></li>)}
+          </ul>
+        )}
+        <p class="ip-install"><span>{t('icon.install')}</span> <code>{INSTALL.articon}</code></p>
+        <p class="live-count" aria-live="polite" data-count></p>
+      </div>
+    </div>
+
+    <details class="ip-fold">
+      <summary><h2 id="h-motion">{t('icon.motion.title')}</h2></summary>
+      <p>{rec.motionSummary}</p>
+      <table class="ip-spec">
         <tbody>
           <tr><th scope="row">{t('icon.motion.trigger')}</th><td>{trigger}</td></tr>
           <tr><th scope="row">{t('icon.motion.duration')}</th><td class="tabular">{rec.durationMs} ms</td></tr>
@@ -100,50 +158,36 @@ const ld = {
           <tr><th scope="row">{t('icon.motion.reduced')}</th><td>{t('icon.motion.reduced.value')}</td></tr>
         </tbody>
       </table>
-    </section>
-
-    <section class="icon-section" aria-labelledby="h-a11y">
-      <h2 id="h-a11y">{t('icon.a11y.title')}</h2>
+    </details>
+    <details class="ip-fold">
+      <summary><h2 id="h-a11y">{t('icon.a11y.title')}</h2></summary>
       <p>{t('icon.a11y.body', { suggestedLabel: rec.a11y.suggestedLabel })}</p>
-    </section>
-
-    <section class="icon-section" aria-labelledby="h-variants">
-      <h2 id="h-variants">{t('icon.variants')}</h2>
-      <ul class="icon-variants" role="list">
-        {VARIANTS.map((v) => (
-          <li>
-            <a class="icon-tile" href={`/icons/${rec.name}?variant=${v}`}>
-              <span class="icon-variants__svg" set:html={rec.svg[v]} />
-              <span>{variantName(v)}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
+    </details>
 
     {related.length > 0 && (
-      <section class="icon-section" aria-labelledby="h-related">
+      <section class="ip-related" aria-labelledby="h-related">
         <h2 id="h-related">{t('icon.related')}</h2>
-        <ul class="icon-grid icon-grid--related" role="list">
-          {related.map((r) => (
-            <li class="icon-cell">
-              <a class="icon-tile" href={`/icons/${r.name}`}>
-                <svg class="icon-tile__glyph" width="32" height="32" aria-hidden="true" focusable="false"><use href={`/sprites/outline.svg#${r.name}`} /></svg>
-                <span class="icon-tile__name">{r.name}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div class="ik-wrap">
+          <ul class="ik-grid" role="list">
+            {related.map((r) => <IconKey name={r.name} component={r.component} pack={packs.get(r.name)!} />)}
+          </ul>
+        </div>
       </section>
     )}
 
     {usedIn.length > 0 && (
-      <section class="icon-section" aria-labelledby="h-usedin">
+      <section class="ip-related" aria-labelledby="h-usedin">
         <h2 id="h-usedin">{t('icon.usedin')}</h2>
-        <ul class="icon-usedin" role="list">
+        <ul class="ip-usedin" role="list">
           {usedIn.map((tpl) => <li><a href={`/templates/${tpl.slug}`}>{tpl.name}</a></li>)}
         </ul>
       </section>
     )}
   </div>
+  <script type="application/json" id="ip-data" set:html={json} />
 </Base>
+
+<script>
+  import { iconPage } from '../../lib/icon-page.ts';
+  iconPage();
+</script>

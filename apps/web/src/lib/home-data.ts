@@ -7,7 +7,7 @@ import { REGISTRY_OUT, icons } from './registry.ts';
 
 // ---- the board ----
 /** Well-loved icons first: phones show the first 31, wide screens all of them. Missing names are skipped. */
-const LOVED = 'bell heart rocket camera coffee gift lock mail moon sun star cloud key search calendar shopping-cart truck palette lightbulb mic headphones plane flame leaf compass trophy clock package hammer map-pin car bus ship flag user users settings trash download upload share link wifi battery bluetooth phone message-circle send bookmark tag fish apple pizza cake wine beer pen pencil brush book graduation-cap briefcase wallet credit-card coins chart-bar chart-line activity zap shield eye globe map thermometer droplet mountain tent thumbs-up gamepad sparkles crown gem ghost skull alarm-clock hourglass timer video film image printer monitor laptop smartphone tablet watch keyboard mouse cpu server database code terminal bug atom dna pill stethoscope syringe hospital ambulance shirt backpack store receipt barcode qr-code ticket headset volume-2 radio'.split(' ');
+export const LOVED = 'bell heart rocket camera coffee gift lock mail moon sun star cloud key search calendar shopping-cart truck palette lightbulb mic headphones plane flame leaf compass trophy clock package hammer map-pin car bus ship flag user users settings trash download upload share link wifi battery bluetooth phone message-circle send bookmark tag fish apple pizza cake wine beer pen pencil brush book graduation-cap briefcase wallet credit-card coins chart-bar chart-line activity zap shield eye globe map thermometer droplet mountain tent thumbs-up gamepad sparkles crown gem ghost skull alarm-clock hourglass timer video film image printer monitor laptop smartphone tablet watch keyboard mouse cpu server database code terminal bug atom dna pill stethoscope syringe hospital ambulance shirt backpack store receipt barcode qr-code ticket headset volume-2 radio'.split(' ');
 
 export type Tone = 'surface' | 'primary' | 'accent' | 'accent2' | 'text';
 /** design-reference §3: about 55 % surface, 15 % primary, 12 % accent, 8 % accent2, 10 % text, in drifting diagonal bands. */
@@ -48,6 +48,12 @@ function tones(l: Layout, at: [number, number][], seed: number): Tone[] {
     const band = Math.floor((col * 0.8 + row * 1.15 + r() * 0.9) / 1.6);
     return BANDS[((band % BANDS.length) + BANDS.length) % BANDS.length]!;
   });
+}
+
+/** The same drifting bands for a plain grid of `cols` columns (the loved keys on /icons). */
+export function bandTones(cols: number, n: number, seed: number): Tone[] {
+  const at = Array.from({ length: n }, (_, i) => [Math.floor(i / cols), i % cols] as [number, number]);
+  return tones(LAYOUTS.phone, at, seed);
 }
 
 /** The eight keys nearest the big key's centre, already in colour before anyone presses. */

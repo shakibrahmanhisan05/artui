@@ -1,179 +1,13 @@
-/* The library's own pages: icons, components, palettes, Theme Lab, agents and draw (and /docs, which shares the agents
+/* The library's own pages: components, palettes, Theme Lab, agents and draw (and /docs, which shares the agents
    heading). Kept out of site.css, which every page loads (S-38). */
 @layer site {
-  /* Icons index + category (S-03/S-04): rail (≥ 1024 px) | control bar + grid; Filters sheet below 1024 px. */
-  .icons-head { padding-block: var(--aui-s-8) var(--aui-s-5); }
-  .icons-head h1 { margin: 0 0 var(--aui-s-2); }
-  .iconcat-note { max-width: 60ch; margin: var(--aui-s-3) 0 0; }
-  .icons-browser { display: grid; gap: var(--aui-s-6); padding-bottom: var(--aui-s-12); }
-  @media (min-width: 1024px) { .icons-browser { grid-template-columns: 240px minmax(0, 1fr); align-items: start; } }
-  .icons-main { min-width: 0; }
-  .icons-rail ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-  .icons-rail a {
-    display: flex; justify-content: space-between; gap: var(--aui-s-2);
-    padding: var(--aui-s-1) var(--aui-s-2); border-radius: var(--aui-r-control);
-    color: var(--aui-c-text-muted); text-decoration: none; font-size: var(--aui-fs-sm);
-  }
-  .icons-rail a:hover { color: var(--aui-c-text); background: var(--aui-c-surface-sunken); }
-  .icons-rail a[aria-current] { color: var(--aui-c-text); background: var(--aui-c-surface-sunken); font-weight: 600; }
-  .icons-rail a:focus-visible { outline: 2px solid var(--aui-c-focus-ring); outline-offset: 2px; }
-  @media (min-width: 1024px) { .icons-browser > .icons-rail { position: sticky; top: calc(64px + var(--aui-s-2)); max-height: calc(100dvh - 96px); overflow: auto; } }
-  /* Below 1024 px the rail lives in the Filters sheet; without JS it is shown after the grid. */
-  @media (max-width: 1023px) {
-    .icons-browser[data-ready] > .icons-rail { display: none; }
-    .icons-browser:not([data-ready]) > .icons-rail { order: 2; }
-  }
-  .icons-bar {
-    position: sticky; top: 64px; z-index: 2;
-    display: grid; gap: var(--aui-s-3); padding-block: var(--aui-s-3);
-    background: var(--aui-c-canvas); border-bottom: var(--aui-bw) solid var(--aui-c-border);
-    margin-bottom: var(--aui-s-3);
-  }
-  .icons-bar__search { max-width: 560px; }
-  .icons-bar__controls { display: none; }
-  .icons-bar__sheet { display: block; }
-  @media (min-width: 1024px) {
-    .icons-bar__controls { display: flex; flex-wrap: wrap; gap: var(--aui-s-4) var(--aui-s-6); align-items: start; }
-    .icons-bar__controls .aui-slider { min-width: 150px; }
-    .icons-bar__sheet { display: none; }
-  }
-  .icons-sheet { display: grid; gap: var(--aui-s-5); }
-  .icons-control { display: grid; gap: var(--aui-s-1); }
-  .icons-control__hint { margin: 0; font-size: var(--aui-fs-xs); color: var(--aui-c-text-muted); max-width: 24ch; }
-  .icons-colour { display: inline-flex; align-items: center; gap: var(--aui-s-2); font-size: var(--aui-fs-sm); }
-  .icons-colour input { inline-size: 36px; block-size: 28px; padding: 0; border: var(--aui-bw) solid var(--aui-c-border); border-radius: var(--aui-r-control); background: none; }
-  .icons-status { min-height: 1.5em; margin: 0 0 var(--aui-s-3); color: var(--aui-c-text-muted); }
-  .icons-more { height: 1px; }
-  .iconcat-related { padding-block: var(--aui-s-8) var(--aui-s-12); border-top: var(--aui-bw) solid var(--aui-c-border); }
-  .iconcat-related ul { list-style: none; padding: 0; margin: var(--aui-s-3) 0 0; display: flex; flex-wrap: wrap; gap: var(--aui-s-3) var(--aui-s-6); }
-
-  .icon-grid {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: var(--aui-s-2);
-    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
-  }
-  @media (min-width: 1024px) { .icon-grid { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); } }
-  .icon-grid > li { content-visibility: auto; contain-intrinsic-size: auto 96px; }
-  .icon-tile {
-    display: grid;
-    justify-items: center;
-    align-content: center;
-    gap: var(--aui-s-2);
-    min-height: 96px;
-    padding: var(--aui-s-3) var(--aui-s-2);
-    border: var(--aui-bw) solid var(--aui-c-border);
-    border-radius: var(--aui-r-surface);
-    background: var(--aui-c-surface);
-    color: var(--aui-c-text);
-    text-decoration: none;
-    font-size: var(--aui-fs-xs);
-    text-align: center;
-    overflow-wrap: anywhere;
-    transition: border-color var(--aui-d-micro) var(--aui-ease), translate var(--aui-d-micro) var(--aui-ease);
-  }
-  @media (min-width: 1024px) { .icon-tile { min-height: 112px; } }
-  .icon-tile:hover { border-color: var(--aui-c-border-strong); translate: 0 -2px; }
-  .icon-tile__glyph { width: var(--tile-icon, 32px); height: var(--tile-icon, 32px); flex: none; }
-  .icon-tile svg:not(.icon-tile__glyph) { width: 32px; height: 32px; }
-  .icon-cell { position: relative; }
-  .icon-cell--skeleton { min-height: 96px; border-radius: var(--aui-r-surface); background: var(--aui-c-surface-sunken); }
-  .icon-tile__name { max-width: 100%; }
-  .icon-tile__copy {
-    position: absolute; inset-block-start: var(--aui-s-1); inset-inline-end: var(--aui-s-1);
-    display: grid; place-items: center; inline-size: 28px; block-size: 28px; padding: 0;
-    border: var(--aui-bw) solid transparent; border-radius: var(--aui-r-control);
-    background: transparent; color: var(--aui-c-text-muted); cursor: pointer;
-    opacity: 0; transition: opacity var(--aui-d-micro) var(--aui-ease);
-  }
-  .icon-cell:hover .icon-tile__copy, .icon-cell:focus-within .icon-tile__copy, .icon-tile__copy:focus-visible { opacity: 1; }
-  @media (hover: none) { .icon-tile__copy { opacity: 1; } }
-  .icon-tile__copy:hover { color: var(--aui-c-text); border-color: var(--aui-c-border); background: var(--aui-c-surface); }
-  .icon-tile__copy:focus-visible { outline: 2px solid var(--aui-c-focus-ring); outline-offset: 1px; }
-  @media (prefers-reduced-motion: reduce) { .icon-tile:hover { translate: none; } }
-  :root[data-motion='reduce'] .icon-tile:hover { translate: none; }
-
   .icons-empty { padding: var(--aui-s-6); border: var(--aui-bw) dashed var(--aui-c-border); border-radius: var(--aui-r-surface); }
 
-  /* Icon detail (S-05) */
+  /* Breadcrumbs (component, palette and template pages; the icon pages have their own in icons.css) */
   .crumbs { font-size: var(--aui-fs-sm); padding-block: var(--aui-s-5) 0; }
-  .crumbs ol { list-style: none; display: flex; gap: var(--aui-s-2); padding: 0; margin: 0; }
+  .crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: var(--aui-s-2); padding: 0; margin: 0; }
   .crumbs li + li::before { content: '/'; margin-inline-end: var(--aui-s-2); color: var(--aui-c-text-subtle); }
   .crumbs a { color: var(--aui-c-text-muted); }
-  /* H1 first in the DOM (reading order, SEO); on desktop the preview sits in the left column (S-05). */
-  .icon-detail { display: grid; gap: var(--aui-s-5); padding-block: var(--aui-s-6) var(--aui-s-8); }
-  .icon-detail > * { min-width: 0; }
-  @media (min-width: 1024px) {
-    .icon-detail { grid-template-columns: 5fr 7fr; grid-template-rows: auto 1fr; grid-template-areas: 'preview head' 'preview copy'; column-gap: var(--aui-s-8); }
-    .icon-detail__head { grid-area: head; }
-    .icon-detail__preview { grid-area: preview; }
-    .icon-detail__copy { grid-area: copy; }
-  }
-  .icon-detail__head h1 { margin: 0 0 var(--aui-s-3); }
-  .icon-desc { max-width: 60ch; margin: 0 0 var(--aui-s-4); }
-  .icon-tags { list-style: none; display: flex; flex-wrap: wrap; gap: var(--aui-s-2); padding: 0; margin: 0 0 var(--aui-s-3); }
-  .icon-tags a { text-decoration: none; }
-  .icon-install { margin: 0 0 var(--aui-s-2); font-size: var(--aui-fs-sm); }
-  .icon-controls { display: grid; gap: var(--aui-s-4); max-width: 420px; }
-  @media (max-width: 1023px) {
-    /* S-05 @390: controls in a horizontal scroller */
-    .icon-controls { display: flex; gap: var(--aui-s-5); max-width: none; overflow-x: auto; padding-bottom: var(--aui-s-2); scroll-snap-type: x proximity; }
-    .icon-controls > * { flex: none; min-width: 200px; scroll-snap-align: start; }
-  }
-  .icon-actions__hint { margin: calc(-1 * var(--aui-s-2)) 0 var(--aui-s-4); font-size: var(--aui-fs-xs); color: var(--aui-c-text-muted); }
-  .icon-copy .aui-tabpanel { padding-top: var(--aui-s-3); }
-  .icon-copy__select { display: none; }
-  @media (max-width: 600px) {
-    .icon-copy__select { display: block; }
-    .icon-copy .aui-tablist { display: none; }
-  }
-  .icon-code { display: grid; gap: var(--aui-s-2); }
-  .icon-code .code-box { max-height: 320px; overflow: auto; }
-  .icon-code__note { margin: 0; font-size: var(--aui-fs-sm); color: var(--aui-c-text-muted); }
-  .icon-section { padding-block: var(--aui-s-6); border-top: var(--aui-bw) solid var(--aui-c-border); }
-  .icon-section h2 { margin: 0 0 var(--aui-s-3); }
-  .icon-spec { border-collapse: collapse; font-size: var(--aui-fs-sm); }
-  .icon-spec th, .icon-spec td { text-align: start; padding: var(--aui-s-2) var(--aui-s-4) var(--aui-s-2) 0; border-bottom: var(--aui-bw) solid var(--aui-c-border); vertical-align: top; }
-  .icon-spec th { font-weight: 600; color: var(--aui-c-text-muted); }
-  .icon-variants { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--aui-s-2); grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
-  .icon-variants__svg { display: grid; place-items: center; }
-  .icon-variants__svg svg { width: 32px; height: 32px; }
-  .icon-grid--related { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
-  .icon-usedin { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--aui-s-3); }
-  .icon-stage {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 1;
-    width: 100%;
-    max-width: 240px;
-    border: var(--aui-bw) solid var(--aui-c-border);
-    border-radius: var(--aui-r-surface);
-    background: var(--aui-c-surface);
-    color: var(--aui-c-text);
-  }
-  @media (max-width: 1023px) { .icon-stage { max-width: 200px; } }
-  .icon-stage svg { width: 50%; height: 50%; }
-  .icon-stage svg { stroke-width: var(--ac-sw); } /* static fallback follows the Stroke control; children keep their own widths */
-  .icon-stage__static { display: contents; }
-  .icon-stage[data-fade] > * { animation: aui-icon-fade 150ms var(--aui-ease) both; }
-  @keyframes aui-icon-fade { from { opacity: 0; } to { opacity: 1; } }
-  .icon-actions { display: flex; flex-wrap: wrap; gap: var(--aui-s-3); align-items: center; margin-block: var(--aui-s-4); }
-  .code-box {
-    margin: 0;
-    padding: var(--aui-s-4);
-    border: var(--aui-bw) solid var(--aui-c-border);
-    border-radius: var(--aui-r-control);
-    background: var(--aui-c-surface-sunken);
-    font-size: 13px;
-    line-height: 20px;
-    overflow-x: auto;
-    white-space: pre;
-  }
-  @media (min-width: 1024px) { .code-box { font-size: 14px; line-height: 22px; } }
-  .copy-fallback { width: 100%; font-family: var(--aui-font-code); font-size: 13px; }
-  .live-count { margin-top: var(--aui-s-2); font-size: var(--aui-fs-sm); color: var(--aui-c-text-muted); font-variant-numeric: tabular-nums; min-height: 1.5em; }
 
   /* Component page blocks (S-08), shared with palette and template pages */
   .crumbs-wrap { padding-block: var(--aui-s-5) 0; }
@@ -281,15 +115,11 @@
 
 
   /* Touch screens (design-reference §9.1, see site.css): rows of tags and buttons sit 44 px apart centre to centre,
-     so each control's 44 px area is its own. The icon grid takes the desktop tile width (3 columns at 390): the copy
-     mini-button's 44 px area then fits inside its tile (tiles use content-visibility, which clips) and stays clear of
-     the glyph a finger taps to open the icon. */
+     so each control's 44 px area is its own. */
   @media (pointer: coarse) {
-    :is(.icon-tags, .chip-list:has(a.aui-tag, .aui-tag > a)) { row-gap: 18px; } /* tag links 26 px */
-    :is(.chip-list:has(> li > a), .icon-usedin) { row-gap: 24px; } /* text links 20 px */
+    .chip-list:has(a.aui-tag, .aui-tag > a) { row-gap: 18px; } /* tag links 26 px */
+    .chip-list:has(> li > a) { row-gap: 24px; } /* text links 20 px */
     .lab-export { row-gap: 6px; } /* buttons 38 px */
-    .icon-grid { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); }
-    .icon-tile__copy { inset-block-start: 8px; inset-inline-end: 8px; }
     .tpl-use__more > a { position: relative; } /* a link on its own line, not in running text */
     .tpl-use__more > a::after { content: ''; position: absolute; inset: -12px 0; }
   }

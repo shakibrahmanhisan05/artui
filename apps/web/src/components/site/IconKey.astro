@@ -1,0 +1,16 @@
+---
+// One icon as a key (PRESS-IT.md §4.3, §6.6): a real link to its page, the sprite glyph and its name. The page's script
+// turns a plain press into "play it and open the small sheet"; without JS it is just the link. `pack` names the lazy
+// pack (/data/icon-packs/<pack>.json) that holds its animation.
+interface Props {
+  name: string;
+  component: string;
+  pack: string;
+  tone?: string;
+  /** The tone on phones (the loved keys sit in diagonal bands, which depend on the column count). */
+  tonePhone?: string;
+}
+const { name, component, pack, tone = 'surface', tonePhone } = Astro.props;
+const label = name.replaceAll('-', '-<wbr>');
+---
+<li><a class="key ik" href={`/icons/${name}`} data-icon-key data-n={name} data-c={component} data-p={pack} data-tone={tone} data-tp={tonePhone}><span class="key__top"><span class="ik__g"><svg aria-hidden="true" focusable="false"><use href={`/sprites/outline.svg#${name}`} /></svg></span><span class="ik__n" set:html={label} /></span></a></li>
