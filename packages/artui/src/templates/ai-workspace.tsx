@@ -112,10 +112,11 @@ export const meta: TemplateMeta = {
   name: 'AI workspace and developer console',
   description: 'App layout for an AI product: chat with streaming, tool calls, citations, approvals and a context column, plus a console with deployments, logs, flags, incidents, API keys and traces.',
   tags: ['business'],
-  recommendedPalettes: ['aubergine-night', 'midnight-ink-sky', 'soft-slate-teal'],
-  stylePack: 'dark-cinematic',
+  recommendedPalettes: ['ultraviolet-apricot', 'aubergine-night', 'midnight-ink-sky'],
+  stylePack: 'press-it',
   sections: ['Top bar', 'Conversation', 'Context', 'Console'],
   lang: 'en',
   layout: 'app',
+  theme: { typography: { display: '"Instrument Sans Variable", system-ui, sans-serif', body: '"Instrument Sans Variable", system-ui, sans-serif', ui: '"Instrument Sans Variable", system-ui, sans-serif', displayWeight: 800, displayTracking: -0.04, bodyWeight: 450 } },
   ...usage('ai-workspace'),
 };

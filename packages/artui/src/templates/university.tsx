@@ -55,10 +55,11 @@ export const meta: TemplateMeta = {
   name: 'University portal',
   description: 'College site with a utility bar, mega navigation, a course finder with level tabs and an empty state, study options, an events agenda and admissions FAQ.',
   tags: ['education'],
-  recommendedPalettes: ['ivory-bordeaux', 'education-cobalt-sunshine', 'midnight-ink-sky'],
-  stylePack: 'academic-institutional',
+  recommendedPalettes: ['education-cobalt-sunshine', 'ivory-bordeaux', 'midnight-ink-sky'],
+  stylePack: 'press-it',
   sections: ['Header', 'Hero', 'Course finder', 'Study options', 'Events', 'Admissions FAQ', 'Footer'],
   lang: 'en',
   layout: 'page',
+  theme: { typography: { display: '"Mona Sans Variable", system-ui, sans-serif', body: '"Mona Sans Variable", system-ui, sans-serif', ui: '"Mona Sans Variable", system-ui, sans-serif', displayWeight: 800, displayTracking: -0.045, bodyWeight: 450 } },
   ...usage('university'),
 };

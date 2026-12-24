@@ -149,10 +149,11 @@ export const meta: TemplateMeta = {
   name: 'SaaS landing page',
   description: 'Marketing page for a software product: hero with a live product panel, channels marquee, features, a sticky how-it-works story, pricing with a billing toggle, FAQ and sign-up.',
   tags: ['business'],
-  recommendedPalettes: ['cloud-dancer-persimmon', 'cool-blue-jade', 'midnight-ink-sky'],
-  stylePack: 'clean-minimal',
+  recommendedPalettes: ['indigo-raspberry', 'cloud-dancer-persimmon', 'cool-blue-jade'],
+  stylePack: 'press-it',
   sections: ['Hero', 'Channels', 'Features', 'How it works', 'Pricing', 'FAQ', 'Call to action', 'Footer'],
   lang: 'en',
   layout: 'page',
+  theme: { typography: { display: '"Bricolage Grotesque Variable", system-ui, sans-serif', body: '"Bricolage Grotesque Variable", system-ui, sans-serif', ui: '"Bricolage Grotesque Variable", system-ui, sans-serif', displayWeight: 800, displayTracking: -0.045, bodyWeight: 450 } },
   ...usage('saas-landing'),
 };

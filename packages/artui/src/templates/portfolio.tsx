@@ -82,10 +82,11 @@ export const meta: TemplateMeta = {
   name: 'Personal portfolio',
   description: 'One-person design portfolio: typographic hero, featured-project carousel, masonry work grid, services, process and a contact form.',
   tags: ['personal'],
-  recommendedPalettes: ['persimmon-wasabi-pop', 'gallery-mono-yellow', 'charcoal-ember'],
-  stylePack: 'neo-brutalist',
+  recommendedPalettes: ['cherry-sky-cream', 'persimmon-wasabi-pop', 'gallery-mono-yellow'],
+  stylePack: 'press-it',
   sections: ['Hero', 'Featured', 'Work', 'Services', 'Process', 'Contact', 'Footer'],
   lang: 'en',
   layout: 'page',
+  theme: { typography: { display: '"Fraunces Variable", Georgia, serif', body: '"Instrument Sans Variable", system-ui, sans-serif', ui: '"Instrument Sans Variable", system-ui, sans-serif', displayWeight: 700, displayTracking: -0.04, bodyWeight: 450 } },
   ...usage('portfolio'),
 };

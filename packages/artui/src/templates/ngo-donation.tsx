@@ -116,10 +116,11 @@ export const meta: TemplateMeta = {
   name: 'NGO donation campaign',
   description: 'Charity campaign page: campaign hero, sample progress, a donation form with once or monthly giving and impact examples, a beneficiary story with a consent note, volunteer sign-up and FAQ.',
   tags: ['business', 'education'],
-  recommendedPalettes: ['sundarbans-mangrove', 'quiet-stone-green', 'deep-forest-brass'],
-  stylePack: 'organic-botanical',
+  recommendedPalettes: ['emerald-coral-sand', 'sundarbans-mangrove', 'quiet-stone-green'],
+  stylePack: 'press-it',
   sections: ['Header', 'Hero', 'Progress', 'Donate', 'Impact', 'Story', 'Volunteer', 'FAQ', 'Footer'],
   lang: 'en',
   layout: 'page',
+  theme: { typography: { display: '"Bricolage Grotesque Variable", system-ui, sans-serif', body: '"Bricolage Grotesque Variable", system-ui, sans-serif', ui: '"Bricolage Grotesque Variable", system-ui, sans-serif', displayWeight: 800, displayTracking: -0.045, bodyWeight: 450 } },
   ...usage('ngo-donation'),
 };

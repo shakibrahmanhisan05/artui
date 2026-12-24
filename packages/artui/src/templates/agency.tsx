@@ -120,9 +120,10 @@ export const meta: TemplateMeta = {
   description: 'Studio site: typographic hero, capabilities marquee, services with a pointer spotlight, case studies as a sticky story, process, team and a project enquiry form.',
   tags: ['business', 'personal'],
   recommendedPalettes: ['gallery-mono-yellow', 'charcoal-ember', 'swiss-grid'],
-  stylePack: 'swiss-modernist',
+  stylePack: 'press-it',
   sections: ['Header', 'Hero', 'Capabilities', 'Services', 'Work', 'Process', 'Team', 'Contact', 'Footer'],
   lang: 'en',
   layout: 'page',
+  theme: { typography: { display: '"Mona Sans Variable", system-ui, sans-serif', body: '"Mona Sans Variable", system-ui, sans-serif', ui: '"Mona Sans Variable", system-ui, sans-serif', displayWeight: 800, displayTracking: -0.045, bodyWeight: 450 } },
   ...usage('agency'),
 };

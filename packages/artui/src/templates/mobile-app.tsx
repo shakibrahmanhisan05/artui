@@ -68,10 +68,11 @@ export const meta: TemplateMeta = {
   name: 'Mobile app layout',
   description: 'Phone-first events app: large-title header, search with suggestions, a segmented filter with an empty state, a featured event, a saveable event list, FAB and bottom navigation.',
   tags: ['personal'],
-  recommendedPalettes: ['festival-poster', 'coral-reef-pop', 'magenta-marigold-night'],
-  stylePack: 'playful-colorful',
+  recommendedPalettes: ['magenta-marigold-night', 'festival-poster', 'coral-reef-pop'],
+  stylePack: 'press-it',
   sections: ['Header', 'Search', 'Featured', 'Event list', 'Bottom navigation'],
   lang: 'en',
   layout: 'mobile',
+  theme: { typography: { display: '"Bricolage Grotesque Variable", system-ui, sans-serif', body: '"Bricolage Grotesque Variable", system-ui, sans-serif', ui: '"Bricolage Grotesque Variable", system-ui, sans-serif', displayWeight: 800, displayTracking: -0.045, bodyWeight: 450 } },
   ...usage('mobile-app'),
 };
