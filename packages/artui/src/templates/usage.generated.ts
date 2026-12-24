@@ -29,8 +29,8 @@ export const USAGE = {
     iconsUsed: ["backpack","binoculars","cloud","coffee","compass","cooking-pot","droplets","flame","footprints","map","mountain","rotate-ccw","shirt","shopping-bag","tent-tree","truck","wrench"],
   },
   'bd-cod-storefront': {
-    componentsUsed: ["Button","CODNotice","Card","CashOnDeliveryCheckout","CommerceFooter","CompletionBanner","DeliveryZonePicker","EmptyState","FAQSection","FeatureGrid","Hero","IconButton","LegalBar","MobileWalletPicker","PromoBar","ScenePlaceholder","SectionHeading","SiteHeader"],
-    iconsUsed: ["banknote","check","message-circle","phone","plus","rotate-ccw","search","shield-check","shopping-bag","store","truck"],
+    componentsUsed: ["Button","CashOnDeliveryCheckout","CommerceFooter","CompletionBanner","EmptyState","FAQSection","LegalBar","MobileWalletPicker"],
+    iconsUsed: ["banknote","bath","check","leaf","message-circle","milk","phone","plus","rotate-ccw","shirt","shopping-bag","sofa","store","ticket","truck"],
   },
   'restaurant': {
     componentsUsed: ["Alert","Button","ChoiceChips","IconButton","ModifierPicker","OrderTypePicker","TextField","VisuallyHidden"],
