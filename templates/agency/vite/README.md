@@ -1,6 +1,6 @@
 # Agency landing page
 
-Studio site: typographic hero, capabilities marquee, services with a pointer spotlight, case studies as a sticky story, process, team and a project enquiry form.
+A studio whose name fills the screen with its O drawn as a planet: a line of everything they make that you drag, four huge service rows where the pressed one opens, four windows of work in unequal sizes, the process as a planet at four points of its path, five faces in a row and one enquiry form on black.
 
 Built from the ArtUI `agency` template (Vite). All names, prices and images are demo content: replace them before you publish.
 

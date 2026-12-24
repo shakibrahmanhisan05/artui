@@ -13,8 +13,8 @@ export const USAGE = {
     iconsUsed: ["book","code","mail","terminal"],
   },
   'agency': {
-    componentsUsed: ["Avatar","Button","Card","ChoiceChips","CompletionBanner","ContactDetails","EmailField","FormActions","FormRow","Grid","Inline","LegalBar","Marquee","MinimalFooter","ProcessSteps","ProfileCard","ScenePlaceholder","ScrollReveal","SectionHeading","Select","SiteHeader","SocialLinks","SpotlightCard","Stack","StickyStorySection","TextField","TextReveal","Textarea"],
-    iconsUsed: ["arrow-up-right","compass","film","mail","map-pin","megaphone","monitor","pen-line"],
+    componentsUsed: ["Alert","Button","EmailField","LegalBar","TextField","Textarea","VisuallyHidden"],
+    iconsUsed: ["arrow-down","cake","clock","coffee","eighth-notes","film","globe","hand","lamp","moon","ruler","ship","store"],
   },
   'portfolio': {
     componentsUsed: ["Button","ChoiceChips","EmailField","TextField","Textarea","VisuallyHidden"],
