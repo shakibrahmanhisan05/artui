@@ -37,8 +37,8 @@ export const USAGE = {
     iconsUsed: ["beef","cake","carrot","clock","cookie","fish","flame","ice-cream-cone","map-pin","pizza","salad","sandwich","shopping-bag","soup","x"],
   },
   'healthcare': {
-    componentsUsed: ["Alert","Avatar","Button","Calendar","Checkbox","ClinicCard","CompletionBanner","DatePicker","FAQSection","FeatureGrid","FormActions","Grid","Hero","Inline","InlineError","LabResultCard","LegalBar","MedicationList","MinimalNavbar","PatientSummary","RadioCardGroup","ScenePlaceholder","SectionHeading","SiteFooter","Stack","Stepper","TextField","Textarea","VitalsPanel"],
-    iconsUsed: ["brain","calendar","clock","heart-pulse","map-pin","person-wheelchair-mobility","phone","pill","shield","stethoscope","syringe","users-round"],
+    componentsUsed: ["Alert","Button","FAQSection","InlineError","LabResultCard","LegalBar","Stepper","TextField","Textarea"],
+    iconsUsed: ["brain","bus","calendar-check","car","clock","door-open","file-text","heart-pulse","map-pin","person-wheelchair-mobility","phone","pill","stethoscope","syringe","train-front","users-round"],
   },
   'university': {
     componentsUsed: ["Accordion","AgendaView","Button","ContentSection","CourseCard","EmptyState","EventCard","FeatureGrid","Grid","Hero","IconButton","LegalBar","ScenePlaceholder","SearchField","SectionHeading","SiteFooter","SiteHeader","SocialLinks","Stack","Tabs","UtilityBar"],
