@@ -1,6 +1,6 @@
 {
   "agency": {
-    "checked": "2026-12-23",
+    "checked": "2026-12-24",
     "palette": "gallery-mono-yellow",
     "axe": {
       "light": 0,
@@ -19,15 +19,15 @@
     }
   },
   "ai-workspace": {
-    "checked": "2026-12-23",
-    "palette": "aubergine-night",
+    "checked": "2026-12-24",
+    "palette": "ultraviolet-apricot",
     "axe": {
       "light": 0,
       "dark": 0,
       "other": 0
     },
     "consoleErrors": 0,
-    "cls": 0.0003,
+    "cls": 0.0001,
     "overflow390": 0,
     "reducedHidden": 0,
     "screenshots": true,
@@ -38,7 +38,7 @@
     }
   },
   "bd-cod-storefront": {
-    "checked": "2026-12-23",
+    "checked": "2026-12-24",
     "palette": "dhaka-rickshaw-art",
     "axe": {
       "light": 0,
@@ -46,7 +46,7 @@
       "other": 0
     },
     "consoleErrors": 0,
-    "cls": 0,
+    "cls": 0.0014,
     "overflow390": 0,
     "reducedHidden": 0,
     "bengaliFonts": true,
@@ -58,7 +58,7 @@
     }
   },
   "coaching-centre": {
-    "checked": "2026-12-23",
+    "checked": "2026-12-24",
     "palette": "jamdani-ivory-indigo",
     "axe": {
       "light": 0,
@@ -66,7 +66,7 @@
       "other": 0
     },
     "consoleErrors": 0,
-    "cls": 0.0075,
+    "cls": 0.0031,
     "overflow390": 0,
     "reducedHidden": 0,
     "bengaliFonts": true,
@@ -78,15 +78,15 @@
     }
   },
   "editorial": {
-    "checked": "2026-12-23",
-    "palette": "jade-plum-editorial",
+    "checked": "2026-12-24",
+    "palette": "paper-ink-red",
     "axe": {
       "light": 0,
       "dark": 0,
       "other": 0
     },
     "consoleErrors": 0,
-    "cls": 0.006,
+    "cls": 0.0007,
     "overflow390": 0,
     "reducedHidden": 0,
     "screenshots": true,
@@ -97,7 +97,7 @@
     }
   },
   "healthcare": {
-    "checked": "2026-12-23",
+    "checked": "2026-12-24",
     "palette": "health-calm-teal-cream",
     "axe": {
       "light": 0,
@@ -116,8 +116,8 @@
     }
   },
   "mobile-app": {
-    "checked": "2026-12-23",
-    "palette": "festival-poster",
+    "checked": "2026-12-24",
+    "palette": "magenta-marigold-night",
     "axe": {
       "light": 0,
       "dark": 0,
@@ -135,8 +135,8 @@
     }
   },
   "ngo-donation": {
-    "checked": "2026-12-23",
-    "palette": "sundarbans-mangrove",
+    "checked": "2026-12-24",
+    "palette": "emerald-coral-sand",
     "axe": {
       "light": 0,
       "dark": 0,
@@ -154,15 +154,15 @@
     }
   },
   "portfolio": {
-    "checked": "2026-12-23",
-    "palette": "persimmon-wasabi-pop",
+    "checked": "2026-12-24",
+    "palette": "cherry-sky-cream",
     "axe": {
       "light": 0,
       "dark": 0,
       "other": 0
     },
     "consoleErrors": 0,
-    "cls": 0.0051,
+    "cls": 0,
     "overflow390": 0,
     "reducedHidden": 0,
     "screenshots": true,
@@ -173,7 +173,7 @@
     }
   },
   "restaurant": {
-    "checked": "2026-12-23",
+    "checked": "2026-12-24",
     "palette": "food-market-tomato-basil",
     "axe": {
       "light": 0,
@@ -192,7 +192,7 @@
     }
   },
   "saas-dashboard": {
-    "checked": "2026-12-23",
+    "checked": "2026-12-24",
     "palette": "cobalt-citrus",
     "axe": {
       "light": 0,
@@ -200,7 +200,7 @@
       "other": 0
     },
     "consoleErrors": 0,
-    "cls": 0.0005,
+    "cls": 0,
     "overflow390": 0,
     "reducedHidden": 0,
     "screenshots": true,
@@ -211,15 +211,15 @@
     }
   },
   "saas-landing": {
-    "checked": "2026-12-23",
-    "palette": "cloud-dancer-persimmon",
+    "checked": "2026-12-24",
+    "palette": "indigo-raspberry",
     "axe": {
       "light": 0,
       "dark": 0,
       "other": 0
     },
     "consoleErrors": 0,
-    "cls": 0.0003,
+    "cls": 0,
     "overflow390": 0,
     "reducedHidden": 0,
     "screenshots": true,
@@ -230,8 +230,8 @@
     }
   },
   "storefront": {
-    "checked": "2026-12-23",
-    "palette": "universal-khaki-ink",
+    "checked": "2026-12-24",
+    "palette": "transformative-teal",
     "axe": {
       "light": 0,
       "dark": 0,
@@ -249,15 +249,15 @@
     }
   },
   "university": {
-    "checked": "2026-12-23",
-    "palette": "ivory-bordeaux",
+    "checked": "2026-12-24",
+    "palette": "education-cobalt-sunshine",
     "axe": {
       "light": 0,
       "dark": 0,
       "other": 0
     },
     "consoleErrors": 0,
-    "cls": 0.0001,
+    "cls": 0,
     "overflow390": 0,
     "reducedHidden": 0,
     "screenshots": true,

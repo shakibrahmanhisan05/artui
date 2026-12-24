@@ -61,9 +61,9 @@ export default function Storefront() {
           <h2 id="fh-s">On the shelf this week</h2>
           <ul className="fh-grid">{shelf.map((p) => (
             <li key={p.id} className="fh-item" data-wide={p.wide || undefined}>
-              <button type="button" onClick={() => void put({ id: p.id, name: p.name, price: p.price, image: thumb(p.icon, p.ground, p.ink) })} aria-label={`Put ${p.name} in the bag, $${p.price}`}>
+              <button type="button" onClick={() => void put({ id: p.id, name: p.name, price: p.price, image: thumb(p.icon, p.ground, p.ink) })}>
                 <Toy ground={p.ground} sky={74} parts={[{ icon: p.icon, ink: p.ink, size: p.wide ? 66 : 60, y: 48, tilt: p.tilt ?? 0 }]} />
-                <span className="fh-item__name">{p.name}</span><span className="fh-item__price" data-sale={p.was || undefined}>${p.price}</span>
+                <span className="fh-item__name">{p.name}</span>{' '}<span className="fh-item__price" data-sale={p.was || undefined}>${p.price}</span><span className="aui-vh">, put it in the bag</span>
               </button>
             </li>))}</ul>
         </section>
@@ -81,7 +81,7 @@ export default function Storefront() {
 .fh-board{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);min-height:760px}
 .fh-stage{position:relative}
 .fh-stage .aui-toy{position:absolute;inset:0}
-.fh-stamp{position:absolute;right:6%;top:9%;margin:0;padding:14px 20px 16px;background:var(--aui-c-text);color:var(--aui-c-accent);rotate:5deg;border-radius:14px;display:grid;font-size:20px;line-height:1.1;box-shadow:0 6px 0 oklch(from var(--aui-c-accent) calc(l*.66) c calc(h - 14))}
+.fh-stamp{position:absolute;right:6%;top:9%;margin:0;padding:14px 20px 16px;background:var(--aui-c-accent-fg);color:var(--aui-c-accent);rotate:5deg;border-radius:14px;display:grid;font-size:20px;line-height:1.1;box-shadow:0 6px 0 oklch(from var(--aui-c-accent) calc(l*.66) c calc(h - 14))}
 .fh-stamp b{font-size:58px;font-weight:840;letter-spacing:-.05em;line-height:.95}
 .fh-views{position:absolute;left:28px;bottom:26px;display:flex;gap:12px}
 .fh-views .aui-btn{--h:64px}

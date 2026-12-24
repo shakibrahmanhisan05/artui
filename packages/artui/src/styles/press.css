@@ -25,7 +25,7 @@
   /* the theme's warning is a dark amber that reads brown: children of the root get the bright one, and warning text is plain ink */
   [data-aui-style='press-it'] > * { --aui-c-warning: var(--pr-amber); --aui-c-warning-fg: var(--pr-ink); --aui-c-warning-text: var(--aui-c-text); }
   [data-aui-style='press-it'] [data-tone='warning'] { --t: var(--pr-amber); --t-fg: var(--pr-ink); --t-mark: var(--pr-amber); --t-border: color-mix(in oklab, var(--pr-amber) 70%, var(--aui-c-text)); }
-  [data-aui-style='press-it'] :where(h1, h2, h3, h4) { text-wrap: balance; }
+  [data-aui-style='press-it'] :where(h1, h2, h3, h4) { text-wrap-style: balance; } /* the longhand: the shorthand also set text-wrap-mode: wrap and undid every heading's nowrap (a topbar title broke one word a line) */
 
   /* ── keys ──────────────────────────────────────────────────────────────────────────────────────────────────────────── */
   [data-aui-style='press-it'] :is(
@@ -56,14 +56,14 @@
   }
   /* Down: while pressed, and for good while chosen (chosen keys also take the primary colour, so it is never colour alone). */
   [data-aui-style='press-it'] :is(
-    .aui-btn:active:not([data-variant='ghost'], [data-variant='text'], [data-variant='link'], [aria-disabled='true'], :disabled), .aui-btn[data-pressed]:not([data-variant='text'], [data-variant='link']),
+    .aui-btn:active:not([data-variant='ghost'], [data-variant='text'], [data-variant='link'], [aria-disabled='true'], :disabled), .aui-btn[data-pressed]:not([data-variant='ghost'], [data-variant='text'], [data-variant='link']),
     .aui-chip[data-interactive]:active, .aui-chip[data-selected], .aui-sizechip:active, .aui-sizechip[data-checked], .aui-slot:active, .aui-slot[data-checked], .aui-suggestion:active,
     .aui-reaction:active, .aui-reaction[aria-pressed='true'], .aui-page:active, .aui-page[aria-current], .aui-carousel__btn:active, .aui-cal__navbtn:active, .aui-qty button:active, .aui-number__steps button:active, .aui-choicekey[data-checked]
   ) {
     translate: 0 var(--pr-go); transform: none; scale: 1; transition-duration: 55ms; transition-timing-function: ease-in;
     box-shadow: inset 0 0 0 1px var(--edge), 0 calc(var(--pr-d) - var(--pr-go)) 0 var(--side), 0 calc(var(--pr-d) - var(--pr-go)) 0 1px color-mix(in oklab, var(--side) 60%, var(--pr-ink));
   }
-  [data-aui-style='press-it'] :is(.aui-chip[data-selected], .aui-sizechip[data-checked], .aui-slot[data-checked], .aui-reaction[aria-pressed='true'], .aui-page[aria-current], .aui-btn[data-pressed]:not([data-variant='text'], [data-variant='link']), .aui-choicekey[data-checked]) { --top: var(--aui-c-brand); --fg: var(--aui-c-brand-fg); --aui-c-text-muted: var(--aui-c-brand-fg); }
+  [data-aui-style='press-it'] :is(.aui-chip[data-selected], .aui-sizechip[data-checked], .aui-slot[data-checked], .aui-reaction[aria-pressed='true'], .aui-page[aria-current], .aui-btn[data-pressed]:not([data-variant='ghost'], [data-variant='text'], [data-variant='link']), .aui-choicekey[data-checked]) { --top: var(--aui-c-brand); --fg: var(--aui-c-brand-fg); --aui-c-text-muted: var(--aui-c-brand-fg); }
   [data-aui-style='press-it'] :is(.aui-slot[data-disabled], .aui-sizechip[data-unavailable]) { --top: var(--pr-slot); --fg: var(--aui-c-text-muted); translate: 0 var(--pr-go); box-shadow: inset 0 0 0 1px var(--pr-line); background: var(--pr-slot); }
   [data-aui-style='press-it'] .aui-sizechip[data-unavailable] { background: linear-gradient(to top right, transparent calc(50% - 1px), var(--aui-c-text-subtle) 50%, transparent calc(50% + 1px)), var(--pr-slot); }
   [data-aui-style='press-it'] :is(.aui-sizechip, .aui-slot, .aui-page) { font-weight: var(--aui-fw-strong); font-variant-numeric: normal; }
@@ -154,10 +154,10 @@
     .aui-card:not([data-variant='inset'], [data-variant='flat']), .aui-surface, .aui-panel, .aui-tablewrap, .aui-datacard, .aui-chat, .aui-toolcall, .aui-accordion[data-variant='cards'] .aui-disclosure, .aui-list[data-variant='cards'] .aui-list__row,
     .aui-kanban__card, .aui-ticket, .aui-wallet__item, .aui-file, .aui-imgup__item, .aui-mediaup__item, .aui-swipe, .aui-vtable, .aui-docsheet, .aui-bbuilder__item, .aui-bbuilder__sum, .aui-shipest__list li, .aui-settings__list li, .aui-return__item, .aui-subs__plan,
     .aui-cartpage__sum, .aui-pricegrid, .aui-player, .aui-week, .aui-agenda__event, .aui-bracket__match, .aui-vitals > div, .aui-kitchen__ticket, .aui-lobby__list li, .aui-spectator, .aui-lessonplayer__side, .aui-roadmap__item, .aui-flag, .aui-filectx,
-    .aui-bd-wallets__panel, .aui-codcheckout__done, .aui-completion, .aui-skeleton-card, .aui-switchgroup, .aui-sortable__item, .aui-offer__code, .aui-cfg__editor, .aui-docview, .aui-codeprev__stage, .aui-genimg__frame, .aui-mapembed, .aui-voice, .aui-capture__stage,
+    .aui-bd-wallets__panel, .aui-codcheckout__done, .aui-completion, .aui-skeleton-card, .aui-switchgroup, .aui-sortable__item, .aui-offer__code, .aui-cfg__editor, .aui-docview, .aui-codeprev__stage, .aui-genimg__frame, .aui-mapembed, .aui-voice[data-state], .aui-capture__stage,
     .aui-datepanel, .aui-listbox-static, .aui-dbb, .aui-rgrid__item, .aui-optioncard, .aui-code, .aui-codetabs, .aui-logviewer, .aui-terminal, .aui-rpanels, .aui-checkin__view, .aui-valsummary, .aui-unsaved, .aui-codnotice, .aui-toolbar
   ) { border: 0; margin-block-end: 5px; box-shadow: var(--pr-sheet); }
-  [data-aui-style='press-it'] :is(.aui-card, .aui-panel, .aui-surface, .aui-tablewrap) :is(.aui-chart, .aui-panel, .aui-tablewrap) { box-shadow: none; margin-block-end: 0; background: none; }   /* no sheet inside a sheet */
+  [data-aui-style='press-it'] :is(.aui-card, .aui-panel, .aui-surface, .aui-tablewrap) :is(.aui-chart, .aui-panel, .aui-tablewrap)[class] { box-shadow: none; margin-block-end: 0; background: none; }   /* no sheet inside a sheet ([class]: the list above weighs 0-4-0 through its heaviest entry, so this has to match it) */
   [data-aui-style='press-it'] .aui-card[data-tone] { background: color-mix(in oklab, var(--aui-c-surface) 82%, var(--t)); --aui-c-text-muted: var(--aui-c-text); }
   [data-aui-style='press-it'] .aui-card[data-variant='elevated'] { box-shadow: var(--pr-lift); }
   [data-aui-style='press-it'] .aui-card[data-interactive] { transition: translate var(--pr-up), box-shadow var(--pr-up); }
@@ -227,6 +227,8 @@
   /* ── tables, lists, chat ───────────────────────────────────────────────────────────────────────────────────────────── */
   [data-aui-style='press-it'] .aui-tablewrap:has(> .aui-table) { padding: 6px 10px 4px; }
   [data-aui-style='press-it'] .aui-table { font-size: var(--aui-fs-ui); }
+  /* a phone-wide table: the smaller face and less edge, so a short code ('INV-2040') stays on one line */
+  @container aui-root (max-width: 520px) { [data-aui-style='press-it'] .aui-table { font-size: var(--aui-fs-ui-sm); } [data-aui-style='press-it'] .aui-tablewrap:has(> .aui-table) { padding-inline: 4px; } }
   [data-aui-style='press-it'] .aui-table thead th { height: 46px; background: none; font: var(--aui-fw-strong) var(--aui-fs-ui-sm) / 1.2 var(--aui-font-ui); }
   [data-aui-style='press-it'] .aui-table tbody tr > * { background: var(--pr-perf); background-position: 0 0; }
   [data-aui-style='press-it'] .aui-table tbody tr[data-selected] { background: color-mix(in oklab, var(--aui-c-surface) 84%, var(--aui-c-brand)); }
@@ -276,7 +278,9 @@
   [data-aui-style='press-it'] :is(.aui-menu__item:focus:not([data-tone='danger']), .aui-cmdk__item[aria-selected='true'], .aui-option[data-active]) { background: var(--aui-c-brand); color: var(--aui-c-brand-fg); --aui-c-text: var(--aui-c-brand-fg); --aui-c-text-muted: var(--aui-c-brand-fg); --aui-c-brand-ink: var(--aui-c-brand-fg); box-shadow: none; border-color: transparent; }
   [data-aui-style='press-it'] .aui-menu__lead, [data-aui-style='press-it'] .aui-menu__lead svg { width: 22px; height: 22px; color: var(--aui-c-text); }
   [data-aui-style='press-it'] .aui-menu__sep { height: 3px; margin-inline: 4px; background: var(--pr-perf); }
-  [data-aui-style='press-it'] .aui-kbd { min-width: 26px; height: 24px; border: 0; border-radius: min(7px, var(--aui-r-chip)); background: var(--aui-c-surface-elevated); box-shadow: 0 0 0 1px color-mix(in oklab, var(--aui-c-surface-elevated) 66%, var(--pr-ink)), 0 3px 0 1px color-mix(in oklab, var(--aui-c-surface-elevated) 70%, var(--pr-ink)); margin-block-end: 3px; }
+  [data-aui-style='press-it'] .aui-kbd { color: var(--aui-c-text); min-width: 26px; height: 24px; border: 0; border-radius: min(7px, var(--aui-r-chip)); background: var(--aui-c-surface-elevated); box-shadow: 0 0 0 1px color-mix(in oklab, var(--aui-c-surface-elevated) 66%, var(--pr-ink)), 0 3px 0 1px color-mix(in oklab, var(--aui-c-surface-elevated) 70%, var(--pr-ink)); margin-block-end: 3px; }
+  /* in a chosen (primary) row the cap is see-through in the row's ink: a white cap there lost its letter */
+  [data-aui-style='press-it'] :is(.aui-menu__item:focus, .aui-cmdk__item[aria-selected='true'], .aui-option[data-active]) .aui-kbd { background: color-mix(in oklab, var(--aui-c-brand-fg) 16%, transparent); color: var(--aui-c-brand-fg); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--aui-c-brand-fg) 50%, transparent); }
 
   /* ── choices as sheets you press ───────────────────────────────────────────────────────────────────────────────────── */
   [data-aui-style='press-it'] .aui-optioncard { padding: 16px 18px; transition: translate var(--pr-up), box-shadow var(--pr-up); }
@@ -308,7 +312,7 @@
   [data-aui-style='press-it'] .aui-pricing__name { font-size: 22px; }
   [data-aui-style='press-it'] .aui-pricing__features { font-size: var(--aui-fs-md); }
   [data-aui-style='press-it'] .aui-pricing__features li svg { width: 22px; height: 22px; margin-top: 0; }
-  [data-aui-style='press-it'] .aui-pricing[data-highlight] { background: var(--aui-c-brand); color: var(--aui-c-brand-fg); --aui-c-text: var(--aui-c-brand-fg); --aui-c-text-muted: var(--aui-c-brand-fg); --aui-c-success-text: var(--aui-c-accent); --aui-c-brand-ink: var(--aui-c-brand-fg); box-shadow: 0 5px 0 oklch(from var(--aui-c-brand) calc(l * 0.74) c calc(h - 10)); }
+  [data-aui-style='press-it'] .aui-pricing[data-highlight] { background: var(--aui-c-brand); color: var(--aui-c-brand-fg); --aui-c-text: var(--aui-c-brand-fg); --aui-c-text-muted: var(--aui-c-brand-fg); --aui-c-success-text: var(--aui-c-brand-fg); /* the accent was unreadable on some brands (crimson on indigo) */ --aui-c-brand-ink: var(--aui-c-brand-fg); box-shadow: 0 5px 0 oklch(from var(--aui-c-brand) calc(l * 0.74) c calc(h - 10)); }
   [data-aui-style='press-it'] .aui-pricing[data-highlight] .aui-btn { --t: var(--aui-c-accent); --t-fg: var(--aui-c-accent-fg); --top: var(--t); --fg: var(--t-fg); }
 
   /* ── big type ──────────────────────────────────────────────────────────────────────────────────────────────────────── */
@@ -320,8 +324,16 @@
   [data-aui-style='press-it'] .aui-empty[data-tone='neutral'] .aui-empty__icon { color: var(--aui-c-text); }
   [data-aui-style='press-it'] .aui-empty[data-tone='neutral'] .aui-empty__icon svg { fill: var(--aui-c-accent); }
   [data-aui-style='press-it'] .aui-hero__title { font-weight: 820; letter-spacing: -0.04em; line-height: 0.96; font-size: clamp(44px, 7.6cqi, 96px); }
+  /* over a picture the words must stay inside it: a 44 px floor pushed them up under a transparent header on a phone */
+  [data-aui-style='press-it'] .aui-hero[data-layout='media'] .aui-hero__title { font-size: clamp(30px, 7.6cqi, 96px); }
+  /* the checkout's steps on a phone: only the current one is named, so it gets the room ('Summar / y' broke in two) */
+  @container aui-root (max-width: 520px) { [data-aui-style='press-it'] .aui-codcheckout__steps li[data-state='current'] { flex-grow: 2.4; } }
   [data-aui-style='press-it'] .aui-hero:not([data-layout='media']) .aui-hero__lead { color: var(--aui-c-text); }
   [data-aui-style='press-it'] .aui-countdown-block__unit { background: var(--aui-c-text); color: var(--aui-c-text-inverse); padding: 12px 14px 10px; min-width: 68px; }
   [data-aui-style='press-it'] .aui-countdown-block__unit .aui-num { font-size: 36px; font-variant-numeric: normal; }
   [data-aui-style='press-it'] .aui-countdown-block__unit .aui-label { font-size: 13px; color: inherit; }
+  /* compact: one line of small blocks, and they wrap rather than run off a phone */
+  [data-aui-style='press-it'] .aui-countdown-block__units { flex-wrap: wrap; }
+  [data-aui-style='press-it'] .aui-countdown-block[data-compact] .aui-countdown-block__unit { min-width: 0; padding: 6px 10px; gap: 4px; }
+  [data-aui-style='press-it'] .aui-countdown-block[data-compact] .aui-countdown-block__unit .aui-num { font-size: 22px; }
 }

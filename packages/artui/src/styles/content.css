@@ -87,7 +87,9 @@
   .aui-tk-k { color: var(--aui-c-brand-ink); font-weight: 600; } .aui-tk-s { color: var(--aui-c-success-text); } .aui-tk-c { color: var(--aui-c-text-muted); font-style: italic; } .aui-tk-n { color: var(--aui-c-warning-text); } .aui-tk-t { color: var(--aui-c-info-text); }
   .aui-codetabs { border: var(--aui-bw) solid var(--aui-c-border); border-radius: var(--aui-r-md); background: var(--aui-c-surface-sunken); overflow: hidden; }
   .aui-codetabs .aui-tabs { gap: 0; } .aui-codetabs .aui-tablist { padding: 0 var(--aui-s-3); }
-  .aui-codetabs .aui-code { border: 0; border-radius: 0; } .aui-codetabs .aui-code__bar { justify-content: flex-end; border: 0; min-height: 0; position: absolute; inset-inline-end: 0; top: 6px; }
+  /* the copy key sits beside the command, not over it: pinned on top, a long install line ran under it */
+  .aui-codetabs .aui-code { border: 0; border-radius: 0; display: flex; align-items: flex-start; } .aui-codetabs .aui-code__pre { flex: 1 1 auto; min-width: 0; }
+  .aui-codetabs .aui-code__bar { justify-content: flex-end; border: 0; min-height: 0; order: 1; flex: none; padding-block-start: 6px; }
   .aui-codetabs .aui-tabpanel { position: relative; }
 
   .aui-disclosure + .aui-disclosure { border-top: var(--aui-bw) solid var(--aui-c-divider); }

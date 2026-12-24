@@ -225,7 +225,8 @@ export function GanttChart({ title, tasks, onTaskClick, today = new Date(), scal
   const rowOf = Object.fromEntries(tasks.map((t, i) => [t.id, i]));
   const ROW = 36;
   const links = tasks.flatMap((t) => (t.dependsOn ?? []).filter((d) => rowOf[d] !== undefined).map((d) => ({ from: tasks[rowOf[d]], to: t })));
-  const showTick = (i: number) => scale === 'week' || span <= 21 || i % Math.ceil(span / 14) === 0;
+  // The first day carries its month ("Dec 18"), about three days wide: the next two day numbers would print into it.
+  const showTick = (i: number) => scale === 'week' || ((span <= 21 || i % Math.ceil(span / 14) === 0) && (i === 0 || i >= 3));
   return (
     <ChartContainer title={title} className="aui-gantt" summary={`${tasks.length} tasks from ${fmt(from)} to ${fmt(to)}`}
       table={{ columns: ['Task', 'Start', 'End', 'Progress', 'Depends on'], rows: tasks.map((t) => [t.label, fmt(t.start), fmt(t.end), t.progress !== undefined ? `${Math.round(t.progress * 100)}%` : '—', (t.dependsOn ?? []).map((d) => tasks[rowOf[d]]?.label).join(', ') || '—']) }}>

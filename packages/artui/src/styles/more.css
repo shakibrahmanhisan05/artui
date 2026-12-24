@@ -141,7 +141,7 @@
   .aui-wave { display: inline-flex; align-items: center; gap: 3px; height: 28px; }
   .aui-wave > span { width: 4px; height: 100%; border-radius: 2px; background: var(--aui-c-brand-mark); transform-origin: 50% 50%; transition: transform 90ms linear; }
   .aui-wave:not([data-active]) > span { opacity: 0.4; }
-  .aui-voice { display: grid; justify-items: center; gap: var(--aui-s-4); padding: var(--aui-s-6); border-radius: var(--aui-r-surface); background: var(--aui-c-surface); border: var(--aui-bw) solid var(--aui-c-border); text-align: center; }
+  .aui-voice[data-state] { display: grid; justify-items: center; gap: var(--aui-s-4); padding: var(--aui-s-6); border-radius: var(--aui-r-surface); background: var(--aui-c-surface); border: var(--aui-bw) solid var(--aui-c-border); text-align: center; }
   .aui-voice__orb { position: relative; display: grid; place-items: center; width: 128px; height: 128px; }
   .aui-voice__orb > span:first-child { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--aui-c-brand-subtle), var(--aui-c-brand) 70%); opacity: 0.85; transition: transform var(--aui-d-spatial) var(--aui-ease); }
   .aui-voice[data-state='speaking'] .aui-voice__orb > span:first-child { animation: aui-orb 1.6s ease-in-out infinite; }

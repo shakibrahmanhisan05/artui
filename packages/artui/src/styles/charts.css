@@ -23,6 +23,8 @@
   /* Lines draw by a steady wipe from the left; .aui-travel walks a dot through the points at the same pace (react/trend.tsx). */
   .aui-wipe { --aui-trace: calc(var(--aui-d-spatial) * 4); animation: aui-wipe var(--aui-trace) linear both; }
   @keyframes aui-wipe { from { clip-path: inset(-24px 100% -24px -24px); } to { clip-path: inset(-24px -24px -24px -24px); } }
+  .aui-travel-lane { position: absolute; inset: -8px; overflow: hidden; pointer-events: none; } /* 8 px of room for the dot at an edge */
+  .aui-travel-lane > .aui-travel { inset: 8px; }
   .aui-travel { --aui-trace: calc(var(--aui-d-spatial) * 4); position: absolute; inset: 0; pointer-events: none; animation-duration: var(--aui-trace); animation-timing-function: linear; animation-fill-mode: both; }
   .aui-travel > i { position: absolute; left: 0; top: 0; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: var(--c, var(--aui-c-data-1)); box-shadow: 0 0 0 3px var(--aui-c-surface); }
   /* In an edge-to-edge number tile the last point sits on the tile's edge: the dot travels while the line draws, then goes. */

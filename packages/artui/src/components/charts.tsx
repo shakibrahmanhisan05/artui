@@ -150,6 +150,9 @@ export function BarChart({ title, description, labels, series, height = 260, for
   const pad = horizontal ? { l: 96, r: 24, t: 8, b: 28 } : { l: 48, r: 12, t: 12, b: 28 };
   const iw = w - pad.l - pad.r, ih = H - pad.t - pad.b;
   const band = (horizontal ? ih : iw) / labels.length, inner = band * (stacked || visible.length < 2 ? 0.56 : 0.72), gw = stacked ? inner : inner / visible.length;
+  // Under the bars, a label every `every` bars, so neighbours never print over each other on a narrow chart (a histogram's
+  // twelve "39 min" labels did on a phone). The table and the arrow keys still give every value.
+  const every = horizontal ? 1 : Math.ceil(labels.length / Math.max(2, Math.floor(iw / Math.max(28, Math.max(...labels.map((l) => String(l).length)) * 6.2 + 8))));
   const gap = stacked || visible.length < 2 ? 0 : Math.min(4, gw * 0.18);
   const v2 = (v: number) => ((v - lo) / (hi - lo || 1)) * (horizontal ? iw : ih);
   const totals = series.map((s) => format(s.values.reduce((a, v) => a + v, 0)));
@@ -168,7 +171,7 @@ export function BarChart({ title, description, labels, series, height = 260, for
             return (
               <g key={k} onPointerEnter={() => setHover(k)} data-active={hover === k || undefined}>
                 <rect x={horizontal ? pad.l : pad.l + k * band} y={horizontal ? pad.t + k * band : pad.t} width={horizontal ? iw : band} height={horizontal ? band : ih} className="aui-chart__hit" />
-                {horizontal ? <text x={pad.l - 8} y={b0 + inner / 2} className="aui-chart__tick" textAnchor="end" dominantBaseline="middle">{l}</text> : <text x={b0 + inner / 2} y={H - 8} className="aui-chart__tick" textAnchor="middle">{l}</text>}
+                {horizontal ? <text x={pad.l - 8} y={b0 + inner / 2} className="aui-chart__tick" textAnchor="end" dominantBaseline="middle">{l}</text> : k % every === 0 && <text x={b0 + inner / 2} y={H - 8} className="aui-chart__tick" textAnchor="middle">{l}</text>}
                 {visible.map(({ s, i }, j) => {
                   const v = s.values[k]; const len = Math.abs(v2(v) - v2(0)); const start = stacked ? acc : 0; if (stacked) acc += len;
                   const off = stacked ? 0 : j * gw;

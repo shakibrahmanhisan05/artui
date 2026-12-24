@@ -131,6 +131,8 @@
   .aui-profilehead__row .aui-avatar { box-shadow: 0 0 0 4px var(--aui-c-canvas); }
   .aui-profilehead__id { flex: 1; min-width: 0; } .aui-profilehead__id h1 { font-size: var(--aui-fs-2xl); }
   .aui-profilehead__actions { display: flex; gap: var(--aui-s-2); }
+  /* narrow: the name gets a line of its own under the picture; squeezed beside it, it wrapped and its first line sat on the dark cover, unseen */
+  @container aui-root (max-width: 520px) { .aui-profilehead__id { flex-basis: 100%; } .aui-profilehead__row { padding-inline: var(--aui-s-4); row-gap: var(--aui-s-3); } }
   .aui-profilehead__meta { padding: var(--aui-s-4) var(--aui-s-6) 0; display: flex; gap: var(--aui-s-5); flex-wrap: wrap; color: var(--aui-c-text-muted); font-size: var(--aui-fs-sm); }
   .aui-sessions { display: grid; gap: var(--aui-s-3); }
   .aui-checklist__items { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--aui-s-2); }
@@ -316,7 +318,7 @@
   .aui-logline:hover { background: var(--aui-c-hover); }
   .aui-logline__time { color: var(--aui-c-text-muted); } .aui-logline__src { color: var(--aui-c-brand-ink); }
   .aui-logline > :not(.aui-logline__msg) { flex: none; }
-  .aui-logline__lvl { width: 5ch; font-weight: 700; color: var(--aui-c-text-muted); }
+  .aui-logline__lvl { min-width: 5ch; font-weight: 700; color: var(--aui-c-text-muted); }
   .aui-logline[data-level='warn'] .aui-logline__lvl { color: var(--aui-c-warning-text); }
   .aui-logline[data-level='error'] { background: color-mix(in oklab, var(--aui-c-danger-subtle) 55%, transparent); } .aui-logline[data-level='error'] .aui-logline__lvl { color: var(--aui-c-danger-text); }
   .aui-logline__msg { white-space: pre-wrap; overflow-wrap: anywhere; }

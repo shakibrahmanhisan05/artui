@@ -30,7 +30,7 @@
   .aui-marquee__glyph[data-paused] { border-inline-end: 0; border-block: 0.375em solid transparent; border-inline-start: 0.62em solid currentColor; }
   .aui-marquee[data-static] .aui-marquee__viewport { overflow: visible; mask-image: none; }
   .aui-marquee[data-static] .aui-marquee__track { width: auto; animation: none; }
-  .aui-marquee[data-static] .aui-marquee__list { flex-wrap: wrap; justify-content: center; padding: 0; row-gap: var(--aui-s-4); }
+  .aui-marquee[data-static] .aui-marquee__list { flex: 1 1 auto; min-width: 0; flex-wrap: wrap; justify-content: center; padding: 0; row-gap: var(--aui-s-4); } /* flex: none kept it one line wide: the page scrolled sideways */
   :is([data-aui-motion='none'], [data-aui-motion='reduced']) .aui-marquee__track { animation: none; }
   @media (prefers-reduced-motion: reduce) { .aui-marquee__track { animation: none; } }
   @keyframes aui-marquee { to { translate: -50% 0; } }
