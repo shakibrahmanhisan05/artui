@@ -33,8 +33,8 @@ export const USAGE = {
     iconsUsed: ["banknote","check","message-circle","phone","plus","rotate-ccw","search","shield-check","shopping-bag","store","truck"],
   },
   'restaurant': {
-    componentsUsed: ["Alert","Button","Card","ContactDetails","EmptyState","Hero","IconButton","Inline","LegalBar","MenuCategoryNav","MenuItemCard","ModifierPicker","OrderTypePicker","ReservationForm","ScenePlaceholder","SectionHeading","SiteFooter","SiteHeader","Stack"],
-    iconsUsed: ["calendar-days","clock","flame","leaf","map-pin","phone","shopping-bag","utensils-crossed","x"],
+    componentsUsed: ["Alert","Button","ChoiceChips","IconButton","ModifierPicker","OrderTypePicker","TextField","VisuallyHidden"],
+    iconsUsed: ["beef","cake","carrot","clock","cookie","fish","flame","ice-cream-cone","map-pin","pizza","salad","sandwich","shopping-bag","soup","x"],
   },
   'healthcare': {
     componentsUsed: ["Alert","Avatar","Button","Calendar","Checkbox","ClinicCard","CompletionBanner","DatePicker","FAQSection","FeatureGrid","FormActions","Grid","Hero","Inline","InlineError","LabResultCard","LegalBar","MedicationList","MinimalNavbar","PatientSummary","RadioCardGroup","ScenePlaceholder","SectionHeading","SiteFooter","Stack","Stepper","TextField","Textarea","VitalsPanel"],
