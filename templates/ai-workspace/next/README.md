@@ -10,7 +10,7 @@ npm run dev
 ```
 
 - Page: `src/Page.tsx` (sections: Top bar, Conversation, Context, Console).
-- Theme: `artui.theme.json` (palette `aubergine-night`, style pack `dark-cinematic`). Recommended palettes: `aubergine-night`, `midnight-ink-sky`, `soft-slate-teal`.
+- Theme: `artui.theme.json` (palette `ultraviolet-apricot`, style pack `press-it`). Recommended palettes: `ultraviolet-apricot`, `aubergine-night`, `midnight-ink-sky`.
 - Change the palette: `npx @tarunno/artui-cli theme --palette <slug>`.
 - Docs: https://artui.tarunno.tech/templates/ai-workspace
 

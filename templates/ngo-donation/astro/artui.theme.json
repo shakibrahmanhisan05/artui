@@ -1,41 +1,80 @@
 {
   "$schema": "https://artui.dev/schema/theme-1.json",
   "version": 1,
-  "name": "ngo-donation-sundarbans-mangrove",
-  "style": "organic-botanical",
+  "name": "ngo-donation-emerald-coral-sand",
+  "style": "press-it",
   "motion": {
     "personality": "calm"
   },
-  "paletteId": "sundarbans-mangrove",
+  "typography": {
+    "display": "\"Bricolage Grotesque Variable\", system-ui, sans-serif",
+    "body": "\"Bricolage Grotesque Variable\", system-ui, sans-serif",
+    "ui": "\"Bricolage Grotesque Variable\", system-ui, sans-serif",
+    "displayWeight": 800,
+    "displayTracking": -0.045,
+    "bodyWeight": 450
+  },
+  "paletteId": "emerald-coral-sand",
   "mode": "light",
   "palette": {
-    "brand": "#2E5E3A",
-    "accent": "#C98A1B",
-    "canvas": "#F2F5EC",
-    "surface": "#FCFDF7",
-    "text": "#1C2A1E",
-    "muted": "#50604E",
-    "border": "#DCE4CC",
+    "brand": "#047857",
+    "accent": "#E4572E",
+    "canvas": "#F7F3EA",
+    "surface": "#FFFFFF",
+    "text": "#14261F",
+    "muted": "#4E635A",
+    "border": "#E0D8C4",
     "success": "#15803D",
     "warning": "#B45309",
     "danger": "#B91C1C",
     "info": "#0369A1",
     "data": [
-      "#2E5E3A",
-      "#C98A1B",
+      "#047857",
+      "#E4572E",
       "#0369A1",
+      "#B7791F",
       "#B45309",
-      "#15803D",
-      "#26462d",
-      "#769e97",
-      "#806226"
+      "#16513d",
+      "#d5ae81",
+      "#8e482d"
     ]
   },
   "colors": {
     "brandFg": "#FFFFFF",
-    "borderStrong": "#86907E",
-    "focusRing": "#2E5E3A",
-    "selection": "#E4D0A3",
-    "accent2": "#14635D"
+    "borderStrong": "#84887A",
+    "focusRing": "#047857",
+    "selection": "#F0BCA8",
+    "accent2": "#B7791F"
+  },
+  "darkPalette": {
+    "brand": "#34D399",
+    "accent": "#E9F056",
+    "canvas": "#0A0F0D",
+    "surface": "#141B18",
+    "text": "#F2F7F4",
+    "muted": "#AEC2B8",
+    "border": "#26332D",
+    "success": "#4ADE80",
+    "warning": "#FBBF24",
+    "danger": "#F87171",
+    "info": "#38BDF8",
+    "data": [
+      "#34D399",
+      "#E9F056",
+      "#7DD3FC",
+      "#FBBF24",
+      "#38BDF8",
+      "#9ce4c2",
+      "#508398",
+      "#ecf4a1"
+    ]
+  },
+  "darkColors": {
+    "brandFg": "#111111",
+    "borderStrong": "#828B87",
+    "focusRing": "#34D399",
+    "selection": "#585E27",
+    "accent2": "#7DD3FC",
+    "surfaceElevated": "#212825"
   }
 }

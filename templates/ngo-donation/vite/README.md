@@ -10,7 +10,7 @@ npm run dev
 ```
 
 - Page: `src/Page.tsx` (sections: Header, Hero, Progress, Donate, Impact, Story, Volunteer, FAQ, Footer).
-- Theme: `artui.theme.json` (palette `sundarbans-mangrove`, style pack `organic-botanical`). Recommended palettes: `sundarbans-mangrove`, `quiet-stone-green`, `deep-forest-brass`.
+- Theme: `artui.theme.json` (palette `emerald-coral-sand`, style pack `press-it`). Recommended palettes: `emerald-coral-sand`, `sundarbans-mangrove`, `quiet-stone-green`.
 - Change the palette: `npx @tarunno/artui-cli theme --palette <slug>`.
 - Docs: https://artui.tarunno.tech/templates/ngo-donation
 

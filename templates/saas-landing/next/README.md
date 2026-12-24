@@ -10,7 +10,7 @@ npm run dev
 ```
 
 - Page: `src/Page.tsx` (sections: Hero, Channels, Features, How it works, Pricing, FAQ, Call to action, Footer).
-- Theme: `artui.theme.json` (palette `cloud-dancer-persimmon`, style pack `clean-minimal`). Recommended palettes: `cloud-dancer-persimmon`, `cool-blue-jade`, `midnight-ink-sky`.
+- Theme: `artui.theme.json` (palette `indigo-raspberry`, style pack `press-it`). Recommended palettes: `indigo-raspberry`, `cloud-dancer-persimmon`, `cool-blue-jade`.
 - Change the palette: `npx @tarunno/artui-cli theme --palette <slug>`.
 - Docs: https://artui.tarunno.tech/templates/saas-landing
 

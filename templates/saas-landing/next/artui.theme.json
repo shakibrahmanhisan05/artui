@@ -1,72 +1,49 @@
 {
   "$schema": "https://artui.dev/schema/theme-1.json",
   "version": 1,
-  "name": "saas-landing-cloud-dancer-persimmon",
-  "style": "clean-minimal",
+  "name": "saas-landing-indigo-raspberry",
+  "style": "press-it",
   "motion": {
     "personality": "calm"
   },
-  "paletteId": "cloud-dancer-persimmon",
+  "typography": {
+    "display": "\"Bricolage Grotesque Variable\", system-ui, sans-serif",
+    "body": "\"Bricolage Grotesque Variable\", system-ui, sans-serif",
+    "ui": "\"Bricolage Grotesque Variable\", system-ui, sans-serif",
+    "displayWeight": 800,
+    "displayTracking": -0.045,
+    "bodyWeight": 450
+  },
+  "paletteId": "indigo-raspberry",
   "mode": "light",
   "palette": {
-    "brand": "#C23B1E",
-    "accent": "#FF5C34",
-    "canvas": "#F0F0EB",
-    "surface": "#FFFDF8",
-    "text": "#1D1B16",
-    "muted": "#5F5A4E",
-    "border": "#DDD8CC",
+    "brand": "#4338CA",
+    "accent": "#BE185D",
+    "canvas": "#F8F7FC",
+    "surface": "#FFFFFF",
+    "text": "#1E1B3A",
+    "muted": "#57517A",
+    "border": "#DEDAEE",
     "success": "#15803D",
     "warning": "#B45309",
     "danger": "#B91C1C",
     "info": "#0369A1",
     "data": [
-      "#C23B1E",
-      "#315C4D",
-      "#FF5C34",
+      "#4338CA",
+      "#BE185D",
+      "#0F766E",
+      "#B45309",
       "#0369A1",
       "#15803D",
-      "#74311f",
-      "#80998d",
-      "#9e442b"
+      "#312d86",
+      "#7caba5"
     ]
   },
   "colors": {
     "brandFg": "#FFFFFF",
-    "borderStrong": "#87837A",
-    "focusRing": "#C23B1E",
-    "selection": "#F5BCAB",
-    "accent2": "#315C4D"
-  },
-  "darkPalette": {
-    "brand": "#E9F056",
-    "accent": "#FF5C34",
-    "canvas": "#21141B",
-    "surface": "#2E1B25",
-    "text": "#F7EDEA",
-    "muted": "#D3BCC2",
-    "border": "#4A303C",
-    "success": "#4ADE80",
-    "warning": "#FBBF24",
-    "danger": "#F87171",
-    "info": "#38BDF8",
-    "data": [
-      "#E9F056",
-      "#FF5C34",
-      "#D7EFFF",
-      "#38BDF8",
-      "#FBBF24",
-      "#4ADE80",
-      "#eff0a4",
-      "#9093a0"
-    ]
-  },
-  "darkColors": {
-    "brandFg": "#111111",
-    "borderStrong": "#98858A",
-    "focusRing": "#E9F056",
-    "selection": "#6F2D24",
-    "accent2": "#D7EFFF",
-    "surfaceElevated": "#3A2831"
+    "borderStrong": "#88849D",
+    "focusRing": "#4338CA",
+    "selection": "#E4A9C4",
+    "accent2": "#0F766E"
   }
 }

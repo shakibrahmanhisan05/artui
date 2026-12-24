@@ -10,7 +10,7 @@ npm run dev
 ```
 
 - Page: `src/Page.tsx` (sections: Navigation, Overview, Charts, Accounts, Activity and goals).
-- Theme: `artui.theme.json` (palette `cobalt-citrus`, style pack `clean-minimal`). Recommended palettes: `cobalt-citrus`, `soft-slate-teal`, `midnight-ink-sky`.
+- Theme: `artui.theme.json` (palette `cobalt-citrus`, style pack `press-it`). Recommended palettes: `cobalt-citrus`, `soft-slate-teal`, `midnight-ink-sky`.
 - Change the palette: `npx @tarunno/artui-cli theme --palette <slug>`.
 - Docs: https://artui.tarunno.tech/templates/saas-dashboard
 

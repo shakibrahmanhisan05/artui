@@ -5,7 +5,7 @@ import themeFile from '../artui.theme.json';
 import Storefront from './Page';
 
 /** Settings this template needs on top of the theme file (e.g. Bengali typography). */
-const TEMPLATE_THEME: Partial<ThemeConfig> = {};
+const TEMPLATE_THEME: Partial<ThemeConfig> = {"typography":{"display":"\"Mona Sans Variable\", system-ui, sans-serif","body":"\"Mona Sans Variable\", system-ui, sans-serif","ui":"\"Mona Sans Variable\", system-ui, sans-serif","displayWeight":820,"displayTracking":-0.04,"bodyWeight":450}};
 
 export default function App() {
   const base = themeFile as unknown as ThemeConfig;

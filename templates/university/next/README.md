@@ -10,7 +10,7 @@ npm run dev
 ```
 
 - Page: `src/Page.tsx` (sections: Header, Hero, Course finder, Study options, Events, Admissions FAQ, Footer).
-- Theme: `artui.theme.json` (palette `ivory-bordeaux`, style pack `academic-institutional`). Recommended palettes: `ivory-bordeaux`, `education-cobalt-sunshine`, `midnight-ink-sky`.
+- Theme: `artui.theme.json` (palette `education-cobalt-sunshine`, style pack `press-it`). Recommended palettes: `education-cobalt-sunshine`, `ivory-bordeaux`, `midnight-ink-sky`.
 - Change the palette: `npx @tarunno/artui-cli theme --palette <slug>`.
 - Docs: https://artui.tarunno.tech/templates/university
 

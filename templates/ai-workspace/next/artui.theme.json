@@ -1,72 +1,73 @@
 {
   "$schema": "https://artui.dev/schema/theme-1.json",
   "version": 1,
-  "name": "ai-workspace-aubergine-night",
-  "style": "dark-cinematic",
+  "name": "ai-workspace-ultraviolet-apricot",
+  "style": "press-it",
   "motion": {
     "personality": "calm"
   },
-  "paletteId": "aubergine-night",
+  "typography": {
+    "display": "\"Instrument Sans Variable\", system-ui, sans-serif",
+    "body": "\"Instrument Sans Variable\", system-ui, sans-serif",
+    "ui": "\"Instrument Sans Variable\", system-ui, sans-serif",
+    "displayWeight": 800,
+    "displayTracking": -0.04,
+    "bodyWeight": 450
+  },
+  "paletteId": "ultraviolet-apricot",
   "mode": "dark",
   "palette": {
-    "brand": "#14635D",
-    "accent": "#C05621",
-    "canvas": "#F8F3E6",
-    "surface": "#FFFDF6",
-    "text": "#1E2E33",
-    "muted": "#55666B",
-    "border": "#E4D9BE",
-    "success": "#15803D",
-    "warning": "#B45309",
-    "danger": "#B91C1C",
-    "info": "#0369A1",
-    "data": [
-      "#14635D",
-      "#C05621",
-      "#D9A404",
-      "#0369A1",
-      "#15803D",
-      "#1d4a4a",
-      "#e9c883",
-      "#7e4931"
-    ]
-  },
-  "colors": {
-    "brandFg": "#FFFFFF",
-    "borderStrong": "#8B8C7F",
-    "focusRing": "#14635D",
-    "selection": "#E4BCA1",
-    "accent2": "#D9A404"
-  },
-  "darkPalette": {
-    "brand": "#C4B5FD",
-    "accent": "#E9C46A",
-    "canvas": "#1C1224",
-    "surface": "#291A36",
-    "text": "#F4EEFA",
-    "muted": "#C8B8DC",
-    "border": "#3E2A52",
+    "brand": "#FDBA74",
+    "accent": "#A78BFA",
+    "canvas": "#1B1230",
+    "surface": "#281B45",
+    "text": "#F6F0FF",
+    "muted": "#C9BCE8",
+    "border": "#3D2C63",
     "success": "#4ADE80",
     "warning": "#FBBF24",
     "danger": "#F87171",
     "info": "#38BDF8",
     "data": [
-      "#C4B5FD",
-      "#E9C46A",
+      "#FDBA74",
+      "#A78BFA",
+      "#5EEAD4",
+      "#FBBF24",
       "#38BDF8",
-      "#F2B8C6",
       "#4ADE80",
-      "#d9cffc",
-      "#9b748a",
-      "#edd6a8"
+      "#fbd3b6",
+      "#4f9299"
+    ]
+  },
+  "darkPalette": {
+    "brand": "#FDBA74",
+    "accent": "#A78BFA",
+    "canvas": "#1B1230",
+    "surface": "#281B45",
+    "text": "#F6F0FF",
+    "muted": "#C9BCE8",
+    "border": "#3D2C63",
+    "success": "#4ADE80",
+    "warning": "#FBBF24",
+    "danger": "#F87171",
+    "info": "#38BDF8",
+    "data": [
+      "#FDBA74",
+      "#A78BFA",
+      "#5EEAD4",
+      "#FBBF24",
+      "#38BDF8",
+      "#4ADE80",
+      "#fbd3b6",
+      "#4f9299"
     ]
   },
   "darkColors": {
     "brandFg": "#111111",
-    "borderStrong": "#90829E",
-    "focusRing": "#C4B5FD",
-    "selection": "#64503C",
-    "accent2": "#F2B8C6",
-    "surfaceElevated": "#352742"
+    "borderStrong": "#9084A9",
+    "focusRing": "#FDBA74",
+    "selection": "#4C3C77",
+    "accent2": "#5EEAD4",
+    "surfaceElevated": "#342850"
   }
 }

@@ -1,41 +1,49 @@
 {
   "$schema": "https://artui.dev/schema/theme-1.json",
   "version": 1,
-  "name": "editorial-jade-plum-editorial",
-  "style": "editorial",
+  "name": "editorial-paper-ink-red",
+  "style": "press-it",
   "motion": {
     "personality": "calm"
   },
-  "paletteId": "jade-plum-editorial",
+  "typography": {
+    "display": "\"Fraunces Variable\", Georgia, serif",
+    "body": "\"Fraunces Variable\", Georgia, serif",
+    "ui": "\"Fraunces Variable\", Georgia, serif",
+    "displayWeight": 700,
+    "displayTracking": -0.045,
+    "bodyWeight": 450
+  },
+  "paletteId": "paper-ink-red",
   "mode": "light",
   "palette": {
-    "brand": "#6D213C",
-    "accent": "#AEB8A0",
-    "canvas": "#F3F4EE",
-    "surface": "#FFFFFF",
-    "text": "#2A1B22",
-    "muted": "#5C4D55",
-    "border": "#D9DCCB",
+    "brand": "#B91C1C",
+    "accent": "#111111",
+    "canvas": "#FFFFFF",
+    "surface": "#FAFAF8",
+    "text": "#111111",
+    "muted": "#555555",
+    "border": "#E5E2DA",
     "success": "#15803D",
     "warning": "#B45309",
     "danger": "#B91C1C",
     "info": "#0369A1",
     "data": [
-      "#6D213C",
-      "#AEB8A0",
-      "#B45309",
+      "#B91C1C",
+      "#111111",
+      "#B7791F",
       "#0369A1",
+      "#B45309",
       "#15803D",
-      "#4e2030",
-      "#d69878",
-      "#76746a"
+      "#69201b",
+      "#d3ac7f"
     ]
   },
   "colors": {
     "brandFg": "#FFFFFF",
-    "borderStrong": "#8A857F",
-    "focusRing": "#6D213C",
-    "selection": "#DBDFD3",
-    "accent2": "#B45309"
+    "borderStrong": "#868480",
+    "focusRing": "#B91C1C",
+    "selection": "#ACACAC",
+    "accent2": "#B7791F"
   }
 }
