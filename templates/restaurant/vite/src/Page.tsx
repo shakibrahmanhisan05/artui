@@ -250,7 +250,7 @@ a.be-slip:focus-visible{outline:3px solid var(--aui-c-brand-fg);outline-offset:4
  .be-book__form .aui-btn{justify-self:stretch}
  .be-visit{grid-template-columns:minmax(0,1fr);gap:30px;padding:64px 16px 70px}
  .be-hours{padding:34px 18px 26px;rotate:-1deg}.be-hours dl div{font-size:16px;align-items:baseline}.be-addr{font-size:28px}
- .be-peek{position:sticky;bottom:10px;z-index:6;margin:0 12px;display:flex;align-items:center;gap:12px;min-height:60px;padding:0 18px;border-radius:16px 16px 6px 6px;background:var(--aui-c-text);color:var(--aui-c-text-inverse);text-decoration:none;font-weight:700;box-shadow:0 5px 0 color-mix(in oklab,var(--aui-c-text) 70%,black)}
+ .be-peek{position:sticky;bottom:calc(10px + var(--tpl-bar-room, 0px));z-index:6;margin:0 12px;display:flex;align-items:center;gap:12px;min-height:60px;padding:0 18px;border-radius:16px 16px 6px 6px;background:var(--aui-c-text);color:var(--aui-c-text-inverse);text-decoration:none;font-weight:700;box-shadow:0 5px 0 color-mix(in oklab,var(--aui-c-text) 70%,black)}
  .be-peek span{flex:1}
  .be-foot{padding:22px 16px}
 }
