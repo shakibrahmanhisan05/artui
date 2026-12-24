@@ -287,7 +287,7 @@
   [data-aui-style='press-it'] .aui-step[data-status='current'] .aui-step__marker { background: var(--aui-c-accent); color: var(--aui-c-accent-fg); box-shadow: 0 0 0 1px oklch(from var(--aui-c-accent) calc(l * 0.8) c calc(h - 10)), 0 5px 0 1px oklch(from var(--aui-c-accent) calc(l * 0.8) c calc(h - 10)); }
   [data-aui-style='press-it'] .aui-stepper[data-orientation='horizontal'] .aui-step:not(:last-child)::after { height: 3px; top: calc(var(--aui-s-2) + 16px); inset-inline-start: 42px; background: var(--pr-perf); }
   [data-aui-style='press-it'] .aui-stepper[data-orientation='horizontal'] .aui-step[data-status='complete']:not(:last-child)::after { background: var(--aui-c-brand-mark); }
-  [data-aui-style='press-it'] .aui-menu__item { min-height: 44px; font-size: var(--aui-fs-ui); }
+  [data-aui-style='press-it'] .aui-menu__item { min-height: 48px; font-size: var(--aui-fs-ui); }
   [data-aui-style='press-it'] :is(.aui-menu__item:focus:not([data-tone='danger']), .aui-cmdk__item[aria-selected='true'], .aui-option[data-active]) { background: var(--aui-c-brand); color: var(--aui-c-brand-fg); --aui-c-text: var(--aui-c-brand-fg); --aui-c-text-muted: var(--aui-c-brand-fg); --aui-c-brand-ink: var(--aui-c-brand-fg); box-shadow: none; border-color: transparent; }
   [data-aui-style='press-it'] .aui-menu__lead, [data-aui-style='press-it'] .aui-menu__lead svg { width: 22px; height: 22px; color: var(--aui-c-text); }
   [data-aui-style='press-it'] .aui-menu__sep { height: 3px; margin-inline: 4px; background: var(--pr-perf); }
@@ -349,4 +349,140 @@
   [data-aui-style='press-it'] .aui-countdown-block__units { flex-wrap: wrap; }
   [data-aui-style='press-it'] .aui-countdown-block[data-compact] .aui-countdown-block__unit { min-width: 0; padding: 6px 10px; gap: 4px; }
   [data-aui-style='press-it'] .aui-countdown-block[data-compact] .aui-countdown-block__unit .aui-num { font-size: 22px; }
+  /* ── the parts on the shelves (components pack, Phase 2) ───────────────────────────────────────────────────── */
+  /* A key that can't be pressed yet sits down in its slot, flat and quiet, not a faded copy of itself. */
+  [data-aui-style='press-it'] :is(.aui-btn:disabled, .aui-btn[aria-disabled='true']:not([aria-busy])):not([data-variant='ghost'], [data-variant='text'], [data-variant='link']) {
+    opacity: 1; --fg: var(--aui-c-text-muted); color: var(--fg); translate: 0 var(--pr-go); background: var(--pr-slot); box-shadow: var(--pr-slot-in), inset 0 0 0 1px var(--pr-line);
+  }
+  /* The figure that matters most: a tile twice as wide on the primary ground; on a phone it comes first, full width. */
+  [data-aui-style='press-it'] .aui-kpigrid.aui-grid > * { flex: 1 1 140px; min-width: min(140px, 100%); }
+  [data-aui-style='press-it'] .aui-kpigrid.aui-grid > :first-child { flex: 2 1 280px; min-width: min(280px, 100%); }
+  [data-aui-style='press-it'] .aui-kpigrid.aui-grid:has(> :nth-child(4)) > :first-child { flex-basis: 100%; }
+  [data-aui-style='press-it'] .aui-kpigrid > .aui-stat:first-child {
+    background: var(--aui-c-brand); color: var(--aui-c-brand-fg); --aui-c-text: var(--aui-c-brand-fg); --aui-c-text-muted: var(--aui-c-brand-fg);
+    --aui-c-data-1: var(--aui-c-brand-fg); --aui-c-data-1-fill: var(--aui-c-brand-fg); --aui-c-accent2: var(--aui-c-accent);
+    box-shadow: 0 0 0 1px oklch(from var(--aui-c-brand) calc(l * 0.8) c calc(h - 10)), 0 5px 0 1px oklch(from var(--aui-c-brand) calc(l * 0.72) c calc(h - 10));
+  }
+  [data-aui-style='press-it'] .aui-kpigrid > .aui-stat:first-child .aui-delta:not(.aui-stat__pill > .aui-delta) { color: var(--aui-c-brand-fg); }
+  /* a figure is as big as its tile allows ('$12,400' ran out of a 150 px tile) */
+  [data-aui-style='press-it'] .aui-kpigrid > .aui-stat { container-type: inline-size; }
+  [data-aui-style='press-it'] .aui-kpigrid > .aui-stat .aui-stat__value { font-size: clamp(26px, 19cqi, 42px); }
+  /* A line chart: a thick line, and its last value as a stamp beside the dot it ends on. */
+  [data-aui-style='press-it'] .aui-chart__line { stroke-width: 3; }
+  [data-aui-style='press-it'] .aui-chart__endval {
+    display: block; position: absolute; z-index: 1; translate: calc(-100% - 12px) -50%; padding: 4px 8px 5px; border-radius: min(8px, var(--aui-r-chip)); pointer-events: none;
+    background: var(--aui-c-text); color: var(--aui-c-text-inverse); font: 750 13.5px / 1 var(--aui-font-ui); font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  [data-aui-style='press-it'] .aui-chart__plot:has(.aui-chart__tip) .aui-chart__endval { display: none; }
+  /* A ring cut into pieces with clear gaps. */
+  [data-aui-style='press-it'] .aui-donut__slice { stroke: var(--aui-c-surface); stroke-width: 3px; }
+  /* The terminal is a dark ink sheet in both modes: 14 px mono, long lines wrap. */
+  [data-aui-style='press-it'] .aui-terminal { background: var(--aui-c-on-light); color: var(--aui-c-on-dark); box-shadow: 0 0 0 1px var(--aui-c-on-light), 0 5px 0 1px color-mix(in oklab, var(--aui-c-on-light) 72%, var(--aui-c-brand)); }
+  [data-aui-style='press-it'] .aui-terminal .aui-code__bar { background: none; color: var(--aui-c-on-dark); border-color: color-mix(in oklab, var(--aui-c-on-dark) 18%, transparent); }
+  [data-aui-style='press-it'] .aui-terminal .aui-code__bar .aui-btn { --top: color-mix(in oklab, var(--aui-c-on-light) 78%, var(--aui-c-on-dark)); --fg: var(--aui-c-on-dark); }
+  [data-aui-style='press-it'] .aui-terminal__out { font-size: 14px; color: var(--aui-c-on-dark); white-space: pre-wrap; overflow-wrap: anywhere; }
+  [data-aui-style='press-it'] .aui-terminal__out [data-prompt] { color: var(--aui-c-accent); }
+  /* AI: the person writes in a primary bubble; the answer has no bubble, 17 px words on the page, written for you. */
+  [data-aui-style='press-it'] .aui-aimsg[data-role='user'] .aui-aimsg__content { background: var(--aui-c-brand); color: var(--aui-c-brand-fg); --aui-c-text: var(--aui-c-brand-fg); font-size: 16px; box-shadow: 0 3px 0 oklch(from var(--aui-c-brand) calc(l * 0.72) c calc(h - 10)); }
+  [data-aui-style='press-it'] .aui-aimsg[data-role='assistant'] :is(.aui-aimsg__content, .aui-prose) { font-size: 17px; line-height: 1.6; }
+  [data-aui-style='press-it'] .aui-cite { min-width: 24px; height: 24px; padding: 0 6px; border-radius: min(7px, var(--aui-r-chip)); background: var(--aui-c-text); color: var(--aui-c-text-inverse); font: 700 12.5px / 1 var(--aui-font-ui); }
+  /* A tool call is a ticket: a solid sign, a perforation, the call, a stamp for its state; a running one is lit. */
+  [data-aui-style='press-it'] .aui-toolcall__head { min-height: 54px; padding: 10px 14px; gap: 14px; background: var(--pr-perf-v, radial-gradient(circle, color-mix(in oklab, var(--aui-c-text) 34%, transparent) 1.1px, transparent 1.5px)) 55px 0 / 3px 7px repeat-y; }
+  [data-aui-style='press-it'] .aui-toolcall__icon { width: 28px; height: 28px; margin-inline-end: 6px; border-radius: min(8px, var(--aui-r-control)); background: var(--aui-c-text); color: var(--aui-c-text-inverse); }
+  [data-aui-style='press-it'] .aui-toolcall__icon { flex: none; }
+  [data-aui-style='press-it'] .aui-toolcall__icon svg { width: 17px; height: 17px; }
+  [data-aui-style='press-it'] .aui-toolcall__name { font-size: 14.5px; }
+  [data-aui-style='press-it'] .aui-toolcall[data-status='running'] { background-color: color-mix(in oklab, var(--aui-c-surface) 82%, var(--aui-c-accent)); }
+  [data-aui-style='press-it'] .aui-toolcall[data-status='running'] .aui-toolcall__icon { background: var(--aui-c-accent); color: var(--aui-c-accent-fg); }
+  [data-aui-style='press-it'] .aui-toolcall[data-status='awaiting-approval'] .aui-toolcall__icon { background: var(--pr-amber); color: var(--pr-ink); }
+  [data-aui-style='press-it'] .aui-toolcall[data-status='succeeded'] .aui-toolcall__icon { background: var(--aui-c-success); color: var(--aui-c-success-fg); }
+  [data-aui-style='press-it'] .aui-toolcall[data-status='failed'] .aui-toolcall__icon { background: var(--aui-c-danger); color: var(--aui-c-danger-fg); }
+  /* One round 56 px send key at the end of the slot. */
+  [data-aui-style='press-it'] :is(.aui-prompt__bar, .aui-chatcomposer__row) > .aui-btn[type='submit'] { --h: 56px; width: 56px; min-width: 56px; height: calc(56px - var(--pr-d)); min-height: 0; border-radius: 50%; flex: none; }
+  [data-aui-style='press-it'] :is(.aui-prompt__bar, .aui-chatcomposer__row) > .aui-btn[type='submit'] svg { width: 26px; height: 26px; }
+  [data-aui-style='press-it'] .aui-chatcomposer__row { align-items: center; }
+  /* Reviews: big stars and five filled slots. */
+  [data-aui-style='press-it'] .aui-reviewsum__avg .aui-rating-ro__star, [data-aui-style='press-it'] .aui-reviewsum__avg .aui-rating-ro__star svg { width: 22px; height: 22px; }
+  [data-aui-style='press-it'] .aui-reviewsum__avg .aui-rating-ro { font-size: var(--aui-fs-ui); }
+  [data-aui-style='press-it'] .aui-reviewsum__bars { gap: 10px; font-size: var(--aui-fs-ui); }
+  [data-aui-style='press-it'] .aui-reviewsum__bar { height: 14px; border-radius: max(3px, min(7px, var(--aui-r-control))); background: var(--pr-slot); box-shadow: inset 0 3px 0 color-mix(in oklab, var(--aui-c-text) 10%, transparent), inset 0 0 0 1px var(--pr-line); }
+  [data-aui-style='press-it'] .aui-reviewsum__bar span { box-shadow: inset 0 -2px 0 color-mix(in oklab, var(--aui-c-accent) 70%, var(--pr-ink)); }
+  /* Password rules: a 24 px sign each, a slot until it is met, then a solid check. */
+  [data-aui-style='press-it'] .aui-pwreqs { gap: 10px; font-size: var(--aui-fs-ui); color: var(--aui-c-text); }
+  [data-aui-style='press-it'] .aui-pwreqs li { gap: 10px; }
+  [data-aui-style='press-it'] .aui-pwreqs li svg { flex: none; width: 24px; height: 24px; padding: 4px; border-radius: 50%; background: var(--pr-slot); box-shadow: var(--pr-slot-in), inset 0 0 0 1px var(--pr-line); color: var(--aui-c-text-muted); }
+  [data-aui-style='press-it'] .aui-pwreqs li[data-met] { color: var(--aui-c-text); }
+  [data-aui-style='press-it'] .aui-pwreqs li[data-met] svg { background: var(--aui-c-success); color: var(--aui-c-success-fg); box-shadow: none; }
+  /* A command list: 28 px solid signs in front of each result. */
+  [data-aui-style='press-it'] .aui-cmdk__item { min-height: 52px; font-size: var(--aui-fs-ui); }
+  [data-aui-style='press-it'] .aui-cmdk__icon { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border-radius: min(9px, var(--aui-r-control)); background: var(--aui-c-text); color: var(--aui-c-text-inverse); }
+  [data-aui-style='press-it'] .aui-cmdk__icon svg { width: 18px; height: 18px; }
+  [data-aui-style='press-it'] .aui-cmdk__item[aria-selected='true'] .aui-cmdk__icon { background: var(--aui-c-brand-fg); color: var(--aui-c-brand); }
+  /* A player's play key: round, 64 px, with a body (52 px on a phone-wide player). */
+  [data-aui-style='press-it'] .aui-playbtn { width: 64px; height: 60px; margin-block-end: 4px; box-shadow: 0 4px 0 oklch(from var(--aui-c-brand) calc(l * 0.72) c calc(h - 10)); background: linear-gradient(135deg, color-mix(in oklab, var(--aui-c-brand) 84%, var(--pr-hi)), var(--aui-c-brand) 60%); }
+  [data-aui-style='press-it'] .aui-playbtn svg { width: 24px; height: 24px; }
+  [data-aui-style='press-it'] .aui-playbtn:active { translate: 0 3px; box-shadow: 0 1px 0 oklch(from var(--aui-c-brand) calc(l * 0.72) c calc(h - 10)); }
+  /* a player's own bar sets the key's size inline; the pack's key is bigger there, and only there */
+  [data-aui-style='press-it'] .aui-video__bar > .aui-playbtn { width: 64px !important; height: 60px !important; }
+  @container aui-root (max-width: 520px) { [data-aui-style='press-it'] .aui-video__bar > .aui-playbtn { width: 52px !important; height: 48px !important; } }
+  /* Vitals: one large figure each, its normal range in a slot; out of range is lit. No empty cells. */
+  [data-aui-style='press-it'] .aui-vitals { grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: 12px; }
+  [data-aui-style='press-it'] .aui-vitals__value { font-size: 40px; font-weight: 800; letter-spacing: -0.03em; }
+  [data-aui-style='press-it'] .aui-vitals__range { margin-top: 6px; padding: 6px 9px; border-radius: min(8px, var(--aui-r-control)); background: var(--pr-slot); box-shadow: var(--pr-slot-in); font-size: 13px; color: var(--aui-c-text); }
+  [data-aui-style='press-it'] .aui-vitals > div[data-out] { background: color-mix(in oklab, var(--aui-c-surface) 78%, var(--pr-amber)); }
+  /* Kanban: three columns fit a desktop stage; on a phone one column at a time, the next peeking in. */
+  [data-aui-style='press-it'] .aui-kanban { grid-auto-columns: minmax(190px, 1fr); }
+  @container aui-root (max-width: 520px) { [data-aui-style='press-it'] .aui-kanban { grid-auto-columns: calc(100% - 40px); scroll-snap-type: x mandatory; } }
+  /* Prices: as big as the card allows (a grid cell has its own width, so the card can be measured there). */
+  [data-aui-style='press-it'] :is(.aui-grid, .aui-pricegrid) > .aui-pricing { container-type: inline-size; }
+  [data-aui-style='press-it'] :is(.aui-grid, .aui-pricegrid) > .aui-pricing .aui-pricing__price { font-size: clamp(38px, 21cqi, 58px); }
+  /* An empty state is a toy scene of what is missing, 120 px. */
+  [data-aui-style='press-it'] .aui-empty__icon svg { width: 120px; height: 120px; }
+  /* A seat is a small key; a taken one is a hole; the chosen one is down and primary. */
+  [data-aui-style='press-it'] .aui-seat { border: 0; margin-block-end: 3px; font-size: 12px; font-weight: 650; background: var(--aui-c-surface-elevated); box-shadow: inset 0 0 0 1px var(--pr-line), 0 3px 0 var(--pr-side); }
+  [data-aui-style='press-it'] .aui-seat[data-status='accessible'] { background: color-mix(in oklab, var(--aui-c-surface-elevated) 70%, var(--aui-c-info)); }
+  [data-aui-style='press-it'] .aui-seat[data-status='taken'] { translate: 0 3px; background: var(--pr-slot); box-shadow: var(--pr-slot-in), inset 0 0 0 1px var(--pr-line); }
+  [data-aui-style='press-it'] .aui-seat[aria-pressed='true'] { translate: 0 2px; background: var(--aui-c-brand); color: var(--aui-c-brand-fg); box-shadow: 0 1px 0 oklch(from var(--aui-c-brand) calc(l * 0.72) c calc(h - 10)); }
+  [data-aui-style='press-it'] :is(.aui-seatmap__legend, .aui-seatmap__label, .aui-seatmap__stage) { font-size: 13px; }
+  [data-aui-style='press-it'] .aui-seatmap__legend .aui-seat { margin-block-end: 0; translate: none; }
+  /* A gradient is shown large: it fills a 160 px sheet. */
+  [data-aui-style='press-it'] .aui-gradient__preview { height: 160px; border: 0; border-radius: var(--aui-r-surface); box-shadow: var(--pr-sheet); }
+  /* A poll: each answer a slot that fills (a white box with a line round it was a form, not a poll). */
+  [data-aui-style='press-it'] .aui-poll__results li { min-height: 52px; align-items: center; background: var(--pr-slot); box-shadow: var(--pr-slot-in), inset 0 0 0 1px var(--pr-line); font-size: var(--aui-fs-md); }
+  [data-aui-style='press-it'] .aui-poll__bar { background: color-mix(in oklab, var(--aui-c-surface) 55%, var(--aui-c-brand)); }
+  [data-aui-style='press-it'] .aui-poll__results li[data-mine] .aui-poll__bar { background: var(--aui-c-brand); }
+  [data-aui-style='press-it'] .aui-poll__results li[data-mine] { color: var(--aui-c-brand-fg); }
+  /* The plan you are on is the primary sheet. */
+  [data-aui-style='press-it'] .aui-subs__current { padding: 20px 22px; border-radius: var(--aui-r-surface); background: var(--aui-c-brand); color: var(--aui-c-brand-fg); --aui-c-text: var(--aui-c-brand-fg); --aui-c-text-muted: var(--aui-c-brand-fg); box-shadow: 0 5px 0 oklch(from var(--aui-c-brand) calc(l * 0.72) c calc(h - 10)); }
+  [data-aui-style='press-it'] .aui-subs__current > * { --aui-c-brand: var(--aui-c-accent); --aui-c-brand-mark: var(--aui-c-accent); --aui-c-brand-ink: var(--aui-c-brand-fg); }
+  [data-aui-style='press-it'] .aui-megamenu__featured .aui-card { overflow: hidden; }
+  /* Countdown: the figures are keys of one width, and four of them fit a phone. */
+  [data-aui-style='press-it'] .aui-countdown-block:not([data-compact]) .aui-countdown-block__units { display: inline-grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; max-width: 100%; }
+  [data-aui-style='press-it'] .aui-countdown-block:not([data-compact]) .aui-countdown-block__unit { min-width: 0; padding-inline: 8px; }
+  /* code is read, not squinted at */
+  [data-aui-style='press-it'] .aui-code__pre { font-size: 13px; }
+  /* The lesson list said "Course progress" twice. */
+  [data-aui-style='press-it'] .aui-lessonplayer__side > .aui-cmdk__glabel:first-child { display: none; }
+  /* A bracket on a phone is one round at a time, with a key for each round. */
+  [data-aui-style='press-it'] .aui-bracket__key { all: unset; box-sizing: border-box; flex: 1; min-height: 44px; display: grid; place-items: center; padding-inline: 10px; border-radius: max(6px, calc(var(--aui-r-control) - 3px)); font: 650 var(--aui-fs-ui) / 1.2 var(--aui-font-ui); color: var(--aui-c-text-muted); cursor: pointer; text-align: center; }
+  [data-aui-style='press-it'] .aui-bracket__key[aria-pressed='true'] { background: var(--aui-c-brand); color: var(--aui-c-brand-fg); box-shadow: 0 3px 0 oklch(from var(--aui-c-brand) calc(l * 0.72) c calc(h - 10)); }
+  [data-aui-style='press-it'] .aui-bracket__key:focus-visible { outline: 2px solid var(--aui-c-focus-ring); outline-offset: 2px; }
+  @container aui-root (max-width: 520px) {
+    [data-aui-style='press-it'] .aui-bracket__keys { display: flex; gap: 4px; padding: 4px 4px 7px; margin-block-end: 14px; border-radius: var(--aui-r-control); background: var(--pr-slot); box-shadow: var(--pr-slot-in), inset 0 0 0 1px var(--pr-line); }
+    [data-aui-style='press-it'] .aui-bracket { grid-auto-columns: 100%; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+    [data-aui-style='press-it'] .aui-bracket::-webkit-scrollbar { display: none; }
+    [data-aui-style='press-it'] .aui-bracket__round { scroll-snap-align: start; }
+    [data-aui-style='press-it'] .aui-bracket__round .aui-bracket__match::after, [data-aui-style='press-it'] .aui-bracket__round .aui-bracket__match::before { display: none; }
+    /* the review summary stacks: one big figure, then five slots that fill */
+    [data-aui-style='press-it'] .aui-reviewsum { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    /* a cart line: the quantity and Remove may wrap; the price never runs off */
+    [data-aui-style='press-it'] .aui-cartline { grid-template-columns: 72px minmax(0, 1fr) auto; gap: 12px; }
+    [data-aui-style='press-it'] .aui-cartline__img { width: 72px; height: 72px; }
+    [data-aui-style='press-it'] .aui-cartline__row { flex-wrap: wrap; gap: 10px 14px; }
+    /* ten seats and a row letter fit a phone */
+    [data-aui-style='press-it'] .aui-seatmap { padding-inline: 2px; }
+    [data-aui-style='press-it'] .aui-seatmap__row { gap: 3px; }
+    [data-aui-style='press-it'] .aui-seat { width: 24px; font-size: 11.5px; }
+  }
 }
+
