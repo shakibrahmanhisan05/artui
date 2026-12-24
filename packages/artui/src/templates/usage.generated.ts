@@ -5,8 +5,8 @@ export const USAGE = {
     iconsUsed: ["arrow-right","check","clock","coffee","hand","inbox","mail","message-square","party-popper","phone","send","store"],
   },
   'saas-dashboard': {
-    componentsUsed: ["AnalyticsDashboard","Avatar","BarChart","Button","Card","CommandPalette","DashboardShell","DashboardTopbar","DataTable","DonutChart","GoalTracker","IconButton","Inline","InlineSearch","NotificationCenter","Panel","SelectionActionBar","Sidebar","Stack","StatusBadge","Switch","Timeline","UserMenu"],
-    iconsUsed: ["bell","calendar","chart-bar","folder","house","inbox","link","mail","newspaper","plus","search","settings","user","users"],
+    componentsUsed: ["Avatar","BarChart","Button","Card","DataTable","DonutChart","IconButton","StatCard","VisuallyHidden"],
+    iconsUsed: ["bell","chart-bar","check","coins","house","receipt","settings","users"],
   },
   'ai-workspace': {
     componentsUsed: ["AIChatShell","AIConversation","AgentStatus","ApiKeyList","ApprovalRequestCard","Card","ChatHistorySidebar","DeploymentCard","EnvironmentBadge","FeatureFlagSwitch","FileContextCard","IncidentCard","LogViewer","MetricTrend","ModelSelector","Panel","PromptComposer","PromptSuggestions","ReportHeader","ServiceHealthGrid","SourcesPanel","SplitButton","Stack","Tabs","TokenUsage","TraceViewer","UserMenu"],
