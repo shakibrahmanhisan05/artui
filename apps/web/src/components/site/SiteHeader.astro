@@ -5,6 +5,7 @@
 // link works; search and display stay hidden because they need JS.
 import BrandLogo from './BrandLogo.astro';
 import { iconSvg } from '../../lib/registry.ts';
+import { REPO_URL } from '../../config/site.ts';
 import type { SearchStrings } from '../SearchDialog.tsx';
 import type { DisplayStrings } from '../header/display-mount.tsx';
 
@@ -13,7 +14,7 @@ export interface Props {
   items: NavItem[];
   s: {
     logo: string; logoNext?: string; nav: string; menu: string; close: string; cta: string; sound: string; display: string; displayMore: string;
-    searchButton: string; other: { label: string; href: string; lang: string };
+    searchButton: string; star: { label: string; name: string; bar: boolean }; other: { label: string; href: string; lang: string };
   };
   search: SearchStrings;
   display: DisplayStrings;
@@ -40,6 +41,7 @@ const glyph = (name: string, size: number) => iconSvg(name, size).replace('<svg 
       <button type="button" class="key sh-display" data-tone="plain" popovertarget="sh-display" hidden>
         <span class="key__top"><Fragment set:html={glyph('sliders-horizontal', 20)} /><span class="sh-display__label">{s.display}</span></span>
       </button>
+      {s.star.bar && <a class="key sh-star" data-tone="accent" href={REPO_URL} aria-label={s.star.name} title={s.star.name}><span class="key__top"><Fragment set:html={glyph('star', 20)} /></span></a>}
       <a class="key sh-cta" data-tone="primary" href="/agents"><span class="key__top"><span class="key__label">{s.cta}</span></span></a>
       <button type="button" class="key sh-menu-open" data-tone="plain" popovertarget="sh-menu" aria-label={s.menu}>
         <span class="key__top"><Fragment set:html={glyph('menu', 22)} /></span>
@@ -69,6 +71,7 @@ const glyph = (name: string, size: number) => iconSvg(name, size).replace('<svg 
       </ul>
     </nav>
     <a class="key sh-sheet__cta" data-tone="primary" data-wide href="/agents"><span class="key__top"><span class="key__label">{s.cta}</span></span></a>
+    <a class="key sh-sheet__cta" data-tone="accent" data-wide href={REPO_URL} aria-label={s.star.name}><span class="key__top"><Fragment set:html={glyph('star', 22)} /><span class="key__label">{s.star.label}</span></span></a>
     <details class="sh-more" data-display-more hidden>
       <summary>{s.displayMore}</summary>
       <div class="display-controls" data-display-root></div>

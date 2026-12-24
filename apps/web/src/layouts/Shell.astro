@@ -68,6 +68,8 @@ const other = lang === 'bn'
 const strings = {
   logo: tl('shell.logo'), logoNext: lang === 'en' ? tl('brand.next') : undefined, nav: tl('shell.nav.label'), menu: tl('shell.menu'), close: tl('shell.menu.close'), cta: tl('shell.cta.agent'),
   sound: tl('shell.display.sound'), display: tl('shell.display.title'), displayMore: tl('shell.display.more'), searchButton: tl('shell.search.button'), other,
+  // The star key: in the bar on every English page but the home, whose first screen has its own; in the phone menu everywhere.
+  star: { label: tl('shell.star'), name: tl('shell.star.name'), bar: lang === 'en' && current !== 'home' },
 };
 const display = {
   sound: tl('shell.display.sound'), soundHint: tl('shell.display.sound.hint'), volume: tl('shell.display.volume'),

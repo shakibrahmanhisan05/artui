@@ -116,6 +116,8 @@ Component category slugs: `forms`, `navigation`, `industry`, `feedback`, `conten
 | shell.nav.themelab | Theme Lab | থিম ল্যাব |
 | shell.nav.agents | For agents | এজেন্টের জন্য |
 | shell.cta.agent | Add to my agent | আমার এজেন্টে যোগ করুন |
+| shell.star | Give a star | স্টার দিন |
+| shell.star.name | Give a star on GitHub | GitHub-এ স্টার দিন |
 | shell.search.button | Search | খুঁজুন |
 | shell.search.placeholder | Search icons, components, palettes, templates… | আইকন, কম্পোনেন্ট, প্যালেট, টেমপ্লেট খুঁজুন… |
 | shell.search.empty | Nothing matches "{q}". Try a simpler word, or draw it. | "{q}" এর সঙ্গে কিছু মেলেনি। সহজ শব্দ দিন, অথবা এঁকে দেখুন। |

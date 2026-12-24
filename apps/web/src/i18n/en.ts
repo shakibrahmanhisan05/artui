@@ -480,6 +480,8 @@ export const en = {
   "shell.search.empty.draw": "Draw it instead",
   "shell.search.error": "Search couldn't load. Check your connection and try again.",
   "shell.search.placeholder": "Search icons, components, palettes, templates…",
+  "shell.star": "Give a star",
+  "shell.star.name": "Give a star on GitHub",
   "sup.add": "Add my name",
   "sup.empty": "Be the first name on this wall.",
   "sup.f.channel": "How did you support?",
