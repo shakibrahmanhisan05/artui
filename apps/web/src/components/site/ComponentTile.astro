@@ -16,7 +16,7 @@ const loading = eager ? 'eager' : 'lazy';
 ---
 <li class="ct" data-tall={shot?.tall ?? 's'} data-wide={shot?.wide ? '' : undefined} data-tested={isBehaviourTested(item) ? '1' : '0'} data-slug={item.slug}>
   <a class="ct__main" href={`/components/${item.slug}`}>
-    <span class="ct__pic" data-demo={live && shot ? (item.demo ?? item.name) : undefined} data-crop={live && shot ? `${shot.x},${shot.y},${shot.w},${shot.h},${shot.sw}` : undefined}>
+    <span class="ct__pic" style={shot ? `--pw:${shot.w};--ph:${shot.h}` : undefined} data-demo={live && shot ? (item.demo ?? item.name) : undefined} data-crop={live && shot ? `${shot.x},${shot.y},${shot.w},${shot.h},${shot.sw}` : undefined}>
       {shot ? (
         <Fragment>
           {/* CSS shows the picture for the mode; a hidden lazy image isn't fetched */}

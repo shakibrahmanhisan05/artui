@@ -30,7 +30,7 @@ import { t } from '../../i18n/index.ts';
     <style is:global>
       html, body { margin: 0; background: transparent; }
       .demo-frame__root { padding: 24px; min-height: 240px; box-sizing: border-box; display: grid; place-items: center; background: var(--aui-c-canvas); color: var(--aui-c-text); }
-      .demo-frame__stage { width: 100%; max-width: 640px; }
+      .demo-frame__stage { width: 100%; max-width: 640px; min-width: 0; } /* a grid item grows to its widest child: a kanban or a table must scroll inside, not the page */
       .demo-frame__stage--wide { max-width: none; }
       .demo-frame__error { margin: 0; color: var(--aui-c-text-muted); }
       .demo-frame__root--sheet { display: block; place-items: normal; min-height: 100vh; }
