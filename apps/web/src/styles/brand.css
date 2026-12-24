@@ -1,0 +1,96 @@
+/* The changing brand (BRAND.md §4): loaded with lib/brand-show.ts, never by a page itself. */
+@layer site {
+  /* The show: old and new page lie still, lib/brand-show.ts uncovers the new one. Presses go through to the page. */
+  :root[data-brand-show]::view-transition { pointer-events: none; }
+  :root[data-brand-show]::view-transition-group(root) { animation: none; }
+  :root[data-brand-show]::view-transition-old(root), :root[data-brand-show]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+  :root[data-brand-show]::view-transition-group(brand-fx) { animation: none; z-index: 2; }
+  :root[data-brand-show]::view-transition-new(brand-fx) { animation: none; }
+  :root[data-brand-show] body * { view-transition-name: none !important; }
+  :root[data-brand-show] body > .brand-fx { view-transition-name: brand-fx !important; }
+  .brand-fx { position: fixed; inset: 0; z-index: 90; inline-size: 100vw; block-size: 100dvh; pointer-events: none; }
+
+  /* The live logo lies over the still one while it moves. */
+  [data-brand-logo] { position: relative; }
+  [data-brand-logo][data-playing] .sh-logo__art { visibility: hidden; }
+  .brand-live { position: absolute; inset-block: 0; inset-inline-start: 0; display: grid; align-items: center; }
+  .brand-live svg { display: block; inline-size: var(--logo-w); block-size: var(--logo-h); }
+
+  /* What happened, and the control: a small sheet under the header, never at the foot of the screen. */
+  .brand-chip {
+    position: absolute; z-index: 41; inset-block-start: calc(100% + 10px); inset-inline-start: max(12px, calc((100vw - 1264px) / 2 + 16px));
+    display: flex; align-items: center; gap: 14px; max-inline-size: calc(100vw - 24px); box-sizing: border-box; padding: 8px 10px 8px 16px;
+    border: 1px solid var(--aui-c-border-strong); border-radius: var(--aui-r-overlay); background: var(--aui-c-surface-elevated); color: var(--aui-c-text);
+    font: 600 15px/1.3 var(--aui-font-ui);
+  }
+  .brand-chip[hidden] { display: none; }
+  .brand-chip p { margin: 0; }
+  .brand-chip .key { --size: 44px; flex: none; }
+  /* Phones: only the key, at the right edge beside the headline; the sentence is still read out. */
+  @media (max-width: 599.98px) {
+    .brand-chip { inset-inline: auto 12px; inset-block-start: calc(100% + 14px); padding: 0; border: 0; background: none; }
+    .brand-chip p { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  }
+  .brand-chip[data-in] { animation: brand-chip 260ms var(--key-release, ease-out); }
+  @keyframes brand-chip { from { opacity: 0; transform: translateY(-8px); } }
+  @media (forced-colors: active) { .brand-chip { border-color: CanvasText; } }
+
+  /* The four logos draw themselves: data-play on the svg runs it once, without it the logo is simply there. Only
+     transform, opacity, dashes, stroke width and offset-distance move. Written by the logo kit. */
+  .blogo{overflow:visible}
+  .blogo[data-play] :is(.l-a,.l-r,.l-t,.l-t2,.l-u,.l-i){stroke-dasharray:1.02 1.4;animation:l-draw .6s cubic-bezier(.35,.1,.25,1) both}
+  .blogo[data-play] .l-r{animation-duration:.18s;animation-delay:.5s}
+  .blogo[data-play] .l-t{animation-duration:.2s;animation-delay:.62s}
+  .blogo[data-play] .l-t2{animation-duration:.12s;animation-delay:.78s}
+  .blogo[data-play] .l-u{animation-duration:.28s;animation-delay:.84s}
+  .blogo[data-play] .l-i{animation-duration:.16s;animation-delay:1.06s}
+  @keyframes l-draw{from{stroke-dashoffset:1.06}to{stroke-dashoffset:0}}
+  .blogo[data-play] .f-run{animation:f-run .2s cubic-bezier(.3,0,.3,1) both}
+  .blogo[data-play] .f-fold{animation:f-fold .26s cubic-bezier(.3,1.5,.5,1) both}
+  @keyframes f-run{from{transform:rotate(var(--c)) scaleX(0) rotate(calc(-1*var(--c)))}to{transform:rotate(var(--c)) scaleX(1) rotate(calc(-1*var(--c)))}}
+  @keyframes f-fold{from{transform:rotate(var(--c)) scaleY(0) rotate(calc(-1*var(--c)))}to{transform:rotate(var(--c)) scaleY(1) rotate(calc(-1*var(--c)))}}
+  .blogo[data-play] .fa1{animation-delay:0.18s}
+  .blogo[data-play] .fa2{animation-delay:0.36s}
+  .blogo[data-play] .fr0{animation-delay:0.5s}
+  .blogo[data-play] .fr1{animation-delay:0.62s}
+  .blogo[data-play] .ft0{animation-delay:0.6s}
+  .blogo[data-play] .ft1{animation-delay:0.72s}
+  .blogo[data-play] .ftx0{animation-delay:0.78s}
+  .blogo[data-play] .fu0{animation-delay:0.72s}
+  .blogo[data-play] .fu1{animation-delay:0.84s}
+  .blogo[data-play] .fu2{animation-delay:0.94s}
+  .blogo[data-play] .fi0{animation-delay:0.94s}
+  .blogo[data-play] .b-air{animation:b-air .7s linear(0.0,0.153,0.498,0.871,1.156,1.301,1.311,1.229,1.108,0.997,0.924,0.897,0.909,0.943,0.982,1.013,1.03,1.033,1.025,1.013,1.001,0.993,1) both}
+  .blogo[data-play] .b-shine{animation:b-shine .18s ease-out .34s both}
+  .blogo[data-play] .b-knot{animation:b-shine .1s ease-out .1s both}
+  .blogo[data-play] :is(.b-a,.b-r,.b-t,.b-u,.b-i){transform-box:fill-box;transform-origin:50% 60%;animation:b-up .7s linear(0.0,0.153,0.498,0.871,1.156,1.301,1.311,1.229,1.108,0.997,0.924,0.897,0.909,0.943,0.982,1.013,1.03,1.033,1.025,1.013,1.001,0.993,1) both}
+  @keyframes b-air{from{stroke-width:3}}
+  @keyframes b-shine{from{opacity:0}}
+  @keyframes b-up{from{transform:scale(.72,.6) rotate(-7deg)}to{transform:none}}
+  .blogo[data-play] .b-r,.blogo[data-play] .b-r .b-air{animation-delay:0.34s}.blogo[data-play] .b-r .b-shine{animation-delay:0.64s}
+  .blogo[data-play] .b-r{opacity:1;animation-name:b-up,b-shine;animation-duration:.7s,.01s;animation-delay:0.34s,0.34s;animation-timing-function:linear(0.0,0.153,0.498,0.871,1.156,1.301,1.311,1.229,1.108,0.997,0.924,0.897,0.909,0.943,0.982,1.013,1.03,1.033,1.025,1.013,1.001,0.993,1),linear;animation-fill-mode:both}
+  .blogo[data-play] .b-t,.blogo[data-play] .b-t .b-air{animation-delay:0.47s}.blogo[data-play] .b-t .b-shine{animation-delay:0.77s}
+  .blogo[data-play] .b-t{opacity:1;animation-name:b-up,b-shine;animation-duration:.7s,.01s;animation-delay:0.47s,0.47s;animation-timing-function:linear(0.0,0.153,0.498,0.871,1.156,1.301,1.311,1.229,1.108,0.997,0.924,0.897,0.909,0.943,0.982,1.013,1.03,1.033,1.025,1.013,1.001,0.993,1),linear;animation-fill-mode:both}
+  .blogo[data-play] .b-u,.blogo[data-play] .b-u .b-air{animation-delay:0.6s}.blogo[data-play] .b-u .b-shine{animation-delay:0.9s}
+  .blogo[data-play] .b-u{opacity:1;animation-name:b-up,b-shine;animation-duration:.7s,.01s;animation-delay:0.6s,0.6s;animation-timing-function:linear(0.0,0.153,0.498,0.871,1.156,1.301,1.311,1.229,1.108,0.997,0.924,0.897,0.909,0.943,0.982,1.013,1.03,1.033,1.025,1.013,1.001,0.993,1),linear;animation-fill-mode:both}
+  .blogo[data-play] .b-i,.blogo[data-play] .b-i .b-air{animation-delay:0.73s}.blogo[data-play] .b-i .b-shine{animation-delay:1.03s}
+  .blogo[data-play] .b-i{opacity:1;animation-name:b-up,b-shine;animation-duration:.7s,.01s;animation-delay:0.73s,0.73s;animation-timing-function:linear(0.0,0.153,0.498,0.871,1.156,1.301,1.311,1.229,1.108,0.997,0.924,0.897,0.909,0.943,0.982,1.013,1.03,1.033,1.025,1.013,1.001,0.993,1),linear;animation-fill-mode:both}
+  .r-ball{offset-distance:100%;offset-rotate:0deg}
+  .blogo[data-play] .r-a{stroke-dasharray:1.02 1.4;animation:r-line 1.36s linear both}
+  .blogo[data-play] .r-ball{animation:r-ride 1.36s linear both}
+  .blogo[data-play] .r-hop{animation:r-up 0.22s cubic-bezier(.2,.6,.5,1) 0.92s 2 alternate both}
+  .blogo[data-play] :is(.r-r,.r-t,.r-u,.r-i){transform-origin:0 101px;animation:r-pop .55s linear(0.0,0.121,0.395,0.706,0.971,1.146,1.225,1.225,1.175,1.103,1.034,0.983,0.954,0.945,0.952,0.968,0.985,0.999,1.008,1.012,1.012,1.009,1) both}
+  @keyframes r-line{0.0%{stroke-dashoffset:1.05}4.83%{stroke-dashoffset:0.911}9.66%{stroke-dashoffset:0.832}14.5%{stroke-dashoffset:0.762}19.33%{stroke-dashoffset:0.703}24.16%{stroke-dashoffset:0.654}28.99%{stroke-dashoffset:0.611}33.82%{stroke-dashoffset:0.56}38.66%{stroke-dashoffset:0.498}43.49%{stroke-dashoffset:0.427}48.32%{stroke-dashoffset:0.346}53.15%{stroke-dashoffset:0.256}57.98%{stroke-dashoffset:0.166}62.82%{stroke-dashoffset:0.082}67.65%,100%{stroke-dashoffset:0}}
+  @keyframes r-ride{0.0%{offset-distance:0.0%}4.83%{offset-distance:8.9%}9.66%{offset-distance:16.8%}14.5%{offset-distance:23.8%}19.33%{offset-distance:29.7%}24.16%{offset-distance:34.6%}28.99%{offset-distance:38.9%}33.82%{offset-distance:44.0%}38.66%{offset-distance:50.2%}43.49%{offset-distance:57.3%}48.32%{offset-distance:65.4%}53.15%{offset-distance:74.4%}57.98%{offset-distance:83.4%}62.82%{offset-distance:91.8%}67.65%,100%{offset-distance:100%}}
+  @keyframes r-up{to{transform:translate(-9px,-30px)}}
+  @keyframes r-pop{from{transform:scale(1,0);opacity:0}1%{opacity:1}to{transform:none}}
+  .blogo[data-play] .r-r{animation-delay:0.5s}
+  .blogo[data-play] .r-t{animation-delay:0.63s}
+  .blogo[data-play] .r-u{animation-delay:0.76s}
+  .blogo[data-play] .r-i{animation-delay:0.89s}
+  @media (prefers-reduced-motion:reduce){.blogo *{animation:none!important}}
+  :root:is([data-motion='reduce'],[data-lowdata='true']) .blogo *{animation:none!important}
+
+  :root:is([data-motion='reduce'], [data-lowdata='true']) .brand-chip { animation: none; }
+  @media (prefers-reduced-motion: reduce) { .brand-chip { animation: none; } }
+}

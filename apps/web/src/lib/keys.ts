@@ -3,13 +3,22 @@
 // touch listener, so one delegated listener sets `data-down` for the hold. With sound on, plain keys give ArtUI's quiet
 // click; icon keys ([data-icon-key]) play their own icon sound, and the sound key plays its own cue.
 import { cue } from '@tarunno/artui';
+import { isBrand } from '../config/brand.ts';
+import { readPrefs } from './prefs.ts';
 
 const HOLD = 155; // the 55 ms travel plus about 100 ms held down
+
+/** One line keeps ArtUI's own click; the other brands bring theirs (lib/brand-sound.ts, loaded only when sound is on). */
+function click(e: Event) {
+  const id = document.documentElement.dataset.brand;
+  if (!isBrand(id)) cue('tap', { event: e });
+  else if (readPrefs().sound === true) void import('./brand-sound.ts').then((s) => s.tap(id), () => cue('tap', { event: e }));
+}
 
 function press(key: HTMLElement, e: Event): () => void {
   const t0 = performance.now();
   key.dataset.down = '';
-  if (!key.matches('[data-icon-key], [data-sound-key]')) cue('tap', { event: e });
+  if (!key.matches('[data-icon-key], [data-sound-key]')) click(e);
   return () => window.setTimeout(() => { delete key.dataset.down; }, Math.max(0, HOLD - (performance.now() - t0)));
 }
 

@@ -2,7 +2,7 @@
 // 1200×630 PNG, < 150 KB, text never under 28 px. Types: icon (glyph 360 px on the palette bg), components (C-06: one
 // per category, with card pictures), palette (5 swatches + name), template (screenshot), page (title + wordmark;
 // Bangla pages in Hind Siliguri). Only registry data and page titles go on a card: no copy is written here.
-// v2 "Press it" (PRESS-IT.md §6.8): Mona Sans and the site's own colours; the wordmark is the logo's five keys, an icon
+// v2 "Press it" (PRESS-IT.md §6.8): Mona Sans and the site's own colours; the wordmark is the One line logo, an icon
 // sits on one big key, and the home picture is the lit keyboard with the home page's own headline ("Press it.").
 // Rendered with resvg (ADR-11). resvg's text layout mis-places Bangla pre-base vowel signs and conjuncts (checked with
 // Hind Siliguri and with Windows' Nirmala UI), so Bangla titles are set by sharp's text renderer (Pango + HarfBuzz,
@@ -22,7 +22,7 @@ const DIST = path.join(WEB, 'dist');
 const REG = path.resolve(WEB, '../../packages/registry/out');
 const CACHE = path.join(WEB, '.og-cache');
 const FONTS = path.join(CACHE, 'fonts');
-const VERSION = 'og-9'; // bump when a layout below changes
+const VERSION = 'og-10'; // bump when a layout below changes
 const W = 1200, H = 630, PAD = 72, MAX_BYTES = 150 * 1024;
 const t0 = performance.now();
 
@@ -178,7 +178,9 @@ const lum = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 25
 /** Of the palette's text, canvas and surface colours, the one that reads best on a key of this colour. */
 const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 const inkOn = (top, c) => [c.text, c.bg, c.surface].sort((a, b) => contrast(top, b) - contrast(top, a))[0];
-const wordmark = (c, x = PAD, y = PAD - 14, s = 46) => [...'ArtUI'].map((ch, i) => key(x + i * (s + 8), y, s, i < 3 ? c.surface : c.accent, { label: ch, ink: i < 3 ? c.primary : inkOn(c.accent, c) })).join('');
+// The logo that never changes (BRAND.md §7), in the card's own text colour. `s` is its height.
+const LOGO = readFileSync(path.join(WEB, 'public/brand/line/logo.svg'), 'utf8').replace(/<title>.*?<\/title>|<\/?svg\b[^>]*>/g, '');
+const wordmark = (c, x = PAD, y = PAD - 14, s = 66) => `<g transform="translate(${x} ${y}) scale(${s / 101}) translate(-4 -1)">${LOGO.replace(/#14213D/g, c.text)}</g>`;
 const domain = (c) => textBlock(['artui.tarunno.tech'], { x: PAD, y: H - PAD + 8, size: 28, font: 'ui', fill: c.muted });
 const frame = (c, inner) => svg(`<rect width="${W}" height="${H}" fill="${c.bg}"/>${wordmark(c)}${inner}${domain(c)}`);
 async function pictureUri(file, width, height) {
@@ -240,7 +242,7 @@ function homeCard({ title, glyphs }) {
   const h = fitHeading(title, 'display', sw - 96, 1, [150, 140, 128, 116, 104, 96]);
   return svg(`<rect width="${W}" height="${H}" fill="${c.primary}"/>${keys}`
     + `<rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" rx="28" fill="${c.surface}"/>`
-    + wordmark(c, sx + 48, sy + 44, 50)
+    + wordmark(c, sx + 48, sy + 40, 72)
     + textBlock(h.lines, { x: sx + 44, y: sy + 120 + h.size * 0.78, size: h.size, font: 'display', fill: c.text })
     + textBlock(['artui.tarunno.tech'], { x: sx + 48, y: sy + sh - 42, size: 30, font: 'ui', fill: c.muted }));
 }

@@ -144,5 +144,3 @@ export const PALETTE_KEYS = {
 export const TEMPLATE_PICKS = ['saas-landing', 'storefront', 'portfolio'] as const;
 /** "Every icon has a sound." (PRESS-IT.md §6.2): the drum kit from the film. */
 export const SOUND_KEYS = ['package', 'hammer', 'camera', 'bell'] as const;
-/** The big logo keys: each plays the sound of one icon. */
-export const LOGO_KEYS = [['A', 'rocket'], ['r', 'heart'], ['t', 'coffee'], ['U', 'trophy'], ['I', 'sparkles']] as const;

@@ -7,7 +7,22 @@ export const pending = {
   'seo.title.page': '{title} | ArtUI',
   'shell.breadcrumb': 'Breadcrumb', // a11y label for breadcrumbs (S-05 layout names breadcrumbs; no key)
   'shell.lang.bn': 'Bangla', // v2 (PRESS-IT.md §6.1, §7): menu and footer link to /bn, in Latin letters; no header link
-  'shell.logo': 'ArtUI home', // v2 header: the five-key logo link
+  'shell.logo': 'ArtUI home', // the logo in the header and footer
+  // The changing look (BRAND.md §4, §6).
+  'brand.next': 'ArtUI: change the look', // the header logo on the home page, where it changes the look
+  'brand.now': '{name} is on now.',
+  'brand.keep': 'Keep it',
+  'brand.kept': '{name} stays.',
+  'brand.go': 'Let it change',
+  'brand.look': 'Look',
+  'brand.auto': 'Change by itself',
+  'brand.auto.hint': 'About once a minute, in a quiet moment.',
+  'brand.title': 'ArtUI has four logos. Press one and the whole site changes.',
+  'brand.keys': 'The four logos',
+  'brand.toy.line': 'Press the line.',
+  'brand.toy.folded': 'Press the paper.',
+  'brand.toy.balloon': 'Press and hold the balloon.',
+  'brand.toy.ride': 'Press it. Then press it again.',
   'shell.sound.on': 'Turn sound on', // v2 home hero's labelled sound key
   'shell.sound.off': 'Turn sound off',
   'shell.display.more': 'Display settings', // v2 phone menu: the folded row holding the Display controls

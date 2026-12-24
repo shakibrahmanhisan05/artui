@@ -95,7 +95,7 @@ Component category slugs: `forms`, `navigation`, `industry`, `feedback`, `conten
 ---
 
 ## S-01 Global shell (header, footer, preferences, search, transitions)
-> **v2 (22 Dec 2026, `PRESS-IT.md` §6.1, §4.5, §7) replaces this section where they differ:** Desktop header: logo as five small keys A r t U I (last two citrus); links Icons, Components, Templates, Palettes, Draw, For agents (Theme Lab moves into Palettes and the footer); right side search, **sound key**, Display menu, one primary key "Add to my agent". **No `বাংলা` link in the header.** Phone header: logo, sound key, search, menu; nothing fixed to the bottom of the screen. Phone menu: the six links as large rows with their animated icons, then "Add to my agent", then display settings folded under one row. Footer: no build number (counts and versions live on `/changelog`); the language link reads "Bangla" in Latin letters. Shuffle/"Try on this site" store under `artui:theme-css:v2`. Copy rows below change in the phase that rebuilds this page (then `pnpm copy:gen`); until then they describe the v1 site.
+> **v2 (22 Dec 2026, `PRESS-IT.md` §6.1, §4.5, §7) replaces this section where they differ:** Desktop header: the logo of the brand that is on (`BRAND.md`); links Icons, Components, Templates, Palettes, Draw, For agents (Theme Lab moves into Palettes and the footer); right side search, **sound key**, Display menu, one primary key "Add to my agent". **No `বাংলা` link in the header.** Phone header: logo, sound key, search, menu; nothing fixed to the bottom of the screen. Phone menu: the six links as large rows with their animated icons, then "Add to my agent", then display settings folded under one row. Footer: no build number (counts and versions live on `/changelog`); the language link reads "Bangla" in Latin letters. Shuffle/"Try on this site" store under `artui:theme-css:v2`. Copy rows below change in the phase that rebuilds this page (then `pnpm copy:gen`); until then they describe the v1 site.
 **Stories:** US-30, US-32, US-53, US-47 · **Features:** F9, F19, F20 · **ADRs:** 01, 03, 04, 05, 17
 **Components:** ArtUI `SiteHeader`, `MegaMenu` (desktop "Library"), `MobileNavigationDrawer`, `CommandPalette` (search), `DropdownMenu` (Display menu), `Switch`, `SegmentedControl`, `SiteFooter`, `Toast`; Articon `Search`, `Volume2`/`VolumeX`, `Sun`/`Moon`, `Menu`.
 **Header @1440:** 64 px, sticky, surface `--aui-surface` with 1 px bottom border. Left: wordmark "ArtUI" (Fraunces 22 px) + small "by Tarunno" (Instrument Sans 12 px, muted). Centre nav: Icons · Draw · Components · Palettes · Templates · Theme Lab · For agents. Right: search button (shows `⌘K`/`Ctrl K` hint), Display menu, `বাংলা` link (to `/bn`), primary button "Add to my AI agent" → `/agents`.
@@ -200,7 +200,6 @@ Sections in order (all ArtUI components; islands lazy-loaded with `client:visibl
 | home.live.copies | copies | কপি |
 | home.live.installs | install commands copied | ইনস্টল কমান্ড কপি |
 | home.live.mcp | MCP tool calls | MCP টুল কল |
-| home.logo.label | ArtUI, one key per letter | ArtUI, প্রতিটি অক্ষর একটা কি |
 | home.end | Handcrafted once. Free forever. One command away. | একবার হাতে বানানো। চিরকাল ফ্রি। মাত্র এক কমান্ড দূরে। |
 | home.support | Support ArtUI | ArtUI-কে সমর্থন করুন |
 

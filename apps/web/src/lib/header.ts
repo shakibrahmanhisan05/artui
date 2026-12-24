@@ -14,6 +14,8 @@ if (header) {
   followDisplay(); // Articon sound and motion follow the Display settings on every page
   followSound(); // and so do ArtUI's cues
   pressKeys();
+  // The site's look changes by itself (BRAND.md §4). The head script has already put the right one on, so nothing waits for this.
+  void import('./brand.ts').then((m) => m.startBrand(), () => undefined);
   soundKeys();
   search(header);
   display(header);

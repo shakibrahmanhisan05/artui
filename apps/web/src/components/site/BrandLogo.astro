@@ -1,0 +1,8 @@
+---
+// The logo in the header and footer (BRAND.md §3). The page carries One line's drawing; another brand's CSS puts its own in
+// the same box (.sh-logo__art), so the right logo is there at the first paint and nothing moves its place.
+// On the home page lib/brand.ts turns it into the key for the next brand (data-press is its name there).
+export interface Props { label: string; press?: string; class?: string }
+const { label, press, class: cls } = Astro.props;
+---
+<a class:list={['sh-logo', cls]} href="/" aria-label={label} data-brand-logo data-press={press}><span class="sh-logo__art" aria-hidden="true"><svg viewBox="4 1 303 101" preserveAspectRatio="xMinYMid meet" focusable="false"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="var(--brand-a,currentColor)" stroke-width="15"><path d="M13 91L42 18Q50 2 58 18L84 74C93 94 76 99 66 87C52 70 36 61 12 65"/></g><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="var(--brand-a,currentColor)" stroke-width="15"><path d="M115 91V67A22 22 0 0 1 137 45"/><path d="M172 20V72A19 19 0 0 0 191 91"/><path d="M159 45H190"/><path d="M215 13V63A28 28 0 0 0 271 63V13"/><path d="M298 13V91" stroke="var(--brand-b,currentColor)"/></g></svg></span></a>

@@ -4,19 +4,21 @@
 import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Button, SegmentedControl, Slider, Switch } from '@tarunno/artui';
+import { BRAND_EVERY_SECONDS, BRAND_LABEL, BRAND_ORDER, type BrandId } from '../../config/brand.ts';
+import { BRAND_EVENT, brandKept, brandNow, brandsOn, keepBrand, wear } from '../../lib/brand.ts';
 import { readPrefs, writePrefs, applyMode, lowDataOn, PREFS_EVENT, type Mode } from '../../lib/prefs.ts';
 import { resetSitePalette } from '../../lib/site-palette.ts';
 import { DEFAULT_VOLUME, unlockSound } from '../../lib/display.ts';
 
 export interface DisplayStrings {
   sound: string; soundHint: string; volume: string; motion: string; motionAuto: string; motionReduce: string;
-  theme: string; light: string; dark: string; system: string; lowData: string; lowDataHint: string; themeReset: string;
+  theme: string; light: string; dark: string; system: string; lowData: string; lowDataHint: string; themeReset: string; look?: string; lookAuto?: string; lookAutoHint?: string;
 }
-interface State { mode: Mode; sound: boolean; volume: number; motion: 'auto' | 'reduce'; lowData: boolean; custom: boolean }
+interface State { mode: Mode; sound: boolean; volume: number; motion: 'auto' | 'reduce'; lowData: boolean; custom: boolean; brand: BrandId; kept: boolean }
 
 const current = (): State => {
   const p = readPrefs();
-  return { mode: p.theme?.mode ?? 'system', sound: p.sound === true, volume: p.volume ?? DEFAULT_VOLUME, motion: p.motion ?? 'auto', lowData: lowDataOn(p), custom: !!p.theme?.palette };
+  return { mode: p.theme?.mode ?? 'system', sound: p.sound === true, volume: p.volume ?? DEFAULT_VOLUME, motion: p.motion ?? 'auto', lowData: lowDataOn(p), custom: !!p.theme?.palette, brand: brandNow(), kept: brandKept() };
 };
 
 function DisplayControls({ s }: { s: DisplayStrings }) {
@@ -26,8 +28,9 @@ function DisplayControls({ s }: { s: DisplayStrings }) {
     const sync = () => setSt(current());
     const onStorage = (e: StorageEvent) => { if (e.key === 'artui:prefs') sync(); };
     window.addEventListener(PREFS_EVENT, sync);
+    window.addEventListener(BRAND_EVENT, sync);
     window.addEventListener('storage', onStorage);
-    return () => { window.removeEventListener(PREFS_EVENT, sync); window.removeEventListener('storage', onStorage); };
+    return () => { window.removeEventListener(PREFS_EVENT, sync); window.removeEventListener(BRAND_EVENT, sync); window.removeEventListener('storage', onStorage); };
   }, []);
   const set = (patch: Partial<State>) => {
     const next = { ...st, ...patch };
@@ -50,6 +53,12 @@ function DisplayControls({ s }: { s: DisplayStrings }) {
         options={[{ value: 'auto', label: s.motionAuto }, { value: 'reduce', label: s.motionReduce }]} />
       <SegmentedControl label={s.theme} showLabel size="sm" fullWidth value={st.mode} onValueChange={(v) => set({ mode: v as Mode })}
         options={[{ value: 'light', label: s.light }, { value: 'dark', label: s.dark }, { value: 'system', label: s.system }]} />
+      {/* The site's look (BRAND.md §4): choosing one keeps it, the switch lets it change by itself again. */}
+      {s.look && brandsOn() && (
+        <SegmentedControl label={s.look} showLabel size="sm" fullWidth value={st.custom ? '' : st.brand} onValueChange={(v) => void wear(v as BrandId, 'visitor')}
+          options={BRAND_ORDER.map((id) => ({ value: id, label: BRAND_LABEL[id] }))} />
+      )}
+      {s.look && brandsOn() && BRAND_EVERY_SECONDS > 0 && <Switch label={s.lookAuto} description={s.lookAutoHint} checked={!st.kept} disabled={st.lowData || st.custom} onCheckedChange={(on) => keepBrand(!on)} />}
       <Switch label={s.lowData} description={s.lowDataHint} checked={st.lowData} onCheckedChange={(on) => set({ lowData: on })} />
       {/* lab.site.applied promises "Reset it any time from Display": shown only while a tried palette or lab theme styles the site. */}
       {st.custom && <Button variant="outline" tone="neutral" size="sm" onClick={() => resetSitePalette()}>{s.themeReset}</Button>}
