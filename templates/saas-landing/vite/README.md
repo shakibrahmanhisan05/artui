@@ -1,6 +1,6 @@
 # SaaS landing page
 
-Marketing page for a software product: hero with a live product panel, channels marquee, features, a sticky how-it-works story, pricing with a billing toggle, FAQ and sign-up.
+A landing page for a shared shop inbox where the pile of letters empties: a giant 0 with the day’s last letters dropping into its slot, channel keys that add letters to a live pile, one letter’s way as a road with three stops, the pile through the day, pricing, letters you open for the FAQ, and sign-up.
 
 Built from the ArtUI `saas-landing` template (Vite). All names, prices and images are demo content: replace them before you publish.
 
