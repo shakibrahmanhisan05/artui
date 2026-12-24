@@ -159,6 +159,10 @@ const search = {
             g.textContent = f;
             document.head.appendChild(g);
             document.documentElement.dataset.brand = b.id;
+            // Its tab icon and the browser's bar too, as lib/brand.ts does when it changes (data-own keeps the site's own).
+            var ic = document.querySelector('link[rel="icon"][type="image/svg+xml"]'), bar = /--brand-bar:(#\w+) (#\w+)/.exec(f), tc = document.querySelectorAll('meta[name="theme-color"]');
+            if (ic) ic.href = '/brand/' + b.id + '/favicon.svg';
+            if (bar) for (var i = 0; i < tc.length; i++) { tc[i].setAttribute('data-own', tc[i].content); tc[i].content = bar[i + 1]; }
           }
         }
       } catch (e) {}

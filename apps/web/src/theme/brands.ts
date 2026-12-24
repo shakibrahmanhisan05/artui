@@ -99,10 +99,13 @@ export function brandThemeCSS(id: StyledBrand): string {
   const day: Record<string, string> = {
     ...only(light.shared, own.light.shared), ...only(light.light, own.light.light), ...floors(b.light), ...b.key, ...logo(art.light),
     '--site-key-primary': b.board[0], '--brand-inline': 'none', '--brand-poster': `"${art.face}"`, '--brand-bar': `${b.light.canvas} ${b.dark.canvas}`,
+    // The home dashboard's "previous period" line is drawn in accent2, a pale fill in these kits' light sets (1.2 to 1.8
+    // to 1 on white): in light it takes the muted ink instead (over 4.5 to 1), in dark accent2 again (over 5 to 1).
+    '--brand-prev': b.light.muted,
   };
   // Dark: what differs from the site's dark, and whatever the light rule above has already changed.
   const base = Object.fromEntries(Object.entries(own.dark.dark).filter(([k]) => !(k in day)));
-  const night = decl({ ...only(dark.dark, base), ...floors(b.dark), ...logo(art.dark), '--site-key-primary': b.board[1], ...(b.key['--key-a'] ? { '--key-sheen': '90%' } : {}) });
+  const night = decl({ ...only(dark.dark, base), ...floors(b.dark), ...logo(art.dark), '--site-key-primary': b.board[1], '--brand-prev': b.dark.accent2, ...(b.key['--key-a'] ? { '--key-sheen': '90%' } : {}) });
   return [
     `/* ${BRAND_LABEL[id]} */`,
     `@font-face{font-family:"${art.face}";src:url(/brand/${id}/poster.woff2) format("woff2");font-weight:800;font-display:optional}`,
@@ -113,5 +116,7 @@ export function brandThemeCSS(id: StyledBrand): string {
     // watermark"), so no rule here touches .sf__mark; it keeps taking the theme's text and accent2 colours, as it does
     // under a tried palette. Forced colours: the header logo's own drawing, in the system's ink.
     '@media (forced-colors:active){.sh-logo__art{background:none;opacity:1}.sh-logo__art svg{display:block}}',
+    // Only the home dashboard: the component pictures keep ArtUI's own drawing.
+    '.hd-main .aui-trend__prev{stroke:var(--brand-prev)}',
   ].join('\n');
 }

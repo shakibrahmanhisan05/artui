@@ -6,8 +6,10 @@
   :root[data-brand-show]::view-transition-old(root), :root[data-brand-show]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
   :root[data-brand-show]::view-transition-group(brand-fx) { animation: none; z-index: 2; }
   :root[data-brand-show]::view-transition-new(brand-fx) { animation: none; }
-  :root[data-brand-show] body * { view-transition-name: none !important; }
-  :root[data-brand-show] body > .brand-fx { view-transition-name: brand-fx !important; }
+  /* Nothing else on the site has a view-transition-name, so the fx layer needs no "body * { none }" guard: that rule
+     made Chrome restyle every element twice per change (at the start and the end of the show), about 300 ms each on a
+     slow phone. If an element ever takes a name, give it `none` here under [data-brand-show] by its own selector. */
+  :root[data-brand-show] body > .brand-fx { view-transition-name: brand-fx; }
   .brand-fx { position: fixed; inset: 0; z-index: 90; inline-size: 100vw; block-size: 100dvh; pointer-events: none; }
 
   /* The live logo lies over the still one while it moves. */
