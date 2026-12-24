@@ -1,6 +1,6 @@
 # Personal portfolio
 
-One-person design portfolio: typographic hero, featured-project carousel, masonry work grid, services, process and a contact form.
+An illustrator’s portfolio as postcards on a table: four cards to pick from, featured cards that turn over to show their story, nine more cards in loose rows, a price list on one menu card, the process as stamps on an envelope, and an envelope to write in.
 
 Built from the ArtUI `portfolio` template (Vite). All names, prices and images are demo content: replace them before you publish.
 
