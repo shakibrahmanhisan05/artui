@@ -22,7 +22,7 @@ const DIST = path.join(WEB, 'dist');
 const REG = path.resolve(WEB, '../../packages/registry/out');
 const CACHE = path.join(WEB, '.og-cache');
 const FONTS = path.join(CACHE, 'fonts');
-const VERSION = 'og-10'; // bump when a layout below changes
+const VERSION = 'og-11'; // bump when a layout below changes
 const W = 1200, H = 630, PAD = 72, MAX_BYTES = 150 * 1024;
 const t0 = performance.now();
 
@@ -243,7 +243,7 @@ function homeCard({ title, glyphs }) {
   return svg(`<rect width="${W}" height="${H}" fill="${c.primary}"/>${keys}`
     + `<rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" rx="28" fill="${c.surface}"/>`
     + wordmark(c, sx + 48, sy + 40, 72)
-    + textBlock(h.lines, { x: sx + 44, y: sy + 120 + h.size * 0.78, size: h.size, font: 'display', fill: c.text })
+    + textBlock(h.lines, { x: sx + 44, y: sy + 136 + h.size * 0.78, size: h.size, font: 'display', fill: c.text }) // the One line logo is taller than the old keys
     + textBlock(['artui.tarunno.tech'], { x: sx + 48, y: sy + sh - 42, size: 30, font: 'ui', fill: c.muted }));
 }
 
@@ -252,8 +252,8 @@ function paletteCard({ name, vibe, colors: c }) {
   const bw = (W - 2 * PAD - 4 * 20) / 5;
   const bars = keys.map((k, i) => `<rect x="${PAD + i * (bw + 20)}" y="320" width="${bw}" height="180" rx="20" fill="${c[k]}" stroke="${c.border_strong ?? c.border}" stroke-width="2"/>`).join('');
   const h = fitHeading(name, 'display', W - 2 * PAD, 1, [72, 64, 56, 48, 40]);
-  return frame(c, textBlock(h.lines, { x: PAD, y: 205, size: h.size, font: 'display', fill: c.text })
-    + textBlock(wrap(vibe, 'ui', 30, W - 2 * PAD, 1), { x: PAD, y: 264, size: 30, font: 'ui', fill: c.muted }) + bars);
+  return frame(c, textBlock(h.lines, { x: PAD, y: 221, size: h.size, font: 'display', fill: c.text })
+    + textBlock(wrap(vibe, 'ui', 30, W - 2 * PAD, 1), { x: PAD, y: 276, size: 30, font: 'ui', fill: c.muted }) + bars);
 }
 
 function templateCard({ name, shot }) {
@@ -269,7 +269,7 @@ ${textBlock(['ArtUI'], { x: W - PAD - 108, y: 562, size: 40, font: 'display', fi
 function componentsCard({ title, pictures }) {
   const c = SITE;
   const h = fitHeading(title, 'display', W - 2 * PAD, 2, [56, 48, 40]);
-  const y0 = 190 - ((h.lines.length - 1) * h.size * 1.15) / 2 + 16;
+  const y0 = 206 - ((h.lines.length - 1) * h.size * 1.15) / 2 + 16; // clear of the One line logo (66 px tall)
   const gap = 24, pw = (W - 2 * PAD - 2 * gap) / 3, ph = 190, py = 300;
   const pics = pictures.slice(0, 3).map((uri, i) => {
     const x = PAD + i * (pw + gap);
