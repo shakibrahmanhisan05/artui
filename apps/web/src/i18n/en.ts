@@ -276,7 +276,6 @@ export const en = {
   "home.live.installs": "install commands copied",
   "home.live.mcp": "MCP tool calls",
   "home.live.title": "Real numbers, counted live",
-  "home.logo.label": "ArtUI, one key per letter",
   "home.looks.all": "All {n}",
   "home.looks.caption": "A dashboard made only of ArtUI components. Press a palette to re-skin the whole page.",
   "home.looks.live": "Now showing {paletteName}",

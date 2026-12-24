@@ -1,0 +1,19 @@
+---
+// Four keys, one per brand (BRAND.md §6): pressing one puts that brand on the whole site and keeps it. lib/brand.ts does the
+// work; without JavaScript the block stays out of the page. English pages only.
+import '../../styles/brand-keys.css';
+import { BRAND_DEFAULT, BRAND_LABEL, BRAND_ORDER } from '../../config/brand.ts';
+import { MARK } from '../../lib/brand-marks.ts';
+export interface Props { title: string; label: string }
+const { title, label } = Astro.props;
+---
+<div class="brand-pick">
+  <p>{title}</p>
+  <div class="brand-keys" role="group" aria-label={label}>
+    {BRAND_ORDER.map((id) => (
+      <button type="button" class="key brand-key" data-brand-pick={id} aria-pressed={id === BRAND_DEFAULT ? 'true' : 'false'} aria-label={BRAND_LABEL[id]} style={`--top:${MARK[id].tile}`}>
+        <span class="key__top"><svg viewBox={MARK[id].box} aria-hidden="true" focusable="false" set:html={MARK[id].svg} /></span>
+      </button>
+    ))}
+  </div>
+</div>

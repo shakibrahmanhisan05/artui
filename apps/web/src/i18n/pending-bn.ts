@@ -8,6 +8,11 @@ export const pendingBn: Partial<Record<keyof typeof pending, string>> = {
   'shell.menu': 'মেনু',
   // v2 header (22 Dec 2026): new drafts for Hisan's proofread.
   'shell.logo': 'ArtUI হোম',
+  // The big logo on /bn, which always stays One line (BRAND.md §4): new draft for Hisan's proofread.
+  'brand.toy.line': 'লাইনটা চাপুন।',
+  'brand.toy.folded': 'কাগজটা চাপুন।',
+  'brand.toy.balloon': 'বেলুনটা চেপে ধরে রাখুন।',
+  'brand.toy.ride': 'চাপুন, তারপর আবার চাপুন।',
   'shell.sound.on': 'শব্দ চালু করুন',
   'shell.sound.off': 'শব্দ বন্ধ করুন',
   'shell.display.more': 'প্রদর্শনের সেটিং',

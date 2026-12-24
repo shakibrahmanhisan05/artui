@@ -24,7 +24,7 @@ function whenSeen(el: Element, fn: () => void, threshold = 0.3) {
   io.observe(el);
 }
 
-// ---- animated icons (Articon), shared by the board, the sound keys and the logo keys ----
+// ---- animated icons (Articon), shared by the board and the sound keys ----
 type Icons = typeof import('./home-icons.ts');
 type Def = NonNullable<Awaited<ReturnType<Icons['loadIcon']>>>;
 let iconsMod: Promise<Icons | null> | undefined;
@@ -422,17 +422,26 @@ function tabs(block: HTMLElement) {
   });
 }
 
-// ---- 6. the logo keys play ----
-function logo(box: HTMLElement) {
-  box.addEventListener('click', (e) => {
-    const k = (e.target as Element).closest<HTMLElement>('.hm-letter');
-    if (!k) return;
-    wake();
-    void playSoundOf(k.dataset.n!, k);
-    if (calm()) return;
-    delete k.dataset.hop; void k.offsetWidth; k.dataset.hop = '';
-  });
-  box.addEventListener('animationend', (e) => { delete (e.target as Element).closest<HTMLElement>('.hm-letter')?.dataset.hop; });
+// ---- 6. the big logo is a toy; it is always the brand that is on (BRAND.md §6) ----
+function toy(stage: HTMLElement) {
+  const hints = JSON.parse(stage.dataset.hints!) as Record<string, string>;
+  const hint = $('[data-toy-hint]')!;
+  let shown = '', off: (() => void) | undefined, last = Promise.resolve();
+  whenNear(stage, () => {
+    void Promise.all([import('./brand.ts'), import('./brand-toy.ts')]).then(([brand, { mountToy }]) => {
+      const put = () => {
+        last = last.then(async () => {
+          const id = brand.brandNow();
+          if (id === shown) return;
+          const next = await mountToy(stage, id);
+          off?.(); off = next; shown = id;
+          stage.setAttribute('aria-label', hints[id]!); hint.textContent = hints[id]!;
+        }).catch(() => undefined);
+      };
+      put();
+      window.addEventListener(brand.BRAND_EVENT, put);
+    }, () => undefined); // offline: the still logo stays
+  }, '400px');
 }
 
 // ---- live numbers: shown only once copies and MCP calls have each passed the limit (config/site.ts) ----
@@ -463,6 +472,6 @@ whenNear(drawEl, () => { if (padEl.offsetParent !== null) livePad(drawEl, padEl)
 if (snapEl.offsetParent !== null) snap(snapEl);
 drums($('[data-drums]')!);
 for (const block of all('[data-agent]')) tabs(block);
-logo($('[data-logo]')!);
+toy($('[data-toy]')!);
 const numbers = $('[data-live-numbers]')!;
 whenNear(numbers.parentElement!, () => void liveNumbers(numbers));

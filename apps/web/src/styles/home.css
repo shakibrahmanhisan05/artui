@@ -22,7 +22,7 @@
   /* ---- 1. Press it. ---- */
   .hm-hero {
     --hm-floor: var(--site-floor-hero);
-    --hm-ink: var(--aui-c-brand-fg);
+    --hm-ink: var(--site-floor-ink, var(--aui-c-brand-fg));
     --hm-grey: color-mix(in oklab, var(--aui-c-surface) 76%, var(--aui-c-text));
     --hm-grey-ink: color-mix(in oklab, var(--aui-c-text) 45%, var(--hm-grey));
     position: relative;
@@ -36,13 +36,13 @@
   }
   /* Dark: a key not yet lit is dimmer than a lit one (a mid grey would look brighter than the navy keys). */
   :root[data-mode='dark'] .hm-hero {
-    --hm-ink: var(--aui-c-text);
+    --hm-ink: var(--site-floor-ink, var(--aui-c-text));
     --hm-grey: color-mix(in oklab, var(--aui-c-canvas) 86%, var(--aui-c-text-muted)); --hm-grey-lift: 4%;
     --hm-grey-ink: color-mix(in oklab, var(--aui-c-text-muted) 70%, var(--hm-grey));
   }
   @media (prefers-color-scheme: dark) {
     :root[data-mode='system'] .hm-hero {
-      --hm-ink: var(--aui-c-text);
+      --hm-ink: var(--site-floor-ink, var(--aui-c-text));
       --hm-grey: color-mix(in oklab, var(--aui-c-canvas) 86%, var(--aui-c-text-muted)); --hm-grey-lift: 4%;
       --hm-grey-ink: color-mix(in oklab, var(--aui-c-text-muted) 70%, var(--hm-grey));
     }
@@ -53,7 +53,8 @@
   @media (prefers-color-scheme: dark) { :root:is([data-palette], :lang(bn))[data-mode='system'] .hm-hero { --hm-floor: color-mix(in oklab, var(--aui-c-canvas) 88%, var(--aui-c-brand)); } }
 
   .hm-sheet { padding-inline: var(--aui-s-6); }
-  .hm-h1 { margin: 0; font: 800 64px/60px var(--aui-font-display); letter-spacing: calc(var(--aui-tracking-display) * 1.5); color: inherit; }
+  .hm-h1 { margin: 0; font: 800 64px/60px var(--brand-poster, var(--aui-font-display)); letter-spacing: calc(var(--aui-tracking-display) * 1.5); color: inherit; }
+  :root[data-lowdata='true'] .hm-h1 { font-family: var(--aui-font-display); } /* no web font in low data */
   .hm-line { margin: var(--aui-s-5) 0 0; max-inline-size: 30ch; font-size: 18px; line-height: 1.45; text-wrap: pretty; }
 
   /* The whole hero fits one screen: a cell is the smaller of a fifth of the width (so the board runs off both sides)
@@ -84,13 +85,15 @@
 
   /* Board colours: phones read data-tp, wide screens data-t (bands drawn for each grid, lib/home-data.ts). */
   .hm-k[data-tp='surface'] { --top: var(--aui-c-surface); --ink: var(--aui-c-brand); }
-  .hm-k[data-tp='primary'] { --top: color-mix(in oklab, var(--aui-c-brand) 80%, white); --ink: var(--aui-c-brand-fg); }
+  .hm-k[data-tp='primary'] { --top: var(--site-key-primary, color-mix(in oklab, var(--aui-c-brand) 80%, white)); --ink: var(--aui-c-brand-fg); }
   .hm-k[data-tp='accent'] { --top: var(--aui-c-accent); --ink: var(--aui-c-accent-fg); }
   .hm-k[data-tp='accent2'] { --top: var(--aui-c-accent2); --ink: var(--aui-c-accent2-fg); }
   .hm-k[data-tp='text'] { --top: var(--aui-c-text); --ink: var(--aui-c-accent); }
-  :root[data-mode='dark'] .hm-k[data-tp='surface'] { --top: var(--aui-c-surface-elevated); }
-  :root[data-mode='dark'] .hm-k[data-tp='text'] { --ink: var(--aui-c-canvas); }
-  @media (prefers-color-scheme: dark) {
+  @media (max-width: 959.98px) {
+    :root[data-mode='dark'] .hm-k[data-tp='surface'] { --top: var(--aui-c-surface-elevated); }
+    :root[data-mode='dark'] .hm-k[data-tp='text'] { --ink: var(--aui-c-canvas); }
+  }
+  @media (max-width: 959.98px) and (prefers-color-scheme: dark) {
     :root[data-mode='system'] .hm-k[data-tp='surface'] { --top: var(--aui-c-surface-elevated); }
     :root[data-mode='system'] .hm-k[data-tp='text'] { --ink: var(--aui-c-canvas); }
   }
@@ -173,7 +176,7 @@
     .hm-press { grid-row: 2 / span 2; grid-column: 10 / span 2; }
     .hm-k[data-under] { visibility: hidden; }
     .hm-k[data-t='surface'] { --top: var(--aui-c-surface); --ink: var(--aui-c-brand); }
-    .hm-k[data-t='primary'] { --top: color-mix(in oklab, var(--aui-c-brand) 80%, white); --ink: var(--aui-c-brand-fg); }
+    .hm-k[data-t='primary'] { --top: var(--site-key-primary, color-mix(in oklab, var(--aui-c-brand) 80%, white)); --ink: var(--aui-c-brand-fg); }
     .hm-k[data-t='accent'] { --top: var(--aui-c-accent); --ink: var(--aui-c-accent-fg); }
     .hm-k[data-t='accent2'] { --top: var(--aui-c-accent2); --ink: var(--aui-c-accent2-fg); }
     .hm-k[data-t='text'] { --top: var(--aui-c-text); --ink: var(--aui-c-accent); }
@@ -377,27 +380,29 @@
   .hm-end {
     --hm-tab-on: var(--aui-c-accent); --hm-tab-on-ink: var(--aui-c-accent-fg);
     padding-block: var(--aui-s-11) var(--aui-s-12);
-    background: var(--aui-c-text); color: var(--aui-c-canvas);
+    background: var(--site-floor-end, var(--aui-c-text)); color: var(--hm-end-ink);
+    --hm-end-ink: var(--site-floor-end-ink, var(--aui-c-canvas));
   }
-  :root[data-mode='dark'] .hm-end { background: color-mix(in oklab, var(--aui-c-canvas) 80%, black); color: var(--aui-c-text); }
-  @media (prefers-color-scheme: dark) { :root[data-mode='system'] .hm-end { background: color-mix(in oklab, var(--aui-c-canvas) 80%, black); color: var(--aui-c-text); } }
+  :root[data-mode='dark'] .hm-end { background: var(--site-floor-end, color-mix(in oklab, var(--aui-c-canvas) 80%, black)); --hm-end-ink: var(--site-floor-end-ink, var(--aui-c-text)); }
+  @media (prefers-color-scheme: dark) { :root[data-mode='system'] .hm-end { background: var(--site-floor-end, color-mix(in oklab, var(--aui-c-canvas) 80%, black)); --hm-end-ink: var(--site-floor-end-ink, var(--aui-c-text)); } }
   .hm-end .hm-code { background: color-mix(in oklab, currentColor 9%, transparent); color: inherit; box-shadow: inset 0 0 0 1px color-mix(in oklab, currentColor 28%, transparent); }
-  .hm-end .aui-link { color: var(--aui-c-accent); }
+  .hm-end .aui-link { color: var(--site-floor-end-link, var(--aui-c-accent)); }
   .hm-numbers dl { display: flex; flex-wrap: wrap; gap: var(--aui-s-6) var(--aui-s-10); margin: 0; }
   .hm-numbers dd { margin: 0; font: 760 32px/1.1 var(--aui-font-code); }
   .hm-numbers dt { order: 1; }
   .hm-numbers div { display: flex; flex-direction: column-reverse; }
   .hm-numbers { margin-block-start: var(--aui-s-10); }
   .hm-numbers[hidden] { display: none; }
-  .hm-logo { display: flex; flex-wrap: wrap; gap: var(--aui-s-5); margin-block: var(--aui-s-11) var(--aui-s-8); }
-  .hm-letter { --size: 58px; }
-  .hm-letter__ch { font: 800 calc(var(--size) * 0.52)/1 var(--aui-font-display); letter-spacing: var(--aui-tracking-display); }
-  .hm-letter[data-hop] .hm-letter__ch { animation: hm-hop 380ms cubic-bezier(0.3, 1.6, 0.5, 1); }
-  @keyframes hm-hop { 40% { transform: translateY(-14%) scale(1.08); } }
+  /* The big logo is a toy, and the four keys under the last line change the whole site (BRAND.md §6). */
+  .hm-brand { display: grid; gap: var(--aui-s-8); margin-block-start: var(--aui-s-11); }
+  .hm-toy { display: block; box-sizing: border-box; inline-size: 100%; max-inline-size: 440px; aspect-ratio: 1; padding: 0; border: 0; border-radius: calc(440px * var(--key-r, 0.22) * 0.45); overflow: clip; background: var(--aui-c-accent); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+  .hm-toy:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+  .hm-toy svg { display: block; inline-size: 100%; block-size: 100%; }
+  .hm-toy__hint { margin: var(--aui-s-4) 0 0; font-size: 16px; }
   .hm-last { margin: 0; max-inline-size: 18ch; font: 800 32px/1.08 var(--aui-font-display); letter-spacing: calc(var(--aui-tracking-display) * 1.25); text-wrap: balance; }
   .hm-support { margin: var(--aui-s-7) 0 0; }
   @media (min-width: 960px) {
-    .hm-letter { --size: 112px; }
+    .hm-brand { grid-template-columns: 440px minmax(0, 1fr); align-items: center; gap: var(--aui-s-12); }
     .hm-last { font-size: 56px; }
   }
   :root[data-motion='reduce'] .hm-hero *, :root[data-lowdata='true'] .hm-hero *, :root[data-motion='reduce'] .hm-end *, :root[data-lowdata='true'] .hm-end * { animation: none !important; }

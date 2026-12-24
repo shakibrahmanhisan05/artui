@@ -147,7 +147,6 @@ These replace the v1 home copy (S-02 story, Bangladesh band, tea line, "Refill m
 | home.live.copies | copies | কপি |
 | home.live.installs | install commands copied | ইনস্টল কমান্ড কপি |
 | home.live.mcp | MCP tool calls | MCP টুল কল |
-| home.logo.label | ArtUI, one key per letter | ArtUI, প্রতিটি অক্ষর একটা কি |
 | home.end | Handcrafted once. Free forever. One command away. | একবার হাতে বানানো। চিরকাল ফ্রি। মাত্র এক কমান্ড দূরে। |
 | home.support | Support ArtUI | ArtUI-কে সমর্থন করুন |
 

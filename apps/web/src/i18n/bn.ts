@@ -268,7 +268,6 @@ export const bn: Record<Exclude<CopyKey, EnglishOnlyKey>, string> = {
   "home.live.installs": "ইনস্টল কমান্ড কপি",
   "home.live.mcp": "MCP টুল কল",
   "home.live.title": "আসল সংখ্যা, লাইভ গোনা",
-  "home.logo.label": "ArtUI, প্রতিটি অক্ষর একটা কি",
   "home.looks.all": "সব {n}টি",
   "home.looks.caption": "শুধু ArtUI কম্পোনেন্ট দিয়ে বানানো একটা ড্যাশবোর্ড। একটা প্যালেট চাপুন, পুরো পাতার রং বদলে যাবে।",
   "home.looks.live": "এখন দেখাচ্ছে {paletteName}",

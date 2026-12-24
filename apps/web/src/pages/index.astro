@@ -4,6 +4,7 @@
 import Base from '../layouts/Base.astro';
 import '../styles/home.css';
 import HomeBody from '../components/home/HomeBody.astro';
+import BrandKeys from '../components/site/BrandKeys.astro';
 import HomeHead from '../components/home/HomeHead.astro';
 import { homeData } from '../lib/home-page.ts';
 import { t } from '../i18n/index.ts';
@@ -20,7 +21,9 @@ const d = await homeData('en');
   { ...ORG, '@id': `${SITE_URL}/#org` },
 ]}>
   <Fragment slot="head"><HomeHead /></Fragment>
-  <HomeBody lang="en" d={d} />
+  <HomeBody lang="en" d={d}>
+    <BrandKeys slot="brand-keys" title={t('brand.title')} label={t('brand.keys')} />
+  </HomeBody>
 </Base>
 
 <script>

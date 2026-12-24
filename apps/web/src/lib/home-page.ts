@@ -43,8 +43,8 @@ export async function homeData(lang: Lang) {
     return { slug, name: p.name, mode: p.mode === 'dark' ? 'dark' : 'light', colors: [p.colors.bg, p.colors.surface_raised, p.colors.primary, p.colors.accent] };
   };
   const pals: Swatch[] = [
-    { slug: '', name: tl('home.looks.site'), mode: 'light', colors: SITE_SWATCH.light },
-    { slug: '', name: tl('home.looks.site'), mode: 'dark', colors: SITE_SWATCH.dark },
+    { slug: '', name: tl('home.looks.site'), mode: 'light', colors: SITE_SWATCH.light.map((c, i) => `var(--site-sw${i + 1}, ${c})`) },
+    { slug: '', name: tl('home.looks.site'), mode: 'dark', colors: SITE_SWATCH.dark.map((c, i) => `var(--site-sw${i + 1}, ${c})`) },
     ...PALETTE_KEYS.light.slice(1).map(swatch),
     ...PALETTE_KEYS.dark.slice(1).map(swatch),
   ];

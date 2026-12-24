@@ -3,6 +3,7 @@
 // and versions live on /changelog). The language link reads "Bangla" in Latin letters (§7).
 import { t as lookup, type Key, type Lang } from '../i18n/index.ts';
 import { REPO_URL } from '../config/site.ts';
+import BrandLogo from './site/BrandLogo.astro';
 import markSvg from '../assets/footer-mark.svg?raw';
 
 const { lang = 'en' } = Astro.props as { lang?: Lang };
@@ -32,9 +33,7 @@ const lines = [t('common.made_in_bd'), t('common.disclaimer.vendors'), t('shell.
 ---
 <footer class="sf">
   <div class="sf__in">
-    <a class="sh-logo sf__logo" href="/" aria-label={t('shell.logo')}>
-      {['A', 'r', 't', 'U', 'I'].map((c, i) => <span class="key" data-tone={i > 2 ? 'accent' : 'surface'} aria-hidden="true"><span class="key__top">{c}</span></span>)}
-    </a>
+    <BrandLogo label={t('shell.logo')} press={bn ? undefined : t('brand.next')} class="sf__logo" />
     <div class="sf__groups">
       {groups.map((g) => (
         <div>

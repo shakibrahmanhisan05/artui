@@ -16,7 +16,7 @@ const CORE = 'artui-core-' + KEY, PAGES = 'artui-pages-' + KEY, FILES = 'artui-f
 const CORE_LIST = ${JSON.stringify(core)};
 const DRAW_LIST = ${JSON.stringify(draw)};
 const KEEP = 5;
-const PALETTE = /^\\/theme\\/palette\\//; // not hashed: network first, the saved copy when offline
+const PALETTE = /^\\/(theme\\/(palette|brand)|brand)\\//; // not hashed: network first, the saved copy when offline
 const FILE = /^\\/(_astro|sprites|data\\/registry\\/(draw|search))\\//;
 const NEVER = /^\\/(?:bn\\/)?(admin|frame|mcp|offline|404|500)(\\/|$)/;
 const same = (u) => { try { const x = new URL(u, location.origin); return x.origin === location.origin ? x : null; } catch { return null; } };

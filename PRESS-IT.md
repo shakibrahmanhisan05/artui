@@ -227,7 +227,7 @@ Design each page at 390 px first, then at 1440 px. They are two layouts, not one
 
 ### 6.1 Every page: header, menu, footer
 
-- **Desktop header:** logo as five small keys A r t U I, the last two in citrus. Links: Icons, Components, Templates, Palettes, Draw, For agents. Theme Lab moves into the Palettes page and the footer. Right side: search, sound key, display menu, one primary key "Add to my agent".
+- **Desktop header:** the logo of the brand that is on (`BRAND.md`; first version: five small keys). Links: Icons, Components, Templates, Palettes, Draw, For agents. Theme Lab moves into the Palettes page and the footer. Right side: search, sound key, display menu, one primary key "Add to my agent".
 - **Phone header:** logo, sound key, search, menu. Nothing fixed to the bottom of the screen, because Instagram's own browser already has a bar there and `/draw` needs the space.
 - **Phone menu:** the six links as large rows with their animated icons, then "Add to my agent", then display settings folded under one row.
 - **Footer:** no build number. Counts and versions belong on `/changelog`. Language link reads "Bangla", in Latin letters.
@@ -246,7 +246,7 @@ One H1, "Press it.", in the HTML from the first paint. It never changes. The pag
 3. **Draw something terrible.** (Graph paper.) Not a live canvas here, because a full-width canvas traps the scrolling thumb. A bad rocket sketch draws itself, then snaps into the clean icon, once, and again on tap. One big key: "Draw your own", to `/draw`.
 4. **Every icon has a sound.** (Citrus floor.) Four large keys: package, hammer, camera, bell. They are the drum kit from the film. With sound off, the first tap asks "Turn sound on?" in place.
 5. **Two templates,** as tall real phone pictures, stacked, with a link to all 14.
-6. **Tell your AI agent.** (Navy floor.) The Claude Code command from `packages/registry/src/install.ts` on three lines, a Copy key, and "Send this to my computer" again. A small row switches to Codex, Cursor, any MCP client and local. Then the five big logo keys, which play when pressed, and "Handcrafted once. Free forever. One command away."
+6. **Tell your AI agent.** (Navy floor.) The Claude Code command from `packages/registry/src/install.ts` on three lines, a Copy key, and "Send this to my computer" again. A small row switches to Codex, Cursor, any MCP client and local. Then the big logo, which is a toy, the four brand keys that change the whole site (`BRAND.md` §6), and "Handcrafted once. Free forever. One command away."
 
 **Desktop:**
 
@@ -255,7 +255,7 @@ One H1, "Press it.", in the HTML from the first paint. It never changes. The pag
 3. The live drawing pad, 480 px, on the left. Matches on the right, already showing the result of a sample sketch until the visitor draws.
 4. Agent command and the four sound keys in one row, split 7 to 5.
 5. Three templates: one large, two small.
-6. The logo keys and the last line.
+6. The big logo beside the last line and the four brand keys (`BRAND.md` §6).
 
 **Leaves the home page:** "Prompting vs. copying", the five command cards, the scrolling template row, the style-pack form with the taka order card, the Bangladesh band, the Bangla tea line, and the big "Refill my tokens" button. Support stays as a normal link in the last section and the footer.
 

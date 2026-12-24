@@ -4,8 +4,9 @@
 // screens in this order; wide screens put the agent command beside the sound keys, so that block is written twice and each
 // layout shows one. A page may add its own sections before the last one (slot "before-end").
 import Key from '../site/Key.astro';
+import { TOY_STILL } from '../../lib/brand-marks.ts';
 import { INSTALL } from 'registry/install';
-import { LOGO_KEYS, SOUND_KEYS } from '../../lib/home-data.ts';
+import { SOUND_KEYS } from '../../lib/home-data.ts';
 import { homeDashboard, type homeData } from '../../lib/home-page.ts';
 import { t as translate, toBnDigits, type Key as CopyKey, type Lang } from '../../i18n/index.ts';
 import { realCounts } from '../../lib/counts.ts';
@@ -24,7 +25,7 @@ const glyph = (name: string, size: number) => iconSvg(name, size);
 const agentsHref = lang === 'bn' ? '/bn/guide' : '/agents';
 ---
   {/* 1. Press it. */}
-  <section class="hm-hero" aria-labelledby="hm-h1" data-hero data-send-title={send.title} data-sent={send.copied} data-send-fail={send.failed} data-copy-done={tl('common.copy.done')} data-copy-fail={tl('common.copy.fail')}>
+  <section class="hm-hero" aria-labelledby="hm-h1" data-brand-live data-hero data-send-title={send.title} data-sent={send.copied} data-send-fail={send.failed} data-copy-done={tl('common.copy.done')} data-copy-fail={tl('common.copy.fail')}>
     <div class="hm-sheet">
       <h1 id="hm-h1" class="hm-h1">{tl('home.hero.h1')}</h1>
       <p class="hm-line">{realCounts(tl('home.hero.line', { iconCount: counts.icons }))}</p>
@@ -172,8 +173,8 @@ const agentsHref = lang === 'bn' ? '/bn/guide' : '/agents';
 
   <slot name="before-end" />
 
-  {/* 6. Tell your AI agent. (phones) · the logo keys and the last line (all) */}
-  <section class="hm-end" aria-labelledby="hm-end">
+  {/* 6. Tell your AI agent. (phones) · the logo to play with, the last line and the brand keys (all) */}
+  <section class="hm-end" aria-labelledby="hm-end" data-brand-live>
     <div class="site-container hm-end__in">
       <div class="hm-agent hm-narrow" data-agent>
         <h2 id="hm-agent-n" class="hm-h2">{tl('home.agent.title')}</h2>
@@ -204,10 +205,16 @@ const agentsHref = lang === 'bn' ? '/bn/guide' : '/agents';
         </dl>
       </div>
 
-      <div class="hm-logo" role="group" aria-label={tl('home.logo.label')} data-logo>
-        {LOGO_KEYS.map(([ch, icon]) => <button type="button" class="key hm-letter" data-tone="accent" data-icon-key data-n={icon}><span class="key__top"><span class="hm-letter__ch">{ch}</span></span></button>)}
+      <div class="hm-brand">
+        <div>
+          <button type="button" class="hm-toy" aria-label={tl('brand.toy.line')} data-toy data-hints={JSON.stringify({ line: tl('brand.toy.line'), folded: tl('brand.toy.folded'), balloon: tl('brand.toy.balloon'), ride: tl('brand.toy.ride') })}><Fragment set:html={TOY_STILL} /></button>
+          <p class="hm-toy__hint" aria-hidden="true" data-toy-hint>{tl('brand.toy.line')}</p>
+        </div>
+        <div>
+          <p id="hm-end" class="hm-last">{tl('home.end')}</p>
+          {support && <p class="hm-support"><a class="aui-link" href="/support">{tl('home.support')}</a></p>}
+          <slot name="brand-keys" />
+        </div>
       </div>
-      <p id="hm-end" class="hm-last">{tl('home.end')}</p>
-      {support && <p class="hm-support"><a class="aui-link" href="/support">{tl('home.support')}</a></p>}
     </div>
   </section>

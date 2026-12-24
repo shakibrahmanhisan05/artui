@@ -1,0 +1,16 @@
+/* The four brand keys at the end of the home page (components/site/BrandKeys.astro). Each key wears its own brand's colour,
+   so they look the same whatever the site is wearing. */
+@layer site {
+  :root:not([data-js]) .brand-pick { display: none; }
+  .brand-pick p { margin: var(--aui-s-8) 0 var(--aui-s-7); font-size: 18px; max-inline-size: 34ch; }
+  .brand-keys { display: flex; flex-wrap: wrap; gap: 12px; }
+  .brand-key { --size: 68px; --key-r: 0.24; }
+  .brand-key .key__top { padding: 0; }
+  .brand-key svg { inline-size: calc(var(--size) * 0.62); block-size: calc(var(--size) * 0.62); }
+  .key.brand-key[aria-pressed='true'] { outline: 3px solid var(--hm-end-ink, currentColor); outline-offset: 3px; }
+  .key.brand-key:focus-visible { outline: 3px solid var(--hm-end-ink, currentColor); outline-offset: 6px; }
+  @media (min-width: 960px) {
+    .brand-key { --size: 88px; }
+    .brand-keys { gap: 16px; }
+  }
+}

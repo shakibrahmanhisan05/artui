@@ -59,7 +59,7 @@ One H1, **"Press it."**, in the HTML from the first paint; page title and descri
 | 3 | **Draw something terrible.** Graph paper: a bad rocket sketch draws itself and snaps into the clean icon (again on tap); key "Draw your own" → `/draw`. No live canvas on phones | Live pad 480 px left; matches right, showing a sample sketch's result until the visitor draws |
 | 4 | **Every icon has a sound.** Citrus floor: four large keys (package, hammer, camera, bell); with sound off the first tap asks "Turn sound on?" in place | Agent command and the four sound keys in one row, 7 to 5 |
 | 5 | Two templates as tall phone pictures, link to all 14 | Three templates: one large, two small |
-| 6 | **Tell your AI agent.** Navy floor: the S-41 Claude Code command on three lines, Copy, "Send this to my computer"; row for Codex, Cursor, any MCP client, local; five big logo keys; "Handcrafted once. Free forever. One command away." | The logo keys and the last line |
+| 6 | **Tell your AI agent.** Navy floor: the S-41 Claude Code command on three lines, Copy, "Send this to my computer"; row for Codex, Cursor, any MCP client, local; the big logo as a toy and the four brand keys (`BRAND.md` §6); "Handcrafted once. Free forever. One command away." | The logo keys and the last line |
 Leaves the home page: "Prompting vs. copying", the five command cards, the templates marquee, the style-pack form, the Bangladesh band, the Bangla tea line, the big "Refill my tokens" button (Support stays a normal link in the last section and the footer). **Live numbers** show only when copies and MCP calls have each passed 1,000 (one constant); never faked or rounded up.
 
 ## 6. Component usage map (site page → ArtUI pieces)

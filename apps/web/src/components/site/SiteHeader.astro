@@ -3,6 +3,7 @@
 // lib/header.ts adds the behaviour: the sound key, search (React, loaded on first use), the display settings (React,
 // loaded when first opened) and the menu's icons. Without JS the menu still opens (popover attribute) and every
 // link works; search and display stay hidden because they need JS.
+import BrandLogo from './BrandLogo.astro';
 import { iconSvg } from '../../lib/registry.ts';
 import type { SearchStrings } from '../SearchDialog.tsx';
 import type { DisplayStrings } from '../header/display-mount.tsx';
@@ -11,21 +12,20 @@ export interface NavItem { label: string; href: string; icon: string; current: b
 export interface Props {
   items: NavItem[];
   s: {
-    logo: string; nav: string; menu: string; close: string; cta: string; sound: string; display: string; displayMore: string;
+    logo: string; logoNext?: string; nav: string; menu: string; close: string; cta: string; sound: string; display: string; displayMore: string;
     searchButton: string; other: { label: string; href: string; lang: string };
   };
   search: SearchStrings;
   display: DisplayStrings;
+  /** What the site says when its brand changes (lib/brand-show.ts); English pages only. */
+  brand?: { now: string; keep: string; kept: string; go: string };
 }
-const { items, s, search, display } = Astro.props;
-const LOGO = ['A', 'r', 't', 'U', 'I'];
+const { items, s, search, display, brand } = Astro.props;
 const glyph = (name: string, size: number) => iconSvg(name, size).replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
 ---
-<header class="sh" data-header data-search={JSON.stringify(search)} data-display={JSON.stringify(display)}>
+<header class="sh" data-header data-search={JSON.stringify(search)} data-display={JSON.stringify(display)} data-brand-words={brand && JSON.stringify(brand)}>
   <div class="sh__bar">
-    <a class="sh-logo" href="/" aria-label={s.logo}>
-      {LOGO.map((c, i) => <span class="key" data-tone={i > 2 ? 'accent' : 'surface'} aria-hidden="true"><span class="key__top">{c}</span></span>)}
-    </a>
+    <BrandLogo label={s.logo} press={s.logoNext} />
     <nav class="sh-nav" aria-label={s.nav}>
       <ul>{items.map((i) => <li><a href={i.href} aria-current={i.current ? 'page' : undefined}>{i.label}</a></li>)}</ul>
     </nav>

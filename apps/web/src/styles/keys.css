@@ -2,7 +2,10 @@
    pressed. Built once for the whole site: components/site/Key.astro (static HTML), components/site/Key.tsx (islands).
    Three layers: the side (a block under the top, offset by the depth, so only its lower edge shows), the top (lighter
    towards the upper left: one light for the whole site), and one gloss line along the top edge. Pressing moves the top
-   down by 9 % of the size, which hides that much of the side; only transform and opacity move. */
+   down by 9 % of the size, which hides that much of the side; only transform and opacity move.
+   The brands (BRAND.md §2) reshape it through tokens on :root, with One line's values as the fallbacks here:
+   --key-r corner · --key-sheen, --key-a, --key-b the light · --key-gloss, --key-gloss-l, -r, -h the gloss line ·
+   --key-sx, --key-sy the squash while down · --key-release the way back up. */
 @layer site {
   .key {
     --size: 64px;
@@ -12,7 +15,7 @@
     --edge: color-mix(in oklab, var(--side) 55%, var(--aui-c-border-strong));
     --depth: calc(var(--size) * 0.12);
     --travel: calc(var(--size) * 0.09);
-    --radius: calc(var(--size) * 0.22);
+    --radius: calc(var(--size) * var(--key-r, 0.22));
     position: relative;
     display: inline-grid;
     box-sizing: border-box;
@@ -49,26 +52,26 @@
     padding-inline: calc(var(--size) * 0.18);
     border-radius: inherit;
     background:
-      linear-gradient(135deg, color-mix(in oklab, var(--top) 86%, white) 0%, var(--top) 58%);
+      linear-gradient(135deg, color-mix(in oklab, var(--top) var(--key-sheen, 86%), white) var(--key-a, 0%), var(--top) var(--key-b, 58%));
     box-shadow: inset 0 0 0 1px var(--edge);
     transition: transform 160ms var(--key-release, cubic-bezier(0.3, 1.6, 0.5, 1));
   }
   .key__top::before { /* the gloss line */
     content: '';
     position: absolute;
-    inset: max(2px, calc(var(--size) * 0.045)) 18% auto;
-    block-size: max(1.5px, calc(var(--size) * 0.03));
+    inset: max(2px, calc(var(--size) * 0.045)) var(--key-gloss-r, 18%) auto var(--key-gloss-l, 18%);
+    block-size: max(1.5px, calc(var(--size) * var(--key-gloss-h, 0.03)));
     border-radius: 999px;
     background: color-mix(in oklab, white 70%, transparent);
-    opacity: 0.75;
+    opacity: var(--key-gloss, 0.75);
     transition: opacity 160ms ease-out;
     pointer-events: none;
   }
   .key:active .key__top, .key[data-down] .key__top {
-    transform: translateY(var(--travel));
+    transform: translateY(var(--travel)) scale(var(--key-sx, 1), var(--key-sy, 1));
     transition: transform 55ms ease-in;
   }
-  .key:active .key__top::before, .key[data-down] .key__top::before { opacity: 0.35; transition-duration: 55ms; }
+  .key:active .key__top::before, .key[data-down] .key__top::before { opacity: calc(var(--key-gloss, 0.75) * 0.47); transition-duration: 55ms; }
   @media (hover: hover) and (pointer: fine) {
     .key:hover:not(:active, [data-down]) .key__top { transform: translateY(-1.5px); }
   }

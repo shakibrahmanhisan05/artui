@@ -6,6 +6,7 @@
 **Document map and reading order**
 1. `CLAUDE.md` (this) and `AGENTS.md` — rules for every session.
 2. `PRESS-IT.md` — the v2 site design (22 Dec 2026). It wins over any older spec line about the site's look, home, draw, components, icons or Bangla on English pages.
+   `BRAND.md` — the four brands the site changes between, and when. It wins over every other file about the logo, the brand colours and the key's shape.
 3. The phase prompt you were given (`phase-prompts/PHASE-<n>-*.md`) — it embeds the specs it needs; it is your task.
 4. When the prompt points to them: `specs.md` (pages, data, APIs, acceptance criteria), `ADRs.md` (decisions), `design-reference.md`, `BRAND-VOICE.md` (all copy, en + bn), `SEO-PLAN.md`, `MONEY.md`, `LEGAL-CHECKLIST.md`, `LAUNCH-PLAN.md`, `roadmap.md`.
 5. Background only: `vision.md`, `user-stories.md`, `PRD.md`, `grilling-notes.md`, `decisions-log.md`, `review-log.md`, `ENHANCE-ARTICON-v1.1.md`, `ENHANCE-ARTUI-v1.1.md`.
@@ -89,6 +90,7 @@ incoming/           Hisan's zips (gitignored)       .github/  workflows, CODEOWN
 **The idea:** everything you can use on this site is a **key**; you press it and something real happens. Things that do something (buttons, icons, palette choices, tabs) are keys that go down when pressed; things you read (text, code, charts, tables) are flat sheets. Each page shows one real trick in its first screen. `/draw` alone has a second look (graph paper, pink pencil, fat glossy icons).
 | Setting | Value |
 |---|---|
+| Brands | four, changing by themselves: One line (default, the rows below), Folded, Balloon, The ride (`BRAND.md`) |
 | Light (default) | `cobalt-citrus`, site accent raised to `#F2C811`: canvas `#F7FAFF`, text `#14213D`, primary `#1D4ED8`, accent2 `#E4572E` |
 | Dark | the site's own set: canvas `#0B1430`, surface `#131F45`, primary `#8FB0FF`, accent `#F2C811` |
 | `/bn` | `dhaka-rickshaw-art` / `monsoon-teal-marigold` (unchanged) |
