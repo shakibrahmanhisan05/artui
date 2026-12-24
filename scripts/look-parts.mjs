@@ -132,7 +132,8 @@ for (const brand of brands) for (const mode of modes) for (const w of widths) {
         await settle(page);
         let img;
         if (press) {
-          await page.locator('.demo-frame__stage button').first().click({ timeout: 3_000 }).catch(() => undefined);
+          const sel = await page.locator('.demo-frame__stage').getAttribute('data-press').catch(() => null); // Demo.press, or the first button
+          await page.locator(`.demo-frame__stage ${sel || 'button'}`).first().click({ timeout: 3_000 }).catch(() => undefined);
           await page.waitForTimeout(450);
           img = await page.screenshot({ type: 'jpeg', quality: 85 });
         } else {

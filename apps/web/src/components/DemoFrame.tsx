@@ -136,7 +136,7 @@ export default function DemoFrame({ errorText }: { errorText: string }) {
           </div>
         ) : (
           <Boundary key={st.name} fallback={errorText}>
-            {demo ? <div className={`demo-frame__stage${demo.wide ? ' demo-frame__stage--wide' : ''}`}>{demo.render()}</div> : <p className="demo-frame__error">{errorText}</p>}
+            {demo ? <div className={`demo-frame__stage${demo.wide ? ' demo-frame__stage--wide' : ''}`} data-press={demo.press} data-stage={demo.stage}>{demo.render()}</div> : <p className="demo-frame__error">{errorText}</p>}
           </Boundary>
         )}
       </ThemeRoot>

@@ -164,6 +164,16 @@
   [data-aui-style='press-it'] .aui-card[data-interactive]:hover { translate: 0 -2px; box-shadow: 0 0 0 1px var(--pr-line), 0 6px 0 1px var(--pr-side); }
   [data-aui-style='press-it'] .aui-card[data-interactive]:active { translate: 0 3px; box-shadow: 0 0 0 1px var(--pr-line), 0 1px 0 1px var(--pr-side); transition-duration: 55ms; }
   [data-aui-style='press-it'] :is(.aui-popover, .aui-menu-pop, .aui-dropnav, .aui-submenu, .aui-toast, .aui-tour, .aui-floatpanel, .aui-megamenu-pop, .aui-mention__list, .aui-cmdmenu, .aui-msearch__list, .aui-cookiebar, .aui-dialog__panel, .aui-chart__tip) { border: 0; box-shadow: var(--pr-lift); }
+  /* A dialog that warns has a solid sign beside its title (the role already says it, so the sign is silent). */
+  [data-aui-style='press-it'] .aui-dialog[role='alertdialog'] .aui-dialog__header::before { content: '!'; content: '!' / ''; flex: none; display: grid; place-items: center; inline-size: 28px; block-size: 28px; border-radius: 50%; background: var(--aui-c-danger); color: var(--aui-c-danger-fg); font: 800 17px / 1 var(--aui-font-ui); margin-block-start: 1px; }
+  /* On a phone a dialog comes up from the bottom as one lifted sheet, its keys full width (the clear one last, under the thumb). */
+  @container aui-root (max-width: 520px) {
+    [data-aui-style='press-it'] .aui-dialog[data-variant='center'] { place-items: end stretch; }
+    [data-aui-style='press-it'] .aui-dialog[data-variant='center'] .aui-dialog__panel { width: 100%; max-height: 92dvh; border-end-start-radius: 0; border-end-end-radius: 0; padding-bottom: env(safe-area-inset-bottom); }
+    @starting-style { [data-aui-style='press-it'] .aui-dialog[open][data-variant='center'] .aui-dialog__panel { translate: 0 100%; scale: 1; opacity: 1; } }
+    [data-aui-style='press-it'] .aui-dialog__footer { flex-direction: column; align-items: stretch; }
+    [data-aui-style='press-it'] .aui-dialog__footer > * { flex: none; }
+  }
   [data-aui-style='press-it'] .aui-card__title { font-size: 21px; line-height: 1.2; }
   [data-aui-style='press-it'] .aui-card__icon { padding: 0; }
   [data-aui-style='press-it'] .aui-card__icon svg { width: 40px; height: 40px; stroke-width: 1.7; }

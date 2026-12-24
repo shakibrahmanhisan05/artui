@@ -36,7 +36,7 @@ const data = variants.map((v) => ({ name: v.name, demo: v.demo, slug: v.slug, sh
 <div class="cs" data-cs data-name={item.name} data-demo={item.demo} data-variants={JSON.stringify(data)} data-frame={t('comp.demo.frame', { Name: '{Name}' })}>
   <div class="cs__stage">
     <div class="cs__view" data-view style={vars(item)}>
-      <span class="cs__pic" data-pic data-exact={item.shot?.sw === 702 ? '' : undefined}>
+      <span class="cs__pic" data-pic data-exact={item.shot?.sw === 702 && !item.shot.pressed ? '' : undefined}>
         {item.shot && (
           <Fragment>
             <img class="cs__img cs__img--light" src={item.shot.light} srcset={item.shot.lightSet} sizes={item.shot.sizes} width={item.shot.w} height={item.shot.h} alt="" fetchpriority="high" decoding="async" />
@@ -84,7 +84,7 @@ const data = variants.map((v) => ({ name: v.name, demo: v.demo, slug: v.slug, sh
   import { DEMO_PACK } from '../../config/demo.ts';
   import { readPrefs } from '../../lib/prefs.ts';
 
-  type Shot = { light: string; dark: string; lightSet: string; darkSet: string; sizes: string; x: number; y: number; w: number; h: number; sw: number } | null;
+  type Shot = { light: string; dark: string; lightSet: string; darkSet: string; sizes: string; x: number; y: number; w: number; h: number; sw: number; pressed?: boolean } | null;
   type Variant = { name: string; demo: string; slug: string; shot: Shot; heights?: number[] };
   const root = document.querySelector<HTMLElement>('[data-cs]');
   if (root) {
@@ -125,7 +125,7 @@ const data = variants.map((v) => ({ name: v.name, demo: v.demo, slug: v.slug, sh
         l.sizes = d.sizes = v.shot.sizes; l.srcset = v.shot.lightSet; d.srcset = v.shot.darkSet; l.src = v.shot.light; d.src = v.shot.dark;
         for (const i of [l, d]) { i.width = v.shot.w; i.height = v.shot.h; }
         view.style.setProperty('--x', `${v.shot.x}px`); view.style.setProperty('--y', `${v.shot.y}px`);
-        pic.toggleAttribute('data-exact', v.shot.sw === 702);
+        pic.toggleAttribute('data-exact', v.shot.sw === 702 && !v.shot.pressed);
       }
       const h = v.heights ?? [240, 240];
       view.style.setProperty('--h-s', `${h[0]}px`); view.style.setProperty('--h-m', `${h[1] ?? h[0]}px`);

@@ -5,7 +5,14 @@ import { TOY_ART, type ToyArt } from '../src/components/toy-art';
 import { face } from '../src/templates/kit';
 import { Book, Folder, Sparkles, ChartBar, Shield, ShoppingBag } from '@tarunno/articon/react';
 
-export interface Demo { render: () => ReactNode; code?: string; wide?: boolean; tall?: boolean }
+export interface Demo {
+  render: () => ReactNode; code?: string; wide?: boolean; tall?: boolean;
+  /** Pictures only: pressed before the picture is taken, so a tile shows what opens, not the key that opens it. A
+   *  selector inside the demo, or '' for its first button. The live demo still starts closed. */
+  press?: string;
+  /** Pictures only: taken on a phone-wide stage (390 px), for a part made for phones (a bottom sheet, a phone menu). */
+  stage?: 'phone';
+}
 export const S = ({ children, gap = 4 }: { children: ReactNode; gap?: any }) => <A.Stack gap={gap}>{children}</A.Stack>;
 export const I = ({ children }: { children: ReactNode }) => <A.Inline gap={3} wrap>{children}</A.Inline>;
 export const ph = (seed: string, ratio = '16 / 10', motif: any = 'shapes') => <A.ImagePlaceholder seed={seed} ratio={ratio} motif={motif} />;
