@@ -1,7 +1,7 @@
 'use client';
 import { createContext, forwardRef, useContext, useId, useState, type ElementType, type HTMLAttributes, type ReactNode } from 'react';
 import { cx, useControllable } from '../react/hooks';
-import { renderIcon, useCue, type IconSource } from '../react/theme';
+import { LeadIcon, renderIcon, useCue, type IconSource } from '../react/theme';
 import * as G from '../react/glyphs';
 import { Badge } from './feedback';
 import { TrendLine } from '../react/trend';
@@ -18,7 +18,7 @@ const CardRoot = forwardRef<HTMLElement, CardProps>(function Card({ as: C = 'div
 const CardMedia = ({ children, ratio = '16 / 9', className }: { children: ReactNode; ratio?: string; className?: string }) => <div className={cx('aui-card__media', className)} style={{ aspectRatio: ratio }}>{children}</div>;
 const CardHeader = ({ title, subtitle, eyebrow, action, icon, as: H = 'h3', children }: { title?: ReactNode; subtitle?: ReactNode; eyebrow?: ReactNode; action?: ReactNode; icon?: IconSource; as?: 'h2' | 'h3' | 'h4'; children?: ReactNode }) => (
   <div className="aui-card__header">
-    {icon && <span className="aui-card__icon" aria-hidden="true">{renderIcon(icon, { size: 22 })}</span>}
+    {icon && <span className="aui-card__icon" aria-hidden="true"><LeadIcon icon={icon} size={22} /></span>}
     <div className="aui-card__titles">{eyebrow && <p className="aui-card__eyebrow">{eyebrow}</p>}{title && <H className="aui-card__title">{title}</H>}{subtitle && <p className="aui-card__subtitle">{subtitle}</p>}{children}</div>
     {action && <div className="aui-card__action">{action}</div>}
   </div>
@@ -54,7 +54,7 @@ export function ExpandableCard({ title, summary, children, open, defaultOpen = f
   return (
     <div className="aui-card aui-expcard" data-variant="recipe" data-pad="none" data-open={o || undefined}>
       <h3 className="aui-expcard__h"><button type="button" className="aui-expcard__btn" aria-expanded={o} aria-controls={id} onClick={(e) => { setO(!o); cue(o ? 'close' : 'open', e); }}>
-        {icon && <span className="aui-card__icon" aria-hidden="true">{renderIcon(icon, { size: 20 })}</span>}
+        {icon && <span className="aui-card__icon" aria-hidden="true"><LeadIcon icon={icon} size={20} /></span>}
         <span className="aui-expcard__titles"><span className="aui-card__title">{title}</span>{summary && <span className="aui-card__subtitle">{summary}</span>}</span>
         <G.ChevronDown size={18} className="aui-expcard__chev" />
       </button></h3>

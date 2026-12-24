@@ -1,6 +1,6 @@
 // Theme Lab state and share links (S-16): pure, no theme engine, so the island's first load stays small. Shared by the
 // site, the MCP build_theme tool (share URL) and the CLI.
-export const PACKS = ['clean-minimal', 'editorial', 'swiss-modernist', 'soft-friendly', 'premium-luxury', 'neo-brutalist', 'glass-layered', 'dark-cinematic', 'retro-digital', 'organic-botanical', 'technical-industrial', 'playful-colorful', 'academic-institutional', 'clinical-trustworthy', 'commerce-conversion'] as const;
+export const PACKS = ['clean-minimal', 'editorial', 'swiss-modernist', 'soft-friendly', 'premium-luxury', 'neo-brutalist', 'glass-layered', 'dark-cinematic', 'retro-digital', 'organic-botanical', 'technical-industrial', 'playful-colorful', 'academic-institutional', 'clinical-trustworthy', 'commerce-conversion', 'press-it'] as const;
 export const PERSONALITIES = ['calm', 'precise', 'playful', 'energetic', 'luxurious', 'mechanical', 'organic', 'editorial'] as const;
 export const INTENSITIES = ['subtle', 'standard', 'expressive'] as const;
 export const DENSITIES = ['compact', 'comfortable', 'spacious'] as const;

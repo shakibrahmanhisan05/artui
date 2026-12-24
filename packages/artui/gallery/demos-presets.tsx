@@ -4,12 +4,12 @@ import * as A from '../src';
 import { Bell, Home, Search, Settings, User, Heart, Inbox, Calendar, ChartBar, Folder, Sparkles, Download, Trash, Mail, Lock, Book, Code, Cloud, Camera, Music, CreditCard, Shield, Leaf, Truck, Zap as Bolt } from '@tarunno/articon/react';
 import { type Demo, S, I, W, ph, navItems, people, Stateful, Opener, wait, photo, TONE_URL } from './demo-kit';
 
-const header = { brand: <b>Northwind</b>, items: navItems.slice(2, 5), actions: <A.Button size="sm">Start free</A.Button> };
+const header = { brand: <b>Fieldhouse</b>, items: navItems.slice(2, 5), actions: <A.Button size="sm">Start free</A.Button> };
 /** A small scrolling page so fixed, sticky and hide-on-scroll headers can be tried inside the frame. */
 const ScrollPage = ({ children, note }: { children: ReactNode; note: string }) => <div tabIndex={0} role="region" aria-label="Scrollable page" style={{ position: 'relative', height: 260, overflow: 'auto', transform: 'translateZ(0)', borderRadius: 8, border: '1px solid var(--aui-c-border)' }}>{children}<div style={{ padding: '72px 16px 16px' }}><p className="aui-muted">{note}</p>{Array.from({ length: 16 }, (_, i) => <p key={i}>Paragraph {i + 1} of the page.</p>)}</div></div>;
 const sections: A.SidebarProps['sections'] = [{ items: [{ label: 'Home', icon: Home, href: '#', current: true }, { label: 'Inbox', icon: Inbox, href: '#', badge: 4 }, { label: 'Calendar', icon: Calendar, href: '#' }] }, { label: 'Projects', items: [{ label: 'Reports', icon: ChartBar, href: '#' }, { label: 'Files', icon: Folder, href: '#' }] }];
 const SideFrame = ({ children }: { children: ReactNode }) => <div style={{ height: 360, display: 'flex', background: 'var(--aui-c-surface-sunken)', padding: 8, borderRadius: 8 }}>{children}<div style={{ flex: 1, padding: 16 }} className="aui-muted">Page content</div></div>;
-const footer = { brand: <b>Northwind</b>, tagline: 'Tools for teams who write things down.', groups: [{ title: 'Product', links: [{ label: 'Editor', href: '#' }, { label: 'Pricing', href: '#' }] }, { title: 'Company', links: [{ label: 'About', href: '#' }, { label: 'Careers', href: '#' }] }, { title: 'Help', links: [{ label: 'Docs', href: '#' }, { label: 'Contact', href: '#' }] }], legal: <A.LegalBar owner="Northwind Ltd" links={[{ label: 'Privacy', href: '#' }]} /> };
+const footer = { brand: <b>Fieldhouse</b>, tagline: 'Tools for teams who write things down.', groups: [{ title: 'Product', links: [{ label: 'Editor', href: '#' }, { label: 'Pricing', href: '#' }] }, { title: 'Company', links: [{ label: 'About', href: '#' }, { label: 'Careers', href: '#' }] }, { title: 'Help', links: [{ label: 'Docs', href: '#' }, { label: 'Contact', href: '#' }] }], legal: <A.LegalBar owner="Fieldhouse Ltd" links={[{ label: 'Privacy', href: '#' }]} /> };
 const locales = [{ value: 'en', label: 'English', short: 'EN', lang: 'en' }, { value: 'pt', label: 'Português', short: 'PT', lang: 'pt' }, { value: 'ja', label: '日本語', short: 'JA', lang: 'ja' }];
 const tabsBody = (label: string) => <><A.Tabs.List label={label}><A.Tabs.Trigger value="a">Overview</A.Tabs.Trigger><A.Tabs.Trigger value="b">Activity</A.Tabs.Trigger><A.Tabs.Trigger value="c">Settings</A.Tabs.Trigger></A.Tabs.List><A.Tabs.Panel value="a"><p className="aui-muted">Overview panel.</p></A.Tabs.Panel><A.Tabs.Panel value="b"><p>Activity panel.</p></A.Tabs.Panel><A.Tabs.Panel value="c"><p>Settings panel.</p></A.Tabs.Panel></>;
 const card = (title: string, sub = 'Edited 2 h ago') => <><A.Card.Header title={title} subtitle={sub} /><A.Card.Body><p className="aui-muted">Notes, files and comments for this project.</p></A.Card.Body></>;
@@ -40,7 +40,7 @@ export const DEMOS_PRESETS: Record<string, Demo> = {
   RegionSwitcher: { render: () => <Stateful init="pt">{(v, set) => <A.RegionSwitcher value={v} onValueChange={set} options={[{ value: 'pt', label: 'Portugal' }, { value: 'br', label: 'Brasil' }, { value: 'ao', label: 'Angola' }]} />}</Stateful> },
   MegaFooter: { render: () => <A.MegaFooter {...footer} newsletter={<A.FooterNewsletter onSubscribe={() => wait(500)} />} />, wide: true },
   CommerceFooter: { render: () => <A.CommerceFooter {...footer} />, wide: true },
-  MobileNavigationDrawer: { render: () => <Opener label="Menu">{(o, set) => <A.MobileNavigationDrawer open={o} onOpenChange={set} brand={<b>Northwind</b>} items={navItems} />}</Opener> },
+  MobileNavigationDrawer: { render: () => <Opener label="Menu">{(o, set) => <A.MobileNavigationDrawer open={o} onOpenChange={set} brand={<b>Fieldhouse</b>} items={navItems} />}</Opener> },
   // buttons
   PrimaryButton: { render: () => btn(A.PrimaryButton, 'Save changes') },
   SecondaryButton: { render: () => btn(A.SecondaryButton, 'Preview') },
@@ -103,7 +103,7 @@ export const DEMOS_PRESETS: Record<string, Demo> = {
   InsetCard: { render: () => <W max={320}><A.InsetCard>{card('Inset')}</A.InsetCard></W> },
   HorizontalCard: { render: () => <W max={560}><A.HorizontalCard><A.Card.Media>{ph('hcard', '4 / 3', 'sun')}</A.Card.Media><div>{card('Horizontal', 'Media beside the text')}</div></A.HorizontalCard></W> },
   HighlightCard: { render: () => <A.Grid min="220px" gap={4}><A.HighlightCard>{card('Brand highlight', 'Draws the eye')}</A.HighlightCard><A.HighlightCard tone="success">{card('Success highlight', 'All checks passed')}</A.HighlightCard></A.Grid> },
-  TestimonialSection: { render: () => <A.TestimonialSection title="What teams say" columns={2} items={[{ quote: 'We moved course planning out of six spreadsheets in a week.', name: 'Priya Nair', role: 'Registrar', avatar: <A.Avatar name="Priya Nair" /> }, { quote: 'The intake form finally works on patients’ phones.', name: 'Tomas Novak', role: 'Practice manager', avatar: <A.Avatar name="Tomas Novak" /> }]} />, wide: true },
+  TestimonialSection: { render: () => <A.TestimonialSection title="What teams say" columns={2} items={[{ quote: 'We moved course planning out of six spreadsheets in a week.', name: 'Rafi Karim', role: 'Registrar', avatar: <A.Avatar name="Rafi Karim" /> }, { quote: 'The intake form finally works on patients’ phones.', name: 'Otto Lindqvist', role: 'Practice manager', avatar: <A.Avatar name="Otto Lindqvist" /> }]} />, wide: true },
   ArtifactPreview: { render: () => <W max={360}><A.ArtifactPreview title="Retention summary" kind="Document" preview={ph('artifact', '16 / 10', 'grid')} onOpen={() => {}} /></W> },
   // feedback
   CalloutCard: { render: () => <A.CalloutCard tone="info" title="Tip">Press / anywhere to search.</A.CalloutCard> },
@@ -115,7 +115,7 @@ export const DEMOS_PRESETS: Record<string, Demo> = {
   StatusBadge: { render: () => <I>{(['active', 'inactive', 'pending', 'success', 'error', 'draft', 'info'] as const).map((s) => <A.StatusBadge key={s} status={s} />)}</I> },
   StatusPill: { render: () => <I>{(['active', 'pending', 'error'] as const).map((s) => <A.StatusPill key={s} status={s} />)}</I> },
   ErrorState: { render: () => <A.Card><A.ErrorState size="sm" title="Couldn’t load invoices" description="Check your connection and try again." actions={<A.RetryButton size="sm" />} /></A.Card> },
-  SuccessState: { render: () => <A.Card><A.SuccessState size="sm" title="Payment sent" description="Harbor Clinic will receive it within 2 business days." /></A.Card> },
+  SuccessState: { render: () => <A.Card><A.SuccessState size="sm" title="Payment sent" description="Corner Bakery will receive it within 2 business days." /></A.Card> },
   OfflineState: { render: () => <A.Card><A.OfflineState size="sm" /></A.Card> },
   MaintenanceState: { render: () => <A.Card><A.MaintenanceState size="sm" /></A.Card> },
   ButtonSpinner: { render: () => <I><A.Button disabled><A.ButtonSpinner /> Saving</A.Button><span className="aui-muted">Decorative: the button text says what’s happening.</span></I> },
@@ -128,11 +128,11 @@ export const DEMOS_PRESETS: Record<string, Demo> = {
   RankBadge: { render: () => <I><A.RankBadge rank={1} tier="Gold" /><A.RankBadge rank={3} /><A.RankBadge rank={14} /></I> },
   // overlays
   AlertDialog: { render: () => <Opener label="Leave without saving" icon={undefined}>{(o, set) => <A.AlertDialog open={o} onOpenChange={set} title="Discard your changes?" confirmLabel="Discard" cancelLabel="Keep editing" onConfirm={() => {}}>You’ll lose the edits made since 10:42.</A.AlertDialog>}</Opener> },
-  RightDrawer: { render: () => <Opener label="Open details">{(o, set) => <A.RightDrawer open={o} onOpenChange={set} title="Invoice INV-2041"><A.KeyValueList items={[{ label: 'Client', value: 'Harbor Clinic' }, { label: 'Amount', value: '$1,840.00' }, { label: 'Due', value: 'Dec 20' }]} /></A.RightDrawer>}</Opener> },
+  RightDrawer: { render: () => <Opener label="Open details">{(o, set) => <A.RightDrawer open={o} onOpenChange={set} title="Invoice INV-2041"><A.KeyValueList items={[{ label: 'Client', value: 'Corner Bakery' }, { label: 'Amount', value: '$1,840.00' }, { label: 'Due', value: 'Dec 20' }]} /></A.RightDrawer>}</Opener> },
   LeftDrawer: { render: () => <Opener label="Open filters">{(o, set) => <A.LeftDrawer open={o} onOpenChange={set} title="Filters"><A.CheckboxGroup legend="Status" options={[{ value: 'open', label: 'Open' }, { value: 'paid', label: 'Paid' }]} /></A.LeftDrawer>}</Opener> },
   FullScreenDrawer: { render: () => <Opener label="Open editor">{(o, set) => <A.FullScreenDrawer open={o} onOpenChange={set} title="Edit report" footer={<A.Button onClick={() => set(false)}>Done</A.Button>}><A.Textarea label="Summary" rows={8} defaultValue="Retention improved to 91%." /></A.FullScreenDrawer>}</Opener> },
-  PeekSheet: { render: () => <Opener label="Show route">{(o, set) => <A.PeekSheet open={o} onOpenChange={set} title="Route to Harbor Clinic"><p>12 min by bus · 1.2 km</p><p className="aui-muted">Drag the handle up for step-by-step directions.</p></A.PeekSheet>}</Opener> },
-  WelcomeDialog: { render: () => <Opener label="Show welcome">{(o, set) => <A.WelcomeDialog open={o} onOpenChange={set} title="Welcome to Northwind"><p>Start by creating a project. You can invite your team at any time.</p></A.WelcomeDialog>}</Opener> },
+  PeekSheet: { render: () => <Opener label="Show route">{(o, set) => <A.PeekSheet open={o} onOpenChange={set} title="Route to Corner Bakery"><p>12 min by bus · 1.2 km</p><p className="aui-muted">Drag the handle up for step-by-step directions.</p></A.PeekSheet>}</Opener> },
+  WelcomeDialog: { render: () => <Opener label="Show welcome">{(o, set) => <A.WelcomeDialog open={o} onOpenChange={set} title="Welcome to Fieldhouse"><p>Start by creating a project. You can invite your team at any time.</p></A.WelcomeDialog>}</Opener> },
   // charts
   StackedBarChart: { render: () => <A.StackedBarChart title="Signups by plan" labels={quarters} series={[{ id: 'f', label: 'Free', values: [320, 360, 410, 470] }, { id: 'p', label: 'Pro', values: [120, 140, 170, 190] }, { id: 't', label: 'Team', values: [30, 42, 55, 61] }]} />, wide: true },
   HorizontalBarChart: { render: () => <A.HorizontalBarChart title="Time to first report" labels={['Clinics', 'Universities', 'Retail', 'Nonprofits']} series={[{ id: 'd', label: 'Days', values: [3.2, 5.1, 2.4, 4.0] }]} format={(v) => `${v} d`} />, wide: true },
@@ -149,7 +149,7 @@ export const DEMOS_PRESETS: Record<string, Demo> = {
   MiniPlayer: { render: () => <W max={480}><A.MiniPlayer src={TONE_URL()} title="Episode 12: Quiet defaults" subtitle="Field Notes" artwork={ph('mini', '1', 'sun')} /></W> },
   PlaybackRateMenu: { render: () => <Stateful init={1}>{(r, set) => <I><A.PlaybackRateMenu rate={r} onRate={set} /><span className="aui-muted aui-num">{r}× speed</span></I>}</Stateful> },
   // social & AI
-  MessageGroup: { render: () => <W max={480}><A.MessageGroup messages={[{ id: '1', author: 'Liu Wen', time: '9:40', text: 'Morning! Site visit is confirmed.' }, { id: '2', author: 'Liu Wen', time: '9:40', text: 'Bring the soil probes.' }, { id: '3', author: 'You', mine: true, time: '9:42', text: 'Will do — see you at 10.', status: 'read' }]} /></W> },
+  MessageGroup: { render: () => <W max={480}><A.MessageGroup messages={[{ id: '1', author: 'Dayo Adebayo', time: '9:40', text: 'Morning! Site visit is confirmed.' }, { id: '2', author: 'Dayo Adebayo', time: '9:40', text: 'Bring the soil probes.' }, { id: '3', author: 'You', mine: true, time: '9:42', text: 'Will do — see you at 10.', status: 'read' }]} /></W> },
   ModelSelector: { render: () => <Stateful init="balanced">{(v, set) => <A.ModelSelector value={v} onValueChange={set} models={[{ value: 'fast', label: 'Fast', description: 'Quick answers' }, { value: 'balanced', label: 'Balanced' }, { value: 'deep', label: 'Thorough', description: 'Slower, more careful' }]} />}</Stateful> },
   ModeSelector: { render: () => <Stateful init="chat">{(v, set) => <A.ModeSelector value={v} onValueChange={set} modes={[{ value: 'chat', label: 'Chat' }, { value: 'write', label: 'Write' }, { value: 'research', label: 'Research' }]} />}</Stateful> },
   ReasoningLevelSelector: { render: () => <Stateful init="medium">{(v, set) => <A.ReasoningLevelSelector value={v} onValueChange={set} />}</Stateful> },

@@ -3,7 +3,8 @@ export type Mode = 'light' | 'dark' | 'system';
 export type StylePack =
   | 'clean-minimal' | 'editorial' | 'swiss-modernist' | 'soft-friendly' | 'premium-luxury'
   | 'neo-brutalist' | 'glass-layered' | 'dark-cinematic' | 'retro-digital' | 'organic-botanical'
-  | 'technical-industrial' | 'playful-colorful' | 'academic-institutional' | 'clinical-trustworthy' | 'commerce-conversion';
+  | 'technical-industrial' | 'playful-colorful' | 'academic-institutional' | 'clinical-trustworthy' | 'commerce-conversion'
+  | 'press-it';
 export type Density = 'compact' | 'comfortable' | 'spacious';
 export type MotionPersonality = 'calm' | 'precise' | 'playful' | 'energetic' | 'luxurious' | 'mechanical' | 'organic' | 'editorial';
 export type MotionIntensity = 'subtle' | 'standard' | 'expressive';
@@ -131,4 +132,10 @@ export interface StyleProfile {
   samplePalette: PaletteInput;
   /** Slug of the curated palette that suits this pack (see PALETTES). */
   palette: string;
+  /** Base sizes in px at `comfortable` density, for a pack that wants bigger controls than the default (30, 38, 46; text 14; row 44). */
+  metrics?: { control: [sm: number, md: number, lg: number]; text: number; row: number };
+  /** Weight of the big icons (cards, features, options, empty states) when the icon has weights, as Articon has. Default: as drawn. */
+  icons?: 'solid' | 'duotone';
+  /** Extra tokens the pack sets, after the derived ones and before the config's `overrides`. */
+  tokens?: Record<string, string>;
 }

@@ -32,7 +32,7 @@ describe('dist/registry/r', () => {
   it('writes the shared items: core, one module per components file, one stylesheet per family', () => {
     const modules = fs.readdirSync(path.join(root, 'src/components')).map((f) => `artui-${f.replace(/\.tsx?$/, '')}`);
     for (const m of modules) expect(items.has(m), m).toBe(true);
-    for (const f of ['base', 'controls', 'pickers', 'nav', 'surfaces', 'feedback', 'overlays', 'data', 'charts', 'content', 'media', 'domain', 'more', 'marketing']) expect(items.has(`artui-styles-${f}`), f).toBe(true);
+    for (const f of ['base', 'controls', 'pickers', 'nav', 'surfaces', 'feedback', 'overlays', 'data', 'charts', 'content', 'media', 'domain', 'more', 'marketing', 'press']) expect(items.has(`artui-styles-${f}`), f).toBe(true);
     const core = items.get('artui-core');
     expect(core.type).toBe('registry:lib');
     expect(core.files.map((f: any) => f.target)).toEqual(expect.arrayContaining(['components/artui/react/theme-root.tsx', 'components/artui/react/hooks.ts', 'components/artui/core/theme/palettes.ts', 'components/artui/core/sound/bus.ts']));

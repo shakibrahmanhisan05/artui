@@ -1,7 +1,7 @@
 'use client';
 import { createContext, forwardRef, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from 'react';
 import { cx, inlineKey, isRtl, useControllable, useEvent, useRoving } from '../react/hooks';
-import { renderIcon, useAnnounce, useCue, type IconSource } from '../react/theme';
+import { LeadIcon, renderIcon, useAnnounce, useCue, type IconSource } from '../react/theme';
 import * as G from '../react/glyphs';
 import { isColor, onColor } from '../core/theme/color';
 import type { Size, Tone } from './buttons';
@@ -409,7 +409,7 @@ export function RadioCardGroup({ legend, options, value, defaultValue, onValueCh
           return (
             <label key={o.value} htmlFor={id} className="aui-optioncard" data-checked={v === o.value || undefined} data-disabled={o.disabled || undefined}>
               <input type="radio" id={id} name={name ?? auto} value={o.value} checked={v === o.value} disabled={o.disabled} onChange={(e) => { setV(o.value); cue('select', e); }} className="aui-vh" aria-describedby={o.description ? id + 'd' : undefined} />
-              {o.icon && <span className="aui-optioncard__icon">{renderIcon(o.icon, { size: 22 })}</span>}
+              {o.icon && <span className="aui-optioncard__icon"><LeadIcon icon={o.icon} size={22} /></span>}
               <span className="aui-optioncard__body"><span className="aui-optioncard__label">{o.label}</span>{o.description && <span id={id + 'd'} className="aui-optioncard__desc">{o.description}</span>}</span>
               {o.meta && <span className="aui-optioncard__meta">{o.meta}</span>}
               <span className="aui-optioncard__mark" aria-hidden="true"><G.Check size={14} /></span>

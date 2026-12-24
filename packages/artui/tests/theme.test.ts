@@ -117,7 +117,8 @@ describe('stylesheet lint', () => {
     for (const f of fs.readdirSync('src/styles')) {
       const css = fs.readFileSync(`src/styles/${f}`, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
       css.split('\n').forEach((line, i) => {
-        const l = line.replace(/forced-colors[^)]*\)/g, '').replace(/\b(Highlight|CanvasText|Canvas|currentColor|transparent)\b/g, '');
+        const l = line.replace(/forced-colors[^)]*\)/g, '').replace(/\b(Highlight|CanvasText|Canvas|currentColor|transparent)\b/g, '')
+          .replace(/\boklch\(from var\(/g, ''); // a shade worked out from a token is still a token's colour
         if (/#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(|\boklch\(|\b(white|black|red|blue|green|gray|grey|orange|yellow|purple|pink)\b(?![-\w])/.test(l)) offenders.push(`${f}:${i + 1}: ${line.trim().slice(0, 100)}`);
       });
     }

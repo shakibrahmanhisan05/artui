@@ -308,7 +308,7 @@
   .aui-attend__cell[data-mark='excused'], .aui-attend__legend [data-mark='excused'] b { background: var(--aui-c-info-subtle); color: var(--aui-c-info-text); }
   .aui-attend__legend { display: flex; flex-wrap: wrap; gap: var(--aui-s-2) var(--aui-s-4); margin: var(--aui-s-3) 0 0; font: var(--aui-fw-ui) var(--aui-fs-ui-sm) / 1.4 var(--aui-font-ui); }
   .aui-attend__legend b { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 4px; margin-inline-end: 4px; }
-  .aui-kanban__card--btn { all: unset; box-sizing: border-box; display: block; width: 100%; cursor: pointer; }
+  .aui-kanban__card--btn { appearance: none; box-sizing: border-box; width: 100%; font: inherit; color: inherit; text-align: start; cursor: pointer; }
   .aui-chartctl, .aui-metricfilter { display: flex; flex-wrap: wrap; gap: var(--aui-s-4); align-items: flex-end; }
   /* A dashboard page: title row, number tiles, then chart tiles, all apart by 16px on the page's ground. */
   .aui-analytics { display: grid; gap: var(--aui-s-6); }

@@ -2,6 +2,7 @@
 // frame follows the parent: {type:'artui-demo', palette, mode, pack} from S-14, {type:'artui-theme', config} from the
 // Theme Lab. Reports 'artui-demo-ready' | 'artui-demo-error'. On its own it shows the floating bar.
 // Its ArtUI is a copy of its own (templateCopy in astro.config.mjs), so content pages don't carry what the templates use.
+import { DEMO_PACK } from '../config/demo.ts';
 import { startTransition, useEffect, useLayoutEffect, useMemo, useState, type ComponentType } from 'react';
 import { IconButton, NativeSelect, SegmentedControl, STYLE_PACK_NAMES, ThemeRoot, configureSound, glyphs, withPalette, type ThemeConfig } from '@tarunno/artui';
 import { loadTemplate, type TemplateModule, type TemplateSlug } from '@tarunno/artui/templates';
@@ -97,7 +98,7 @@ export default function TemplatePreview({ slug, palettes, s, locale }: Props) {
       <ThemeRoot theme={theme} lang={locale ?? mod.meta.lang} data-template={slug} style={mod.meta.layout === 'page' ? { minHeight: room } : { height: room }}>{locale ? <Page locale={locale} /> : <Page />}</ThemeRoot>
       {bar && (
         <div className="tpl-bar" lang={locale ?? 'en'}>
-          <ThemeRoot theme={withPalette({ style: 'clean-minimal' }, SITE_PALETTE[st.mode], { mode: st.mode })} className="tpl-bar__root">
+          <ThemeRoot theme={withPalette({ style: DEMO_PACK }, SITE_PALETTE[st.mode], { mode: st.mode })} className="tpl-bar__root">
             <div className="tpl-bar__in">
               <a className="tpl-bar__back" href={locale === 'bn' ? '/bn' : `/templates/${slug}`}><glyphs.ArrowLeft size={16} /><span>{s.back}</span></a>
               <NativeSelect size="sm" aria-label={s.palette} value={st.palette} onChange={(e) => setSt({ ...st, palette: e.target.value, mode: nativeMode(e.target.value) })}

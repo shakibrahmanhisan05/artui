@@ -81,6 +81,7 @@ const data = variants.map((v) => ({ name: v.name, demo: v.demo, slug: v.slug, sh
 </div>
 
 <script>
+  import { DEMO_PACK } from '../../config/demo.ts';
   import { readPrefs } from '../../lib/prefs.ts';
 
   type Shot = { light: string; dark: string; lightSet: string; darkSet: string; sizes: string; x: number; y: number; w: number; h: number; sw: number } | null;
@@ -100,7 +101,7 @@ const data = variants.map((v) => ({ name: v.name, demo: v.demo, slug: v.slug, sh
     let frame: HTMLIFrameElement | null = null;
     let ready = false;
 
-    const send = () => { if (ready) frame?.contentWindow?.postMessage({ type: 'artui-demo', palette: st.palette, mode: st.mode, pack: 'clean-minimal' }, location.origin); };
+    const send = () => { if (ready) frame?.contentWindow?.postMessage({ type: 'artui-demo', palette: st.palette, mode: st.mode, pack: DEMO_PACK }, location.origin); };
     const press = (sel: string, on: (b: HTMLElement) => boolean) => root.querySelectorAll<HTMLElement>(sel).forEach((b) => b.setAttribute('aria-pressed', String(on(b))));
     const paint = () => {
       press('[data-pal]', (b) => b.dataset.pal === st.palette && b.dataset.modeOnly === st.mode);
@@ -113,7 +114,7 @@ const data = variants.map((v) => ({ name: v.name, demo: v.demo, slug: v.slug, sh
       frame = document.createElement('iframe');
       frame.className = 'cs__frame';
       frame.title = (root!.dataset.frame ?? '').replace('{Name}', st.name);
-      frame.src = `/frame/component?${new URLSearchParams({ name: st.demo, palette: st.palette, mode: st.mode, pack: 'clean-minimal' })}`;
+      frame.src = `/frame/component?${new URLSearchParams({ name: st.demo, palette: st.palette, mode: st.mode, pack: DEMO_PACK })}`;
       view.append(frame);
     }
     function picture(v: Variant): void {

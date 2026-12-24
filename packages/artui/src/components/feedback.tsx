@@ -1,7 +1,7 @@
 'use client';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type HTMLAttributes, type ReactNode } from 'react';
 import { cx, usePresence } from '../react/hooks';
-import { renderIcon, useCue, type IconSource } from '../react/theme';
+import { LeadIcon, renderIcon, useCue, type IconSource } from '../react/theme';
 import * as G from '../react/glyphs';
 import { CloseButton, type Tone } from './buttons';
 import { useMounted } from '../react/hooks';
@@ -243,7 +243,7 @@ export function EmptyState({ title, description, icon, illustration, actions, to
   const H = `h${headingLevel}` as 'h3';
   return (
     <div className={cx('aui-empty', className)} data-tone={tone} data-size={size}>
-      {illustration ?? (icon && <span className="aui-empty__icon" aria-hidden="true">{renderIcon(icon, { size: size === 'sm' ? 26 : 36 })}</span>)}
+      {illustration ?? (icon && <span className="aui-empty__icon" aria-hidden="true"><LeadIcon icon={icon} size={size === 'sm' ? 26 : 36} /></span>)}
       <H className="aui-empty__title">{title}</H>
       {description && <p className="aui-empty__desc">{description}</p>}
       {actions && <div className="aui-empty__actions">{actions}</div>}

@@ -315,6 +315,7 @@
   .aui-logline { display: flex; gap: var(--aui-s-3); padding: 0 var(--aui-s-3); white-space: pre; }
   .aui-logline:hover { background: var(--aui-c-hover); }
   .aui-logline__time { color: var(--aui-c-text-muted); } .aui-logline__src { color: var(--aui-c-brand-ink); }
+  .aui-logline > :not(.aui-logline__msg) { flex: none; }
   .aui-logline__lvl { width: 5ch; font-weight: 700; color: var(--aui-c-text-muted); }
   .aui-logline[data-level='warn'] .aui-logline__lvl { color: var(--aui-c-warning-text); }
   .aui-logline[data-level='error'] { background: color-mix(in oklab, var(--aui-c-danger-subtle) 55%, transparent); } .aui-logline[data-level='error'] .aui-logline__lvl { color: var(--aui-c-danger-text); }

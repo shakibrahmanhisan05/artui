@@ -25,8 +25,8 @@ export const USAGE = {
     iconsUsed: [],
   },
   'storefront': {
-    componentsUsed: ["Accordion","AddToCartButton","BottomCheckoutBar","Breadcrumbs","Button","Carousel","CartDrawer","CommerceFooter","CommerceNavbar","CurrencySwitcher","FeatureGrid","FilterChipsBar","FilterSidebar","Grid","Inline","LegalBar","OfferCard","ProductCard","ProductPrice","ProductQuantity","ProductResultsHeader","ProductVariantPicker","PromoBar","ScenePlaceholder","SearchField","SectionHeading","SidebarLayout","SortMenu","Stack","StockStatus","WishlistButton"],
-    iconsUsed: ["gift","rotate-ccw","shield","truck"],
+    componentsUsed: ["AddToCartButton","Button","CartDrawer","ProductVariantPicker","SiteHeader","StockStatus"],
+    iconsUsed: ["backpack","binoculars","cloud","coffee","compass","cooking-pot","droplets","flame","footprints","map","mountain","rotate-ccw","shirt","shopping-bag","tent-tree","truck","wrench"],
   },
   'bd-cod-storefront': {
     componentsUsed: ["Button","CODNotice","Card","CashOnDeliveryCheckout","CommerceFooter","CompletionBanner","DeliveryZonePicker","EmptyState","FAQSection","FeatureGrid","Hero","IconButton","LegalBar","MobileWalletPicker","PromoBar","ScenePlaceholder","SectionHeading","SiteHeader"],

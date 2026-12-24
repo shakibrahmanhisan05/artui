@@ -11,6 +11,8 @@
 import { Component, startTransition, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { DEMOS } from '../../../../packages/artui/gallery/demos.tsx';
 import { ThemeRoot, withPalette, type ThemeConfig } from '../../../../packages/artui/src/index.ts';
+import { DEMO_PACK } from '../config/demo.ts';
+import { BRANDS, brandConfig, type StyledBrand } from '../theme/brands.ts';
 import { SITE_THEME_BASE, siteConfig } from '../theme/site-theme.ts';
 import { readPrefs } from '../lib/prefs.ts';
 
@@ -19,6 +21,9 @@ interface State { name: string; palette: string; mode: 'light' | 'dark'; pack: P
 interface SetBox { name: string; x: number; y: number; w: number; h: number; sw: number; left: number; top: number; scale: number }
 const SHEET = ['Button', 'IconButton', 'TextField', 'Select', 'Combobox', 'Checkbox', 'Switch', 'RadioGroup', 'Slider', 'SegmentedControl',
   'Tabs', 'Badge', 'Tag', 'Alert', 'ProgressBar', 'Avatar', 'Card', 'StatCard', 'Breadcrumbs', 'Pagination', 'Accordion', 'DataTable', 'PricingCard', 'Toast'];
+// The site's brand (lib/brand.ts keeps it in localStorage). The frame reads it itself and follows it through the `storage`
+// event, which the browser sends to every other document of this origin: the embedding page needs no extra message.
+const brandOn = (): StyledBrand | null => { try { const id = (JSON.parse(localStorage.getItem('artui:brand') ?? '{}') as { id?: string }).id; return id && id in BRANDS ? (id as StyledBrand) : null; } catch { return null; } };
 const post = (msg: Record<string, unknown>) => parent !== window && parent.postMessage(msg, location.origin);
 
 class Boundary extends Component<{ children: ReactNode; fallback: string }, { failed: boolean }> {
@@ -37,7 +42,7 @@ export default function DemoFrame({ errorText }: { errorText: string }) {
     // a transition React renders it in short slices and lets the browser in between, so the page stays responsive while
     // the demo appears or a Theme Lab slider moves (S-38 TBT: unsliced, the first demo was one 110 ms task at a 6× CPU
     // slowdown).
-    startTransition(() => setSt({ name: q.get('name') ?? '', palette: q.get('palette') ?? 'site', mode: q.get('mode') === 'dark' ? 'dark' : 'light', pack: (q.get('pack') ?? 'clean-minimal') as Pack }));
+    startTransition(() => setSt({ name: q.get('name') ?? '', palette: q.get('palette') ?? 'site', mode: q.get('mode') === 'dark' ? 'dark' : 'light', pack: (q.get('pack') ?? DEMO_PACK) as Pack }));
     const on = (e: MessageEvent) => {
       if (e.origin !== location.origin) return;
       if (e.data?.type === 'artui-set') { const boxes = e.data.boxes as SetBox[]; startTransition(() => setSt((s) => (s ? { ...s, boxes } : s))); return; }
@@ -49,6 +54,20 @@ export default function DemoFrame({ errorText }: { errorText: string }) {
     addEventListener('message', on);
     return () => removeEventListener('message', on);
   }, []);
+  const [brand, setBrand] = useState<StyledBrand | null>(brandOn);
+  useEffect(() => {
+    const on = (e: StorageEvent) => { if (e.key === 'artui:brand') startTransition(() => setBrand(brandOn())); };
+    addEventListener('storage', on);
+    return () => removeEventListener('storage', on);
+  }, []);
+  // A brand is also a key shape (corners, sheen, gloss, bounce): the pack reads those from :root, as the site's keys do.
+  const branded = brand && st && !st.config && st.palette === 'site' ? brand : null;
+  useLayoutEffect(() => {
+    if (!branded) return;
+    const keys = Object.entries(BRANDS[branded].key);
+    for (const [k, v] of keys) document.documentElement.style.setProperty(k, v);
+    return () => { for (const [k] of keys) document.documentElement.style.removeProperty(k); };
+  }, [branded]);
   // Ready and the first size wait for the demo's fonts: a first layout in a fallback font has another height, and the
   // parent would resize the frame twice (the page below it jumps). Layout is forced first so the fonts start loading.
   useLayoutEffect(() => {
@@ -84,9 +103,9 @@ export default function DemoFrame({ errorText }: { errorText: string }) {
   // S-08 states: reduced-motion → motion.preference 'reduced'; sound-on → policy 'optional', otherwise 'silent'.
   // palette 'site': the site's own colours (cobalt-citrus with the v2 light and dark sets, site-theme.ts), which no
   // registry palette gives in dark mode; any other slug is that palette as it ships.
-  const base = { ...SITE_THEME_BASE, style: st.pack };
+  const base = { ...SITE_THEME_BASE, style: st.pack, ...(st.pack === DEMO_PACK ? { typography: { ...SITE_THEME_BASE.typography, numeric: 'proportional' as const } } : {}) };
   const theme: ThemeConfig = st.config ?? {
-    ...(st.palette === 'site' ? siteConfig(base, st.mode) : withPalette(base, st.palette, { mode: st.mode })),
+    ...(branded ? { ...brandConfig(branded, st.mode), style: st.pack, typography: base.typography } : st.palette === 'site' ? siteConfig(base, st.mode) : withPalette(base, st.palette, { mode: st.mode })),
     mode: st.mode,
     motion: { ...SITE_THEME_BASE.motion!, preference: prefs.motion === 'reduce' ? 'reduced' : 'auto' },
     sound: { policy: prefs.sound ? 'optional' : 'silent' },

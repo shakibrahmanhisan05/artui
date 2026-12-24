@@ -52,7 +52,8 @@ const csp = [
   `script-src 'self' ${[...hashes].sort().join(' ')} https://challenges.cloudflare.com https://static.cloudflareinsights.com`,
   `connect-src 'self' ${[...convex, 'https://cloudflareinsights.com'].join(' ')}`,
   "frame-src 'self' https://challenges.cloudflare.com",
-  "img-src 'self' data:",
+  "img-src 'self' data: blob:", // blob: a picture the visitor picks in a live demo (PhotoCapture, AvatarUploader, ImageCropper)
+  "media-src 'self' blob:", // blob: the generated tone the audio and video demos play
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",
   "worker-src 'self' blob:",

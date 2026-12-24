@@ -59,7 +59,7 @@ describe('template content rules', () => {
   const sources = Object.fromEntries(TEMPLATE_SLUGS.map((s) => [s, readSource(s)]));
 
   it.each([...TEMPLATE_SLUGS])('%s has no hard-coded colours outside marked product colours', (slug) => {
-    const bad = sources[slug]!.split('\n').filter((l) => /#[0-9a-fA-F]{3,8}\b(?![\w-])|\brgba?\(|\bhsla?\(|\boklch\(/.test(l) && !l.includes('/* product colour */'));
+    const bad = sources[slug]!.split('\n').filter((l) => /#[0-9a-fA-F]{3,8}\b(?![\w-])|\brgba?\(|\bhsla?\(|\boklch\((?!from var\()/.test(l) && !l.includes('/* product colour */'));
     expect(bad).toEqual([]);
   });
 
