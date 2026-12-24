@@ -225,10 +225,13 @@
   [data-aui-style='press-it'] .aui-avatargroup > .aui-avatar + .aui-avatar { margin-inline-start: -8px; }
 
   /* ── tables, lists, chat ───────────────────────────────────────────────────────────────────────────────────────────── */
-  [data-aui-style='press-it'] .aui-tablewrap:has(> .aui-table) { padding: 6px 10px 4px; }
+  /* The same side padding with rows or cards: DataTable picks cards from this box's content width, so padding only the
+     rows had made a 654 px table flip between the two for ever (634 < 640, then 654). */
+  [data-aui-style='press-it'] .aui-tablewrap { padding-inline: 6px; }
+  [data-aui-style='press-it'] .aui-tablewrap:has(> .aui-table) { padding-block: 6px 4px; }
   [data-aui-style='press-it'] .aui-table { font-size: var(--aui-fs-ui); }
   /* a phone-wide table: the smaller face and less edge, so a short code ('INV-2040') stays on one line */
-  @container aui-root (max-width: 520px) { [data-aui-style='press-it'] .aui-table { font-size: var(--aui-fs-ui-sm); } [data-aui-style='press-it'] .aui-tablewrap:has(> .aui-table) { padding-inline: 4px; } }
+  @container aui-root (max-width: 520px) { [data-aui-style='press-it'] .aui-table { font-size: var(--aui-fs-ui-sm); } [data-aui-style='press-it'] .aui-tablewrap { padding-inline: 4px; } }
   [data-aui-style='press-it'] .aui-table thead th { height: 46px; background: none; font: var(--aui-fw-strong) var(--aui-fs-ui-sm) / 1.2 var(--aui-font-ui); }
   [data-aui-style='press-it'] .aui-table tbody tr > * { background: var(--pr-perf); background-position: 0 0; }
   [data-aui-style='press-it'] .aui-table tbody tr[data-selected] { background: color-mix(in oklab, var(--aui-c-surface) 84%, var(--aui-c-brand)); }

@@ -116,7 +116,7 @@ export default function Storefront() {
 .fh-mend>div{padding:56px clamp(20px,4cqi,64px) 56px 0}
 .fh-mend h2{font-size:clamp(38px,5cqi,72px);margin-bottom:18px}
 .fh-mend p{font-size:20px;max-width:38ch;margin-bottom:26px}
-.fh-foot{padding:48px clamp(18px,4cqi,64px) 28px;background:var(--aui-c-text);color:var(--aui-c-text-inverse);font-size:15px}
+.fh-foot{padding:48px clamp(18px,4cqi,64px) 28px;background:var(--aui-c-accent-fg);color:var(--aui-c-accent);font-size:15px}
 .fh-word{font-size:clamp(76px,18.4cqi,260px);font-weight:860;letter-spacing:-.07em;line-height:.82;color:var(--aui-c-accent);margin:0 0 34px -.04em}
 .fh-foot nav{display:flex;flex-wrap:wrap;gap:8px 28px;margin-bottom:18px}
 .fh-foot a{color:inherit;font-size:18px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}

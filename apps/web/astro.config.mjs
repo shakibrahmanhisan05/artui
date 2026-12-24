@@ -100,5 +100,8 @@ export default defineConfig({
   vite: {
     ssr: { noExternal: ['@tarunno/artui', '@tarunno/articon'] },
     plugins: [templateCopy()],
+    // Fonts stay files: CSP font-src is 'self', so a small subset Vite inlined as a data: URL was refused (a template's
+    // Martian Mono cyrillic-ext). Everything else keeps Vite's default limit.
+    build: { assetsInlineLimit: (file) => (/\.(woff2?|ttf|otf)$/.test(file) ? false : undefined) },
   },
 });
