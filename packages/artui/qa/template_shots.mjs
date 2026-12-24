@@ -122,6 +122,7 @@ for (const meta of metas) {
   qa[slug] = { ...qa[slug], checked: date, palette: rec.palette, axe: { light: rec.axe.light, dark: rec.axe.dark, other: axeLight.length + axeDark.length - rec.axe.light - rec.axe.dark }, consoleErrors: rec.errors.length, cls: Math.max(rec.cls1280, rec.cls390), overflow390: rec.overflow390, reducedHidden: rec.reducedHidden, ...(rec.fonts ? { bengaliFonts: rec.fonts.hind && rec.fonts.serif } : {}), screenshots: true, exportBuilds: qa[slug]?.exportBuilds ?? {} };
   rows.push(rec);
   console.log(`${slug}: axe serious/critical light ${rec.axe.light} dark ${rec.axe.dark} (other ${qa[slug].axe.other}) · errors ${rec.errors.length} · CLS ${qa[slug].cls} · overflow@390 ${rec.overflow390}px · reduced hidden ${rec.reducedHidden}${rec.fonts ? ` · fonts ${JSON.stringify(rec.fonts)}` : ''}`);
+  for (const [mode, list] of [['light', axeLight], ['dark', axeDark]]) for (const v of list) if (v.impact === 'serious' || v.impact === 'critical') console.log(`  ${mode} ${v.id} (${v.impact}, ${v.nodes}): ${v.targets.join(' | ')} — ${v.summary}`);
 }
 await browser.close(); srv.close();
 fs.writeFileSync(qaFile, JSON.stringify(Object.fromEntries(Object.entries(qa).sort(([a], [b]) => a.localeCompare(b))), null, 2) + '\n');
