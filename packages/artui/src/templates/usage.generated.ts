@@ -21,8 +21,8 @@ export const USAGE = {
     iconsUsed: ["apple","brush","coffee","eighth-notes","fish","headphones","map","moon","package","pencil","person-cycling","radio","rocket","send","ship","sofa","sparkles","tram-front","trees","wine"],
   },
   'editorial': {
-    componentsUsed: ["ArticleCard","ArticleHeader","AuthorByline","AuthorProfile","Avatar","Button","CenteredNavbar","Divider","LegalBar","NewsletterBlock","PullQuote","RichText","Rule","ScenePlaceholder","ShareButton","SiteFooter","Stack","Surface","TableOfContents"],
-    iconsUsed: [],
+    componentsUsed: ["AuthorByline","Avatar","Button","EmailField","LegalBar","PullQuote","SegmentedControl"],
+    iconsUsed: ["house","sun","trees"],
   },
   'storefront': {
     componentsUsed: ["AddToCartButton","Button","CartDrawer","ProductVariantPicker","SiteHeader","StockStatus"],
