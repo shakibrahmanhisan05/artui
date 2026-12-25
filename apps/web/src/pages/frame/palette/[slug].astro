@@ -11,10 +11,12 @@ import '@tarunno/artui/styles/surfaces.css';
 import '@tarunno/artui/styles/content.css';
 import '@tarunno/artui/styles/data.css';
 import '@tarunno/artui/styles/more.css';
+import '@tarunno/artui/styles/press.css'; // the demos' look (DEMO_PACK), scoped to [data-aui-style='press-it']
 import { withPalette } from '@tarunno/artui';
 import PalettePreview from '../../../components/site/PalettePreview.tsx';
 import { t } from '../../../i18n/index.ts';
 import { SITE_THEME_BASE } from '../../../theme/site-theme.ts';
+import { DEMO_PACK } from '../../../config/demo.ts';
 import { palette, palettes } from '../../../lib/registry.ts';
 
 export function getStaticPaths() {
@@ -22,7 +24,8 @@ export function getStaticPaths() {
 }
 const { slug } = Astro.params as { slug: string };
 const p = palette(slug);
-const theme = withPalette(SITE_THEME_BASE, slug, { mode: p.mode });
+// the preview wears the same pack as every live demo; proportional figures, as in DemoFrame
+const theme = withPalette({ ...SITE_THEME_BASE, style: DEMO_PACK, typography: { ...SITE_THEME_BASE.typography, numeric: 'proportional' as const } }, slug, { mode: p.mode });
 const k = ['brand', 'nav1', 'nav2', 'nav3', 'cta', 'hero', 'lead', 'plan', 'price', 'f1', 'f2', 'f3', 'field', 'hint', 'success', 'warning', 'danger', 'info', 'table', 'order', 'customer', 'status', 'toast'] as const;
 const s = { ...Object.fromEntries(k.map((x) => [x, t(`pald.sample.${x}`)])), toastBody: t('pald.sample.toast.body') } as Record<(typeof k)[number] | 'toastBody', string>;
 ---

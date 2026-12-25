@@ -321,7 +321,7 @@ const buildThemeTool: ToolDef = {
     type: 'object',
     properties: {
       palette: { type: 'string', minLength: 1, maxLength: 80, description: 'Palette slug from list_palettes.' },
-      stylePack: { type: 'string', enum: PACKS, default: 'clean-minimal', description: 'Style pack.' },
+      stylePack: { type: 'string', enum: PACKS, default: 'press-it', description: 'Style pack.' },
       motion: { type: 'string', enum: PERSONALITIES, default: 'calm', description: 'Motion personality.' },
       intensity: { type: 'string', enum: INTENSITIES, default: 'standard', description: 'Motion intensity.' },
       mode: { type: 'string', enum: ['light', 'dark'], description: 'Defaults to the palette’s own mode.' },

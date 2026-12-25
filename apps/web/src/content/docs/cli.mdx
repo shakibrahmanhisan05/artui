@@ -40,7 +40,7 @@ Run it in your project folder. It finds Astro, Next.js or Vite from the config f
 
 If no framework config is found, it stops with `No Astro, Next.js or Vite config here. Run artui init in your project folder.` and exits with 1.
 
-`artui.json` has four fields: `registryVersion` (the registry the project last used), `componentsDir` (default `src/components/artui`), `palette` and `stylePack` (default `clean-minimal`).
+`artui.json` has four fields: `registryVersion` (the registry the project last used), `componentsDir` (default `src/components/artui`), `palette` and `stylePack` (default `press-it`; projects made before 25 Dec 2026 keep the pack in their own `artui.json`).
 
 ## add
 
@@ -92,7 +92,7 @@ Writes `artui.theme.json` (the theme as JSON) and `src/styles/artui-theme.css` (
 | Flag | What it does |
 |---|---|
 | `--palette <slug>` | A palette. Default: `artui.json`, else `cloud-dancer-persimmon`. |
-| `--pack <name>` | A style pack. Default: `artui.json`, else `clean-minimal`. The names are in [theming](/docs/theming). |
+| `--pack <name>` | A style pack. Default: `artui.json`, else `press-it`. The names are in [theming](/docs/theming). |
 | `--motion <name>` | A motion personality. Default `calm`. |
 | `--mode light` or `--mode dark` | The colour mode. Default: the palette's own mode. |
 | `--tailwind` | Add a Tailwind CSS v4 `@theme` block to the CSS file. |

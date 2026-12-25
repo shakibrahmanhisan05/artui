@@ -145,7 +145,7 @@ describe('artui init', () => {
     expect(r.code).toBe(0);
     expect(r.out).toContain('Found Vite.');
     expect(JSON.parse(readFileSync(path.join(cwd, 'artui.json'), 'utf8'))).toEqual({
-      registryVersion: meta.registryVersion, componentsDir: 'src/components/artui', palette: 'cloud-dancer-persimmon', stylePack: 'clean-minimal',
+      registryVersion: meta.registryVersion, componentsDir: 'src/components/artui', palette: 'cloud-dancer-persimmon', stylePack: 'press-it',
     });
     expect(r.execs).toEqual([{ cmd: 'pnpm', args: ['add', '@tarunno/artui', '@tarunno/articon'], cwd }]);
   });

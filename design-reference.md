@@ -14,7 +14,7 @@
 | Floors (home) | Each home section has its own flat floor: cobalt, white, graph paper, citrus, navy; two neighbours never share one. Hero floor `#1D4ED8` light, `#1B3FA8` dark. With a tried palette: its primary (light) or its canvas mixed with 12 % primary (dark) | The first screen is blue for everyone |
 | `/draw` set | paper `#F6F8FB` + fine graph grid, ink `#17171D`, pencil `#FF4FA0`, cherry `#E3221A`, bubblegum `#FFA3D1`, acid yellow `#F4F13B`, sky `#8BE0FF`, orange `#FF5B2E` (emitted as a `draw` token set in `site-theme.ts`; a chosen palette replaces it) | Film 2 |
 | Style pack | `clean-minimal` with the v2 type (§2) | — |
-| Depth | Only **keys** have depth (§3). Text, code, charts and tables are flat sheets. Shadow only on overlays | "Everything you can use is a key" |
+| Depth | Every part has one of five bodies (PRESS-IT.md 4.3a): **key** (you press it; thick side, goes down), **slot** (you fill it; sunk), **sheet** (you read it; thin slab, 4 px side, never a sheet in a sheet), **stamp** (a fact; solid ink with a sign), **toy** (the picture; solid icon on a coloured floor). Shadow only on overlays | "Everything you can use is a key"; components pack, 25 Dec |
 | Density | comfortable (site), compact (admin) | — |
 | Motion | press-driven (§4) | — |
 | Sound | off until the visitor asks; a **sound key** in the header of every page and a labelled one in the home hero ("Turn sound on"); one tap, remembered | Hisan: "sound matters most" |

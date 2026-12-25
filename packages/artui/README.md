@@ -25,7 +25,7 @@ export default function App() {
 | Area | Contents |
 | --- | --- |
 | Palettes | 68 curated palettes in seven groups (Top 2026, Elegant, Minimal White, Vibrant, Dark Premium, Industry, Bangladesh). Each is a complete role set kept exact in its native mode; the other mode comes from its listed pair or is derived. `PALETTES`, `withPalette`, `getPalette`, `PalettePicker`, `PaletteSwatches` |
-| Theme engine | OKLab/OKLCH palette derivation from one brand colour (for custom palettes), WCAG contrast enforcement (body 7:1, text 4.5:1 on every neutral surface, controls 3:1), light/dark/system, 15 style packs, 10 website recipes, validation, JSON import/export |
+| Theme engine | OKLab/OKLCH palette derivation from one brand colour (for custom palettes), WCAG contrast enforcement (body 7:1, text 4.5:1 on every neutral surface, controls 3:1), light/dark/system, 16 style packs, 10 website recipes, validation, JSON import/export |
 | Motion | 8 personalities × 3 intensities, spring easing sampled to CSS `linear()`, durations inside the spec ranges (press 70–160 ms, micro 100–220, control 160–280, menu 160–300, dialog 200–380, spatial 250–500), `auto / reduced / none` preference that can only reduce |
 | Sound | One shared `AudioContext`, 13 synthesised cues, off by default, throttled, one cue per event, `silent / essential / optional` policies, two-way link with Articon's sound settings |
 | Components | Navigation (headers, bars, sidebars, rails, mobile docks, tabs, menus, breadcrumbs, pagination, steppers, footers), actions, forms and pickers, overlays, feedback, surfaces, data tables and views, charts, content, media, commerce, account, social, AI, developer and industry components |
