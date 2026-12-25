@@ -53,7 +53,7 @@ export const USAGE = {
     iconsUsed: ["book-open","house","sun","trees"],
   },
   'mobile-app': {
-    componentsUsed: ["BottomNavigationBar","Button","Card","EmptyState","FloatingActionButton","IconButton","MobileHeader","MobileSearchBar","ScenePlaceholder","SegmentedControl","WishlistButton"],
-    iconsUsed: ["calendar","clock","house","map-pin","plus","search","ticket","user"],
+    componentsUsed: ["BottomNavigationBar","Button","EmptyState","IconButton","MobileHeader","MobileSearchBar","SegmentedControl","WishlistButton"],
+    iconsUsed: ["book","cooking-pot","crown","film","fish","headphones","lamp","map-pin","mic-vocal","moon","palette","soup","star","ticket","tram-front","user"],
   },
 } as const;
