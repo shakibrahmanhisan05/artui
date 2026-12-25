@@ -174,7 +174,7 @@ export default function Healthcare() {
 .gw-door:nth-child(3){--top:var(--aui-c-surface);--ink:var(--aui-c-text);outline:2px solid var(--aui-c-border)}
 .gw-door:hover{translate:0 -2px}
 .gw-door:active{translate:0 9px;box-shadow:0 3px 0 oklch(from var(--top) calc(l*.8) c h);transition-duration:55ms}
-.gw-door:focus-visible{outline:4px solid var(--aui-c-focus);outline-offset:4px}
+.gw-door:focus-visible{outline:4px solid var(--aui-c-focus-ring);outline-offset:4px}
 .gw-door b{display:block;font-size:clamp(28px,3cqi,40px);line-height:1.02;letter-spacing:-.035em;margin-bottom:8px}
 .gw-door small{font-size:18px;line-height:1.35}
 .gw-door__row{display:flex;justify-content:space-between;align-items:flex-start}
@@ -221,7 +221,7 @@ export default function Healthcare() {
 .gw-folder h2{font-size:inherit;letter-spacing:0}
 .gw-tab{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:12px;padding:18px 28px 16px;border-radius:22px 22px 0 0;background:var(--aui-c-accent);color:var(--aui-c-accent-fg);font-family:var(--aui-font-display);font-size:clamp(26px,2.6cqi,34px);font-weight:700;letter-spacing:-.03em;min-height:44px}
 .gw-tab[aria-expanded="false"]{border-radius:22px;box-shadow:0 8px 0 oklch(from var(--aui-c-accent) calc(l*.8) c h)}
-.gw-tab:focus-visible{outline:4px solid var(--aui-c-focus);outline-offset:3px}
+.gw-tab:focus-visible{outline:4px solid var(--aui-c-focus-ring);outline-offset:3px}
 .gw-folder__in{padding:34px 36px 38px;border-radius:0 26px 26px 26px;background:color-mix(in oklab,var(--aui-c-accent) 14%,var(--aui-c-surface));border:3px solid var(--aui-c-accent);display:grid;gap:14px}
 .gw-folder__in[hidden]{display:none}
 .gw-plain{font-size:clamp(24px,2.6cqi,32px);line-height:1.25;letter-spacing:-.015em;max-width:36ch;font-weight:600}
