@@ -17,9 +17,9 @@
   --aui-bw-control: 1px;
   --aui-bw-strong: 1.5px;
   --aui-border-style: solid;
-  --aui-font-display: "Bricolage Grotesque Variable", "Noto Serif Bengali", "Noto Sans Bengali", "Hind Siliguri", "Nirmala UI", "Bangla Sangam MN", "Kohinoor Bangla", system-ui, sans-serif;
-  --aui-font-body: "Bricolage Grotesque Variable", "Hind Siliguri", "Noto Sans Bengali", "Anek Bangla", "Nirmala UI", "Bangla Sangam MN", "Kohinoor Bangla", system-ui, sans-serif;
-  --aui-font-ui: "Bricolage Grotesque Variable", "Hind Siliguri", "Noto Sans Bengali", "Anek Bangla", "Nirmala UI", "Bangla Sangam MN", "Kohinoor Bangla", system-ui, sans-serif;
+  --aui-font-display: "Bricolage Grotesque Variable", "Alo fallback", "Noto Serif Bengali", "Noto Sans Bengali", "Hind Siliguri", "Nirmala UI", "Bangla Sangam MN", "Kohinoor Bangla", system-ui, sans-serif;
+  --aui-font-body: "Bricolage Grotesque Variable", "Alo fallback", "Hind Siliguri", "Noto Sans Bengali", "Anek Bangla", "Nirmala UI", "Bangla Sangam MN", "Kohinoor Bangla", system-ui, sans-serif;
+  --aui-font-ui: "Bricolage Grotesque Variable", "Alo fallback", "Hind Siliguri", "Noto Sans Bengali", "Anek Bangla", "Nirmala UI", "Bangla Sangam MN", "Kohinoor Bangla", system-ui, sans-serif;
   --aui-font-code: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --aui-fs-xs: 13px;
   --aui-fs-sm: 12.8px;

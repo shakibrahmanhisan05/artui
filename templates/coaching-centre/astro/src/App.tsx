@@ -5,7 +5,7 @@ import themeFile from '../artui.theme.json';
 import CoachingCentre from './Page';
 
 /** Settings this template needs on top of the theme file (e.g. Bengali typography). */
-const TEMPLATE_THEME: Partial<ThemeConfig> = {"typography":{"script":"auto","display":"\"Bricolage Grotesque Variable\", system-ui, sans-serif","body":"\"Bricolage Grotesque Variable\", system-ui, sans-serif","ui":"\"Bricolage Grotesque Variable\", system-ui, sans-serif","displayWeight":800,"displayTracking":-0.045,"bodyWeight":450}};
+const TEMPLATE_THEME: Partial<ThemeConfig> = {"typography":{"script":"auto","display":"\"Bricolage Grotesque Variable\", \"Alo fallback\", system-ui, sans-serif","body":"\"Bricolage Grotesque Variable\", \"Alo fallback\", system-ui, sans-serif","ui":"\"Bricolage Grotesque Variable\", \"Alo fallback\", system-ui, sans-serif","displayWeight":800,"displayTracking":-0.045,"bodyWeight":450}};
 
 export default function App() {
   const base = themeFile as unknown as ThemeConfig;

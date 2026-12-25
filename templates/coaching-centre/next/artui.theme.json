@@ -8,9 +8,9 @@
   },
   "typography": {
     "script": "auto",
-    "display": "\"Bricolage Grotesque Variable\", system-ui, sans-serif",
-    "body": "\"Bricolage Grotesque Variable\", system-ui, sans-serif",
-    "ui": "\"Bricolage Grotesque Variable\", system-ui, sans-serif",
+    "display": "\"Bricolage Grotesque Variable\", \"Alo fallback\", system-ui, sans-serif",
+    "body": "\"Bricolage Grotesque Variable\", \"Alo fallback\", system-ui, sans-serif",
+    "ui": "\"Bricolage Grotesque Variable\", \"Alo fallback\", system-ui, sans-serif",
     "displayWeight": 800,
     "displayTracking": -0.045,
     "bodyWeight": 450

@@ -45,8 +45,8 @@ export const USAGE = {
     iconsUsed: ["book","calendar","flask-conical","globe","hand-coins","library","map-pin","search","user"],
   },
   'coaching-centre': {
-    componentsUsed: ["BDPhoneField","Button","Card","CertificatePreview","CompletionBanner","ContactDetails","FAQSection","FeatureGrid","FormActions","Hero","LearningPath","LegalBar","LessonList","Panel","QuizQuestion","ScenePlaceholder","SectionHeading","Select","SiteFooter","SiteHeader","Stack","TextField","Textarea"],
-    iconsUsed: ["award","book-open","calendar-days","clock","graduation-cap","map-pin","phone","users","video"],
+    componentsUsed: ["BDPhoneField","Button","CertificatePreview","CompletionBanner","ContactDetails","FAQSection","FormActions","LearningPath","LegalBar","LessonList","QuizQuestion","Select","SiteFooter","SiteHeader","TextField","Textarea"],
+    iconsUsed: ["atom","award","book-open","calculator","calendar-days","check","clock","flask-conical","graduation-cap","leaf","map-pin","pen-line","pencil","phone","star"],
   },
   'ngo-donation': {
     componentsUsed: ["Alert","BeneficiaryStory","Button","DonationAmountPicker","EmailField","FAQSection","LegalBar","TextField"],
