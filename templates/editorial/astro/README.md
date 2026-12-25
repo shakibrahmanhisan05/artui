@@ -1,6 +1,6 @@
 # Editorial magazine
 
-Long-form publication: centred masthead, lead stories, an article with outline, pull quote and footnotes, author profile and a newsletter sign-up.
+A real front page for a monthly about land, black and white with one red for what is new today: a ruled masthead, one enormous headline over columns of unequal widths, a long read at a reading size you pick with a drop cap, a picture across and a quote that breaks the column, a cut-out coupon for the newsletter and the masthead again in the footer.
 
 Built from the ArtUI `editorial` template (Astro). All names, prices and images are demo content: replace them before you publish.
 

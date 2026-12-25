@@ -1,6 +1,6 @@
 # University portal
 
-College site with a utility bar, mega navigation, a course finder with level tabs and an empty state, study options, an events agenda and admissions FAQ.
+College site laid out as a board game: a mega menu, a campus board whose buildings are the ways in, a course finder that deals three cards for the subject you press, three roads of different length for the ways to study, a week of dated event tickets with seats to save, and the admissions rules on a rule card with the questions under it.
 
 Built from the ArtUI `university` template (Next.js). All names, prices and images are demo content: replace them before you publish.
 

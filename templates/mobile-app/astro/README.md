@@ -1,6 +1,6 @@
 # Mobile app layout
 
-Phone-first events app: large-title header, search with suggestions, a segmented filter with an empty state, a featured event, a saveable event list, FAB and bottom navigation.
+A phone-first events app as a wall of posters: day keys on top, one night per screen with the ticket as the button (three posters side by side on a desktop), smaller posters on their own grounds two by two, an empty state with a way back and four keys in the bottom bar.
 
 Built from the ArtUI `mobile-app` template (Astro). All names, prices and images are demo content: replace them before you publish.
 

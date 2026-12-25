@@ -1,6 +1,6 @@
 # AI workspace and developer console
 
-App layout for an AI product: chat with streaming, tool calls, citations, approvals and a context column, plus a console with deployments, logs, flags, incidents, API keys and traces.
+App layout for an AI product, a lit sheet on a night desk: the draft the assistant writes lies on paper and fills in as the reply streams, the tool calls are tickets with state stamps, the files and sources it read are small notebook sheets, the ask slot sits at the foot of the conversation, an approval gates the send, and the developer console (deployments, logs, flags, incidents, API keys, traces) is a mono strip that unfolds.
 
 Live preview: https://artui.tarunno.tech/templates/ai-workspace
 

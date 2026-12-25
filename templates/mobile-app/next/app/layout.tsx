@@ -8,7 +8,7 @@ import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import '@fontsource/ibm-plex-mono/600.css';
 
-export const metadata: Metadata = { title: "Mobile app layout", description: "Phone-first events app: large-title header, search with suggestions, a segmented filter with an empty state, a featured event, a saveable event list, FAB and bottom navigation." };
+export const metadata: Metadata = { title: "Mobile app layout", description: "A phone-first events app as a wall of posters: day keys on top, one night per screen with the ticket as the button (three posters side by side on a desktop), smaller posters on their own grounds two by two, an empty state with a way back and four keys in the bottom bar." };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return <html lang="en"><body>{children}</body></html>;

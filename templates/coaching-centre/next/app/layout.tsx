@@ -15,7 +15,7 @@ import '@fontsource/noto-serif-bengali/400.css';
 import '@fontsource/noto-serif-bengali/600.css';
 import '@fontsource/noto-serif-bengali/700.css';
 
-export const metadata: Metadata = { title: "Coaching centre", description: "Site for a Bangladeshi coaching centre, in English or in Bangla with locale=\"bn\": batches with monthly fees in taka, a course learning path and lesson list, a practice question, a sample certificate, an admission form with a Bangladeshi phone field and FAQ." };
+export const metadata: Metadata = { title: "Coaching centre", description: "Site for a Bangladeshi coaching centre, laid out as an exercise book with a red margin and the teacher’s red pen, in English or in Bangla with locale=\"bn\": the week as six subject labels and a batch timetable with monthly fees in taka, the course’s contents page, a practice question that gets marked in red, a certificate with a seal, an admission form on the ruled lines with a Bangladeshi phone field, and FAQ." };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return <html lang="en"><body>{children}</body></html>;

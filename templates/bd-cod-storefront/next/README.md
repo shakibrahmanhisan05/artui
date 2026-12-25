@@ -1,6 +1,6 @@
 # Bangladeshi COD storefront
 
-Online shop for Bangladesh, in English or in Bangla with locale="bn": prices in taka, delivery charges by zone, a cash-on-delivery checkout with Bangladeshi phone and address fields, optional mobile-wallet advance payment and FAQ.
+A shop painted like a rickshaw panel, in English or in Bangla with locale="bn": scalloped trim, products in painted arches with their taka prices as stamps, delivery inside and outside Dhaka as two tickets you press, a four-step cash-on-delivery order on one tall slip with Bangladeshi phone and address fields, an optional mobile-wallet advance and questions behind painted doors.
 
 Built from the ArtUI `bd-cod-storefront` template (Next.js). All names, prices and images are demo content: replace them before you publish.
 

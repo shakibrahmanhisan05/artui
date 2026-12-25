@@ -2,7 +2,8 @@
 @layer site {
   body { margin: 0; background: var(--aui-c-canvas); color: var(--aui-c-text); }
   .tpl-failed { padding: var(--aui-s-8); font-family: system-ui, sans-serif; }
-  body:has(.tpl-bar) { padding-block-end: 56px; }
+  /* --tpl-bar-room: how far a template's own bottom-sticky bar must stay up so the floating bar does not cover it. */
+  body:has(.tpl-bar) { padding-block-end: 56px; --tpl-bar-room: 60px; }
   .tpl-bar { position: fixed; inset: auto 0 var(--aui-s-4); z-index: 55; padding-inline: var(--aui-s-5); pointer-events: none; }
   .tpl-bar .tpl-bar__root { background: none; }
   .tpl-bar__in { display: flex; align-items: center; gap: var(--aui-s-3); width: fit-content; max-width: 100%; height: 40px; margin-inline: auto; padding-inline: var(--aui-s-3); border: var(--aui-bw) solid var(--aui-c-border-strong); border-radius: var(--aui-r-control); background: var(--aui-c-surface-elevated); box-shadow: 0 8px 24px var(--aui-c-shade); font-size: var(--aui-fs-sm); pointer-events: auto; }

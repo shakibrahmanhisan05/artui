@@ -4,9 +4,7 @@ import '@tarunno/artui/styles.css';
 import './styles/artui-theme.css';
 import './styles/global.css';
 import '@fontsource-variable/instrument-sans';
-import '@fontsource/ibm-plex-mono/400.css';
-import '@fontsource/ibm-plex-mono/500.css';
-import '@fontsource/ibm-plex-mono/600.css';
+import '@fontsource-variable/martian-mono';
 import App from './App';
 
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>);

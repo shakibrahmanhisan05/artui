@@ -1,6 +1,6 @@
 # Restaurant and food ordering
 
-Restaurant site with a categorised menu, an add-to-order dialog with portion and extras, delivery or pickup, an order summary, table reservations and visit details.
+A grill restaurant where the menu hangs from the kitchen’s rail: every dish is a paper slip with its own picture, in courses; adding one opens portion and extras; your order is the stack of slips with the total printed under it; tables are keys on a plan of the room; the hours are a torn card beside a drawn map.
 
 Built from the ArtUI `restaurant` template (Next.js). All names, prices and images are demo content: replace them before you publish.
 

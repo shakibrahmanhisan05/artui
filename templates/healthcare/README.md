@@ -1,6 +1,6 @@
 # Healthcare clinic and booking
 
-Calm clinic site: hero, services, a four-step appointment booking flow with validation and confirmation, clinic locations, a patient-portal preview and FAQ.
+A calm clinic site that asks one question and gives three very large keys: a services list you can read when you feel unwell, a booking of day keys, time keys and a card that says it back to you, two clinic doors with hours and the way there, open results with one plain sentence on top, and a short FAQ.
 
 Live preview: https://artui.tarunno.tech/templates/healthcare
 

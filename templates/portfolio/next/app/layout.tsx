@@ -9,7 +9,7 @@ import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import '@fontsource/ibm-plex-mono/600.css';
 
-export const metadata: Metadata = { title: "Personal portfolio", description: "One-person design portfolio: typographic hero, featured-project carousel, masonry work grid, services, process and a contact form." };
+export const metadata: Metadata = { title: "Personal portfolio", description: "An illustrator’s portfolio as postcards on a table: four cards to pick from, featured cards that turn over to show their story, nine more cards in loose rows, a price list on one menu card, the process as stamps on an envelope, and an envelope to write in." };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return <html lang="en"><body>{children}</body></html>;
