@@ -284,7 +284,7 @@ function Overview({ theme, setTheme }: { theme: A.ThemeConfig; setTheme: (t: A.T
       <section className="g-intro">
         <p className="g-intro__kicker">ArtUI 0.1, built with Articon</p>
         <h1 className="g-intro__title">Components that take their whole character from your theme.</h1>
-        <p className="g-intro__lead">Pick one of sixty-eight curated palettes and one of fifteen style packs; every component — from a checkbox to a checkout — follows. Contrast is checked for every pair, motion respects the reader, and sound stays off until someone turns it on.</p>
+        <p className="g-intro__lead">Pick one of sixty-eight curated palettes and one of sixteen style packs; every component — from a checkbox to a checkout — follows. Contrast is checked for every pair, motion respects the reader, and sound stays off until someone turns it on.</p>
         <div className="g-intro__actions"><A.Button size="lg" href="#/lab">Open the theme lab</A.Button><a href="#/palettes">Browse the palettes</a><a href="#/showcase/saas-landing">See the templates</a></div>
       </section>
       <A.StatsStrip stats={[{ value: String(s.total), label: 'catalogue names, each with a live demo' }, { value: String(s.byKind.component), label: 'components with their own code' }, { value: String(A.PALETTES.length), label: 'curated palettes, light and dark' }, { value: String(A.STYLE_PACK_NAMES.length), label: 'style packs' }]} />

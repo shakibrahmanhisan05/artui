@@ -49,7 +49,7 @@ The site must feel like the place those films were shot. If the MP4s are in `inc
 That is the only idea. It decides every question:
 
 - Things that **do** something are keys: buttons, icons, palette choices, tabs. They go down when pressed.
-- Things you **read** are flat sheets lying on the desk: text, code, charts, tables. They never pretend to be keys.
+- Things you **read** are sheets lying on the desk: text, code, charts, tables. A sheet is a thin slab, never a key (4.3a).
 - Each page shows one real trick within the first screen, without asking the visitor to read first.
 
 `/draw` is the one page with a second look: graph paper, pink pencil, fat glossy icons and flat floods of colour, straight from film 2.
@@ -147,6 +147,20 @@ Start from this and tune it by eye against the film:
 - `accent2` has no matching text colour today. Add an `accent2Fg` role in `derive.ts`, worked out with `onColor`, and expose it as a token.
 - 23 palettes have near-black grounds where a dark side disappears, so every key keeps its thin `border-strong` edge.
 
+### 4.3a Every part has a body (components pack, 25 Dec)
+
+The library's parts are cut from the same board as the icons, and the thickness says what a part is for. Ask: do you press it, fill it, read it, or is it a fact? Nothing has two bodies. This replaces "sheets are flat".
+
+| Body | What it means | How it is drawn |
+|---|---|---|
+| **Key** | You press it | Lit from the upper left, one gloss line, a thick lower side. It goes down when pressed. A chosen key **stays down** and turns primary |
+| **Slot** | You put something in it | Sunk into the page, shaded along the top edge. Fields, tracks, segmented controls, progress |
+| **Sheet** | You read it | A thin slab with a cut edge and a 4 px lower side. No grey outline box, no soft shadow, **never a sheet inside a sheet** |
+| **Stamp** | A fact | Solid ink with a sign (✓ ! ✕ clock). Never a pastel pill with a dot |
+| **Toy** | The picture | A solid Articon icon cut from thick board, standing on a coloured floor |
+
+Code, logs and notice bars are dark ink sheets in both modes. The `press-it` style pack in `packages/artui` draws all five (`docs/THEMING.md`).
+
 ### 4.4 Motion
 
 1. Things move because someone pressed, drew, typed or arrived. Nothing fades up just because it scrolled into view.
@@ -217,7 +231,7 @@ Separate tiles float on a coloured ground with 16 px gaps. No joined strip, no h
 
 **Charts without JavaScript.** `charts.tsx` assumes 600 px on the server, so labels shrink to almost half on a phone. Add an optional `ssrWidth`, or render a phone and a desktop version and show the right one with CSS.
 
-The pieces must look right in all 15 style packs and in any palette. Check at least `clean-minimal`, `neo-brutalist` and `dark-cinematic`.
+The pieces must look right in all 16 style packs and in any palette. Check at least `clean-minimal`, `neo-brutalist` and `dark-cinematic`.
 
 Add a changeset (minor) for `@tarunno/artui`, with one plain line that says charts and dashboard parts have a new look. **Do not version or publish.** The site uses the workspace package, so it shows the new look before any npm release. Say in your report that people who install from npm get the old look until Hisan approves a release.
 

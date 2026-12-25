@@ -9,7 +9,7 @@ const theme: ThemeConfig = {
   name: 'Harbour Bank',
   mode: 'system',                       // 'light' | 'dark' | 'system'
   paletteId: 'porcelain-cobalt',        // one of the 68 curated palettes (or give `palette` yourself)
-  style: 'clinical-trustworthy',        // one of 15 packs; sets shape, depth, type, density, motion, motif and recipes
+  style: 'clinical-trustworthy',        // one of 16 packs; sets shape, depth, type, density, motion, motif and recipes
   shape: { radius: 'soft', border: 'fine' },
   depth: { material: 'paper', elevation: 'subtle' },
   typography: { body: 'Literata, serif', base: 17 },
@@ -51,13 +51,33 @@ Following the pack's rules, the components spend colour on jobs only: primary fo
 - Input borders, focus rings and data colours reach 3:1 against the surface.
 - Dark mode is derived, not inverted. Brand lightness is re-targeted for dark surfaces, and you can supply `darkPalette` or `darkColors` instead.
 
-Every adjustment is reported in `resolveTheme(theme).notes` and `checks` (pair, ratio, target, pass, suggestion). The theme lab shows this table live. `tests/theme.test.ts` runs every check for all 68 curated palettes × 15 packs × 2 modes (over 40,000 pairs), plus single-colour stress cases (white, black and neon brands), and fails the build on any miss.
+Every adjustment is reported in `resolveTheme(theme).notes` and `checks` (pair, ratio, target, pass, suggestion). The theme lab shows this table live. `tests/theme.test.ts` runs every check for all 68 curated palettes × 16 packs × 2 modes (over 40,000 pairs), plus single-colour stress cases (white, black and neon brands), and fails the build on any miss.
 
 ## Style packs
 
-`clean-minimal`, `editorial`, `swiss-modernist`, `soft-friendly`, `premium-luxury`, `neo-brutalist`, `glass-layered`, `dark-cinematic`, `retro-digital`, `organic-botanical`, `technical-industrial`, `playful-colorful`, `academic-institutional`, `clinical-trustworthy`, `commerce-conversion`.
+`clean-minimal`, `editorial`, `swiss-modernist`, `soft-friendly`, `premium-luxury`, `neo-brutalist`, `glass-layered`, `dark-cinematic`, `retro-digital`, `organic-botanical`, `technical-industrial`, `playful-colorful`, `academic-institutional`, `clinical-trustworthy`, `commerce-conversion`, `press-it`.
 
 A pack is a `StyleProfile`: shape, depth, typography, density, motion personality, motif and component recipes (button, card, nav, input, focus, header, tabs, badge). It carries a sample palette for previews only. It never imposes colour.
+
+### `press-it`
+
+The look of artui.tarunno.tech. Every part is cut from the same thick board as the Articon icons, and its thickness says what it is for. Ask of any part: do you press it, fill it, read it, or is it a fact? That is its body, and nothing has two.
+
+| Body | What it means | How it is drawn |
+|---|---|---|
+| **Key** | You press it | Lit from the upper left, one gloss line, a thick lower side. It goes down when pressed; a chosen key stays down and turns primary. Buttons, chips, pages, steppers, the send and mic keys |
+| **Slot** | You put something in it | Sunk into the page, shaded along the top edge. Fields, tracks, segmented controls, progress, the voice wave |
+| **Sheet** | You read it | A thin slab with a cut edge and a 4 px lower side; never a sheet inside a sheet. Cards, tables, the answer in a chat. Code, logs and notice bars are dark ink sheets in both modes |
+| **Stamp** | A fact | Solid ink with a sign (✓ ! ✕ clock). Status, ranks, the top three places |
+| **Toy** | The picture | A solid icon cut from thick board, standing on a coloured floor. `ImagePlaceholder`, `ScenePlaceholder` and empty states draw them |
+
+Text in parts is 15 px (long text 16 to 18, never under 13); controls are 40, 48 and 56 px; list and table rows 56. `press.css` reads the page's `--key-*` values, so the four site brands (round, sharp, fat keys) need no other change. Every rule is scoped to `[data-aui-style='press-it']`; the other packs do not change.
+
+```ts
+<ThemeRoot theme={{ paletteId: 'cobalt-citrus', style: 'press-it' }}>…</ThemeRoot>
+```
+
+![press-it: keys, a slot, sheets, stamps and a toy, light mode at 390 px](./press-it.jpg)
 
 ## Bengali script
 

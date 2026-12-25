@@ -8,7 +8,7 @@ How they are used, following the pack's own rules:
 - **One CTA colour.** Primary is for the main action, links and current/selected states. Accent is for highlights and data. Accent 2 is seasoning.
 - **Mostly neutral.** Kickers, eyebrows, feature icons and placeholders use the neutrals; placeholders are tone-on-tone with a trace of the primary's warmth.
 - **Dark mode is a redesign.** The other mode uses the listed pair where there is one; otherwise it is derived from the palette's primary and accent and contrast-checked.
-- **Contrast.** In its native mode every palette is used exactly as given (a test checks bg, surface, text, muted, border, border-strong, primary and selection). Every role pair the engine produces is checked in both modes, under all 15 style packs.
+- **Contrast.** In its native mode every palette is used exactly as given (a test checks bg, surface, text, muted, border, border-strong, primary and selection). Every role pair the engine produces is checked in both modes, under all 16 style packs.
 
 Ratios below are the pack's measured WCAG values against the palette background (on-primary is against primary).
 

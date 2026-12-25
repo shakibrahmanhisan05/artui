@@ -6,7 +6,7 @@ Target: WCAG 2.2 level AA, with the WAI-ARIA Authoring Practices (APG) patterns 
 
 | Area | What ArtUI does |
 | --- | --- |
-| Colour contrast | Body text reaches at least 7:1. Muted, semantic and link text reach 4.5:1 on every neutral surface. Tinted cards switch muted text to the tone's own checked text colour. Controls, focus rings and graphical marks reach 3:1. A brand too pale or too dark for a mark falls back to its ink. This is enforced at derivation time and tested across 11 palette classes × 15 packs × 2 modes. |
+| Colour contrast | Body text reaches at least 7:1. Muted, semantic and link text reach 4.5:1 on every neutral surface. Tinted cards switch muted text to the tone's own checked text colour. Controls, focus rings and graphical marks reach 3:1. A brand too pale or too dark for a mark falls back to its ink. This is enforced at derivation time and tested across 11 palette classes × 16 packs × 2 modes. |
 | Focus | Visible focus on every interactive element (four recipes: ring, offset, thick, glow). Modals trap Tab, and focus returns to the invoker on close. Escape closes only the top-most layer. |
 | Keyboard | Every pointer interaction has a keyboard path: lift-and-move in sortable lists and the kanban board, arrow keys on chart points, a button on drop zones, keys on sliders and dividers. |
 | Names | Icon-only buttons require a `label`. Toggle buttons keep a constant name and report state with `aria-pressed`. Visible text is always part of the accessible name. |
@@ -67,7 +67,7 @@ The first runs found real problems, and they are fixed: contrast of muted, place
 
 **Layout**: every route (931) at 1280 px and 320 px has no runtime errors, no controls rendered at zero size and no horizontal page overflow. Every demo inside a 320 px frame is also checked for content spilling out of its container. The showcases were screenshotted at 1280, 390 and 320 px (`qa/out/sheets/`).
 
-**Contrast**: all 68 curated palettes × 15 packs × 2 modes (every role pair, over 40,000 checks), plus white, black and neon single-colour brands, run in `tests/theme.test.ts`. The contact sheets in `qa/out/sheets/` show the same specimen under every pack and mode and under eight brand colours.
+**Contrast**: all 68 curated palettes × 16 packs × 2 modes (every role pair, over 40,000 checks), plus white, black and neon single-colour brands, run in `tests/theme.test.ts`. The contact sheets in `qa/out/sheets/` show the same specimen under every pack and mode and under eight brand colours.
 
 ## Known gaps
 
