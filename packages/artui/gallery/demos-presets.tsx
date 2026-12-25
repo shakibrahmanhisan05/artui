@@ -125,9 +125,9 @@ export const DEMOS_PRESETS: Record<string, Demo> = {
   ArtifactPreview: { render: () => <W max={360}><A.ArtifactPreview title="Retention summary" kind="Document" preview={ph('artifact', '16 / 10', 'grid')} onOpen={() => {}} /></W> },
   // feedback
   CalloutCard: { render: () => <A.CalloutCard tone="info" title="Tip">Press / anywhere to search.</A.CalloutCard> },
-  AlertBanner: { render: () => <A.AlertBanner tone="warning" title="Your trial ends in 3 days">Add a payment method to keep your projects.</A.AlertBanner>, wide: true },
-  InlineAlert: { render: () => <A.InlineAlert tone="danger" title="Couldn’t save">Check your connection and try again.</A.InlineAlert> },
-  PageAlert: { render: () => <A.PageAlert tone="success" title="Import complete">1,204 contacts were added.</A.PageAlert>, wide: true },
+  AlertBanner: { render: () => <A.AlertBanner tone="warning" title="Your trial ends in 3 days" actions={<A.Button size="sm" variant="outline" tone="neutral">Add payment method</A.Button>}>Add a payment method to keep your projects.</A.AlertBanner>, wide: true },
+  InlineAlert: { render: () => <A.InlineAlert tone="danger" title="Couldn’t save" actions={<A.Button size="sm" variant="outline" tone="neutral">Try again</A.Button>}>Check your connection and try again.</A.InlineAlert> },
+  PageAlert: { render: () => <A.PageAlert tone="success" title="Import complete" actions={<A.Button size="sm" variant="outline" tone="neutral">View contacts</A.Button>}>1,204 contacts were added.</A.PageAlert>, wide: true },
   RateLimitNotice: { render: () => <A.RateLimitNotice resetAt={new Date(Date.now() + 42 * 6e4)} /> },
   UndoSnackbar: { render: () => <Stateful init={false}>{(o, set) => <><A.Button variant="outline" tone="neutral" onClick={() => set(true)}>Archive message</A.Button><A.UndoSnackbar open={o} message="Message archived" onUndo={() => set(false)} onClose={() => set(false)} /></>}</Stateful> },
   StatusBadge: { render: () => <I>{(['active', 'inactive', 'pending', 'success', 'error', 'draft', 'info'] as const).map((s) => <A.StatusBadge key={s} status={s} />)}</I> },

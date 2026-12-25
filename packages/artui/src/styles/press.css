@@ -30,8 +30,8 @@
   /* ── keys ──────────────────────────────────────────────────────────────────────────────────────────────────────────── */
   [data-aui-style='press-it'] :is(
     .aui-btn:not([data-variant='ghost'], [data-variant='text'], [data-variant='link']), .aui-chip[data-interactive], .aui-sizechip, .aui-slot, .aui-suggestion, .aui-reaction, .aui-page:not([data-gap]),
-    .aui-speeddial__icon, .aui-carousel__btn, .aui-cal__navbtn, .aui-qty button, .aui-number__steps button, .aui-choicekey, .aui-btn.aui-voice__key, .aui-btn.aui-emoji__trigger, .aui-btn.aui-wishlist:not(.aui-productcard__wish *)
-  ) {
+    .aui-speeddial__icon, .aui-carousel__btn, .aui-cal__navbtn, .aui-qty button, .aui-number__steps button, .aui-choicekey, .aui-btn.aui-voice__key, .aui-btn.aui-emoji__trigger, .aui-wishlist:not(:where(.aui-productcard__wish *))
+  ) { /* keep every entry at two classes: one heavier entry lifts the whole :is() over the solid and soft rules below */
     --top: var(--aui-c-surface-elevated); --side: oklch(from var(--top) calc(l * 0.8) c calc(h - 10)); --edge: oklch(from var(--top) calc(l * 0.68) c calc(h - 14)); --fg: var(--aui-c-text); --fg-h: var(--fg);
     --glow: color-mix(in oklab, var(--top) var(--key-sheen, 86%), var(--pr-hi));
     border: 0; margin-block-end: var(--pr-d); color: var(--fg); cursor: pointer;
@@ -58,7 +58,7 @@
   [data-aui-style='press-it'] :is(
     .aui-btn:active:not([data-variant='ghost'], [data-variant='text'], [data-variant='link'], [aria-disabled='true'], :disabled), .aui-btn[data-pressed]:not([data-variant='ghost'], [data-variant='text'], [data-variant='link']),
     .aui-chip[data-interactive]:active, .aui-chip[data-selected], .aui-sizechip:active, .aui-sizechip[data-checked], .aui-slot:active, .aui-slot[data-checked], .aui-suggestion:active,
-    .aui-reaction:active, .aui-reaction[aria-pressed='true'], .aui-page:active, .aui-page[aria-current], .aui-carousel__btn:active, .aui-cal__navbtn:active, .aui-qty button:active, .aui-number__steps button:active, .aui-choicekey[data-checked], .aui-btn.aui-voice__key:active, .aui-btn.aui-voice__key[aria-pressed='true'], .aui-btn.aui-emoji__trigger:active, .aui-btn.aui-wishlist:not(.aui-productcard__wish *):is(:active, [data-pressed])
+    .aui-reaction:active, .aui-reaction[aria-pressed='true'], .aui-page:active, .aui-page[aria-current], .aui-carousel__btn:active, .aui-cal__navbtn:active, .aui-qty button:active, .aui-number__steps button:active, .aui-choicekey[data-checked], .aui-btn.aui-voice__key:active, .aui-btn.aui-voice__key[aria-pressed='true'], .aui-btn.aui-emoji__trigger:active, .aui-wishlist:not(:where(.aui-productcard__wish *)):is(:active, [data-pressed])
   ) {
     translate: 0 var(--pr-go); transform: none; scale: 1; transition-duration: 55ms; transition-timing-function: ease-in;
     box-shadow: inset 0 0 0 1px var(--edge), 0 calc(var(--pr-d) - var(--pr-go)) 0 var(--side), 0 calc(var(--pr-d) - var(--pr-go)) 0 1px color-mix(in oklab, var(--side) 60%, var(--pr-ink));
@@ -411,6 +411,23 @@
   [data-aui-style='press-it'] .aui-treemap__tile { padding: 10px 12px; border-radius: min(8px, var(--aui-r-chip)); font: 750 15px / 1.15 var(--aui-font-ui); }
   [data-aui-style='press-it'] .aui-treemap__tile > .aui-num { font-size: 13.5px; font-weight: 600; }
   [data-aui-style='press-it'] .aui-treemap__tile > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* A floating action key is a 64 px round key; the speed dial's choices are 44 px keys. */
+  [data-aui-style='press-it'] .aui-btn.aui-fab:not([data-extended]) { --h: 69px; width: 64px; min-width: 64px; padding: 0; border-radius: 50%; }
+  [data-aui-style='press-it'] .aui-btn.aui-fab:not([data-extended]) svg { width: 28px; height: 28px; }
+  [data-aui-style='press-it'] .aui-speeddial__icon { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
+  [data-aui-style='press-it'] .aui-speeddial__icon svg { width: 20px; height: 20px; }
+  [data-aui-style='press-it'] .aui-speeddial__label { font-size: 15px; font-weight: 650; }
+  /* A ticket says its date large; a transaction's shop is a 42 px tile. */
+  [data-aui-style='press-it'] .aui-ticket__facts > div:first-child { grid-column: 1 / -1; }
+  [data-aui-style='press-it'] .aui-ticket__facts > div:first-child dd { font-size: clamp(32px, 13cqi, 48px); line-height: 1.05; font-weight: 780; letter-spacing: -0.01em; }
+  [data-aui-style='press-it'] .aui-txn > .aui-avatar { width: 42px !important; height: 42px !important; border-radius: min(12px, var(--aui-r-control)); font-size: 15px !important; } /* the avatar's size is inline */
+  /* A notice bar is a solid ink band in both modes; its tone is a mark at the start, never the whole band. */
+  [data-aui-style='press-it'] .aui-noticebar { background: color-mix(in oklab, var(--aui-c-on-light), var(--aui-c-brand) calc(24% * var(--aui-dark, 0))); color: var(--aui-c-on-dark); border: 0; box-shadow: inset 0 -1px 0 color-mix(in oklab, var(--aui-c-on-dark) 14%, transparent); font-size: 15px; }
+  [data-aui-style='press-it'] .aui-noticebar:not([data-tone='neutral'], [data-tone='brand']) { box-shadow: inset 6px 0 0 var(--t-mark), inset 0 -1px 0 color-mix(in oklab, var(--aui-c-on-dark) 14%, transparent); }
+  [data-aui-style='press-it'] .aui-noticebar[data-tone='accent'] .aui-noticebar__text::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-inline-end: 10px; border-radius: 3px; background: var(--aui-c-accent); vertical-align: 1px; }
+  [data-aui-style='press-it'] .aui-noticebar :is(a, .aui-noticebar__action a) { color: var(--aui-c-on-dark); text-decoration-color: var(--aui-c-accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  [data-aui-style='press-it'] .aui-noticebar svg { color: var(--aui-c-accent); }
+  [data-aui-style='press-it'] .aui-noticebar .aui-noticebar__close svg { color: var(--aui-c-on-dark); }
   /* A code block is a dark ink sheet in both modes, 14 px, with bright tokens (as the terminal and the logs). */
   [data-aui-style='press-it'] .aui-code:not(.aui-terminal, .aui-codetabs .aui-code) { background: var(--aui-c-on-light); border-color: var(--aui-c-on-light); color: var(--aui-c-on-dark); }
   [data-aui-style='press-it'] .aui-code:not(.aui-terminal, .aui-codetabs .aui-code) .aui-code__pre { color: var(--aui-c-on-dark); font-size: 14px; }
@@ -419,11 +436,11 @@
   [data-aui-style='press-it'] .aui-code:not(.aui-terminal, .aui-codetabs .aui-code) .aui-code__ln { color: color-mix(in oklab, var(--aui-c-on-dark) 66%, var(--aui-c-on-light)); }
   [data-aui-style='press-it'] .aui-code:not(.aui-terminal, .aui-codetabs .aui-code) .aui-code__line[data-hl] { background: color-mix(in oklab, var(--aui-c-brand) 34%, var(--aui-c-on-light)); box-shadow: inset 3px 0 0 var(--aui-c-accent); }
   [data-aui-style='press-it'] .aui-code:not(.aui-terminal, .aui-codetabs .aui-code) :is(.aui-tk-k, .aui-tk-s, .aui-tk-c, .aui-tk-n, .aui-tk-t) { font-weight: 500; }
-  [data-aui-style='press-it'] .aui-code:not(.aui-terminal, .aui-codetabs .aui-code) .aui-tk-k { color: oklch(0.83 0.1 255); font-weight: 650; }
-  [data-aui-style='press-it'] .aui-code:not(.aui-terminal, .aui-codetabs .aui-code) .aui-tk-s { color: oklch(0.86 0.13 150); }
-  [data-aui-style='press-it'] .aui-code:not(.aui-terminal, .aui-codetabs .aui-code) .aui-tk-c { color: oklch(0.8 0.02 260); font-style: italic; }
-  [data-aui-style='press-it'] .aui-code:not(.aui-terminal, .aui-codetabs .aui-code) .aui-tk-n { color: oklch(0.87 0.13 85); }
-  [data-aui-style='press-it'] .aui-code:not(.aui-terminal, .aui-codetabs .aui-code) .aui-tk-t { color: oklch(0.85 0.1 200); }
+  [data-aui-style='press-it'] .aui-code:not(.aui-terminal, .aui-codetabs .aui-code) .aui-tk-k { color: color-mix(in oklab, var(--aui-c-brand) 42%, var(--aui-c-on-dark)); font-weight: 650; }
+  [data-aui-style='press-it'] .aui-code:not(.aui-terminal, .aui-codetabs .aui-code) .aui-tk-s { color: color-mix(in oklab, var(--aui-c-success) 40%, var(--aui-c-on-dark)); }
+  [data-aui-style='press-it'] .aui-code:not(.aui-terminal, .aui-codetabs .aui-code) .aui-tk-c { color: color-mix(in oklab, var(--aui-c-on-dark) 72%, var(--aui-c-on-light)); font-style: italic; }
+  [data-aui-style='press-it'] .aui-code:not(.aui-terminal, .aui-codetabs .aui-code) .aui-tk-n { color: color-mix(in oklab, var(--aui-c-accent) 62%, var(--aui-c-on-dark)); }
+  [data-aui-style='press-it'] .aui-code:not(.aui-terminal, .aui-codetabs .aui-code) .aui-tk-t { color: color-mix(in oklab, var(--aui-c-info) 40%, var(--aui-c-on-dark)); }
   /* one very large quote */
   [data-aui-style='press-it'] .aui-pullquote blockquote { font-size: clamp(26px, 1.2rem + 2.2cqi, 40px); line-height: 1.18; font-weight: 760; }
   /* Scenes in bright inks, as the toys: a clear sky (a night one in dark mode), solid brand-tinted shapes, never thin greys. */
@@ -620,7 +637,14 @@
   [data-aui-style='press-it'] .aui-pricegrid > .aui-pricing { flex: 1 1 240px; }
   [data-aui-style='press-it'] :is(.aui-grid, .aui-pricegrid) > .aui-pricing .aui-pricing__price { font-size: clamp(38px, 21cqi, 58px); }
   /* An empty state is a toy scene of what is missing, 120 px. */
-  [data-aui-style='press-it'] .aui-empty__icon svg { width: 120px; height: 120px; }
+  [data-aui-style='press-it'] .aui-empty .aui-empty__icon { position: relative; display: grid; place-items: center; width: 168px; height: 150px; margin-block-end: 6px; }
+  [data-aui-style='press-it'] .aui-empty .aui-empty__icon::before { content: ''; position: absolute; inset: 0 12px 14px; border-radius: 50%; background: color-mix(in oklab, var(--aui-c-brand) 16%, var(--aui-c-surface)); }
+  [data-aui-style='press-it'] .aui-empty .aui-empty__icon::after { content: ''; position: absolute; left: 50%; bottom: 8px; width: 92px; height: 14px; translate: -50% 0; border-radius: 50%; background: color-mix(in oklab, var(--aui-c-text) 22%, transparent); }
+  [data-aui-style='press-it'] .aui-empty .aui-empty__icon svg { position: relative; z-index: 1; width: 100px; height: 100px; margin-block-end: 18px; }
+  [data-aui-style='press-it'] .aui-empty[data-tone='danger'] .aui-empty__icon::before { background: color-mix(in oklab, var(--aui-c-danger) 14%, var(--aui-c-surface)); }
+  [data-aui-style='press-it'] .aui-empty[data-tone='warning'] .aui-empty__icon::before { background: color-mix(in oklab, var(--aui-c-warning) 22%, var(--aui-c-surface)); }
+  [data-aui-style='press-it'] .aui-empty[data-size='sm'] .aui-empty__icon { width: 144px; height: 124px; }
+  [data-aui-style='press-it'] .aui-empty[data-size='sm'] .aui-empty__icon svg { width: 80px; height: 80px; margin-block-end: 16px; }
   /* A seat is a small key; a taken one is a hole; the chosen one is down and primary. */
   [data-aui-style='press-it'] .aui-seat { border: 0; margin-block-end: 3px; font-size: 12px; font-weight: 650; background: var(--aui-c-surface-elevated); box-shadow: inset 0 0 0 1px var(--pr-line), 0 3px 0 var(--pr-side); }
   [data-aui-style='press-it'] .aui-seat[data-status='accessible'] { background: color-mix(in oklab, var(--aui-c-surface-elevated) 70%, var(--aui-c-info)); }
