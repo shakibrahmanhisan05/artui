@@ -354,6 +354,14 @@ export function SankeyDiagram({ title, nodes, links, height = 320, format = (v: 
             ); })}
           </g>
         </svg>
+        {/* Under 480 px (press-it) the flows read as a list with bars; the picture above is hidden there, never both. */}
+        <ol className="aui-sankey__list">{[...links].sort((x, y) => y.value - x.value).map((l) => (
+          <li key={l.source + '>' + l.target} style={{ ['--c' as any]: `var(--aui-c-data-${(idx[l.source] % 8) + 1})`, ['--w' as any]: l.value / Math.max(1, ...links.map((k) => k.value)) }}>
+            <span className="aui-sankey__flow">{label(l.source)}<G.ArrowRight size={14} aria-hidden="true" /><span className="aui-vh"> to </span>{label(l.target)}</span>
+            <span className="aui-num">{format(l.value)}</span>
+            <span className="aui-sankey__bar" aria-hidden="true" />
+          </li>
+        ))}</ol>
       </div>
     </ChartContainer>
   );

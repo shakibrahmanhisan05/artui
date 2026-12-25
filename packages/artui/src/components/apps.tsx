@@ -118,6 +118,7 @@ export function PasskeyPrompt({ onUsePasskey, onFallback }: { onUsePasskey: () =
   useEffect(() => { setSupported(typeof window !== 'undefined' && 'PublicKeyCredential' in window); }, []);
   return (
     <div className="aui-passkey">
+      <span className="aui-passkey__toy" aria-hidden="true"><G.Lock size={30} /></span>
       <p className="aui-authform__title">Sign in with a passkey</p>
       <p className="aui-muted">{supported === false ? "This browser doesn't support passkeys." : 'Use your fingerprint, face, or device PIN.'}</p>
       {err && <p className="aui-field__error" role="alert"><G.ErrorCircle size={14} />{err}</p>}
@@ -260,7 +261,7 @@ export function EmojiPicker({ onPick, label = 'Add reaction' }: { onPick: (emoji
   const list = Object.entries(EMOJI).flatMap(([g, es]) => es.map(([e, n]) => ({ e, n, g }))).filter((x) => !q || x.n.includes(q.toLowerCase()));
   const id = useId();
   return (
-    <Popover label={label} placement="top-start" trigger={<IconButton label={label} icon={<span aria-hidden="true">☺︎</span>} size="xs" variant="ghost" />}>
+    <Popover label={label} placement="top-start" trigger={<IconButton className="aui-emoji__trigger" label={label} icon={<span aria-hidden="true"><span className="aui-emoji__face">☺︎</span><span className="aui-emoji__glyph"><G.Smile /></span></span>} size="xs" variant="ghost" />}>
       {(close) => <div className="aui-emoji">
         <TextField label="Search emoji" hideLabel placeholder="Search" size="sm" value={q} onChange={(e) => { setQ(e.target.value); setA(0); }} role="combobox" aria-controls={id} aria-activedescendant={list[a] ? `${id}-${a}` : undefined} aria-expanded="true"
           onKeyDown={(e) => { const d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols }[inlineKey(e) as 'ArrowRight']; if (d) { e.preventDefault(); setA(Math.max(0, Math.min(list.length - 1, a + d))); } if (e.key === 'Enter' && list[a]) { e.preventDefault(); onPick(list[a].e, list[a].n); close(); } }} />
@@ -295,7 +296,7 @@ export function MessageBubble({ m, showAuthor = true }: { m: ChatMessage; showAu
 export const ReadReceipt = ({ status }: { status: NonNullable<ChatMessage['status']> }) => <span className="aui-receipt" data-status={status}>{status === 'read' ? <><G.Check size={12} /><G.Check size={12} /></> : status === 'sent' ? <G.Check size={12} /> : status === 'failed' ? <G.ErrorCircle size={12} /> : <G.Clock size={12} />}<span>{{ sending: 'Sending', sent: 'Sent', read: 'Read', failed: 'Not sent' }[status]}</span></span>;
 export const MessageGroup = ({ messages }: { messages: ChatMessage[] }) => <div className="aui-msggroup">{messages.map((m, i) => <MessageBubble key={m.id} m={m} showAuthor={i === 0 || messages[i - 1].author !== m.author} />)}</div>;
 /** Typing indicator: text for screen readers; dots animate gently, static under reduced motion. */
-export const TypingIndicator = ({ names }: { names: string[] }) => names.length ? <p className="aui-typing" role="status"><span className="aui-typing__dots" aria-hidden="true"><span /><span /><span /></span>{names.length === 1 ? `${names[0]} is typing` : `${names.length} people are typing`}</p> : null;
+export const TypingIndicator = ({ names }: { names: string[] }) => names.length ? <p className="aui-typing" role="status"><span className="aui-typing__dots" aria-hidden="true"><span /><span /><span /></span><span className="aui-typing__icon" aria-hidden="true"><G.Pencil size={18} /></span>{names.length === 1 ? `${names[0]} is typing` : `${names.length} people are typing`}</p> : null;
 /** Chat composer: Enter sends, Shift+Enter newline; attachments slot; send disabled when empty. */
 export function ChatComposer({ onSend, placeholder = 'Message', attachments, onAttach, disabled }: { onSend: (t: string) => void; placeholder?: string; attachments?: ReactNode; onAttach?: () => void; disabled?: boolean }) {
   const [t, setT] = useState('');
@@ -384,7 +385,7 @@ export function StreamingText({ text, streaming, markdown = true, doneMessage = 
   useEffect(() => { if (was.current && !streaming) announce(doneMessage); was.current = streaming; }, [streaming, announce, doneMessage]);
   return <div className="aui-stream" aria-busy={streaming || undefined}>{markdown ? <MarkdownRenderer source={text} /> : <p>{text}</p>}{streaming && <span className="aui-stream__caret" aria-hidden="true" />}</div>;
 }
-export const ThinkingIndicator = ({ label = 'Thinking', elapsed }: { label?: string; elapsed?: number }) => <p className="aui-thinking" role="status"><span className="aui-typing__dots" aria-hidden="true"><span /><span /><span /></span>{label}{elapsed !== undefined && <span className="aui-muted aui-num"> · {Math.round(elapsed)} s</span>}</p>;
+export const ThinkingIndicator = ({ label = 'Thinking', elapsed }: { label?: string; elapsed?: number }) => <p className="aui-thinking" role="status"><span className="aui-typing__dots" aria-hidden="true"><span /><span /><span /></span><span className="aui-typing__icon" aria-hidden="true"><G.Cog size={18} /></span>{label}{elapsed !== undefined && <span className="aui-muted aui-num"> · {Math.round(elapsed)} s</span>}</p>;
 export interface ToolCall { id: string; name: string; args?: unknown; status: 'queued' | 'running' | 'succeeded' | 'failed' | 'awaiting-approval'; output?: unknown; durationMs?: number; error?: string }
 /** Tool call: name, status in words, duration, collapsible arguments/output. Status only advances on real events. */
 export function ToolCallCard({ call }: { call: ToolCall }) {
@@ -521,7 +522,7 @@ export function VoiceInput({ onStream, label = 'Voice input' }: { onStream?: (s:
     setSt('requesting');
     try { stream.current = await navigator.mediaDevices.getUserMedia({ audio: true }); onStream?.(stream.current); setSt('on'); } catch { setSt('denied'); }
   };
-  return <span className="aui-voice"><IconButton label={st === 'on' ? 'Stop voice input' : label} aria-pressed={st === 'on'} variant={st === 'on' ? 'solid' : 'ghost'} tone={st === 'on' ? 'danger' : 'neutral'} shape="round" loading={st === 'requesting'} icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>} onClick={toggle} />{(st === 'denied' || st === 'unsupported' || st === 'on') && <span className="aui-statusline" role="status" data-tone={st === 'on' ? 'danger' : 'warning'}>{st === 'on' ? <><span className="aui-dot" data-pulse="" aria-hidden="true" />Listening</> : st === 'denied' ? 'Microphone blocked' : 'Not supported in this browser'}</span>}</span>;
+  return <span className="aui-voice"><IconButton className="aui-voice__key" label={st === 'on' ? 'Stop voice input' : label} aria-pressed={st === 'on'} variant={st === 'on' ? 'solid' : 'ghost'} tone={st === 'on' ? 'danger' : 'neutral'} shape="round" loading={st === 'requesting'} icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>} onClick={toggle} />{(st === 'denied' || st === 'unsupported' || st === 'on') && <span className="aui-statusline" role="status" data-tone={st === 'on' ? 'danger' : 'warning'}>{st === 'on' ? <><span className="aui-dot" data-pulse="" aria-hidden="true" />Listening</> : st === 'denied' ? 'Microphone blocked' : 'Not supported in this browser'}</span>}</span>;
 }
 /** Chat workspace layout: history sidebar, conversation, composer pinned to the bottom. */
 export const AIChatShell = ({ sidebar, header, children, composer }: { sidebar?: ReactNode; header?: ReactNode; children: ReactNode; composer: ReactNode }) => <div className="aui-aishell" data-has-side={sidebar ? '' : undefined}>{sidebar && <aside className="aui-aishell__side">{sidebar}</aside>}<div className="aui-aishell__main">{header}<div className="aui-aishell__scroll" tabIndex={-1}><div className="aui-aishell__inner">{children}</div></div><div className="aui-aishell__composer"><div className="aui-aishell__inner">{composer}</div></div></div></div>;

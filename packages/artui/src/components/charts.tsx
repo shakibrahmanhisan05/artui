@@ -6,6 +6,7 @@ import { cx, useWidth } from '../react/hooks';
 import * as G from '../react/glyphs';
 import { useTheme } from '../react/theme';
 import { DeltaText, type Delta } from './surfaces';
+import { treemapLayout } from '../core/utils/treemap';
 import { TravelDot, cssId } from '../react/trend';
 
 /** "Nice" tick generation (1/2/5 × 10^n). Bar charts always include zero. */
@@ -182,7 +183,7 @@ export function BarChart({ title, description, labels, series, height = 260, for
                   const round = !stacked || s.id === lastVisible;
                   const neg = v < 0;
                   const corners = !round ? [false, false, false, false] : horizontal ? (neg ? [true, false, false, true] : [false, true, true, false]) : (neg ? [false, false, true, true] : [true, true, false, false]);
-                  return <path key={s.id} d={roundRect(r.x, r.y, Math.max(0, r.width), Math.max(0, r.height), 6, corners)} className="aui-chart__bar" style={{ fill: fillOf(s, i), stroke: colorOf(s, i), ['--d' as any]: `${k * 70 + j * 35}ms` }} />;
+                  return <path key={s.id} d={roundRect(r.x, r.y, Math.max(0, r.width), Math.max(0, r.height), 6, corners)} className="aui-chart__bar" data-best={visible.length === 1 && v > 0 && v === Math.max(...s.values) ? '' : undefined} style={{ fill: fillOf(s, i), stroke: colorOf(s, i), ['--d' as any]: `${k * 70 + j * 35}ms` }} />;
                 })}
               </g>
             );
@@ -287,20 +288,27 @@ export const BubbleChart = (p: React.ComponentProps<typeof ScatterPlot>) => <Sca
 /**
  * Tiles with computed fills (heatmap cells, treemap tiles) pick whichever ink has more contrast
  * against the actual fill, separately for light and dark mode. Values are token references, never colours.
+ * In `press-it` a label sits straight on its tile, never on a chip: the fill's mix is nudged, as little as
+ * needed, until one ink reaches 4.5:1 (`--p-l` / `--p-d`). Nearest first, so a heatmap's ramp keeps its order.
+ * Other packs keep their fill and fall back to the surface-coloured chip, as before.
  */
+type Roles = ResolvedTheme['roles']['light'];
 function useInk() {
   const th = useTheme()?.theme;
-  /** `chip` is true when neither ink reaches 4.5:1 on a mid-tone fill; the label then sits on a surface-coloured chip. */
-  return (fill: (roles: ResolvedTheme['roles']['light']) => string): { style: React.CSSProperties; chip?: true } => {
+  const nudge = th?.config.style === 'press-it';
+  return (from: (roles: Roles) => string, to: (roles: Roles) => string, p: number): { style: React.CSSProperties; chip?: true } => {
     if (!th) return { style: {} };
     let chip = false;
     const pick = (m: 'light' | 'dark') => {
-      const bg = fill(th.roles[m]); const v = th[m];
-      const d = contrast(v['--aui-c-on-dark'], bg), l = contrast(v['--aui-c-on-light'], bg);
-      if (Math.max(d, l) < 4.5) chip = true;
-      return d >= l ? 'var(--aui-c-on-dark)' : 'var(--aui-c-on-light)';
+      const a = from(th.roles[m]), b = to(th.roles[m]), v = th[m];
+      const test = (q: number) => { const bg = mix(a, b, q); const d = contrast(v['--aui-c-on-dark'], bg), l = contrast(v['--aui-c-on-light'], bg); return { q, ok: Math.max(d, l) >= 4.5, ink: d >= l ? 'var(--aui-c-on-dark)' : 'var(--aui-c-on-light)' }; };
+      const at = test(p);
+      if (at.ok || !nudge) { if (!at.ok) chip = true; return at; }
+      for (let n = 1; n <= 50; n++) for (const q of [p - n * 0.02, p + n * 0.02]) { if (q < 0 || q > 1) continue; const r = test(q); if (r.ok) return r; }
+      chip = true; return at;
     };
-    const style = { ['--ink-l' as any]: pick('light'), ['--ink-d' as any]: pick('dark') };
+    const L = pick('light'), D = pick('dark');
+    const style = { ['--ink-l' as any]: L.ink, ['--ink-d' as any]: D.ink, ...(nudge ? { ['--p-l' as any]: `${(L.q * 100).toFixed(1)}%`, ['--p-d' as any]: `${(D.q * 100).toFixed(1)}%` } : {}) };
     return chip ? { style, chip: true } : { style };
   };
 }
@@ -311,7 +319,7 @@ export function Heatmap({ title, description, rows, columns, values, format = fm
     <ChartContainer title={title} description={description} table={{ columns: ['', ...columns], rows: rows.map((r, i) => [r, ...values[i]]) }}>
       <div className="aui-heatmap" style={{ ['--cols' as any]: columns.length }}>
         <span />{columns.map((c) => <span key={c} className="aui-heatmap__col">{c}</span>)}
-        {rows.map((r, i) => [<span key={r} className="aui-heatmap__row">{r}</span>, ...values[i].map((v, j) => { const t = (v - min) / (max - min || 1); const k = ink((rl) => mix(rl.surfaceSunken, rl.brand, t * 0.92 + 0.04)); return <span key={`${i}-${j}`} className="aui-heatmap__cell" style={{ ['--t' as any]: t, ...k.style }} data-chip={k.chip} title={`${r}, ${columns[j]}: ${format(v)}`}><span className="aui-num">{format(v)}</span></span>; })])}
+        {rows.map((r, i) => [<span key={r} className="aui-heatmap__row">{r}</span>, ...values[i].map((v, j) => { const t = (v - min) / (max - min || 1); const k = ink((rl) => rl.surfaceSunken, (rl) => rl.brand, t * 0.92 + 0.04); return <span key={`${i}-${j}`} className="aui-heatmap__cell" style={{ ['--t' as any]: t, ...k.style }} data-chip={k.chip} title={`${r}, ${columns[j]}: ${format(v)}`}><span className="aui-num">{format(v)}</span></span>; })])}
       </div>
     </ChartContainer>
   );
@@ -353,10 +361,12 @@ export function WaterfallChart({ title, start, changes, format = fmtDefault }: {
 /** Treemap (squarified-lite: slice-and-dice by value) with labels and values on every tile that fits. */
 export function Treemap({ title, data, format = fmtDefault }: { title: ReactNode; data: { label: string; value: number }[]; format?: (v: number) => string }) {
   const total = data.reduce((a, d) => a + d.value, 0) || 1; const sorted = [...data].sort((a, b) => b.value - a.value);
+  const rects = treemapLayout(sorted.map((d) => d.value), 1.6); // squarified: every area is exactly its share
   const ink = useInk();
+  const pc = (n: number) => `${(n * 100).toFixed(3)}%`;
   return (
     <ChartContainer title={title} table={{ columns: ['Item', 'Value', 'Share'], rows: sorted.map((d) => [d.label, d.value, `${((d.value / total) * 100).toFixed(1)}%`]) }}>
-      <div className="aui-treemap">{sorted.map((d, i) => { const k = ink((r) => mix(r.surface, r.data[i % 8], 0.78)); return <div key={d.label} className="aui-treemap__tile" style={{ flexGrow: d.value, ['--c' as any]: `var(--aui-c-data-${(i % 8) + 1})`, ...k.style }} data-chip={k.chip}><span>{d.label}</span><span className="aui-num">{format(d.value)}</span></div>; })}</div>
+      <div className="aui-treemap">{sorted.map((d, i) => { const r = rects[i]; const k = ink((rl) => rl.surface, (rl) => rl.data[i % 8], 0.78); return <div key={d.label} className="aui-treemap__tile" title={`${d.label}: ${format(d.value)}`} style={{ left: `calc(${pc(r.x)} + 1.5px)`, top: `calc(${pc(r.y)} + 1.5px)`, width: `calc(${pc(r.w)} - 3px)`, height: `calc(${pc(r.h)} - 3px)`, ['--c' as any]: `var(--aui-c-data-${(i % 8) + 1})`, ...k.style }} data-chip={k.chip}><span>{d.label}</span><span className="aui-num">{format(d.value)}</span></div>; })}</div>
     </ChartContainer>
   );
 }

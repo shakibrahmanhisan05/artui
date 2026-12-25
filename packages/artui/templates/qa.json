@@ -1,6 +1,6 @@
 {
   "agency": {
-    "checked": "2026-12-24",
+    "checked": "2026-12-25",
     "palette": "gallery-mono-yellow",
     "axe": {
       "light": 0,
@@ -38,7 +38,7 @@
     }
   },
   "bd-cod-storefront": {
-    "checked": "2026-12-24",
+    "checked": "2026-12-25",
     "palette": "dhaka-rickshaw-art",
     "axe": {
       "light": 0,
@@ -46,7 +46,7 @@
       "other": 0
     },
     "consoleErrors": 0,
-    "cls": 0.0093,
+    "cls": 0.0092,
     "overflow390": 0,
     "reducedHidden": 0,
     "bengaliFonts": true,
@@ -78,7 +78,7 @@
     }
   },
   "editorial": {
-    "checked": "2026-12-24",
+    "checked": "2026-12-25",
     "palette": "paper-ink-red",
     "axe": {
       "light": 0,
@@ -97,7 +97,7 @@
     }
   },
   "healthcare": {
-    "checked": "2026-12-24",
+    "checked": "2026-12-25",
     "palette": "health-calm-teal-cream",
     "axe": {
       "light": 0,
@@ -154,7 +154,7 @@
     }
   },
   "portfolio": {
-    "checked": "2026-12-24",
+    "checked": "2026-12-25",
     "palette": "cherry-sky-cream",
     "axe": {
       "light": 0,
@@ -173,7 +173,7 @@
     }
   },
   "restaurant": {
-    "checked": "2026-12-24",
+    "checked": "2026-12-25",
     "palette": "food-market-tomato-basil",
     "axe": {
       "light": 0,
@@ -192,7 +192,7 @@
     }
   },
   "saas-dashboard": {
-    "checked": "2026-12-24",
+    "checked": "2026-12-25",
     "palette": "cobalt-citrus",
     "axe": {
       "light": 0,
@@ -211,7 +211,7 @@
     }
   },
   "saas-landing": {
-    "checked": "2026-12-24",
+    "checked": "2026-12-25",
     "palette": "indigo-raspberry",
     "axe": {
       "light": 0,
@@ -230,7 +230,7 @@
     }
   },
   "storefront": {
-    "checked": "2026-12-24",
+    "checked": "2026-12-25",
     "palette": "transformative-teal",
     "axe": {
       "light": 0,

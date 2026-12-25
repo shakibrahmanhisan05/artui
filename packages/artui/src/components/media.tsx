@@ -22,7 +22,7 @@ export function Avatar({ name, src, size = 'md', status, shape = 'circle', decor
     </span>
   );
 }
-export const PresenceIndicator = ({ status, label }: { status: AvatarProps['status']; label?: string }) => <span className="aui-presence"><span className="aui-avatar__status" data-status={status} aria-hidden="true" style={{ position: 'static' }} />{label ?? status}</span>;
+export const PresenceIndicator = ({ status, label }: { status: AvatarProps['status']; label?: string }) => <span className="aui-presence"><span className="aui-avatar__status" data-status={status} aria-hidden="true" style={{ position: 'static' }} />{label ?? (status ? status[0].toUpperCase() + status.slice(1) : null)}</span>;
 /** Overlapping avatars with an overflow count; the group has one accessible summary. */
 export function AvatarGroup({ people, max = 4, size = 'sm' }: { people: { name: string; src?: string }[]; max?: number; size?: AvatarProps['size'] }) {
   const shown = people.slice(0, max), rest = people.length - shown.length;

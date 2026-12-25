@@ -63,7 +63,7 @@ export function photo(seed: string, kind: 'landscape' | 'pano' | 'product' | 'po
   let body = '';
   if (kind === 'portrait') { const f = face({ skin: ((r >> 5) % 5) as 0, hair: (['bob', 'curls', 'quiff', 'long', 'cap'] as const)[(r >> 9) % 5]!, ground: p[0]!, shirt: p[3]! }); cache.set(key, f); return f; }
   if (kind === 'product') {
-    const art: ToyArt = /jacket|shirt/.test(seed) ? 'shirt' : /mug/.test(seed) ? 'coffee' : 'backpack', k = (h * 0.62) / 24, x = w / 2 - 12 * k, y = h * 0.16;
+    const art: ToyArt = /jacket|shirt/.test(seed) ? 'shirt' : /mug/.test(seed) ? 'coffee' : /door|house/.test(seed) ? 'house' : 'backpack', k = (h * 0.62) / 24, x = w / 2 - 12 * k, y = h * 0.16;
     const cut = (dy: number, col: string, n: number) => `<g transform="translate(${x} ${y + dy}) scale(${k})" fill="none" stroke="currentColor" color="${col}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${TOY_ART[art].replaceAll('@id', 'm' + n)}</g>`;
     body = `<rect width="${w}" height="${h}" fill="${p[1]}"/><rect y="${h * 0.74}" width="${w}" height="${h * 0.26}" fill="${p[0]}"/><ellipse cx="${w / 2}" cy="${h * 0.81}" rx="${h * 0.3}" ry="${h * 0.045}" fill="${p[4]}" opacity=".22"/>`
       + [18, 14, 10, 6].map((d, i) => cut(d * (h / 800) * 1.6, p[4]!, i)).join('') + cut(0, p[2]!, 9);
