@@ -30,7 +30,7 @@
   /* ── keys ──────────────────────────────────────────────────────────────────────────────────────────────────────────── */
   [data-aui-style='press-it'] :is(
     .aui-btn:not([data-variant='ghost'], [data-variant='text'], [data-variant='link']), .aui-chip[data-interactive], .aui-sizechip, .aui-slot, .aui-suggestion, .aui-reaction, .aui-page:not([data-gap]),
-    .aui-speeddial__icon, .aui-carousel__btn, .aui-cal__navbtn, .aui-qty button, .aui-number__steps button, .aui-choicekey
+    .aui-speeddial__icon, .aui-carousel__btn, .aui-cal__navbtn, .aui-qty button, .aui-number__steps button, .aui-choicekey, .aui-btn.aui-voice__key, .aui-btn.aui-emoji__trigger, .aui-btn.aui-wishlist:not(.aui-productcard__wish *)
   ) {
     --top: var(--aui-c-surface-elevated); --side: oklch(from var(--top) calc(l * 0.8) c calc(h - 10)); --edge: oklch(from var(--top) calc(l * 0.68) c calc(h - 14)); --fg: var(--aui-c-text); --fg-h: var(--fg);
     --glow: color-mix(in oklab, var(--top) var(--key-sheen, 86%), var(--pr-hi));
@@ -58,7 +58,7 @@
   [data-aui-style='press-it'] :is(
     .aui-btn:active:not([data-variant='ghost'], [data-variant='text'], [data-variant='link'], [aria-disabled='true'], :disabled), .aui-btn[data-pressed]:not([data-variant='ghost'], [data-variant='text'], [data-variant='link']),
     .aui-chip[data-interactive]:active, .aui-chip[data-selected], .aui-sizechip:active, .aui-sizechip[data-checked], .aui-slot:active, .aui-slot[data-checked], .aui-suggestion:active,
-    .aui-reaction:active, .aui-reaction[aria-pressed='true'], .aui-page:active, .aui-page[aria-current], .aui-carousel__btn:active, .aui-cal__navbtn:active, .aui-qty button:active, .aui-number__steps button:active, .aui-choicekey[data-checked]
+    .aui-reaction:active, .aui-reaction[aria-pressed='true'], .aui-page:active, .aui-page[aria-current], .aui-carousel__btn:active, .aui-cal__navbtn:active, .aui-qty button:active, .aui-number__steps button:active, .aui-choicekey[data-checked], .aui-btn.aui-voice__key:active, .aui-btn.aui-voice__key[aria-pressed='true'], .aui-btn.aui-emoji__trigger:active, .aui-btn.aui-wishlist:not(.aui-productcard__wish *):is(:active, [data-pressed])
   ) {
     translate: 0 var(--pr-go); transform: none; scale: 1; transition-duration: 55ms; transition-timing-function: ease-in;
     box-shadow: inset 0 0 0 1px var(--edge), 0 calc(var(--pr-d) - var(--pr-go)) 0 var(--side), 0 calc(var(--pr-d) - var(--pr-go)) 0 1px color-mix(in oklab, var(--side) 60%, var(--pr-ink));
@@ -394,6 +394,63 @@
   [data-aui-style='press-it'] .aui-treemap__tile { padding: 10px 12px; border-radius: min(8px, var(--aui-r-chip)); font: 750 15px / 1.15 var(--aui-font-ui); }
   [data-aui-style='press-it'] .aui-treemap__tile > .aui-num { font-size: 13.5px; font-weight: 600; }
   [data-aui-style='press-it'] .aui-treemap__tile > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* Scenes in bright inks, as the toys: a clear sky (a night one in dark mode), solid brand-tinted shapes, never thin greys. */
+  [data-aui-style='press-it'] .aui-scene {
+    --sc-ground: color-mix(in oklab, var(--aui-c-on-light) calc(100% * var(--aui-dark, 0)), var(--aui-c-on-dark));
+    --sc-far: color-mix(in oklab, var(--aui-c-on-dark) calc(100% * var(--aui-dark, 0)), var(--aui-c-on-light));
+    --sc-sky: color-mix(in oklab, var(--aui-c-brand) calc(24% + 14% * var(--aui-dark, 0)), var(--sc-ground));
+    --sc-paper: color-mix(in oklab, var(--aui-c-on-dark) 94%, var(--aui-c-brand));
+    --sc-t1: color-mix(in oklab, var(--aui-c-brand) 42%, var(--sc-ground));
+    --sc-t2: color-mix(in oklab, var(--aui-c-brand) 64%, var(--sc-ground));
+    --sc-t3: color-mix(in oklab, var(--aui-c-brand) 62%, var(--sc-far));
+    --sc-ink: color-mix(in oklab, var(--aui-c-brand) 18%, var(--sc-far));
+    --sc-brand-soft: color-mix(in oklab, var(--aui-c-brand) 58%, var(--sc-paper));
+    --sc-accent-soft: color-mix(in oklab, var(--aui-c-accent) 70%, var(--sc-paper));
+    --sc-a2-soft: color-mix(in oklab, var(--aui-c-accent2) 62%, var(--sc-paper));
+  }
+  /* The mega footer is a wall of large links; the standard one stays small. */
+  [data-aui-style='press-it'] .aui-footer[data-variant='mega'] .aui-footer__groups a { font-size: clamp(19px, 1.2rem + 0.6cqi, 27px); font-weight: 760; letter-spacing: -0.01em; line-height: 1.35; }
+  [data-aui-style='press-it'] .aui-footer[data-variant='mega'] .aui-footer__groups li + li { margin-top: 6px; }
+  [data-aui-style='press-it'] .aui-footer[data-variant='commerce'] .aui-footer__trust > * { flex: 1 1 200px; padding: 12px 14px; border-radius: min(12px, var(--aui-r-control)); background: var(--pr-slot); box-shadow: inset 0 0 0 1px var(--pr-line); }
+  [data-aui-style='press-it'] .aui-footer[data-variant='commerce'] .aui-footer__trust svg { color: var(--aui-c-accent2); }
+  /* Typing and thinking: one drawn icon that works (a pencil writes, a cog turns), not three dots. Reduced motion holds it still. */
+  [data-aui-style='press-it'] :is(.aui-typing, .aui-thinking) { gap: 10px; font-size: 15px; }
+  [data-aui-style='press-it'] :is(.aui-typing, .aui-thinking) .aui-typing__dots { display: none; }
+  [data-aui-style='press-it'] .aui-typing__icon { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: min(9px, var(--aui-r-control)); background: var(--aui-c-text); color: var(--aui-c-text-inverse); }
+  [data-aui-style='press-it'] .aui-typing__icon svg { stroke-width: 2.3; }
+  [data-aui-style='press-it'] .aui-typing .aui-typing__icon svg { animation: pr-write 0.9s ease-in-out infinite alternate; transform-origin: 20% 85%; }
+  [data-aui-style='press-it'] .aui-thinking .aui-typing__icon svg { animation: pr-turn 2.4s linear infinite; }
+  @keyframes pr-write { from { rotate: -10deg; translate: -1.5px 0; } to { rotate: 8deg; translate: 1.5px 0; } }
+  @keyframes pr-turn { to { rotate: 1turn; } }
+  @media (prefers-reduced-motion: reduce) { [data-aui-style='press-it'] .aui-typing__icon svg { animation: none !important; } }
+  [data-aui-motion='reduced'] [data-aui-style='press-it'] .aui-typing__icon svg, [data-aui-style='press-it'][data-aui-motion='reduced'] .aui-typing__icon svg, [data-aui-style='press-it'] [data-aui-motion='reduced'] .aui-typing__icon svg { animation: none !important; }
+  /* the emoji picker: a drawn face on a 40 px key (never a text emoji as the icon), 44 px cells, the chosen one pressed in */
+  [data-aui-style='press-it'] .aui-btn.aui-emoji__trigger { --h: 45px; width: 40px; min-width: 40px; padding: 0; border-radius: 50%; }
+  [data-aui-style='press-it'] .aui-emoji__face { display: none; }
+  [data-aui-style='press-it'] .aui-emoji__glyph { display: contents; }
+  [data-aui-style='press-it'] .aui-emoji__trigger svg { width: 22px; height: 22px; stroke-width: 2.1; }
+  /* voice input follows voice mode: one 56 px round key; on, it is red and stays down */
+  [data-aui-style='press-it'] .aui-btn.aui-voice__key { --h: 61px; width: 56px; min-width: 56px; padding: 0; border-radius: 50%; }
+  [data-aui-style='press-it'] .aui-voice__key svg { width: 26px; height: 26px; stroke-width: 2.2; }
+  /* a microphone level: thick bars in a slot */
+  [data-aui-style='press-it'] .aui-wave:not(.aui-voice__orb .aui-wave) { height: 44px; gap: 5px; padding: 8px 14px; border-radius: 999px; background: var(--pr-slot); box-shadow: var(--pr-slot-in), inset 0 0 0 1px var(--pr-line); box-sizing: border-box; }
+  [data-aui-style='press-it'] .aui-wave:not(.aui-voice__orb .aui-wave) > span { width: 7px; border-radius: 4px; }
+  /* places 1 to 3 are stamps */
+  [data-aui-style='press-it'] .aui-leaderboard li { min-height: 48px; }
+  [data-aui-style='press-it'] .aui-leaderboard li[data-top] .aui-leaderboard__rank { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: min(10px, var(--aui-r-control)); font-size: 18px; }
+  [data-aui-style='press-it'] .aui-leaderboard li[data-top='1'] .aui-leaderboard__rank { background: var(--pr-amber); color: var(--aui-c-on-light); box-shadow: 0 3px 0 oklch(from var(--pr-amber) calc(l * 0.72) c h); }
+  [data-aui-style='press-it'] .aui-leaderboard li[data-top='2'] .aui-leaderboard__rank { background: var(--aui-c-text); color: var(--aui-c-text-inverse); }
+  [data-aui-style='press-it'] .aui-leaderboard li[data-top='3'] .aui-leaderboard__rank { background: var(--pr-slot); color: var(--aui-c-text); box-shadow: inset 0 0 0 1.5px var(--aui-c-text); }
+  /* presence: the label as written, with a dot you can see */
+  [data-aui-style='press-it'] .aui-presence { text-transform: none; font-size: 14px; color: var(--aui-c-text); gap: 8px; }
+  [data-aui-style='press-it'] .aui-presence .aui-avatar__status { width: 11px; height: 11px; }
+  [data-aui-style='press-it'] .aui-chathistory__item { min-height: 40px; }
+  /* the emoji picker cells */
+  [data-aui-style='press-it'] .aui-emoji__grid { gap: 3px; max-height: 236px; overflow-x: hidden; }
+  [data-aui-style='press-it'] .aui-emoji__cell { min-width: 0; font-size: 24px; border-radius: min(10px, var(--aui-r-control)); }
+  [data-aui-style='press-it'] .aui-emoji__cell[aria-selected='true'] { background: var(--pr-slot); box-shadow: var(--pr-slot-in), inset 0 0 0 2px var(--aui-c-brand-mark); }
+  /* a chip's ✕ is a small key you can hit */
+  [data-aui-style='press-it'] .aui-chip__remove { min-width: 32px; min-height: 32px; margin-inline-end: -6px; }
   /* Passkey: a lock on a solid tile, then a heading sized for its small box (it was 32 px light and filled the box). */
   [data-aui-style='press-it'] .aui-passkey { justify-items: center; text-align: center; gap: 14px; }
   [data-aui-style='press-it'] .aui-passkey__toy { display: grid; place-items: center; width: 64px; height: 64px; border-radius: min(18px, var(--aui-r-control)); background: var(--aui-c-brand); color: var(--aui-c-brand-fg); box-shadow: 0 4px 0 oklch(from var(--aui-c-brand) calc(l * 0.72) c h); margin-bottom: 4px; }
@@ -486,6 +543,13 @@
   [data-aui-style='press-it'] :is(.aui-prompt__bar, .aui-chatcomposer__row) > .aui-btn[type='submit'] svg { width: 26px; height: 26px; }
   [data-aui-style='press-it'] .aui-chatcomposer__row { align-items: center; }
   /* Reviews: big stars and five filled slots. */
+  /* stars you can read: 20 px, solid yellow */
+  [data-aui-style='press-it'] .aui-rating-ro__star, [data-aui-style='press-it'] .aui-rating-ro__star svg { width: 20px; height: 20px; }
+  [data-aui-style='press-it'] .aui-rating-ro { font-size: 14px; }
+  /* saving an item is a round key; saved, the heart is red and the key stays down */
+  [data-aui-style='press-it'] .aui-btn.aui-wishlist:not(.aui-productcard__wish *) { --h: 49px; width: 44px; min-width: 44px; padding: 0; border-radius: 50%; }
+  [data-aui-style='press-it'] .aui-wishlist svg { width: 22px; height: 22px; }
+  [data-aui-style='press-it'] .aui-btn.aui-wishlist[data-pressed] { --fg: var(--aui-c-danger-text); }
   [data-aui-style='press-it'] .aui-reviewsum__avg .aui-rating-ro__star, [data-aui-style='press-it'] .aui-reviewsum__avg .aui-rating-ro__star svg { width: 22px; height: 22px; }
   [data-aui-style='press-it'] .aui-reviewsum__avg .aui-rating-ro { font-size: var(--aui-fs-ui); }
   [data-aui-style='press-it'] .aui-reviewsum__bars { gap: 10px; font-size: var(--aui-fs-ui); }

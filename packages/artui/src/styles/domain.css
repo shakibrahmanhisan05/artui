@@ -198,6 +198,8 @@
   .aui-receipt[data-status='read'] { color: var(--aui-c-brand-ink); } .aui-receipt[data-status='failed'] { color: var(--aui-c-danger-text); }
   .aui-typing, .aui-thinking { display: inline-flex; align-items: center; gap: var(--aui-s-2); font: var(--aui-fw-ui) var(--aui-fs-ui-sm) / 1 var(--aui-font-ui); color: var(--aui-c-text-muted); }
   .aui-typing__dots { display: inline-flex; gap: 3px; }
+  .aui-typing__icon { display: none; }
+  .aui-emoji__glyph { display: none; }
   .aui-typing__dots span { width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: aui-dot 1.2s var(--aui-ease) infinite; }
   .aui-typing__dots span:nth-child(2) { animation-delay: 0.15s; } .aui-typing__dots span:nth-child(3) { animation-delay: 0.3s; }
   @keyframes aui-dot { 30% { translate: 0 -3px; opacity: 1; } 0%, 60%, 100% { opacity: 0.4; } }
