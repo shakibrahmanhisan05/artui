@@ -10,7 +10,8 @@ export type PM = (typeof PMS)[number];
 export const CONFIG_FILE = 'artui.json';
 export const DEFAULT_COMPONENTS_DIR = 'src/components/artui';
 export const DEFAULT_PALETTE = 'cloud-dancer-persimmon';
-export const DEFAULT_PACK = 'clean-minimal';
+// New projects get the Press it look (Hisan, 25 Dec 2026); an existing artui.json keeps its own pack.
+export const DEFAULT_PACK = 'press-it';
 export const THEME_JSON = 'artui.theme.json';
 export const THEME_CSS = 'src/styles/artui-theme.css';
 
