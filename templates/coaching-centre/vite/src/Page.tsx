@@ -520,7 +520,7 @@ export default function CoachingCentre({ locale = 'en' }: { locale?: 'en' | 'bn'
 .cc-label div{display:grid;grid-template-columns:7.5em 1fr;gap:12px;align-items:baseline;line-height:44px;border-bottom:1.5px solid var(--aui-c-border-strong)}
 .cc-label div:last-child{border-bottom:0}
 .cc-label dt{font-weight:720;color:var(--aui-c-text-muted)}
-.cc-label dd{margin:0;font-size:21px;font-weight:780;letter-spacing:-.02em;color:var(--aui-c-brand)}
+.cc-label dd{margin:0;font-size:21px;font-weight:780;letter-spacing:-.02em;color:var(--aui-c-brand-subtle-fg)}
 .tpl-cc:lang(bn) .cc-label dd{letter-spacing:0}
 .cc-cover .aui-footer{background:transparent;border:0;color:inherit}
 .cc-cover .aui-footer :is(a,p,h2,h3,li,span,.aui-muted,.aui-legalbar){color:inherit}
