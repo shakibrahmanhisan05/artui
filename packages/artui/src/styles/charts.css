@@ -31,6 +31,7 @@
   .aui-stat__trend .aui-travel > i { animation: aui-travel-out calc(var(--aui-d-spatial) * 0.6) ease-in var(--aui-trace) both; }
   @keyframes aui-travel-out { to { opacity: 0; scale: 0.3; } }
   .aui-chart__dot { fill: var(--aui-c-surface); stroke: var(--c); stroke-width: 2.5; }
+  .aui-chart__endval { display: none; } /* the last value as a stamp: shown by packs that draw it (press-it) */
   .aui-chart__cursor { stroke: var(--aui-c-border-strong); stroke-dasharray: 3 3; }
   .aui-chart__goal { stroke: var(--aui-c-text-muted); stroke-dasharray: 6 4; }
   .aui-chart__bar { stroke-width: 1.5; stroke-linejoin: round; transform-box: fill-box; transform-origin: 50% 100%; animation: aui-grow calc(var(--aui-d-spatial) * 1.6) var(--aui-ease) both; animation-delay: var(--d, 0ms); transition: opacity var(--aui-d-micro) var(--aui-ease); }

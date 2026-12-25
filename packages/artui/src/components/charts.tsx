@@ -121,6 +121,7 @@ export function LineChart({ title, description, labels, series, height = 240, fo
           })}
         </svg>
         {main && <TravelDot points={main.s.values.map((v, k) => [x(k) / w, y(v) / height])} color={colorOf(main.s, main.i)} />}
+        {main && main.s.values.length > 0 && <span className="aui-chart__endval aui-num" aria-hidden="true" style={{ left: `${(x(main.s.values.length - 1) / w) * 100}%`, top: `${(y(main.s.values[main.s.values.length - 1]) / height) * 100}%` }}>{format(main.s.values[main.s.values.length - 1])}</span>}
         {hover !== null && (
           <div className="aui-chart__tip" role="status" style={{ left: `${(x(hover) / w) * 100}%` }} data-flip={x(hover) > w * 0.66 || undefined}>
             <strong>{labels[hover]}</strong>

@@ -5,13 +5,20 @@ import { TOY_ART, type ToyArt } from '../src/components/toy-art';
 import { face } from '../src/templates/kit';
 import { Book, Folder, Sparkles, ChartBar, Shield, ShoppingBag } from '@tarunno/articon/react';
 
-export interface Demo { render: () => ReactNode; code?: string; wide?: boolean; tall?: boolean }
+export interface Demo {
+  render: () => ReactNode; code?: string; wide?: boolean; tall?: boolean;
+  /** Pictures only: pressed before the picture is taken, so a tile shows what opens, not the key that opens it. A
+   *  selector inside the demo, or '' for its first button. The live demo still starts closed. */
+  press?: string;
+  /** Pictures only: taken on a phone-wide stage (390 px), for a part made for phones (a bottom sheet, a phone menu). */
+  stage?: 'phone';
+}
 export const S = ({ children, gap = 4 }: { children: ReactNode; gap?: any }) => <A.Stack gap={gap}>{children}</A.Stack>;
 export const I = ({ children }: { children: ReactNode }) => <A.Inline gap={3} wrap>{children}</A.Inline>;
 export const ph = (seed: string, ratio = '16 / 10', motif: any = 'shapes') => <A.ImagePlaceholder seed={seed} ratio={ratio} motif={motif} />;
 export const W = ({ max = 480, children }: { max?: number; children: ReactNode }) => <div style={{ maxWidth: max }}>{children}</div>;
 export const navItems: A.NavItem[] = [
-  { label: 'Product', mega: { columns: [{ title: 'Write', items: [{ label: 'Editor', description: 'Draft together in real time', icon: Book }, { label: 'Templates', description: 'Start from proven structures', icon: Folder }] }, { title: 'Ship', items: [{ label: 'Publishing', description: 'Schedule and review', icon: Sparkles }, { label: 'Analytics', description: 'See what gets read', icon: ChartBar }] }], featured: <A.Card variant="flat"><A.Card.Header title="What's new" subtitle="Offline drafts are here" /></A.Card> } },
+  { label: 'Product', mega: { columns: [{ title: 'Write', items: [{ label: 'Editor', description: 'Draft together in real time', icon: Book }, { label: 'Templates', description: 'Start from proven structures', icon: Folder }] }, { title: 'Ship', items: [{ label: 'Publishing', description: 'Schedule and review', icon: Sparkles }, { label: 'Analytics', description: 'See what gets read', icon: ChartBar }] }], featured: <A.Card variant="flat">{ph('offline-drafts', '16 / 10')}<A.Card.Header title="What's new" subtitle="Drafts now save while you're offline" /></A.Card> } },
   { label: 'Solutions', children: [{ label: 'Universities', description: 'Course and research teams', icon: Book }, { label: 'Clinics', description: 'Scheduling and intake', icon: Shield }, { label: 'Retail', description: 'Catalogues and campaigns', icon: ShoppingBag }] },
   { label: 'Pricing', href: '#', current: true }, { label: 'Docs', href: '#' }, { label: 'Customers', href: '#' }, { label: 'Company', href: '#' },
 ];

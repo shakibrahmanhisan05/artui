@@ -393,6 +393,7 @@
   .aui-seat:disabled:not([data-status='taken']) { opacity: 0.45; cursor: not-allowed; }
   .aui-seatmap__legend { display: flex; flex-wrap: wrap; gap: var(--aui-s-4); list-style: none; margin: var(--aui-s-4) 0 0; padding: 0; font-size: var(--aui-fs-xs); color: var(--aui-c-text-muted); }
   .aui-seatmap__legend li { display: flex; align-items: center; gap: 6px; } .aui-seatmap__legend .aui-seat { width: 16px; height: 16px; cursor: default; }
+  .aui-bracket__keys { display: none; }
   .aui-bracket { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(180px, 1fr); gap: var(--aui-s-5); overflow-x: auto; }
   .aui-bracket__round { display: flex; flex-direction: column; gap: var(--aui-s-3); }
   .aui-bracket__round h3 { font: var(--aui-fw-strong) var(--aui-fs-ui-sm) / 1 var(--aui-font-ui); color: var(--aui-c-text-muted); }

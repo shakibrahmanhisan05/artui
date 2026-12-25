@@ -72,7 +72,9 @@ export interface Shot {
   /** The width the picture is shown at, at most: the phone column (100vw − 32 px) while that is narrower, else its own
    *  width. It also sets the picture's size in CSS px, so it is never larger than the picture (never scaled up). */
   sizes: string;
-  x: number; y: number; w: number; h: number; sw: number; tall: 's' | 'm' | 'l'; wide: boolean }
+  x: number; y: number; w: number; h: number; sw: number; tall: 's' | 'm' | 'l'; wide: boolean;
+  /** The picture shows what the demo opens (Demo.press): it isn't where the closed live demo draws itself. */
+  pressed?: boolean }
 interface ShotsFile { shots: Record<string, Omit<Shot, 'light' | 'dark' | 'lightSet' | 'darkSet' | 'sizes'>> }
 const SHOTS = path.resolve(process.cwd(), 'src/data/component-shots.json');
 let shotsCache: ShotsFile['shots'] | undefined;
