@@ -10,6 +10,7 @@
     "display": "\"Instrument Sans Variable\", system-ui, sans-serif",
     "body": "\"Instrument Sans Variable\", system-ui, sans-serif",
     "ui": "\"Instrument Sans Variable\", system-ui, sans-serif",
+    "code": "\"Martian Mono Variable\", ui-monospace, monospace",
     "displayWeight": 800,
     "displayTracking": -0.04,
     "bodyWeight": 450

@@ -9,8 +9,8 @@ export const USAGE = {
     iconsUsed: ["bell","chart-bar","check","coins","house","receipt","settings","users"],
   },
   'ai-workspace': {
-    componentsUsed: ["AIChatShell","AIConversation","AgentStatus","ApiKeyList","ApprovalRequestCard","Card","ChatHistorySidebar","DeploymentCard","EnvironmentBadge","FeatureFlagSwitch","FileContextCard","IncidentCard","LogViewer","MetricTrend","ModelSelector","Panel","PromptComposer","PromptSuggestions","ReportHeader","ServiceHealthGrid","SourcesPanel","SplitButton","Stack","Tabs","TokenUsage","TraceViewer","UserMenu"],
-    iconsUsed: ["book","code","mail","terminal"],
+    componentsUsed: ["AIConversation","AgentStatus","ApiKeyList","ApprovalRequestCard","Card","CopyButton","DeploymentCard","EnvironmentBadge","FeatureFlagSwitch","FileContextCard","IncidentCard","LogViewer","MetricTrend","ModelSelector","Panel","PromptComposer","ReportHeader","ServiceHealthGrid","SourcesPanel","SplitButton","Stack","TokenUsage","TraceViewer"],
+    iconsUsed: ["chevron-down","terminal"],
   },
   'agency': {
     componentsUsed: ["Alert","Button","EmailField","LegalBar","TextField","Textarea","VisuallyHidden"],

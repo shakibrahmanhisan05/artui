@@ -19,7 +19,7 @@
     }
   },
   "ai-workspace": {
-    "checked": "2026-12-24",
+    "checked": "2026-12-25",
     "palette": "ultraviolet-apricot",
     "axe": {
       "light": 0,
@@ -27,7 +27,7 @@
       "other": 0
     },
     "consoleErrors": 0,
-    "cls": 0.0001,
+    "cls": 0,
     "overflow390": 0,
     "reducedHidden": 0,
     "screenshots": true,
