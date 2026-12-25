@@ -124,10 +124,10 @@ function withBengaliFallback(stack: string, bn: string): string {
 }
 const lh = (n: number) => String(+n.toFixed(3));
 
-function typeVars(t: Typography, density: Density): { vars: Vars; bengali: Vars } {
+function typeVars(t: Typography, density: Density, text = 14): { vars: Vars; bengali: Vars } {
   const s = (n: number) => t.base * t.scale ** n;
   const fluid = (n: number) => { const max = s(n), min = Math.max(s(2), max * 0.72); return `clamp(${px(min)}, ${(max / 9.6).toFixed(3)}cqi + ${px(min * 0.45)}, ${px(max)})`; };
-  const ui = density === 'compact' ? 13 : density === 'spacious' ? 15 : 14;
+  const ui = density === 'compact' ? text - 1 : density === 'spacious' ? text + 1 : text;
   const script: TypographyScript = t.script ?? 'latin';
   const bnMetrics: Vars = {
     '--aui-lh-body': lh(t.lineHeight + BENGALI_LINE_HEIGHT.body), '--aui-lh-display': lh(t.displayLineHeight + BENGALI_LINE_HEIGHT.display), '--aui-lh-ui': lh(1.3 + BENGALI_LINE_HEIGHT.ui),
@@ -160,7 +160,8 @@ export function resolveTheme(input: ThemeConfig): ResolvedTheme {
   const shape = config.shape as Required<NonNullable<ThemeConfig['shape']>>;
   const depth = config.depth as Required<NonNullable<ThemeConfig['depth']>>;
   const t = config.typography as Typography;
-  const type = typeVars(t, config.density as Density);
+  const pack = STYLE_PACKS[config.style];
+  const type = typeVars(t, config.density as Density, pack.metrics?.text);
   const density = config.density as Density;
   const m = config.motion!;
   const d = DENSITY[density];
@@ -183,10 +184,11 @@ export function resolveTheme(input: ThemeConfig): ResolvedTheme {
     ...type.vars,
   };
   // spacing + density
+  const ctl = pack.metrics?.control ?? [30, 38, 46];
   [2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80].forEach((v, i) => (shared[`--aui-s-${i + 1}`] = px(v * d.space)));
   Object.assign(shared, {
-    '--aui-ctl-h-sm': px(Math.max(26, 30 * d.control)), '--aui-ctl-h-md': px(Math.max(32, 38 * d.control)), '--aui-ctl-h-lg': px(46 * d.control),
-    '--aui-ctl-px': px(14 * d.space), '--aui-row-h': px(44 * d.row), '--aui-gap': px(12 * d.space), '--aui-pad-surface': px(20 * d.space),
+    '--aui-ctl-h-sm': px(Math.max(26, ctl[0] * d.control)), '--aui-ctl-h-md': px(Math.max(32, ctl[1] * d.control)), '--aui-ctl-h-lg': px(ctl[2] * d.control),
+    '--aui-ctl-px': px(14 * d.space), '--aui-row-h': px((pack.metrics?.row ?? 44) * d.row), '--aui-gap': px(12 * d.space), '--aui-pad-surface': px(20 * d.space),
     '--aui-content-max': '1240px', '--aui-touch': '44px',
   });
   // motion
@@ -196,7 +198,8 @@ export function resolveTheme(input: ThemeConfig): ResolvedTheme {
     '--aui-ease': mo.ease, '--aui-ease-enter': mo.enter, '--aui-ease-exit': mo.exit, '--aui-ease-spring': mo.spring,
     '--aui-dist': px(mo.distance), '--aui-stagger': `${mo.stagger}ms`, '--aui-scale-from': String(+mo.scaleFrom.toFixed(3)),
   });
-  // per-component overrides
+  // the pack's own tokens, then per-component overrides
+  Object.assign(shared, pack.tokens);
   for (const vars of Object.values(config.overrides ?? {})) Object.assign(shared, vars);
 
   const attrs: Record<string, string> = {
@@ -209,6 +212,7 @@ export function resolveTheme(input: ThemeConfig): ResolvedTheme {
     'data-aui-mode': config.mode!,
     'data-aui-script': t.script ?? 'latin',
   };
+  if (pack.icons) attrs['data-aui-icons'] = pack.icons;
   for (const [k, v] of Object.entries(config.components as Recipes)) attrs[`data-aui-${k}`] = v;
 
   return {

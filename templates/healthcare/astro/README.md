@@ -10,7 +10,7 @@ npm run dev
 ```
 
 - Page: `src/Page.tsx` (sections: Header, Hero, Services, Booking, Clinics, Patient portal, FAQ, Footer).
-- Theme: `artui.theme.json` (palette `health-calm-teal-cream`, style pack `clinical-trustworthy`). Recommended palettes: `health-calm-teal-cream`, `sage-silk`, `arctic-slate`.
+- Theme: `artui.theme.json` (palette `health-calm-teal-cream`, style pack `press-it`). Recommended palettes: `health-calm-teal-cream`, `sage-silk`, `arctic-slate`.
 - Change the palette: `npx @tarunno/artui-cli theme --palette <slug>`.
 - Docs: https://artui.tarunno.tech/templates/healthcare
 

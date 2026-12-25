@@ -18,9 +18,10 @@
   .brand-live { position: absolute; inset-block: 0; inset-inline-start: 0; display: grid; align-items: center; }
   .brand-live svg { display: block; inline-size: var(--logo-w); block-size: var(--logo-h); }
 
-  /* What happened, and the control: a small sheet under the header, never at the foot of the screen. */
+  /* What happened, and the control: a small sheet under the header's right side (under its left side it covered every
+     page's H1), never at the foot of the screen. */
   .brand-chip {
-    position: absolute; z-index: 41; inset-block-start: calc(100% + 10px); inset-inline-start: max(12px, calc((100vw - 1264px) / 2 + 16px));
+    position: absolute; z-index: 41; inset-block-start: calc(100% + 10px); inset-inline-end: max(12px, calc((100vw - 1264px) / 2 + 16px));
     display: flex; align-items: center; gap: 14px; max-inline-size: calc(100vw - 24px); box-sizing: border-box; padding: 8px 10px 8px 16px;
     border: 1px solid var(--aui-c-border-strong); border-radius: var(--aui-r-overlay); background: var(--aui-c-surface-elevated); color: var(--aui-c-text);
     font: 600 15px/1.3 var(--aui-font-ui);

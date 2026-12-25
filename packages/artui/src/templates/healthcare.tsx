@@ -132,9 +132,10 @@ export const meta: TemplateMeta = {
   description: 'Calm clinic site: hero, services, a four-step appointment booking flow with validation and confirmation, clinic locations, a patient-portal preview and FAQ.',
   tags: ['health'],
   recommendedPalettes: ['health-calm-teal-cream', 'sage-silk', 'arctic-slate'],
-  stylePack: 'clinical-trustworthy',
+  stylePack: 'press-it',
   sections: ['Header', 'Hero', 'Services', 'Booking', 'Clinics', 'Patient portal', 'FAQ', 'Footer'],
   lang: 'en',
   layout: 'page',
+  theme: { typography: { display: '"Instrument Sans Variable", system-ui, sans-serif', body: '"Instrument Sans Variable", system-ui, sans-serif', ui: '"Instrument Sans Variable", system-ui, sans-serif', displayWeight: 700, displayTracking: -0.045, bodyWeight: 450 } },
   ...usage('healthcare'),
 };

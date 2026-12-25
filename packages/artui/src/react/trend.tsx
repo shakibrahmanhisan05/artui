@@ -20,7 +20,8 @@ export function TravelDot({ points, color }: { points: [number, number][]; color
   return (
     <>
       <style>{`@keyframes ${name}{${frames.join('')}}`}</style>
-      <span className="aui-travel" aria-hidden="true" style={{ animationName: name, translate: `${pc(lx)}% ${pc(ly)}%`, ['--c' as any]: color }}><i /></span>
+      {/* the lane clips the moved box: translated by up to its own width, it made a phone page scroll sideways */}
+      <span className="aui-travel-lane" aria-hidden="true"><span className="aui-travel" style={{ animationName: name, translate: `${pc(lx)}% ${pc(ly)}%`, ['--c' as any]: color }}><i /></span></span>
     </>
   );
 }

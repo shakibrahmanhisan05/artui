@@ -13,7 +13,7 @@ const T = (p: Partial<Typography>): Typography => ({
 });
 
 /**
- * Fifteen style packs. Each is a token profile + component recipes. None of them sets colour:
+ * Sixteen style packs. Each is a token profile + component recipes. None of them sets colour:
  * the `samplePalette` is only a preview default and is replaced by whatever palette the product supplies.
  */
 const sample = (slug: string) => paletteInput(getPalette(slug)!);
@@ -135,6 +135,23 @@ export const STYLE_PACKS: Record<StylePack, StyleProfile> = {
     density: 'comfortable', motion: { personality: 'energetic', intensity: 'subtle' }, motif: 'none',
     components: { button: 'solid', card: 'flat', nav: 'underline', input: 'outlined', focus: 'ring', header: 'bar', tabs: 'underline', badge: 'solid' },
     palette: 'white-cobalt-coral', samplePalette: sample('white-cobalt-coral'),
+  },
+  'press-it': {
+    label: 'Press it', description: 'Thick keys you press, thick sheets you read, sunk slots you fill, solid stamps. Drawn by the same hand as Articon.',
+    shape: { radius: 'round', border: 'none', borderStyle: 'solid' }, depth: { material: 'flat', elevation: 'none' },
+    typography: T({ displayWeight: 760, uiWeight: 560, strongWeight: 660, displayTracking: -0.025, displayLineHeight: 1.06, scale: 1.25, numeric: 'proportional' }),
+    density: 'comfortable', motion: { personality: 'precise', intensity: 'standard' }, motif: 'none',
+    components: { button: 'solid', card: 'outlined', nav: 'underline', input: 'outlined', focus: 'offset', header: 'bar', tabs: 'pill', badge: 'solid' },
+    palette: 'cobalt-citrus', samplePalette: sample('cobalt-citrus'),
+    icons: 'solid', metrics: { control: [40, 48, 56], text: 15, row: 56 },
+    // Corners follow the page's key (`--key-r`, set by the site's brands); .24 when the page sets none.
+    tokens: {
+      '--aui-r-xs': 'calc(16px * var(--key-r, 0.24))', '--aui-r-sm': 'calc(28px * var(--key-r, 0.24))', '--aui-r-md': 'min(20px, calc(48px * var(--key-r, 0.24)))',
+      '--aui-r-control': 'calc(48px * var(--key-r, 0.24))', '--aui-r-surface': 'min(28px, calc(72px * var(--key-r, 0.24)))', '--aui-r-overlay': 'min(30px, calc(80px * var(--key-r, 0.24)))',
+      '--aui-r-chip': 'calc(28px * var(--key-r, 0.24))', '--aui-r-pill': 'calc(56px * var(--key-r, 0.24))',
+      '--aui-fs-xs': '13px', '--aui-pad-surface': '22px',
+      '--pr-hi': '#fff', '--pr-amber': 'oklch(0.82 0.165 80)', // light on a key's top edge; a warning is amber, never brown
+    },
   },
 };
 export const STYLE_PACK_NAMES = Object.keys(STYLE_PACKS) as StylePack[];

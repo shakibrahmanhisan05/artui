@@ -10,7 +10,7 @@ npm run dev
 ```
 
 - Page: `src/Page.tsx` (sections: Header, Hero, Trust, Products, Delivery, Checkout, FAQ, Footer).
-- Theme: `artui.theme.json` (palette `dhaka-rickshaw-art`, style pack `commerce-conversion`). Recommended palettes: `dhaka-rickshaw-art`, `monsoon-teal-marigold`, `jamdani-ivory-indigo`.
+- Theme: `artui.theme.json` (palette `dhaka-rickshaw-art`, style pack `press-it`). Recommended palettes: `dhaka-rickshaw-art`, `monsoon-teal-marigold`, `jamdani-ivory-indigo`.
 - Change the palette: `npx @tarunno/artui-cli theme --palette <slug>`.
 - Docs: https://artui.tarunno.tech/templates/bd-cod-storefront
 

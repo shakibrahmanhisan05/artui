@@ -193,9 +193,9 @@ describe('Palettes and composition', () => {
     const ids = (input.getAttribute('aria-describedby') ?? '').split(' ').filter(Boolean);
     expect(ids.map((id) => document.getElementById(id)?.textContent)).toContain('Lowercase only.');
   });
-  it('ImagePlaceholder paints only theme tokens and keeps its gradient ids unique', () => {
-    const { container } = wrap(<><A.ImagePlaceholder seed="a" motif="landscape" /><A.ImagePlaceholder seed="b" motif="object" /></>);
-    const html = [...container.querySelectorAll('svg.aui-placeholder')].map((x) => x.outerHTML).join('');
+  it('ImagePlaceholder paints only theme tokens and keeps its mask ids unique', () => {
+    const { container } = wrap(<><A.ImagePlaceholder seed="a" motif="landscape" /><A.ImagePlaceholder seed="b" motif="object" /><A.ImagePlaceholder seed="camp pack" motif="object" /></>);
+    const html = [...container.querySelectorAll('.aui-placeholder')].map((x) => x.outerHTML).join('');
     expect(html.length).toBeGreaterThan(200);
     expect(html).not.toMatch(/#[0-9a-f]{6}\b/i);
     const ids = [...container.querySelectorAll('[id]')].map((e) => e.id);

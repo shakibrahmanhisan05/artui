@@ -33,7 +33,7 @@
   .sh-actions .key, .sh-sheet__bar .key { --size: 40px; }
   .sh-actions .key__top { padding-inline: 10px; }
   .sh-actions .sh-sound { order: -1; } /* phone: logo, sound, search, menu */
-  .sh-actions :is(.sh-cta, .sh-display) { display: none; }
+  .sh-actions :is(.sh-cta, .sh-display, .sh-star) { display: none; }
   .sh-search .key__top, .sh-display .key__top { grid-auto-flow: column; gap: 8px; }
   .sh-search .site-search__keys { display: none; }
   /* The label is the key's name (axe label-content-name-mismatch): hidden from sight on narrow screens, never removed. */
@@ -54,7 +54,7 @@
     .sh__bar { gap: 20px; }
     .sh-nav { display: block; }
     .sh-actions .sh-sound { order: 0; }
-    .sh-actions :is(.sh-cta, .sh-display) { display: inline-grid; }
+    .sh-actions :is(.sh-cta, .sh-display, .sh-star) { display: inline-grid; }
     .sh-actions .sh-menu-open { display: none; }
   }
   @media (min-width: 80em) {
@@ -105,7 +105,7 @@
   @media (min-width: 72em) { .sh-sheet:popover-open { display: none; } }
   /* Bangla labels run longer: /bn keeps the phone header below 80em, where the full bar would not fit (measured at 1152 px). */
   @media (min-width: 72em) and (max-width: 79.99em) {
-    .sh:lang(bn) .sh-nav, .sh:lang(bn) .sh-actions :is(.sh-cta, .sh-display) { display: none; }
+    .sh:lang(bn) .sh-nav, .sh:lang(bn) .sh-actions :is(.sh-cta, .sh-display, .sh-star) { display: none; }
     .sh:lang(bn) .sh-actions .sh-sound { order: -1; }
     .sh:lang(bn) .sh-actions .sh-menu-open { display: inline-grid; }
     .sh:lang(bn) .sh-sheet:popover-open { display: flex; }

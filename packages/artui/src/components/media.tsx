@@ -1,10 +1,11 @@
 'use client';
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { cx, inlineKey, isRtl, useControllable, useEvent } from '../react/hooks';
 import { useCue } from '../react/theme';
 import * as G from '../react/glyphs';
 import { Slider } from './forms';
 import { DropdownMenu } from './overlays';
+import { TOY_ART, type ToyArt } from './toy-art';
 
 // ── Avatars & images ───────────────────────────────────────────────────────
 const initials = (n: string) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join('');
@@ -28,62 +29,37 @@ export function AvatarGroup({ people, max = 4, size = 'sm' }: { people: { name: 
   return <span className="aui-avatargroup" role="img" aria-label={`${people.slice(0, 3).map((p) => p.name).join(', ')}${people.length > 3 ? ` and ${people.length - 3} more` : ''}`}>{shown.map((p) => <Avatar key={p.name} {...p} size={size} decorative />)}{rest > 0 && <span className="aui-avatar aui-avatar--more" aria-hidden="true" style={{ width: typeof size === 'number' ? size : undefined }}>+{rest}</span>}</span>;
 }
 /**
- * Generated, original placeholder art (no stock imagery): a deterministic composition of theme data
- * colours. Decorative by default; give `label` when it stands in for meaningful content.
+ * Stand-in art for missing images: one solid Articon shape, cut from thick board, standing on a coloured floor. It is drawn from
+ * the theme's own roles, so a palette recolours it, and `seed` picks the shape: a product called "Clay mug" gets a mug.
+ * Decorative by default; give `label` when it stands in for meaningful content. Motifs: landscape, object, portrait, interior,
+ * texture (older names still work).
  */
 export type PlaceholderMotif = 'landscape' | 'object' | 'portrait' | 'interior' | 'texture' | 'shapes' | 'waves' | 'grid' | 'sun';
-/**
- * Stand-in art for missing images. Tone-on-tone in the theme's own neutrals with a little of the brand's
- * warmth and a film grain — it reads as a deliberate photograph-shaped space, never as decoration in colours
- * the palette doesn't have. Motifs: landscape, object, portrait, interior, texture (older names still work).
- */
+const SHELF: Record<string, ToyArt[]> = {
+  object: ['coffee', 'shirt', 'backpack', 'headphones', 'watch', 'gem', 'camera', 'shoppingBag', 'cake', 'apple'],
+  landscape: ['mountain', 'trees', 'ship', 'tent', 'mountainSnow', 'moon'], interior: ['sofa', 'lamp', 'armchair', 'bed', 'house'], portrait: ['user'], texture: ['leaf', 'sprout'],
+};
+const WORDS: [RegExp, ToyArt][] = [
+  [/mug|cup|coffee|tea|milk/i, 'coffee'], [/shirt|jacket|shell|layer|linen|wool|vest|towel|kids|rain/i, 'shirt'], [/bag|tote/i, 'shoppingBag'], [/pack|trail|camp/i, 'backpack'], [/lamp|candle|light/i, 'lamp'],
+  [/book|note|read|lesson|course/i, 'book'], [/bike|wheel|ride/i, 'bike'], [/watch|clock/i, 'watch'], [/sound|audio|podcast|music/i, 'headphones'], [/cake|bread|bakery/i, 'cake'], [/fruit|apple|soap|wax/i, 'apple'],
+  [/harbou?r|sea|boat|ferry|river/i, 'ship'], [/hill|mountain|valley/i, 'mountain'], [/wood|forest|field|tree/i, 'trees'], [/winter|snow/i, 'mountainSnow'], [/tent/i, 'tent'], [/chair/i, 'armchair'], [/sofa|room/i, 'sofa'], [/home|house|property/i, 'house'],
+];
+// ground, toy: always two roles that stand apart.
+const PAIRS = [['var(--aui-c-accent)', 'var(--aui-c-brand)'], ['var(--aui-c-brand)', 'var(--aui-c-accent)'], ['color-mix(in oklab, var(--aui-c-surface) 76%, var(--aui-c-brand))', 'var(--aui-c-accent2)'], ['var(--aui-c-accent2)', 'var(--aui-c-surface-elevated)'], ['var(--aui-c-text)', 'var(--aui-c-accent)'], ['color-mix(in oklab, var(--aui-c-surface) 62%, var(--aui-c-accent))', 'var(--aui-c-brand)']];
 export function ImagePlaceholder({ seed = 'artui', ratio = '4 / 3', label, motif = 'landscape', className }: { seed?: string; ratio?: string; label?: string; motif?: PlaceholderMotif; className?: string }) {
-  const fid = 'g' + useId().replace(/[^a-zA-Z0-9]/g, '');
-  const h = [...seed].reduce((a, c) => (a * 33 + c.charCodeAt(0)) >>> 0, 5381);
-  const r = (n: number) => ((h >>> (n * 3)) % 100) / 100;
+  const id = 't' + useId().replace(/[^a-zA-Z0-9]/g, '');
+  let h = 2166136261;
+  for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  h = Math.imul(h ^ (h >>> 15), 0x5bd1e995); h = (h ^ (h >>> 13)) >>> 0; // seeds one letter apart must not look alike
   const kind = ({ shapes: 'object', waves: 'landscape', sun: 'landscape', grid: 'interior' } as Record<string, string>)[motif] ?? motif;
-  // Tonal steps: darker toward the theme's dark ink, lighter toward its light ink, warmed by a trace of brand.
-  const tone = (k: number) => `color-mix(in oklab, var(--aui-c-surface-sunken), var(--aui-c-on-light) ${k}%)`;
-  const light = (k: number) => `color-mix(in oklab, var(--aui-c-surface), var(--aui-c-on-dark) ${k}%)`;
-  const warm = (k: number) => `color-mix(in oklab, var(--aui-c-surface-sunken), var(--aui-c-brand) ${k}%)`;
-  const ridge = (base: number, amp: number, ph: number) => { let d = 'M0 300'; for (let x = 0; x <= 400; x += 20) d += ` L${x} ${(base + Math.sin(x / 70 + ph) * amp + Math.sin(x / 23 + ph * 2) * amp * 0.25).toFixed(1)}`; return d + ' L400 300 Z'; };
+  const shelf = SHELF[kind] ?? SHELF.object!;
+  const art = (kind !== 'portrait' && WORDS.find(([re]) => re.test(seed))?.[1]) || shelf[h % shelf.length]!;
+  const [ground, toy] = PAIRS[(h >>> 7) % PAIRS.length]!;
   return (
-    <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" className={cx('aui-placeholder', className)} data-motif={kind} style={{ aspectRatio: ratio }} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
-      <defs>
-        <linearGradient id={fid + 'a'} x1="0" y1="0" x2="0" y2="1"><stop offset="0" style={{ stopColor: warm(9) }} /><stop offset="1" style={{ stopColor: light(10) }} /></linearGradient>
-        <radialGradient id={fid + 'b'} cx="0.5" cy="0.5" r="0.5"><stop offset="0" style={{ stopColor: light(55) }} /><stop offset="1" style={{ stopColor: light(55), stopOpacity: 0 }} /></radialGradient>
-        <filter id={fid + 'n'} x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" /><feColorMatrix type="saturate" values="0" /></filter>
-      </defs>
-      <rect width="400" height="300" fill={`url(#${fid}a)`} />
-      {kind === 'landscape' && <>
-        <circle cx={90 + r(1) * 220} cy={70 + r(2) * 50} r={70} fill={`url(#${fid}b)`} />
-        <circle cx={90 + r(1) * 220} cy={70 + r(2) * 50} r={16 + r(3) * 10} style={{ fill: light(60) }} />
-        <path d={ridge(150 + r(4) * 30, 18, r(5) * 6)} style={{ fill: tone(12) }} />
-        <path d={ridge(195 + r(6) * 20, 14, r(7) * 6)} style={{ fill: tone(24) }} />
-        <path d={ridge(245, 8, r(8) * 6)} style={{ fill: tone(38) }} />
-      </>}
-      {kind === 'object' && <>
-        <rect y="205" width="400" height="95" style={{ fill: tone(8) }} />
-        <ellipse cx="200" cy="236" rx={80 + r(2) * 20} ry="10" style={{ fill: tone(30) }} opacity=".55" />
-        {h % 3 === 0 && <><rect x="168" y="96" width="64" height="140" rx="14" style={{ fill: tone(42) }} /><rect x="186" y="74" width="28" height="30" rx="5" style={{ fill: tone(50) }} /><rect x="176" y="120" width="10" height="96" rx="5" style={{ fill: light(28) }} opacity=".6" /></>}
-        {h % 3 === 1 && <><path d="M140 150 L200 122 L260 150 L260 232 L140 232 Z" style={{ fill: tone(36) }} /><path d="M140 150 L200 122 L260 150 L200 178 Z" style={{ fill: light(22) }} /><path d="M200 178 L260 150 L260 232 L200 232 Z" style={{ fill: tone(46) }} /></>}
-        {h % 3 === 2 && <><path d="M128 176 Q200 262 272 176 Z" style={{ fill: tone(40) }} /><ellipse cx="200" cy="176" rx="72" ry="13" style={{ fill: tone(52) }} /><ellipse cx="200" cy="174" rx="60" ry="8" style={{ fill: tone(30) }} /></>}
-      </>}
-      {kind === 'portrait' && <>
-        <circle cx="200" cy="128" r="52" style={{ fill: tone(36) }} />
-        <path d="M96 300 C 104 214, 296 214, 304 300 Z" style={{ fill: tone(44) }} />
-        <path d="M152 104 C 160 70, 240 70, 248 104" style={{ fill: 'none', stroke: light(30), strokeWidth: 6, strokeLinecap: 'round' }} opacity=".5" />
-      </>}
-      {kind === 'interior' && <>
-        <rect y="218" width="400" height="82" style={{ fill: tone(16) }} />
-        <rect x={60 + r(1) * 80} y="40" width="120" height="150" style={{ fill: light(40) }} />
-        <path d={`M${60 + r(1) * 80} 40 h120 v150 h-120 Z M${120 + r(1) * 80} 40 v150 M${60 + r(1) * 80} 115 h120`} style={{ fill: 'none', stroke: tone(28), strokeWidth: 5 }} />
-        <path d={`M${60 + r(1) * 80} 218 h120 l70 82 h-200 Z`} style={{ fill: light(30) }} opacity=".55" />
-        <rect x={250 + r(3) * 60} y="168" width="70" height="8" style={{ fill: tone(46) }} /><rect x={258 + r(3) * 60} y="176" width="6" height="44" style={{ fill: tone(46) }} /><rect x={306 + r(3) * 60} y="176" width="6" height="44" style={{ fill: tone(46) }} />
-      </>}
-      {kind === 'texture' && Array.from({ length: 16 }, (_, i) => <path key={i} d={`M${-60 + i * 30} 300 L${60 + i * 30} 0`} style={{ stroke: i % 2 ? tone(14) : light(20), strokeWidth: 14 }} />)}
-      <rect width="400" height="300" filter={`url(#${fid}n)`} opacity="0.07" />
-    </svg>
+    <span className={cx('aui-toy aui-placeholder', className)} data-motif={kind} style={{ aspectRatio: ratio, '--ground': ground, '--toy': toy } as CSSProperties} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
+      <span className="aui-toy__shade" />
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" dangerouslySetInnerHTML={{ __html: TOY_ART[art].replaceAll('@id', id) }} />
+    </span>
   );
 }
 /** Image with explicit ratio, lazy loading, fade-in on load and a placeholder while loading or on error. */

@@ -17,7 +17,12 @@ export const STARTER_VERSIONS = {
 } as const;
 
 /** Font families the style packs use → @fontsource package and weights. */
-const FONTS: Record<string, { pkg: string; weights: number[] }> = {
+const FONTS: Record<string, { pkg: string; weights: number[]; variable?: true }> = {
+  'Mona Sans Variable': { pkg: 'mona-sans', weights: [], variable: true },
+  'Bricolage Grotesque Variable': { pkg: 'bricolage-grotesque', weights: [], variable: true },
+  'Martian Mono Variable': { pkg: 'martian-mono', weights: [], variable: true },
+  'Fraunces Variable': { pkg: 'fraunces', weights: [], variable: true },
+  'Instrument Sans Variable': { pkg: 'instrument-sans', weights: [], variable: true },
   'Instrument Sans': { pkg: 'instrument-sans', weights: [400, 500, 600, 700] },
   Fraunces: { pkg: 'fraunces', weights: [400, 600, 700] },
   Literata: { pkg: 'literata', weights: [400, 600] },
@@ -29,7 +34,9 @@ const FONTS: Record<string, { pkg: string; weights: number[] }> = {
   Silkscreen: { pkg: 'silkscreen', weights: [400, 700] },
   'Atkinson Hyperlegible': { pkg: 'atkinson-hyperlegible', weights: [400, 700] },
 };
-const BN_FONTS = [{ pkg: 'hind-siliguri', weights: [400, 500, 600, 700] }, { pkg: 'noto-serif-bengali', weights: [400, 600, 700] }];
+/** One file with every weight for a variable family, one file per weight for the others. */
+const fontPkg = (f: { pkg: string; variable?: true }) => `@fontsource${f.variable ? '-variable' : ''}/${f.pkg}`;
+const BN_FONTS: (typeof FONTS)[string][] = [{ pkg: 'hind-siliguri', weights: [400, 500, 600, 700] }, { pkg: 'noto-serif-bengali', weights: [400, 600, 700] }];
 
 export function templateTheme(meta: TemplateMeta, palette = meta.recommendedPalettes[0]!): ThemeConfig {
   return withPalette({ name: `${meta.slug}-${palette}`, style: meta.stylePack, motion: { personality: 'calm' }, ...meta.theme }, palette);
@@ -58,10 +65,10 @@ export function starterFiles({ meta, page, kit, target, root }: { meta: Template
     '@tarunno/artui': `^${pkg.version}`,
     '@tarunno/articon': `^${articonPkg.version}`,
     react: pkg.devDependencies.react!, 'react-dom': pkg.devDependencies['react-dom']!,
-    ...Object.fromEntries(fonts.map((f) => [`@fontsource/${f.pkg}`, pkg.devDependencies[`@fontsource/${f.pkg}`] ?? '^5.3.1'])),
+    ...Object.fromEntries(fonts.map((f) => [fontPkg(f), pkg.devDependencies[fontPkg(f)] ?? '^5.3.1'])),
   };
   const dev: Record<string, string> = { typescript: STARTER_VERSIONS.typescript, '@types/react': STARTER_VERSIONS['@types/react'], '@types/react-dom': STARTER_VERSIONS['@types/react-dom'] };
-  const fontImports = fonts.flatMap((f) => f.weights.map((w) => `import '@fontsource/${f.pkg}/${w}.css';`)).join('\n');
+  const fontImports = fonts.flatMap((f) => (f.variable ? [`import '${fontPkg(f)}';`] : f.weights.map((w) => `import '${fontPkg(f)}/${w}.css';`))).join('\n');
   const themeOverrides = meta.theme ? JSON.stringify(meta.theme) : '{}';
   const files: StarterFile[] = [];
   const add = (p: string, content: string) => files.push({ path: p, content });

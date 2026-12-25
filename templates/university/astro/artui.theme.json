@@ -1,41 +1,49 @@
 {
   "$schema": "https://artui.dev/schema/theme-1.json",
   "version": 1,
-  "name": "university-ivory-bordeaux",
-  "style": "academic-institutional",
+  "name": "university-education-cobalt-sunshine",
+  "style": "press-it",
   "motion": {
     "personality": "calm"
   },
-  "paletteId": "ivory-bordeaux",
+  "typography": {
+    "display": "\"Mona Sans Variable\", system-ui, sans-serif",
+    "body": "\"Mona Sans Variable\", system-ui, sans-serif",
+    "ui": "\"Mona Sans Variable\", system-ui, sans-serif",
+    "displayWeight": 800,
+    "displayTracking": -0.045,
+    "bodyWeight": 450
+  },
+  "paletteId": "education-cobalt-sunshine",
   "mode": "light",
   "palette": {
-    "brand": "#7F1D2D",
-    "accent": "#B08D3E",
-    "canvas": "#FAF6EF",
+    "brand": "#1D4ED8",
+    "accent": "#F2C811",
+    "canvas": "#F7FAFF",
     "surface": "#FFFFFF",
-    "text": "#241619",
-    "muted": "#655257",
-    "border": "#E7DAD2",
+    "text": "#16233F",
+    "muted": "#4E5F7E",
+    "border": "#D9E4F5",
     "success": "#15803D",
     "warning": "#B45309",
     "danger": "#B91C1C",
     "info": "#0369A1",
     "data": [
-      "#7F1D2D",
-      "#B08D3E",
-      "#315C4D",
-      "#B45309",
+      "#1D4ED8",
+      "#F2C811",
+      "#E4572E",
       "#0369A1",
+      "#B45309",
       "#15803D",
-      "#551d24",
-      "#809a90"
+      "#1b3b8f",
+      "#f69e86"
     ]
   },
   "colors": {
     "brandFg": "#FFFFFF",
-    "borderStrong": "#8F827F",
-    "focusRing": "#7F1D2D",
-    "selection": "#E0D1B1",
-    "accent2": "#315C4D"
+    "borderStrong": "#818DA3",
+    "focusRing": "#1D4ED8",
+    "selection": "#F5E8AC",
+    "accent2": "#E4572E"
   }
 }

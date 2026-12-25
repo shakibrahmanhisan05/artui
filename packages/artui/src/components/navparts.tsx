@@ -1,7 +1,7 @@
 'use client';
 import { createContext, forwardRef, useCallback, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type HTMLAttributes, type ReactNode } from 'react';
 import { cx, fixedOrigin, inlineKey, revealNearest, useControllable, useLayer, useRoving, useWidth, useAnchor, usePresence } from '../react/hooks';
-import { renderIcon, useAnnounce, useCue, type IconSource } from '../react/theme';
+import { LeadIcon, renderIcon, useAnnounce, useCue, type IconSource } from '../react/theme';
 import * as G from '../react/glyphs';
 import { useIndicator } from './forms';
 import { DropdownMenu, OverlayPortal, Tooltip, type MenuItem } from './overlays';
@@ -121,7 +121,7 @@ function NavDisclosure({ item, open, onOpenChange, onNavigate }: { item: NavItem
     <ul className="aui-dropnav__list">
       {item.children!.map((c) => (
         <li key={c.label}><a href={c.href ?? '#'} className="aui-dropnav__link" aria-current={c.current ? 'page' : undefined} onClick={(e) => { c.onSelect?.(e); onOpenChange(false); onNavigate?.(); }}>
-          {c.icon && <span className="aui-dropnav__icon">{renderIcon(c.icon, { size: 20 })}</span>}
+          {c.icon && <span className="aui-dropnav__icon"><LeadIcon icon={c.icon} size={20} /></span>}
           <span><span className="aui-dropnav__title">{c.label}</span>{c.description && <span className="aui-dropnav__desc">{c.description}</span>}</span>
         </a></li>
       ))}

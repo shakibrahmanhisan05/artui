@@ -51,6 +51,6 @@ describe('tree-shaking of dist/esm', () => {
 
   it('keeps the per-family stylesheet names the site imports stable', () => {
     const names = fs.readdirSync(path.join(root, 'dist/styles')).sort();
-    expect(names).toEqual(['base', 'charts', 'content', 'controls', 'data', 'domain', 'feedback', 'marketing', 'media', 'more', 'nav', 'overlays', 'pickers', 'surfaces'].map((n) => `${n}.css`).sort());
+    expect(names).toEqual(['base', 'charts', 'content', 'controls', 'data', 'domain', 'feedback', 'marketing', 'media', 'more', 'nav', 'overlays', 'pickers', 'press', 'surfaces'].map((n) => `${n}.css`).sort());
   });
 });

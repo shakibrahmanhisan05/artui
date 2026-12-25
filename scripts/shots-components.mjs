@@ -195,7 +195,7 @@ async function alike(a, b) {
 async function one(page, c) {
   const demo = demoOf(c);
   await page.setViewportSize({ width: STAGES[STAGES.length - 1], height: 800 });
-  await page.goto(`${origin}/frame/component?${new URLSearchParams({ name: demo, palette: PALETTE, mode: 'light', pack: 'clean-minimal' })}`);
+  await page.goto(`${origin}/frame/component?${new URLSearchParams({ name: demo, palette: PALETTE, mode: 'light', pack: 'press-it' })}`);
   await page.waitForSelector('.demo-frame__root', { timeout: 15_000 });
   await settle(page);
   if (await page.locator('.demo-frame__error').count()) { none.add(demo); delete heights[demo]; delete shots[c.slug]; src[demo] = hashOf(c); return; }

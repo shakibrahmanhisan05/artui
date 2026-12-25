@@ -10,7 +10,7 @@ npm run dev
 ```
 
 - Page: `src/Page.tsx` (sections: Header, Search, Featured, Event list, Bottom navigation).
-- Theme: `artui.theme.json` (palette `festival-poster`, style pack `playful-colorful`). Recommended palettes: `festival-poster`, `coral-reef-pop`, `magenta-marigold-night`.
+- Theme: `artui.theme.json` (palette `magenta-marigold-night`, style pack `press-it`). Recommended palettes: `magenta-marigold-night`, `festival-poster`, `coral-reef-pop`.
 - Change the palette: `npx @tarunno/artui-cli theme --palette <slug>`.
 - Docs: https://artui.tarunno.tech/templates/mobile-app
 

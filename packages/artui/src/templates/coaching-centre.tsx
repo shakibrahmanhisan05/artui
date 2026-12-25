@@ -310,10 +310,10 @@ export const meta: TemplateMeta = {
   description: 'Site for a Bangladeshi coaching centre, in English or in Bangla with locale="bn": batches with monthly fees in taka, a course learning path and lesson list, a practice question, a sample certificate, an admission form with a Bangladeshi phone field and FAQ.',
   tags: ['education', 'bangladesh'],
   recommendedPalettes: ['jamdani-ivory-indigo', 'education-cobalt-sunshine', 'jamdani-neelambari-night'],
-  stylePack: 'academic-institutional',
+  stylePack: 'press-it',
   sections: ['Header', 'Hero', 'Features', 'Batches', 'Course', 'Practice', 'Certificate', 'Admission', 'FAQ', 'Footer'],
   lang: 'en',
   layout: 'page',
-  theme: { typography: { script: 'auto' } },
+  theme: { typography: { script: 'auto', display: '"Bricolage Grotesque Variable", system-ui, sans-serif', body: '"Bricolage Grotesque Variable", system-ui, sans-serif', ui: '"Bricolage Grotesque Variable", system-ui, sans-serif', displayWeight: 800, displayTracking: -0.045, bodyWeight: 450 } },
   ...usage('coaching-centre'),
 };

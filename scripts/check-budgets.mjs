@@ -16,7 +16,7 @@ const CEILING = { ...LIMIT };
 // template preview (S-15) is a whole site page in any of 15 style packs. All are noindex and load inside an <iframe> on a
 // content page. Hisan (21 Dec, demo_frame_budget): no need to shrink these, smoothness matters more. The cap only catches
 // a runaway jump.
-const FRAME_CAP = { css: 60_000, js: 450_000 };
+const FRAME_CAP = { css: 72_000, js: 450_000 };
 // /bn/templates/{slug}/preview is the same template preview in Bangla (PRESS-IT.md §7).
 const capOf = (page) => (/^\/frame\/|^\/(?:bn\/)?templates\/[^/]+\/preview\.html$/.test(page) ? FRAME_CAP : null);
 const gz = new Map();

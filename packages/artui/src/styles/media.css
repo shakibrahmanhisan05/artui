@@ -12,6 +12,11 @@
   .aui-avatargroup > .aui-avatar + .aui-avatar { margin-inline-start: -5px; }
   .aui-avatar--more { width: 32px; height: 32px; background: var(--aui-c-surface-sunken); color: var(--aui-c-text-muted); font-size: 12px; }
   .aui-placeholder { display: block; width: 100%; height: 100%; }
+  /* ── toys: pictures made of Articon icons (ImagePlaceholder, and <Toy> in the templates' kit) ────────────── */
+  .aui-toy { --ground: var(--aui-c-brand); --floor: oklch(from var(--ground) calc(l * 0.88) c calc(h - 10)); position: relative; display: block; width: 100%; height: 100%; overflow: hidden; container-type: size; background: linear-gradient(var(--ground) 0 var(--sky, 70%), var(--floor) 0); }
+  .aui-toy > svg { position: absolute; left: var(--x, 50%); top: var(--y, 50%); width: var(--w, 58cqmin); height: var(--w, 58cqmin); translate: -50% -50%; rotate: var(--tilt, 0deg); overflow: visible; color: var(--toy, var(--aui-c-accent)); --cut: oklch(from var(--toy, var(--aui-c-accent)) calc(l * 0.72) c calc(h - 14));
+    filter: drop-shadow(0 .6cqmin 0 var(--cut)) drop-shadow(0 1.2cqmin 0 var(--cut)) drop-shadow(0 2.4cqmin 0 var(--cut)); }
+  .aui-toy > .aui-toy__shade { filter: none; rotate: none; left: var(--x, 50%); top: calc(var(--y, 50%) + var(--w, 58cqmin) * 0.5); width: calc(var(--w, 58cqmin) * 0.92); height: calc(var(--w, 58cqmin) * 0.16); position: absolute; translate: -50% -30%; border-radius: 50%; background: oklch(from var(--floor) calc(l * 0.8) c h); }
   .aui-image { position: relative; display: block; overflow: hidden; background: var(--aui-c-surface-sunken); }
   .aui-image[data-rounded] { border-radius: var(--aui-r-md); }
   .aui-image > * { position: absolute; inset: 0; width: 100%; height: 100%; }

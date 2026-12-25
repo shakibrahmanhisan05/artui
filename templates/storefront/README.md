@@ -1,6 +1,6 @@
 # E-commerce storefront
 
-Online shop: promo bar, store header with search, a product page with variants and add-to-cart, faceted results, offers, a cart drawer and a mobile checkout bar.
+An outdoor shop as a shelf you pick from: a painted product board with a price stamp, colour and size keys, a shelf of products, a pack list with one price, repairs, and a working bag drawer.
 
 Live preview: https://artui.tarunno.tech/templates/storefront
 

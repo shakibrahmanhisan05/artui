@@ -48,3 +48,7 @@ export function renderIcon(icon: IconSource, o: IconSlotOptions = {}): ReactNode
   }
   return <span className={cx('aui-icon', className)} aria-hidden="true">{icon}</span>;
 }
+/** The big icon of a card, a feature, an option or an empty state. The theme's style decides its weight: `press-it` uses the solid cut. */
+export function LeadIcon({ icon, size }: { icon: IconSource; size: number }) {
+  return renderIcon(icon, { size, variant: useTheme()?.theme.attrs['data-aui-icons'] });
+}

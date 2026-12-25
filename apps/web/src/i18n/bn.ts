@@ -472,6 +472,8 @@ export const bn: Record<Exclude<CopyKey, EnglishOnlyKey>, string> = {
   "shell.search.empty.draw": "বরং এঁকে খুঁজুন",
   "shell.search.error": "সার্চ লোড হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।",
   "shell.search.placeholder": "আইকন, কম্পোনেন্ট, প্যালেট, টেমপ্লেট খুঁজুন…",
+  "shell.star": "স্টার দিন",
+  "shell.star.name": "GitHub-এ স্টার দিন",
   "sup.add": "আমার নাম যোগ করুন",
   "sup.empty": "এই দেয়ালে প্রথম নামটি আপনার হোক।",
   "sup.f.channel": "কীভাবে সহায়তা করেছেন?",

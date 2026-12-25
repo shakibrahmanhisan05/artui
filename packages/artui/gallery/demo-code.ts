@@ -70,7 +70,7 @@ export const DEMO_CODE: Record<string, string> = {
   SpotlightCard: `<SpotlightCard as="article">…</SpotlightCard>`,
   Stack: `<Stack gap={3}>…</Stack>`,
   StickyStorySection: `<StickyStorySection title="How it works" steps={[{ id: 'pick', title: 'Pick a palette', body: '…', media: <ScenePlaceholder scene="abstract" /> }, …]} />`,
-  SwipeActions: `<SwipeActions label="Message from Harbor Clinic" actions={[{ label: 'Archive', onSelect }, { label: 'Delete', tone: 'danger', onSelect }]}>…</SwipeActions>\n// Swipe left on touch; the actions are also reachable with a “More actions” button.`,
+  SwipeActions: `<SwipeActions label="Message from Corner Bakery" actions={[{ label: 'Archive', onSelect }, { label: 'Delete', tone: 'danger', onSelect }]}>…</SwipeActions>\n// Swipe left on touch; the actions are also reachable with a “More actions” button.`,
   TableHeader: `<table className="aui-table">\n  <thead><tr><TableHeader sort={dir} onSort={toggle} numeric>Amount</TableHeader></tr></thead>\n  <tbody><tr><TableCell numeric>$1,840</TableCell></tr></tbody>\n</table>`,
   Tabs: `<Tabs defaultValue="a">\n  <Tabs.List label="Report">\n    <Tabs.Trigger value="a">Overview</Tabs.Trigger>\n  </Tabs.List>\n  <Tabs.Panel value="a">…</Tabs.Panel>\n</Tabs>`,
   TextField: `<TextField label="Email" hint="…" error={error} required />`,

@@ -290,10 +290,10 @@ export const meta: TemplateMeta = {
   description: 'Online shop for Bangladesh, in English or in Bangla with locale="bn": prices in taka, delivery charges by zone, a cash-on-delivery checkout with Bangladeshi phone and address fields, optional mobile-wallet advance payment and FAQ.',
   tags: ['commerce', 'bangladesh'],
   recommendedPalettes: ['dhaka-rickshaw-art', 'monsoon-teal-marigold', 'jamdani-ivory-indigo'],
-  stylePack: 'commerce-conversion',
+  stylePack: 'press-it',
   sections: ['Header', 'Hero', 'Trust', 'Products', 'Delivery', 'Checkout', 'FAQ', 'Footer'],
   lang: 'en',
   layout: 'page',
-  theme: { typography: { script: 'auto' } },
+  theme: { typography: { script: 'auto', display: '"Bricolage Grotesque Variable", system-ui, sans-serif', body: '"Bricolage Grotesque Variable", system-ui, sans-serif', ui: '"Bricolage Grotesque Variable", system-ui, sans-serif', displayWeight: 800, displayTracking: -0.045, bodyWeight: 450 } },
   ...usage('bd-cod-storefront'),
 };

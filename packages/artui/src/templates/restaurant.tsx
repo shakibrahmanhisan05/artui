@@ -152,9 +152,10 @@ export const meta: TemplateMeta = {
   description: 'Restaurant site with a categorised menu, an add-to-order dialog with portion and extras, delivery or pickup, an order summary, table reservations and visit details.',
   tags: ['commerce', 'business'],
   recommendedPalettes: ['food-market-tomato-basil', 'terracotta-linen', 'espresso-noir-caramel'],
-  stylePack: 'soft-friendly',
+  stylePack: 'press-it',
   sections: ['Header', 'Hero', 'Menu', 'Order', 'Reservations', 'Visit', 'Footer'],
   lang: 'en',
   layout: 'page',
+  theme: { typography: { display: '"Bricolage Grotesque Variable", system-ui, sans-serif', body: '"Bricolage Grotesque Variable", system-ui, sans-serif', ui: '"Bricolage Grotesque Variable", system-ui, sans-serif', displayWeight: 800, displayTracking: -0.045, bodyWeight: 450 } },
   ...usage('restaurant'),
 };

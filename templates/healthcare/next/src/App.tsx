@@ -6,7 +6,7 @@ import themeFile from '../artui.theme.json';
 import Healthcare from './Page';
 
 /** Settings this template needs on top of the theme file (e.g. Bengali typography). */
-const TEMPLATE_THEME: Partial<ThemeConfig> = {};
+const TEMPLATE_THEME: Partial<ThemeConfig> = {"typography":{"display":"\"Instrument Sans Variable\", system-ui, sans-serif","body":"\"Instrument Sans Variable\", system-ui, sans-serif","ui":"\"Instrument Sans Variable\", system-ui, sans-serif","displayWeight":700,"displayTracking":-0.045,"bodyWeight":450}};
 
 export default function App() {
   const base = themeFile as unknown as ThemeConfig;

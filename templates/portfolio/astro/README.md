@@ -10,7 +10,7 @@ npm run dev
 ```
 
 - Page: `src/Page.tsx` (sections: Hero, Featured, Work, Services, Process, Contact, Footer).
-- Theme: `artui.theme.json` (palette `persimmon-wasabi-pop`, style pack `neo-brutalist`). Recommended palettes: `persimmon-wasabi-pop`, `gallery-mono-yellow`, `charcoal-ember`.
+- Theme: `artui.theme.json` (palette `cherry-sky-cream`, style pack `press-it`). Recommended palettes: `cherry-sky-cream`, `persimmon-wasabi-pop`, `gallery-mono-yellow`.
 - Change the palette: `npx @tarunno/artui-cli theme --palette <slug>`.
 - Docs: https://artui.tarunno.tech/templates/portfolio
 

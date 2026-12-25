@@ -2,12 +2,18 @@
   "$schema": "https://artui.dev/schema/theme-1.json",
   "version": 1,
   "name": "bd-cod-storefront-dhaka-rickshaw-art",
-  "style": "commerce-conversion",
+  "style": "press-it",
   "motion": {
     "personality": "calm"
   },
   "typography": {
-    "script": "auto"
+    "script": "auto",
+    "display": "\"Bricolage Grotesque Variable\", system-ui, sans-serif",
+    "body": "\"Bricolage Grotesque Variable\", system-ui, sans-serif",
+    "ui": "\"Bricolage Grotesque Variable\", system-ui, sans-serif",
+    "displayWeight": 800,
+    "displayTracking": -0.045,
+    "bodyWeight": 450
   },
   "paletteId": "dhaka-rickshaw-art",
   "mode": "light",

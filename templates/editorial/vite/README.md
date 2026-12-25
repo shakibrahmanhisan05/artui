@@ -10,7 +10,7 @@ npm run dev
 ```
 
 - Page: `src/Page.tsx` (sections: Masthead, Lead stories, Article, Newsletter, Footer).
-- Theme: `artui.theme.json` (palette `jade-plum-editorial`, style pack `editorial`). Recommended palettes: `jade-plum-editorial`, `banana-editorial`, `deep-teal-paper`.
+- Theme: `artui.theme.json` (palette `paper-ink-red`, style pack `press-it`). Recommended palettes: `paper-ink-red`, `jade-plum-editorial`, `banana-editorial`.
 - Change the palette: `npx @tarunno/artui-cli theme --palette <slug>`.
 - Docs: https://artui.tarunno.tech/templates/editorial
 

@@ -5,7 +5,7 @@ import themeFile from '../artui.theme.json';
 import Editorial from './Page';
 
 /** Settings this template needs on top of the theme file (e.g. Bengali typography). */
-const TEMPLATE_THEME: Partial<ThemeConfig> = {};
+const TEMPLATE_THEME: Partial<ThemeConfig> = {"typography":{"display":"\"Fraunces Variable\", Georgia, serif","body":"\"Fraunces Variable\", Georgia, serif","ui":"\"Fraunces Variable\", Georgia, serif","displayWeight":700,"displayTracking":-0.045,"bodyWeight":450}};
 
 export default function App() {
   const base = themeFile as unknown as ThemeConfig;

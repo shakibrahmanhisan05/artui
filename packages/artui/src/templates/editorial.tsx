@@ -56,10 +56,11 @@ export const meta: TemplateMeta = {
   name: 'Editorial magazine',
   description: 'Long-form publication: centred masthead, lead stories, an article with outline, pull quote and footnotes, author profile and a newsletter sign-up.',
   tags: ['business', 'personal'],
-  recommendedPalettes: ['jade-plum-editorial', 'banana-editorial', 'deep-teal-paper'],
-  stylePack: 'editorial',
+  recommendedPalettes: ['paper-ink-red', 'jade-plum-editorial', 'banana-editorial'],
+  stylePack: 'press-it',
   sections: ['Masthead', 'Lead stories', 'Article', 'Newsletter', 'Footer'],
   lang: 'en',
   layout: 'page',
+  theme: { typography: { display: '"Fraunces Variable", Georgia, serif', body: '"Fraunces Variable", Georgia, serif', ui: '"Fraunces Variable", Georgia, serif', displayWeight: 700, displayTracking: -0.045, bodyWeight: 450 } },
   ...usage('editorial'),
 };

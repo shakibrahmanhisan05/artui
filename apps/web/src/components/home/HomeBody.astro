@@ -11,7 +11,7 @@ import { homeDashboard, type homeData } from '../../lib/home-page.ts';
 import { t as translate, toBnDigits, type Key as CopyKey, type Lang } from '../../i18n/index.ts';
 import { realCounts } from '../../lib/counts.ts';
 import { iconSvg, meta } from '../../lib/registry.ts';
-import { LIVE_NUMBERS_FROM } from '../../config/site.ts';
+import { LIVE_NUMBERS_FROM, REPO_URL } from '../../config/site.ts';
 
 interface Props { lang: Lang; d: Awaited<ReturnType<typeof homeData>>; support?: boolean }
 const { lang, d, support = true } = Astro.props;
@@ -33,7 +33,8 @@ const agentsHref = lang === 'bn' ? '/bn/guide' : '/agents';
         <pre class="hm-code"><code>{INSTALL.claudeCode}</code></pre>
         <Key tone="primary" size="md" wide data-copy={INSTALL.claudeCode} data-client="claude-code"><span class="key__label">{tl('docs.code.copy')}<span class="aui-vh"> ({tl('agents.tab.claudecode')})</span></span></Key>
       </div>
-      <p class="hm-wide hm-browse"><a class="aui-link tap-line" href="/components">{tl('home.browse')}</a></p>
+      <p class="hm-wide hm-browse"><a class="aui-link tap-line" href="/components">{tl('home.browse')}</a>
+        <Key href={REPO_URL} tone="accent" size="sm" wide label={tl('shell.star.name')}><Fragment set:html={glyph('star', 20)} /><span class="key__label">{tl('shell.star')}</span></Key></p>
     </div>
 
     <div class="hm-board" role="toolbar" aria-label={tl('home.board.label')} data-board inert>
@@ -50,6 +51,7 @@ const agentsHref = lang === 'bn' ? '/bn/guide' : '/agents';
     <div class="hm-acts hm-narrow">
       <Key href="/icons" tone="surface" size="md" wide><span class="key__label">{tl('home.see')}</span></Key>
       <Key tone="surface" size="md" wide data-send hidden><span class="key__label">{tl('home.send')}</span></Key>
+      <Key href={REPO_URL} tone="accent" size="md" wide label={tl('shell.star.name')}><Fragment set:html={glyph('star', 20)} /><span class="key__label">{tl('shell.star')}</span></Key>
       <button type="button" class="key hm-soundkey" data-tone="text" data-size="md" data-wide data-sound-key aria-pressed="false" data-label-on={tl('shell.sound.on')} data-label-off={tl('shell.sound.off')} hidden>
         <span class="key__top"><span class="hm-snd__off" set:html={glyph('volume-x', 20)} /><span class="hm-snd__on" set:html={glyph('volume-2', 20)} /><span class="key__label" data-sound-label>{tl('shell.sound.on')}</span></span>
       </button>

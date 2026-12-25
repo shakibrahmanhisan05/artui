@@ -1,7 +1,7 @@
 'use client';
 import { useId, useMemo, type HTMLAttributes, type ReactNode } from 'react';
 import { cx, useControllable } from '../react/hooks';
-import { renderIcon, useCue, type IconSource } from '../react/theme';
+import { LeadIcon, renderIcon, useCue, type IconSource } from '../react/theme';
 import * as G from '../react/glyphs';
 import { CopyButton } from './buttons';
 import { Tabs } from './navparts';
@@ -204,7 +204,7 @@ export const FAQAccordion = Accordion;
 export const LogoCloud = ({ logos, label = 'Customers' }: { logos: { name: string; mark?: ReactNode }[]; label?: string }) => <ul className="aui-logocloud" aria-label={label}>{logos.map((l) => <li key={l.name}>{l.mark ?? <span className="aui-logocloud__word">{l.name}</span>}{l.mark && <span className="aui-vh">{l.name}</span>}</li>)}</ul>;
 export const ClientLogoGrid = LogoCloud; export const PartnerStrip = LogoCloud; export const AwardStrip = LogoCloud; export const PressMentions = LogoCloud; export const TrustBar = LogoCloud;
 export function FeatureGrid({ features, columns = 3 }: { features: { icon?: IconSource; title: ReactNode; description: ReactNode }[]; columns?: 2 | 3 | 4 }) {
-  return <ul className="aui-featuregrid" style={{ ['--cols' as any]: columns }}>{features.map((f, i) => <li key={i}><h3>{f.icon && <span className="aui-featuregrid__icon" aria-hidden="true">{renderIcon(f.icon, { size: 20 })}</span>}{f.title}</h3><p className="aui-muted">{f.description}</p></li>)}</ul>;
+  return <ul className="aui-featuregrid" style={{ ['--cols' as any]: columns }}>{features.map((f, i) => <li key={i}><h3>{f.icon && <span className="aui-featuregrid__icon" aria-hidden="true"><LeadIcon icon={f.icon} size={20} /></span>}{f.title}</h3><p className="aui-muted">{f.description}</p></li>)}</ul>;
 }
 export const BenefitList = ({ items }: { items: ReactNode[] }) => <ul className="aui-benefits">{items.map((x, i) => <li key={i}><G.Check size={18} />{x}</li>)}</ul>;
 /** Sequential steps (ordered list — numbering reflects a real sequence). */

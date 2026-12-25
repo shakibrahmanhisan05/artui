@@ -10,7 +10,7 @@ npm run dev
 ```
 
 - Page: `src/Page.tsx` (sections: Header, Hero, Capabilities, Services, Work, Process, Team, Contact, Footer).
-- Theme: `artui.theme.json` (palette `gallery-mono-yellow`, style pack `swiss-modernist`). Recommended palettes: `gallery-mono-yellow`, `charcoal-ember`, `swiss-grid`.
+- Theme: `artui.theme.json` (palette `gallery-mono-yellow`, style pack `press-it`). Recommended palettes: `gallery-mono-yellow`, `charcoal-ember`, `swiss-grid`.
 - Change the palette: `npx @tarunno/artui-cli theme --palette <slug>`.
 - Docs: https://artui.tarunno.tech/templates/agency
 

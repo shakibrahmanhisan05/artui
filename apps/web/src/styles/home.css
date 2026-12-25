@@ -193,7 +193,7 @@
     .hm-line { font-size: 20px; max-inline-size: 34ch; }
     .hm-cmd { display: flex; gap: var(--aui-s-5); align-items: start; margin-block-start: var(--aui-s-7); }
     .hm-cmd .hm-code { flex: 1; }
-    .hm-browse { margin: var(--aui-s-6) 0 0; }
+    .hm-browse { display: flex; align-items: center; justify-content: space-between; margin: var(--aui-s-6) 0 0; }
   }
   @media (min-width: 960px) and (prefers-color-scheme: dark) {
     :root[data-mode='system'] .hm-k[data-t='surface'] { --top: var(--aui-c-surface-elevated); }

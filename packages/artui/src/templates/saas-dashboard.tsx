@@ -117,9 +117,10 @@ export const meta: TemplateMeta = {
   description: 'Admin app layout: sidebar that becomes a drawer on phones, top bar with search and notifications, number tiles with trend lines, bars, a ring, a sources table, a selectable accounts table with bulk actions, activity, goals and a command palette.',
   tags: ['business'],
   recommendedPalettes: ['cobalt-citrus', 'soft-slate-teal', 'midnight-ink-sky'],
-  stylePack: 'clean-minimal',
+  stylePack: 'press-it',
   sections: ['Navigation', 'Overview', 'Charts', 'Accounts', 'Activity and goals'],
   lang: 'en',
   layout: 'page',
+  theme: { typography: { display: '"Mona Sans Variable", system-ui, sans-serif', body: '"Mona Sans Variable", system-ui, sans-serif', ui: '"Mona Sans Variable", system-ui, sans-serif', displayWeight: 800, displayTracking: -0.045, bodyWeight: 450 } },
   ...usage('saas-dashboard'),
 };

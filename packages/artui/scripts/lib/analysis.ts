@@ -39,7 +39,7 @@ export function createProgram(virtual: Map<string, string> = new Map(), oldProgr
 }
 
 // ── CSS class index ────────────────────────────────────────────────────────
-export const CSS_FILES = ['base', 'controls', 'pickers', 'nav', 'surfaces', 'feedback', 'overlays', 'data', 'charts', 'content', 'media', 'domain', 'more', 'marketing'] as const;
+export const CSS_FILES = ['base', 'controls', 'pickers', 'nav', 'surfaces', 'feedback', 'overlays', 'data', 'charts', 'content', 'media', 'domain', 'more', 'marketing', 'press'] as const;
 /**
  * Which CSS files style a class. A file counts only when a selector in it starts with the class (`.aui-btn:hover`,
  * `.aui-btn__icon`), not when the class is just context inside another component's selector (`.aui-nav .aui-btn`):
