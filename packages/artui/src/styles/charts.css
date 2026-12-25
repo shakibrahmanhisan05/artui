@@ -70,7 +70,7 @@
   .aui-heatmap { display: grid; grid-template-columns: auto repeat(var(--cols), minmax(36px, 1fr)); gap: 3px; font: var(--aui-fw-ui) var(--aui-fs-xs) / 1 var(--aui-font-ui); overflow-x: auto; }
   .aui-heatmap__col { text-align: center; color: var(--aui-c-text-muted); padding-bottom: 4px; }
   .aui-heatmap__row { color: var(--aui-c-text-muted); padding-right: 8px; display: flex; align-items: center; justify-content: flex-end; white-space: nowrap; }
-  .aui-heatmap__cell { display: grid; place-items: center; min-height: 32px; border-radius: 4px; background: color-mix(in oklab, var(--aui-c-brand) calc(var(--t) * 92% + 4%), var(--aui-c-surface-sunken)); font-size: 10px; color: var(--aui-c-text); color: color-mix(in oklab, var(--ink-d, var(--aui-c-text)) calc(var(--aui-dark) * 100%), var(--ink-l, var(--aui-c-text))); }
+  .aui-heatmap__cell { display: grid; place-items: center; min-height: 32px; border-radius: 4px; --p: calc(var(--p-l) + (var(--p-d) - var(--p-l)) * var(--aui-dark, 0)); background: color-mix(in oklab, var(--aui-c-brand) var(--p, calc(var(--t) * 92% + 4%)), var(--aui-c-surface-sunken)); font-size: 10px; color: var(--aui-c-text); color: color-mix(in oklab, var(--ink-d, var(--aui-c-text)) calc(var(--aui-dark) * 100%), var(--ink-l, var(--aui-c-text))); }
   .aui-gauge { display: inline-flex; flex-direction: column; align-items: center; --c: var(--aui-c-brand-mark); }
   .aui-gauge[data-tone='success'] { --c: var(--aui-c-success); } .aui-gauge[data-tone='warning'] { --c: var(--aui-c-warning); } .aui-gauge[data-tone='danger'] { --c: var(--aui-c-danger); }
   .aui-gauge__track { fill: none; stroke: var(--aui-c-divider); stroke-width: 12; stroke-linecap: round; }
@@ -92,8 +92,10 @@
   .aui-waterfall__label { position: absolute; bottom: 0; left: 0; right: 0; text-align: center; color: var(--aui-c-text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   :is(.aui-heatmap__cell, .aui-treemap__tile)[data-chip] > span { background: var(--aui-c-surface); color: var(--aui-c-text); border-radius: 3px; padding: 1px 4px; justify-self: center; }
   .aui-treemap__tile[data-chip] > span { align-self: flex-start; }
-  .aui-treemap { display: flex; flex-wrap: wrap; gap: 3px; height: 240px; }
-  .aui-treemap__tile { flex-basis: 120px; display: flex; flex-direction: column; justify-content: space-between; padding: var(--aui-s-3); border-radius: var(--aui-r-sm); background: color-mix(in oklab, var(--c) 78%, var(--aui-c-surface)); color: var(--aui-c-on-dark); color: color-mix(in oklab, var(--ink-d, var(--aui-c-on-dark)) calc(var(--aui-dark) * 100%), var(--ink-l, var(--aui-c-on-dark))); font: var(--aui-fw-strong) var(--aui-fs-ui-sm) / 1.2 var(--aui-font-ui); overflow: hidden; min-width: 0; }
+  .aui-treemap { position: relative; height: 240px; }
+  .aui-treemap__tile { position: absolute; box-sizing: border-box; container-type: size; display: flex; flex-direction: column; justify-content: space-between; padding: var(--aui-s-3); border-radius: var(--aui-r-sm); --p: calc(var(--p-l) + (var(--p-d) - var(--p-l)) * var(--aui-dark, 0)); background: color-mix(in oklab, var(--c) var(--p, 78%), var(--aui-c-surface)); color: var(--aui-c-on-dark); color: color-mix(in oklab, var(--ink-d, var(--aui-c-on-dark)) calc(var(--aui-dark) * 100%), var(--ink-l, var(--aui-c-on-dark))); font: var(--aui-fw-strong) var(--aui-fs-ui-sm) / 1.2 var(--aui-font-ui); overflow: hidden; min-width: 0; }
+  @container (max-height: 34px) { .aui-treemap__tile > .aui-num { display: none; } }
+  @container (max-width: 28px) or (max-height: 15px) { .aui-treemap__tile > span { visibility: hidden; } }
   .aui-metrictrend { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--aui-s-4); }
   .aui-metrictrend__value { font: 750 var(--aui-fs-2xl) / 1.1 var(--aui-font-ui); font-variant-numeric: tabular-nums; margin: 2px 0 4px; }
   .aui-metrictrend__spark { width: 45%; max-width: 160px; height: 40px; }

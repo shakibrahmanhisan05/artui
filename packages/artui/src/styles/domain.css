@@ -119,6 +119,7 @@
   .aui-authform__alt { text-align: center; font-size: var(--aui-fs-ui-sm); color: var(--aui-c-text-muted); }
   .aui-sociallogin { display: grid; gap: var(--aui-s-2); }
   .aui-passkey { display: grid; gap: var(--aui-s-4); }
+  .aui-passkey__toy { display: none; }
   .aui-usermenu__btn { all: unset; display: inline-flex; align-items: center; gap: 4px; padding-block: 3px; padding-inline: 3px 6px; border-radius: var(--aui-r-pill); cursor: pointer; color: var(--aui-c-text-muted); }
   .aui-usermenu__btn:hover { background: var(--aui-c-hover); } .aui-usermenu__btn:focus-visible { outline: 2px solid var(--aui-c-focus-ring); }
   .aui-usermenu__head { display: flex; flex-direction: column; gap: 2px; text-transform: none; letter-spacing: 0; font-size: var(--aui-fs-ui); color: var(--aui-c-text); }

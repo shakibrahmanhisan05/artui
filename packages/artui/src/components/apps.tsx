@@ -118,6 +118,7 @@ export function PasskeyPrompt({ onUsePasskey, onFallback }: { onUsePasskey: () =
   useEffect(() => { setSupported(typeof window !== 'undefined' && 'PublicKeyCredential' in window); }, []);
   return (
     <div className="aui-passkey">
+      <span className="aui-passkey__toy" aria-hidden="true"><G.Lock size={30} /></span>
       <p className="aui-authform__title">Sign in with a passkey</p>
       <p className="aui-muted">{supported === false ? "This browser doesn't support passkeys." : 'Use your fingerprint, face, or device PIN.'}</p>
       {err && <p className="aui-field__error" role="alert"><G.ErrorCircle size={14} />{err}</p>}
